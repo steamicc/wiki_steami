@@ -27,6 +27,8 @@ Magnetometer calibration: (not set)
 Accelerometer calibration: (not set)
 ```
 
+[![Le programme lit la zone de configuration, gardée par le DAPLink, et écrit la révision, le nom de la carte et ses calibrations. Un champ absent est suivi de not set ou de none.](/img/diagrams/pilote-config-lire-arduino.svg)](pathname:///img/diagrams/pilote-config-lire-arduino.svg)
+
 Avec une zone vide, chaque champ affiche `(not set)`. Le programme ne fait plus rien ensuite. Si la console reste vide, ou pour relire la zone, appuyer sur le bouton Reset de la carte.
 
 Si la carte ne peut pas être lue, une seule ligne s'affiche, à la place des autres :

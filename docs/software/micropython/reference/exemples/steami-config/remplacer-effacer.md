@@ -24,6 +24,8 @@ import TOCInline from '@theme/TOCInline';
 Boot count: 1
 ```
 
+[![Chaque lancement du programme ajoute 1 au compteur : Boot count: 1, puis Boot count: 2. Le nombre est gardé même carte débranchée.](/img/diagrams/pilote-config-compteur.svg)](pathname:///img/diagrams/pilote-config-compteur.svg)
+
 Le nombre augmente de 1 à chaque lancement. Sur une zone sans compteur, il vaut 1. Le compteur ne compte que les lancements de ce programme : parmi les exemples, seul [populate_demo_config.py](#populate_demo_config) écrit aussi `bc`, en le mettant à 42.
 
 Le programme s'arrête sur une erreur Python, sans message à lui, quand le STM32F103 ne répond pas sur le bus (`OSError`) ou quand l'enregistrement échoue (`SteamiConfigSaveError`, dont le texte dit si la zone a pu être effacée, voir [Les précautions des exemples](./ecriture.md#les-précautions-des-exemples)).
@@ -55,6 +57,8 @@ This replaces the whole DAPLink config zone with fictitious values: the board na
 The board then applies the demo calibrations to its sensors and reads revision 131 (V1c) from the zone.
 Press A within 10 s to write them; B (or no press) cancels.
 ```
+
+[![Le programme demande une confirmation. Le bouton A remplace la zone par des valeurs de démonstration. Le bouton B annule, et sans appui pendant 10 secondes rien n'est écrit.](/img/diagrams/pilote-config-demo.svg)](pathname:///img/diagrams/pilote-config-demo.svg)
 
 La suite dépend du bouton :
 
@@ -92,6 +96,8 @@ Après un appui sur le bouton **A**, il efface **toute** la zone, et l'effacemen
 This erases the whole DAPLink config zone: the board name and revision, the calibrations and the boot counter are lost.
 Press A within 10 s to erase it; B (or no press) cancels.
 ```
+
+[![Le programme demande une confirmation. Le bouton A efface la zone de configuration. Le bouton B annule, et sans appui pendant 10 secondes rien n'est effacé.](/img/diagrams/pilote-config-effacer.svg)](pathname:///img/diagrams/pilote-config-effacer.svg)
 
 La suite dépend du bouton :
 

@@ -45,6 +45,8 @@ Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption rel
 
 **Ce qu'on observe** : la console écrit la distance à chaque nouvelle mesure, plusieurs fois par seconde, par exemple `range: 182 mm`. Quand la main s'approche puis s'éloigne du capteur, la valeur suit. Si rien n'est à portée, la mesure n'est pas valable et la console écrit `range: 0 mm`.
 
+[![La main à 45 cm : range: 452 mm. La main plus près : range: 182 mm. Rien en face : range: 0 mm.](/img/diagrams/pilote-vl53l1x-distance.svg)](pathname:///img/diagrams/pilote-vl53l1x-distance.svg)
+
 ```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/distance.py
 
 ```
@@ -56,6 +58,8 @@ Le programme n'intercepte aucune erreur : un capteur absent, ou une mesure qui n
 ## `object_counter.py` {#objectcounter}
 
 **Ce qu'on observe** : poser la carte face à un mur ou à un meuble, à quelques dizaines de centimètres, et ne rien passer devant le capteur au démarrage, jusqu'à ce que la console affiche la distance du fond, par exemple `Background: 640 mm. Counting objects...` (quelques secondes). Ensuite, chaque passage de la main, ou d'un objet, entre le capteur et le fond ajoute 1 au compteur, `Object detected! Count: 3`.
+
+[![La carte vise un mur à 640 mm : c'est le fond. Un objet passe entre les deux, la distance devient plus courte et le compteur augmente.](/img/diagrams/pilote-vl53l1x-compteur.svg)](pathname:///img/diagrams/pilote-vl53l1x-compteur.svg)
 
 Si le fond est trop proche (50 mm ou moins) ou n'a pas pu être mesuré, l'exemple écrit `Background too close or not measured: clear the field of view and reset.` et s'arrête : dégager le champ devant le capteur et relancer l'exemple.
 
@@ -72,6 +76,8 @@ Comme le capteur voit un cône et non un fin faisceau, un objet peut être compt
 ## `gesture_detection.py` {#gesturedetection}
 
 **Ce qu'on observe** : la console écrit `VL53L1X gesture example: wave a hand to toggle the LED`. Quand la main passe devant le capteur, à moins de 15 cm, et se retire aussitôt, la LED RGB s'allume en bleu et la console écrit `Wave: LED on`. Un deuxième passage l'éteint, `Wave: LED off`. Une main qui reste devant le capteur ne fait rien : il faut la retirer au-delà de 25 cm moins de 0,6 s après l'avoir approchée.
+
+[![La main descend à moins de 15 cm puis remonte : la LED s'allume en bleu et la console écrit Wave: LED on. Le même geste l'éteint : Wave: LED off.](/img/diagrams/pilote-vl53l1x-geste.svg)](pathname:///img/diagrams/pilote-vl53l1x-geste.svg)
 
 ```python file=.external/micropython-steami-lib/lib/vl53l1x/examples/gesture_detection.py
 

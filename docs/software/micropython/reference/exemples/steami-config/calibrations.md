@@ -36,6 +36,8 @@ Verification (after reload):
   ism330dl  : 23.45 C
 ```
 
+[![Sur une V1c, la référence est le BME280 : 23.41 C. Le LIS2MDL lit 25.12 C : son décalage est −1.71. Après la calibration, les trois capteurs donnent presque la même température.](/img/diagrams/pilote-config-temperature.svg)](pathname:///img/diagrams/pilote-config-temperature.svg)
+
 La référence dépend de la release : le BME280 (`bme280`) sur une V1c, dont les autres capteurs sont le LIS2MDL et l'ISM330DL ; le WSEN-HIDS (`wsen_hids`) sur une V1a ou une V1b, dont les autres capteurs sont le WSEN-PADS, le LIS2MDL et l'ISM330DL. La release s'écrit `V1c`, `V1b` ou `V1a` quand elle vient du code de révision, `V1a/V1b` quand la carte a été reconnue à ses capteurs. Un capteur qui ne répond pas au démarrage est suivi de `does not answer, skipped` : son ancienne calibration reste dans la zone. Le programme s'arrête ensuite.
 
 Le programme s'arrête sans rien écrire dans la zone dans ces cas, et le message remplace la suite de la sortie :
@@ -107,6 +109,8 @@ Verification (5 corrected readings):
 Done! Calibration is stored and will be restored at next boot.
 ```
 
+[![Carte à plat, écran vers le haut, immobile : le programme mesure 0.012, −0.020 et −0.985 g. L'attendu est 0, 0 et −1 g : les décalages calculés sont 0.012, −0.020 et 0.015 g.](/img/diagrams/pilote-config-accelerometre.svg)](pathname:///img/diagrams/pilote-config-accelerometre.svg)
+
 Le programme s'arrête ensuite.
 
 Il s'arrête sans rien écrire, juste après la moyenne mesurée, quand la carte n'est pas à plat, écran vers le haut. La moyenne est acceptée seulement si chaque axe reste à 0,15 g au plus de (0, 0, −1 g) : `ax` et `ay` entre −0,15 et +0,15 g, `az` entre −1,15 et −0,85 g. Sinon, le programme écrit, après une ligne vide et à la place des décalages :
@@ -161,6 +165,8 @@ Calibration saved.
 Verification (after reload), measuring for 5 s...
   after: 70.0 dB SPL
 ```
+
+[![Un haut-parleur joue un son régulier, mesuré à 70 dB. La carte lit 67.3 dB : le décalage est +2.7 dB. Après la calibration, elle lit 70.0 dB.](/img/diagrams/pilote-config-microphone.svg)](pathname:///img/diagrams/pilote-config-microphone.svg)
 
 Le décalage est écrit avec son signe, `+` ou `-`, et un chiffre après le point. Si aucune fenêtre n'a donné de niveau pendant la vérification, la dernière ligne devient `after: no level measured`. Le programme s'arrête ensuite.
 

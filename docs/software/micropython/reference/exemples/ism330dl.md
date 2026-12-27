@@ -53,6 +53,8 @@ Le composant peut aussi signaler ses mesures sur une ligne d'interruption relié
 A[g]=(-0.03,-0.01,-1.00)  G[dps]=(+1.0,-1.8,+0.2)  T=22.1°C
 ```
 
+[![À plat, écran vers le haut, le troisième axe vaut environ −1 g. Debout, connecteur en bas, c'est le premier axe. Tournée à plat, la troisième vitesse de rotation s'écarte de 0.](/img/diagrams/pilote-ism330dl-lire.svg)](pathname:///img/diagrams/pilote-ism330dl-lire.svg)
+
 Le troisième nombre de `A[g]` vaut environ −1 g, les deux premiers environ 0, et les trois vitesses de rotation restent proches de 0, à 1 ou 2 dps près. Posée sur un de ses bords, c'est le premier ou le deuxième nombre qui s'approche de +1 g ou de −1 g : c'est ainsi qu'on repère les axes x et y. Quand on fait tourner la carte, les vitesses de rotation s'écartent de 0 le temps du mouvement, puis y reviennent.
 
 ```python file=.external/micropython-steami-lib/lib/ism330dl/examples/basic_read.py
@@ -68,6 +70,8 @@ La température est celle de la puce, pas forcément celle de l'air autour de la
 ## `static_orientation.py` {#orientation}
 
 **Ce qu'on observe** : la console écrit `ISM330DL orientation demo`, une ligne vide, puis, deux fois par seconde, la position de la carte. Posée à plat, écran vers le haut, la carte écrit `Orientation: SCREEN_UP` ; retournée, écran vers la table, `SCREEN_DOWN`. Posée sur un de ses bords, elle écrit `TOP_EDGE_DOWN`, `BOTTOM_EDGE_DOWN`, `RIGHT_EDGE_DOWN` ou `LEFT_EDGE_DOWN`. Penchée à mi-chemin entre deux de ces positions, elle écrit `MOVING`.
+
+[![À plat, écran vers le haut : SCREEN_UP. Retournée, écran vers la table : SCREEN_DOWN. Debout, connecteur en bas : BOTTOM_EDGE_DOWN. Penchée : MOVING.](/img/diagrams/pilote-ism330dl-position.svg)](pathname:///img/diagrams/pilote-ism330dl-position.svg)
 
 ```python file=.external/micropython-steami-lib/lib/ism330dl/examples/static_orientation.py
 
@@ -94,6 +98,8 @@ Le croquis Arduino équivalent, [Orientation](../../../arduino/reference/exemple
 ## `motion_orientation.py` {#motion}
 
 **Ce qu'on observe** : la console écrit `ISM330DL gyroscope direction demo`, une ligne vide, puis, cinq fois par seconde, le type de rotation et sa vitesse. Carte immobile, la ligne est `Motion: STABLE  Speed: 0.0 dps`. Quand elle tourne, la ligne donne le type de rotation, par exemple `Motion: TURNING RIGHT  Speed: 85.3 dps`. Faire pivoter la carte à plat sur la table donne `TURNING RIGHT` ou `TURNING LEFT` selon le sens ; la pencher vers un côté ou l'autre donne `TILTING LEFT`, `TILTING RIGHT`, `TILTING UP` ou `TILTING DOWN`. Une carte qui reste penchée sans bouger donne `STABLE` : le gyroscope mesure la rotation, pas la position.
+
+[![Tournée à plat vers la droite : Motion: TURNING RIGHT Speed: 85.3 dps. Immobile, même penchée : Motion: STABLE Speed: 0.0 dps.](/img/diagrams/pilote-ism330dl-rotation.svg)](pathname:///img/diagrams/pilote-ism330dl-rotation.svg)
 
 ```python file=.external/micropython-steami-lib/lib/ism330dl/examples/motion_orientation.py
 

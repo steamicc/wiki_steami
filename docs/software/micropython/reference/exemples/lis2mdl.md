@@ -64,6 +64,8 @@ Le capteur peut signaler chaque nouvelle mesure sur une ligne d'interruption rel
 
 **Ce qu'on observe** : la console écrit `LIS2MDL basic read example` et `Press Ctrl+C to stop.`, puis deux lignes par seconde, de la forme `Magnetic field: X=… uT  Y=… uT  Z=… uT  |B|=… uT  Temp=… C` : le champ sur x, y et z en µT, son intensité en µT et la température du capteur en °C, chaque nombre avec deux décimales. Pour une V1c posée à plat, les valeurs relevées étaient de l'ordre de X = −103,20 µT, Y = 20,25 µT, Z = −148,65 µT, |B| = 182,09 µT et 20,87 °C. Carte immobile, les valeurs varient d'environ 1 µT d'une ligne à l'autre. Quand on tourne la carte, les trois composantes changent ; quand on approche un aimant, elles bondissent.
 
+[![Carte à plat : X=-103.20 uT Y=20.25 uT Z=-148.65 uT, intensité 182.09 µT. Un aimant approche : l'intensité passe à 372.55 µT.](/img/diagrams/pilote-lis2mdl-lire.svg)](pathname:///img/diagrams/pilote-lis2mdl-lire.svg)
+
 ```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/basic_read.py
 
 ```
@@ -75,6 +77,8 @@ Ces valeurs ne sont pas calibrées : elles contiennent le champ propre de la car
 ## `field_map.py` {#fieldmap}
 
 **Ce qu'on observe** : la console écrit `Field map example` et `Move the board around and watch how the field changes.`, puis une ligne de titres soulignée de tirets, et deux lignes par seconde. Chaque ligne donne, en µT, le champ sur x, y et z, son intensité (colonne `|B|(uT)`), puis pour chaque axe l'intervalle `[min, max]` des valeurs vues depuis le lancement (colonnes `X range`, `Y range` et `Z range`). Carte immobile, les intervalles restent étroits. En tournant la carte lentement dans tous les sens, ils s'élargissent, puis cessent de grandir quand chaque axe a vu son minimum et son maximum.
+
+[![Carte immobile : l'intervalle des valeurs vues sur X reste étroit, de −103.80 à −102.75. Tournée dans tous les sens : il s'élargit, de −104.10 à 38.55. Les colonnes Y range et Z range suivent, à droite.](/img/diagrams/pilote-lis2mdl-carte-du-champ.svg)](pathname:///img/diagrams/pilote-lis2mdl-carte-du-champ.svg)
 
 ```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/field_map.py
 
@@ -88,6 +92,8 @@ Ces minimums et maximums sont ceux que relève `calibrate_minmax_3d()` (voir [`m
 
 **Ce qu'on observe** : la console écrit `Low-power one-shot example`, `The sensor stays in idle mode between readings.` et `One sample every 10 seconds.`. Dix secondes plus tard, puis toutes les dix secondes environ, elle écrit une ligne `One-shot read:` avec le champ sur x, y et z (`X=`, `Y=`, `Z=`) et son intensité (`|B|=`) en µT, puis la température du capteur (`Temp=`) en °C, chaque nombre avec deux décimales.
 
+[![Le capteur reste au repos entre deux lectures. Toutes les 10 secondes : One-shot read: X=-103.20 uT Y=20.25 uT Z=-148.65 uT.](/img/diagrams/pilote-lis2mdl-econome.svg)](pathname:///img/diagrams/pilote-lis2mdl-econome.svg)
+
 ```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/low_power_one_shot.py
 
 ```
@@ -99,6 +105,8 @@ Entre deux lectures, le capteur ne mesure pas : c'est l'intérêt de ce mode pou
 ## `door_sensor.py` {#doorsensor}
 
 **Ce qu'on observe** : la console écrit `Door sensor example`, demande de placer la carte porte fermée, avec l'aimant à sa place (`Place the board with the door closed and the magnet in its normal closed position.`), puis `Measuring closed-door baseline...`. Six secondes plus tard, elle écrit le champ de référence, `Closed baseline: … uT`, puis `Monitoring door state changes...`. Ensuite, elle n'écrit plus rien tant que l'état de la porte ne change pas. À l'ouverture, elle écrit une ligne `Door opened`, à la fermeture une ligne `Door closed`, chacune précédée du temps écoulé depuis la mesure de référence, par exemple `[t+12.4s]`, et suivie de l'intensité du champ (`|B|=`) et de sa baisse par rapport à la référence (`drop=`), en µT.
+
+[![Porte fermée, l'aimant est près de la carte : le champ de référence vaut 214.35 µT. Porte ouverte, l'aimant s'éloigne : l'intensité tombe à 61.20 µT et la console écrit Door opened. À la fermeture : Door closed.](/img/diagrams/pilote-lis2mdl-porte.svg)](pathname:///img/diagrams/pilote-lis2mdl-porte.svg)
 
 **Matériel** : un aimant, fixé sur la partie qui bouge (une porte, un tiroir, le couvercle d'une boîte), et la carte fixée sur la partie fixe, aussi près que possible de l'aimant quand la porte est fermée.
 
@@ -115,6 +123,8 @@ Le champ n'est pas calibré : comme pour [Le détecteur de métaux](/docs/softwa
 ## `calibrate_2d.py` {#magneticcalibration}
 
 **Ce qu'on observe** : la console écrit `2D hard-iron calibration example`, `Keep the board flat on a table.` et `Slowly rotate it through full circles.`, puis aussitôt `Checking heading quality before calibration...`. Le programme ne laisse pas de temps pour se préparer : dès le lancement, faire tourner lentement la carte posée à plat sur une table, sur des tours complets, et continuer sans s'arrêter jusqu'au message `Live heading preview after calibration`, une dizaine de secondes plus tard. Entre-temps, la console écrit les indicateurs de qualité avant la calibration (`Before calibration:`), `Starting 2D calibration now...`, `Calibration done.`, les quatre valeurs de calibration (`Calibration values:`), `Checking heading quality after calibration...`, puis les indicateurs après la calibration (`After calibration:`). Si la carte n'a pas assez tourné, la console écrit `An axis was not turned enough: reset the board and try again.` à la place de `Calibration done.`, et `Read error: calibration not changed.` si une lecture a échoué. Ensuite, cinq fois par seconde, elle écrit le cap et la direction, sous la forme `Heading: … deg  Direction: …`.
+
+[![Dès le lancement, faire tourner la carte à plat sur des tours complets, une dizaine de secondes, jusqu'au message Live heading preview. Ensuite la console écrit le cap cinq fois par seconde.](/img/diagrams/pilote-lis2mdl-calibrer-2d.svg)](pathname:///img/diagrams/pilote-lis2mdl-calibrer-2d.svg)
 
 Pour recommencer la calibration, cliquer sur **Arrêter**, puis relancer le programme.
 
@@ -144,6 +154,8 @@ La calibration reste dans le driver, en mémoire vive, et se perd à l'arrêt du
 
 **Ce qu'on observe** : au démarrage, la console demande `Calibrate the magnetometer by moving it in a figure-eight pattern.`. Décrire alors dans l'air des huit avec la carte, en la tournant dans tous les sens, jusqu'au message `Calibration complete.`, qui arrive au bout de 12 secondes de pauses, plus le temps des lectures. Le programme n'annonce pas cette durée. Si un axe n'a pas assez tourné, la console écrit `An axis was not turned enough: reset the board and try again.` à la place de `Calibration complete.`, et `Read error: calibration not changed.` si une lecture a échoué. Poser ensuite la carte à plat, écran vers le haut : environ dix fois par seconde, la console écrit le cap en degrés, avec une décimale, et la direction, sous la forme `Heading: … deg - …`, par exemple `Heading: 92.4 deg - E`.
 
+[![Décrire des huit avec la carte pendant 12 secondes, jusqu'à Calibration complete. Poser ensuite la carte à plat : le cap s'écrit dix fois par seconde, par exemple Heading: 92.4 deg - E.](/img/diagrams/pilote-lis2mdl-boussole.svg)](pathname:///img/diagrams/pilote-lis2mdl-boussole.svg)
+
 Pour recommencer la calibration, cliquer sur **Arrêter**, puis relancer le programme.
 
 ```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/magnet_compass.py
@@ -162,6 +174,8 @@ Dans la boucle, toutes les 100 ms, `heading_flat_only()` calcule le cap à parti
 ## `tilt_compensated_heading.py` {#tiltcompensatedheading}
 
 **Ce qu'on observe** : la console écrit `Tilt-compensated heading example`, `This example uses LIS2MDL + ISM330DL.` et `Rotate the board in all directions for 3D magnetometer calibration.`. Tourner alors la carte lentement dans tous les sens, comme pour [`magnet_compass.py`](#magnetcompass), jusqu'au message `Calibration done.`, qui arrive au bout de 8 secondes de pauses, plus le temps des lectures. Si un axe n'a pas assez tourné, la console écrit `An axis was not turned enough: reset the board and try again.` à la place, et `Read error: calibration not changed.` si une lecture a échoué. Ensuite, la console écrit `Press Ctrl+C to stop.`, puis, environ cinq fois par seconde, le cap (`Heading=`), la direction (`Dir=`), puis le **tangage** (`Pitch=`) et le **roulis** (`Roll=`) de la carte, en degrés avec deux décimales. Carte à plat, le tangage et le roulis restent proches de 0. En penchant la carte, le cap reste à peu près le même, alors que celui de [`magnet_compass.py`](#magnetcompass) s'en écarte.
+
+[![Tourner la carte dans tous les sens pendant 8 secondes. À plat, le cap vaut 92.41 degrés. Penchée dans la même direction, il reste proche : 93.08 degrés ; le tangage et le roulis disent l'inclinaison.](/img/diagrams/pilote-lis2mdl-cap-incline.svg)](pathname:///img/diagrams/pilote-lis2mdl-cap-incline.svg)
 
 ```python file=.external/micropython-steami-lib/lib/lis2mdl/examples/tilt_compensated_heading.py
 

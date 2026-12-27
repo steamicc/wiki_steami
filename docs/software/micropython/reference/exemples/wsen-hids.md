@@ -56,6 +56,8 @@ Deux points comptent pour comprendre les exemples :
 
 **Ce qu'on observe** : la console écrit dix mesures, environ une par seconde, chacune sur deux lignes suivies d'une ligne vide, par exemple `Humidity: 46.30 %RH` puis `Temperature: 22.41 °C`. Le programme s'arrête ensuite. En soufflant doucement sur la carte pendant ces dix secondes, l'humidité affichée monte nettement.
 
+[![V1a et V1b seulement. Carte posée : Humidity: 46.30 %RH ; Temperature: 22.41 °C. En soufflant : Humidity: 71.80 %RH ; Temperature: 22.90 °C.](/img/diagrams/pilote-wsen-hids-lire.svg)](pathname:///img/diagrams/pilote-wsen-hids-lire.svg)
+
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/continuous_mode.py
 
 ```
@@ -70,6 +72,8 @@ Le programme ne remet pas le capteur en veille : il continue à mesurer une fois
 
 **Ce qu'on observe** : toutes les deux secondes environ, la console écrit l'humidité, la température et un verdict sur le confort, sur trois lignes suivies d'une ligne vide, par exemple `Humidity: 46.30 %RH`, `Temperature: 22.41 °C` puis `Comfort: Comfortable`. Le verdict est l'un de `Dry`, `Comfortable` ou `Humid`.
 
+[![V1a et V1b seulement. Dans la pièce, 46.3 % : Comfortable. En soufflant sur la carte, 71.8 % : Humid.](/img/diagrams/pilote-wsen-hids-confort.svg)](pathname:///img/diagrams/pilote-wsen-hids-confort.svg)
+
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/comfort_monitor.py
 
 ```
@@ -81,6 +85,8 @@ Le croquis Arduino le plus proche, [ComfortZone](../../../arduino/reference/exem
 ## `dew_point.py` {#dew_point}
 
 **Ce qu'on observe** : la console écrit une seule fois l'humidité, la température et le **point de rosée**, sur trois lignes, par exemple `Humidity: 50.00 %RH`, `Temperature: 20.00 °C` puis `Dew point: 9.26 °C`, et le programme s'arrête.
+
+[![V1a et V1b seulement. Une mesure : 50 % d'humidité, 20 °C, et le point de rosée calculé, 9.26 °C. Le programme s'arrête ensuite.](/img/diagrams/pilote-wsen-hids-rosee.svg)](pathname:///img/diagrams/pilote-wsen-hids-rosee.svg)
 
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/dew_point.py
 
@@ -101,6 +107,8 @@ Le croquis Arduino le plus proche, [DewPointMonitor](../../../arduino/reference/
 
 **Ce qu'on observe** : la console écrit une seule fois l'humidité puis la température, sur deux lignes, par exemple `Humidity: 46.30 %RH` puis `Temperature: 22.41 °C`, et le programme s'arrête.
 
+[![V1a et V1b seulement. La console écrit une fois Humidity: 46.30 %RH et Temperature: 22.41 °C, puis le programme s'arrête.](/img/diagrams/pilote-wsen-hids-une-mesure.svg)](pathname:///img/diagrams/pilote-wsen-hids-une-mesure.svg)
+
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/humidity_temperature.py
 
 ```
@@ -112,6 +120,8 @@ Le `.2f` de `"{:.2f}"` fixe le nombre de chiffres après la virgule : les deux v
 ## `heater_demo.py` {#heaterdemo}
 
 **Ce qu'on observe** : la console écrit `Before heater:` et une première mesure, puis `Heater ON...` ; une seconde plus tard, `Heater OFF`, puis `After heater:` et la seconde mesure. Elle termine par l'écart entre les deux mesures, sur les lignes `Delta humidity:` (en %RH) et `Delta temperature:` (en °C) : la température devrait monter et l'humidité baisser, l'écart de température est donc positif, celui d'humidité négatif. L'effet est fort : sur une V1b, la température est passée de 26 °C à 49 °C, et l'humidité est tombée à `0.00 %RH`, la plus petite valeur que renvoie le driver. Le programme s'arrête ensuite.
+
+[![V1a et V1b seulement. Avant : 46.30 % et 26.12 °C. Après une seconde de chauffage : l'humidité tombe à 0 et la température monte à 49.05 °C.](/img/diagrams/pilote-wsen-hids-chauffage.svg)](pathname:///img/diagrams/pilote-wsen-hids-chauffage.svg)
 
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/heater_demo.py
 
@@ -126,6 +136,8 @@ Le capteur n'est redémarré ni par **Arrêter** ni par **Reset** : juste après
 ## `low_power_sampling.py` {#lowpowersampling}
 
 **Ce qu'on observe** : toutes les 10 secondes environ, la console écrit l'humidité, la température, la mémoire libre et la durée de la mesure, sur quatre lignes suivies d'une ligne vide, par exemple `Humidity:    46.30 %RH`, `Temperature: 22.41 C`, `Free RAM:` suivi d'un nombre d'octets, puis `Measurement:` suivi de la durée en millisecondes.
+
+[![V1a et V1b seulement. Toutes les 10 secondes, le capteur se réveille, mesure en quelques millisecondes et se rendort.](/img/diagrams/pilote-wsen-hids-econome.svg)](pathname:///img/diagrams/pilote-wsen-hids-econome.svg)
 
 ```python file=.external/micropython-steami-lib/lib/wsen-hids/examples/low_power_sampling.py
 

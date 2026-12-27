@@ -51,6 +51,8 @@ Un driver créé dans le programme n'applique pas la calibration de température
 
 **Ce qu'on observe** : la console écrit `WSEN-PADS found`, puis `Device ID: 0xb3`, puis, toutes les demi-secondes environ, une ligne avec la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`. Les valeurs s'écrivent telles que `print()` les donne, sans arrondi. Après dix lignes, environ cinq secondes, le programme s'arrête.
 
+[![V1a et V1b seulement. En bas : P: 1008.423 hPa T: 24.31 °C. Un étage plus haut : P: 1008.052 hPa T: 24.27 °C.](/img/diagrams/pilote-wsen-pads-lire.svg)](pathname:///img/diagrams/pilote-wsen-pads-lire.svg)
+
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/basic_reader.py
 
 ```
@@ -63,6 +65,8 @@ La page Arduino n'a pas d'exemple `basic_reader` : son premier exemple, [read_pr
 
 **Ce qu'on observe** : la console écrit dix lignes, une par demi-seconde environ, avec la pression et la température, de la forme `P: 1008.423 hPa  T: 24.31 °C`, puis le programme s'arrête. Juste après le branchement de la carte, la première ligne peut afficher `P: 0.0 hPa  T: 0.0 °C` (voir [Le pilote en bref](#le-driver-en-bref)).
 
+[![V1a et V1b seulement. Le capteur mesure en continu ; le programme lit la dernière valeur toutes les demi-secondes : P: 1008.423 hPa T: 24.31 °C.](/img/diagrams/pilote-wsen-pads-continu.svg)](pathname:///img/diagrams/pilote-wsen-pads-continu.svg)
+
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/continuous_reader.py
 
 ```
@@ -74,6 +78,8 @@ En mesure continue, ces deux fonctions ne déclenchent aucune mesure : elles lis
 ## `one_shot_reader.py` {#one_shot_reader}
 
 **Ce qu'on observe** : la même chose qu'avec [`continuous_reader.py`](#continuous_reader) : dix lignes, une par demi-seconde environ, de la forme `P: 1008.423 hPa  T: 24.31 °C`, puis le programme s'arrête. La différence ne se voit pas sur la console : elle est dans la façon dont le capteur mesure.
+
+[![V1a et V1b seulement. À chaque lecture, le programme demande une mesure, puis le capteur se rendort. La console écrit la même chose : P: 1008.423 hPa T: 24.31 °C.](/img/diagrams/pilote-wsen-pads-une-mesure.svg)](pathname:///img/diagrams/pilote-wsen-pads-une-mesure.svg)
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/one_shot_reader.py
 
@@ -93,6 +99,8 @@ Le croquis Arduino [one_shot_reader](../../../arduino/reference/exemples/wsen-pa
 T: 24.3°C [############--------] | P:1008.4hPa [#########-----------]
 ```
 
+[![V1a et V1b seulement. À 24,3 °C, la barre de température a 12 dièses sur 20. Dans une pièce plus chaude, à 26,6 °C, elle s'allonge : 15 dièses.](/img/diagrams/pilote-wsen-pads-barres.svg)](pathname:///img/diagrams/pilote-wsen-pads-barres.svg)
+
 La barre de température va de 15 °C (vide) à 30 °C (pleine) : chaque `#` vaut 0,75 °C. Celle de pression va de 960 à 1060 hPa : chaque `#` vaut 5 hPa, soit une quarantaine de mètres d'altitude, si bien qu'elle ne bouge presque pas dans une pièce.
 
 Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaque affichage par un retour chariot (`\r`), qui ramène au début de la même ligne. Dans un terminal, par exemple avec [mpremote](../../outils/mpremote/index.md), la ligne se réécrit donc sur place. La console de cette page, elle, traite le retour chariot comme un saut de ligne : chaque mesure s'y affiche sur une nouvelle ligne.
@@ -111,6 +119,8 @@ Le programme ne termine jamais sa ligne par un saut de ligne : il commence chaqu
 
 **Ce qu'on observe** : au démarrage, la console écrit `Pressure monitor started` puis `Alert threshold: 1000 hPa`. Ensuite, elle n'écrit rien tant que la pression reste au-dessus du seuil : le programme n'affiche jamais la pression elle-même. Quand la pression passe sous 1000 hPa, la console écrit une fois `ALERT: pressure dropped below 1000 hPa` ; quand elle repasse au-dessus, une fois `INFO: pressure back above 1000 hPa`. Si la pression est déjà sous le seuil au démarrage, ce qui est courant à plus d'une centaine de mètres d'altitude, l'alerte s'affiche dès la première lecture. Juste après le branchement de la carte, la première lecture peut valoir 0 hPa (voir [Le pilote en bref](#le-driver-en-bref)) : la console écrit alors une fausse alerte, suivie une seconde plus tard de la ligne `INFO` si la pression réelle est au-dessus du seuil.
 
+[![V1a et V1b seulement. Ici, 1000,2 hPa en bas : rien ne s'écrit. Un étage plus haut, 999,8 hPa : la console écrit ALERT. De retour en bas : INFO.](/img/diagrams/pilote-wsen-pads-alerte.svg)](pathname:///img/diagrams/pilote-wsen-pads-alerte.svg)
+
 Pour voir l'alerte sans attendre une tempête, copier le programme dans [Thonny](../../outils/thonny/index.md) et remplacer le seuil `PRESSURE_ALERT_HPA` par le nombre entier juste en dessous de la pression du moment, lue par exemple avec [`basic_reader.py`](#basic_reader). Avec une pression de 1008,42 hPa et un seuil de 1008, monter la carte d'environ 3,5 m, un peu plus d'un étage, suffit à passer sous le seuil (1 hPa correspond à environ 8 m d'altitude).
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/threshold_alert.py
@@ -126,6 +136,8 @@ Le capteur mesure la pression du lieu, pas la pression ramenée au niveau de la 
 ## `pressure_trend.py` {#pressure_trend}
 
 **Ce qu'on observe** : toutes les 10 secondes, la console écrit la pression et une tendance, de la forme `P: 1008.423 hPa, Pressure is stable`. La première ligne se termine par `N/A` : il faut au moins deux valeurs pour comparer. Ensuite, la tendance vaut `stable`, `rising` (la pression monte, ce qui annonce plutôt du beau temps) ou `falling` (la pression baisse, ce qui annonce plutôt de la pluie ou du vent).
+
+[![V1a et V1b seulement. Carte immobile : stable. Après deux étages de montée : falling, la pression baisse. En redescendant : rising.](/img/diagrams/pilote-wsen-pads-tendance.svg)](pathname:///img/diagrams/pilote-wsen-pads-tendance.svg)
 
 Avec les réglages d'origine, la tendance reste `stable` sur une carte immobile : l'exemple ne compare que des mesures prises à moins de deux minutes d'écart, trop peu pour une évolution météo (voir plus bas). Pour la voir changer, emporter la carte au moins deux étages plus haut et l'y laisser : quelques dizaines de secondes plus tard, la ligne se termine par `falling`, puis revient à `stable` quand les valeurs gardées ont surtout été mesurées à la nouvelle hauteur. En redescendant, la console écrit de même `rising`.
 
@@ -144,6 +156,8 @@ Les dix valeurs couvrent une minute et demie, et les milieux des deux moitiés s
 ## `altitude.py` {#altitude}
 
 **Ce qu'on observe** : toutes les demi-secondes environ, la console écrit la pression, puis l'altitude estimée, sur deux lignes suivies d'une ligne vide, de la forme `Pressure: 1000.0 hPa` et `Altitude: 110.9 m`, avec plus de décimales. Après dix lectures, environ cinq secondes, le programme s'arrête. Cette altitude peut être fausse de plusieurs dizaines de mètres selon la météo du jour, mais elle suit bien les changements de hauteur : en montant d'un étage, elle augmente d'environ 3 m.
+
+[![V1a et V1b seulement. À 1000,0 hPa : 110.9 m. Un étage plus haut, la pression baisse et l'altitude gagne environ 3 m.](/img/diagrams/pilote-wsen-pads-altitude.svg)](pathname:///img/diagrams/pilote-wsen-pads-altitude.svg)
 
 ```python file=.external/micropython-steami-lib/lib/wsen-pads/examples/altitude.py
 
@@ -170,6 +184,8 @@ Calibration:
   Sea-level pressure: 1009.8 hPa
 --------------------------------------------------
 ```
+
+[![V1a et V1b seulement. Le programme connaît l'altitude du lieu, 12 m, et en déduit la pression au niveau de la mer. Un étage plus haut, l'altitude affichée passe à 15.2 m.](/img/diagrams/pilote-wsen-pads-altitude-connue.svg)](pathname:///img/diagrams/pilote-wsen-pads-altitude-connue.svg)
 
 Ensuite, elle écrit chaque seconde l'altitude et la pression, par exemple `Altitude:   12.0 m | Pressure: 1008.4 hPa`. Au départ, l'altitude affichée est proche de l'altitude connue, 12 m dans l'exemple ; elle suit ensuite les changements de hauteur de la carte, d'environ 3 m par étage.
 
@@ -198,6 +214,8 @@ La calibration repose sur une seule mesure, faite au démarrage, et suppose que 
 ```text
 Avg Pressure: 1008.401 hPa  Altitude Diff: 0.1855469 m  Floor Change: 0
 ```
+
+[![V1a et V1b seulement. L'endroit du lancement devient l'étage 0. Un étage plus haut, la console écrit 1 ; de retour en bas, 0.](/img/diagrams/pilote-wsen-pads-etages.svg)](pathname:///img/diagrams/pilote-wsen-pads-etages.svg)
 
 En emportant la carte un étage plus haut, par l'escalier ou l'ascenseur, `Altitude Diff` passe à environ 3 m et `Floor Change` à `1` ; en redescendant, `Floor Change` revient à `0`. `Floor Change` compte les étages depuis le point de départ, pas depuis la mesure précédente. La docstring en tête de l'exemple annonce des lignes `Floor +1` ou `Floor -1`, mais le programme écrit ces lignes `Avg Pressure`, à chaque mesure, même quand l'étage ne change pas.
 

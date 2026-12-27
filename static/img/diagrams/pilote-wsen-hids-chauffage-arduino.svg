@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" width="800" height="490"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le capteur se chauffe lui-même</title>
+  <desc id="desc">V1a et V1b seulement. Avant : 46.30 % et 26.12 °C. Après une seconde de chauffage : l’humidité tombe à 0 et la température monte à 49.05 °C.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="489" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le capteur se chauffe lui-même</text>
+  <rect class="pan" x="24" y="54" width="212" height="126" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="124" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <line x1="40.0" y1="151.0" x2="220.0" y2="151.0" stroke="#b08d57" stroke-width="4" stroke-linecap="round"/>
+  <g><rect x="73.2" y="143.0" width="11.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="103.6" y="143.0" width="8.5" height="4.5" rx="1" fill="#e8dcc0"/><rect x="83.6" y="129.0" width="58.8" height="8.0" rx="2" fill="#bdbdb9"/><rect x="86.2" y="128.0" width="53.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="162.6" y="133.5" width="7.7" height="4.0" rx="1" fill="#9a9da1"/><rect x="165.1" y="131.0" width="2.8" height="3.0" rx="1" fill="#2b2b2b"/><rect x="152.1" y="134.5" width="7.7" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="70.0" y="136.5" width="120.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="179.5" y="136.5" width="10.5" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">Avant de chauffer</text>
+  <text class="detail" x="256" y="91" text-anchor="start">V1a et V1b seulement</text>
+  <rect class="con" x="256" y="102" width="520" height="68" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">Before heater:</text>
+  <text class="c" x="268" y="140" xml:space="preserve">Humidity: 46.30 %RH</text>
+  <text class="c" x="268" y="158" xml:space="preserve">Temperature: 26.12 C</text>
+  <rect class="pan" x="24" y="192" width="212" height="108" rx="8"/>
+  <clipPath id="s192"><rect x="25" y="193" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s192)">
+  <line x1="40.0" y1="280.0" x2="220.0" y2="280.0" stroke="#b08d57" stroke-width="4" stroke-linecap="round"/>
+  <g><rect x="73.2" y="272.0" width="11.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="103.6" y="272.0" width="8.5" height="4.5" rx="1" fill="#e8dcc0"/><rect x="83.6" y="258.0" width="58.8" height="8.0" rx="2" fill="#bdbdb9"/><rect x="86.2" y="257.0" width="53.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="162.6" y="262.5" width="7.7" height="4.0" rx="1" fill="#9a9da1"/><rect x="165.1" y="260.0" width="2.8" height="3.0" rx="1" fill="#2b2b2b"/><rect x="152.1" y="263.5" width="7.7" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="70.0" y="265.5" width="120.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="179.5" y="265.5" width="10.5" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <path d="M108 248.0 q6 -7 0 -14 q-6 -7 0 -14" fill="none" stroke="#cf222e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M130 248.0 q6 -7 0 -14 q-6 -7 0 -14" fill="none" stroke="#cf222e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M152 248.0 q6 -7 0 -14 q-6 -7 0 -14" fill="none" stroke="#cf222e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="210" text-anchor="start">Le chauffage reste allumé une seconde</text>
+  <text class="detail" x="256" y="229" text-anchor="start">l’air sèche autour du capteur</text>
+  <rect class="con" x="256" y="240" width="520" height="50" rx="6"/>
+  <text class="c" x="268" y="260" xml:space="preserve">Heater ON...</text>
+  <text class="c" x="268" y="278" xml:space="preserve">Heater OFF</text>
+  <rect class="pan" x="24" y="312" width="212" height="162" rx="8"/>
+  <clipPath id="s312"><rect x="25" y="313" width="210" height="160" rx="7"/></clipPath>
+  <g clip-path="url(#s312)">
+  <line x1="40.0" y1="427.0" x2="220.0" y2="427.0" stroke="#b08d57" stroke-width="4" stroke-linecap="round"/>
+  <g><rect x="73.2" y="419.0" width="11.8" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="103.6" y="419.0" width="8.5" height="4.5" rx="1" fill="#e8dcc0"/><rect x="83.6" y="405.0" width="58.8" height="8.0" rx="2" fill="#bdbdb9"/><rect x="86.2" y="404.0" width="53.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="162.6" y="409.5" width="7.7" height="4.0" rx="1" fill="#9a9da1"/><rect x="165.1" y="407.0" width="2.8" height="3.0" rx="1" fill="#2b2b2b"/><rect x="152.1" y="410.5" width="7.7" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="70.0" y="412.5" width="120.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="179.5" y="412.5" width="10.5" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  </g>
+  <text class="nom" x="256" y="330" text-anchor="start">Juste après</text>
+  <text class="detail" x="256" y="349" text-anchor="start">la température monte, l’humidité tombe</text>
+  <rect class="con" x="256" y="360" width="520" height="104" rx="6"/>
+  <text class="c" x="268" y="380" xml:space="preserve">After heater:</text>
+  <text class="c" x="268" y="398" xml:space="preserve">Humidity: 0.00 %RH</text>
+  <text class="c" x="268" y="416" xml:space="preserve">Temperature: 49.05 C</text>
+  <text class="c" x="268" y="434" xml:space="preserve">Delta humidity: -46.30 %RH</text>
+  <text class="c" x="268" y="452" xml:space="preserve">Delta temperature: 22.93 C</text>
+</svg>

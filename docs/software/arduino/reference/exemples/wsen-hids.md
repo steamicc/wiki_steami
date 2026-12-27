@@ -47,6 +47,8 @@ Deux points comptent pour comprendre les exemples :
 
 **Ce qu'on observe** : la console écrit `WSEN-HIDS detected (WHO_AM_I = 0xBC)` au démarrage (cette ligne manque si la console s'est ouverte après), puis, environ une fois par seconde, la température et l'humidité, par exemple `T = 22.41 C  |  H = 46.3 %`. En soufflant doucement sur la carte, l'humidité affichée monte nettement, puis redescend peu à peu.
 
+[![V1a et V1b seulement. Carte posée : T = 22.41 C | H = 46.3 %. En soufflant : T = 22.90 C | H = 71.8 %.](/img/diagrams/pilote-wsen-hids-lire-arduino.svg)](pathname:///img/diagrams/pilote-wsen-hids-lire-arduino.svg)
+
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/BasicReader/BasicReader.ino
 
 ```
@@ -61,6 +63,8 @@ Deux points comptent pour comprendre les exemples :
 
 **Ce qu'on observe** : la console écrit `Comfort zone monitor started.`, puis, environ une fois par seconde, la mesure suivie d'un verdict sur la pièce, par exemple `T = 22.41 C  |  H = 46.3 %  ->  Comfortable`. Le verdict est l'un de `Comfortable`, `Too cold`, `Too hot`, `Too dry` ou `Too humid`.
 
+[![V1a et V1b seulement. Dans la pièce, 46.3 % : Comfortable. En soufflant sur la carte, 71.8 % : Too humid.](/img/diagrams/pilote-wsen-hids-confort-arduino.svg)](pathname:///img/diagrams/pilote-wsen-hids-confort-arduino.svg)
+
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/ComfortZone/ComfortZone.ino
 
 ```
@@ -74,6 +78,8 @@ La fonction ne donne qu'un verdict, et l'ordre des tests compte : la températur
 ## DewPointMonitor {#dewpointmonitor}
 
 **Ce qu'on observe** : la console écrit `Dew point monitor started.`, puis, environ une fois par seconde, la température, l'humidité et le **point de rosée**, par exemple `T = 20.00 C  |  H = 50.0 %  |  Td = 9.25 C`. Quand l'air est presque saturé, la console écrit en plus `Condensation risk is high.` et le buzzer fait un bip court, à chaque ligne affichée.
+
+[![V1a et V1b seulement. Dans la pièce : T = 20.00 C, Td = 9.25 C. En soufflant de près, l'écart devient faible : la console écrit Condensation risk is high et le buzzer bipe.](/img/diagrams/pilote-wsen-hids-rosee-arduino.svg)](pathname:///img/diagrams/pilote-wsen-hids-rosee-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/DewPointMonitor/DewPointMonitor.ino
 
@@ -96,6 +102,8 @@ L'alerte se déclenche quand l'écart `T − Td` passe sous 2 °C : l'air est al
 
 **Ce qu'on observe** : la console écrit une seule fois l'humidité puis la température, sur deux lignes, par exemple `Humidity: 46.30 %RH` puis `Temperature: 22.41 C`, et plus rien ensuite. Si la console s'est ouverte après ces deux lignes, elle reste vide : appuyer sur le bouton Reset de la carte une fois la console ouverte refait la mesure.
 
+[![V1a et V1b seulement. La console écrit une fois Humidity: 46.30 %RH et Temperature: 22.41 C, puis le programme s'arrête.](/img/diagrams/pilote-wsen-hids-une-mesure-arduino.svg)](pathname:///img/diagrams/pilote-wsen-hids-une-mesure-arduino.svg)
+
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/HumidityTemperature/HumidityTemperature.ino
 
 ```
@@ -109,6 +117,8 @@ Le `2` de `Serial.print(reading.humidity, 2)` fixe le nombre de chiffres après 
 ## HeaterDemo {#heaterdemo}
 
 **Ce qu'on observe** : la console écrit `Before heater:` et une première mesure, puis `Heater ON...` ; une seconde plus tard, `Heater OFF`, puis `After heater:` et la seconde mesure. Elle termine par l'écart entre les deux mesures, sur les lignes `Delta humidity:` (en %RH) et `Delta temperature:` (en °C) : la température doit monter et l'humidité baisser, l'écart de température est donc positif, celui d'humidité négatif. L'exemple ne s'exécute qu'une fois par démarrage.
+
+[![V1a et V1b seulement. Avant : 46.30 % et 26.12 °C. Après une seconde de chauffage : l'humidité tombe à 0 et la température monte à 49.05 °C.](/img/diagrams/pilote-wsen-hids-chauffage-arduino.svg)](pathname:///img/diagrams/pilote-wsen-hids-chauffage-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/HeaterDemo/HeaterDemo.ino
 
@@ -125,6 +135,8 @@ Le capteur n'est pas redémarré avec le microcontrôleur : juste après un appu
 ## LowPowerSampling {#lowpowersampling}
 
 **Ce qu'on observe** : toutes les 10 secondes environ, la console écrit l'humidité, la température et la durée de la mesure, sur trois lignes suivies d'une ligne vide, par exemple `Humidity:    46.30 %RH` et `Temperature: 22.41 C`, puis `Measurement:` suivi de la durée en millisecondes.
+
+[![V1a et V1b seulement. Toutes les 10 secondes, le capteur se réveille, mesure en quelques millisecondes et se rendort.](/img/diagrams/pilote-wsen-hids-econome-arduino.svg)](pathname:///img/diagrams/pilote-wsen-hids-econome-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/WSEN-HIDS/LowPowerSampling/LowPowerSampling.ino
 

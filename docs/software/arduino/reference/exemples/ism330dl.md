@@ -60,6 +60,8 @@ Z: 0.20
 Temperature: 22.1 °C
 ```
 
+[![À plat, écran vers le haut, le troisième axe vaut environ −1 g. Debout, connecteur en bas, c'est le premier axe. Tournée à plat, la troisième vitesse de rotation s'écarte de 0.](/img/diagrams/pilote-ism330dl-lire-arduino.svg)](pathname:///img/diagrams/pilote-ism330dl-lire-arduino.svg)
+
 Z vaut environ −1 g, X et Y environ 0, et les trois vitesses de rotation restent proches de 0, à 1 ou 2 dps près. Le tout premier bloc, écrit juste après le démarrage, peut s'écarter des suivants : sur la carte essayée, il donnait `Z: -0.252`, puis `Z: -1.004` dès le bloc suivant (voir plus bas). Posée sur un de ses bords, c'est X ou Y qui s'approche de +1 g ou de −1 g : c'est ainsi qu'on repère les axes. Quand on fait tourner la carte, les vitesses de rotation s'écartent de 0 le temps du mouvement, puis y reviennent.
 
 ```cpp file=.external/arduino-steami/examples/ISM330DL/BasicReader/BasicReader.ino
@@ -79,6 +81,8 @@ La température est celle de la puce, pas forcément celle de l'air autour de la
 ## Orientation {#orientation}
 
 **Ce qu'on observe** : la console écrit `Rotate the board...`, puis une ligne à chaque changement de position. Posée à plat, écran vers le haut, la carte écrit `Orientation: SCREEN_UP` ; retournée, écran vers la table, `SCREEN_DOWN`. Posée sur un de ses bords, elle écrit `TOP_EDGE_DOWN`, `BOTTOM_EDGE_DOWN`, `RIGHT_EDGE_DOWN` ou `LEFT_EDGE_DOWN`. Penchée à mi-chemin entre deux de ces positions, elle écrit `MOVING`.
+
+[![À plat, écran vers le haut : SCREEN_UP. Retournée, écran vers la table : SCREEN_DOWN. Debout, connecteur en bas : BOTTOM_EDGE_DOWN. Penchée : MOVING.](/img/diagrams/pilote-ism330dl-position-arduino.svg)](pathname:///img/diagrams/pilote-ism330dl-position-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/ISM330DL/Orientation/Orientation.ino
 
@@ -112,6 +116,8 @@ Orientation: SCREEN_UP
 ## Motion {#motion}
 
 **Ce qu'on observe** : la console écrit `Move the board...`, puis rien tant que la carte ne tourne pas. Quand elle tourne, une ligne donne le type de rotation et sa vitesse, par exemple `Motion: TURNING_RIGHT (85.3 dps)` ; quand elle s'arrête, `Motion: STABLE`. Faire pivoter la carte à plat sur la table donne `TURNING_RIGHT` ou `TURNING_LEFT` selon le sens ; la pencher vers un côté ou l'autre donne `TILTING_LEFT`, `TILTING_RIGHT`, `TILTING_UP` ou `TILTING_DOWN`. Une carte qui reste penchée sans bouger donne `STABLE` : le gyroscope mesure la rotation, pas la position.
+
+[![Tournée à plat vers la droite : Motion: TURNING_RIGHT (85.3 dps). Immobile, même penchée : Motion: STABLE.](/img/diagrams/pilote-ism330dl-rotation-arduino.svg)](pathname:///img/diagrams/pilote-ism330dl-rotation-arduino.svg)
 
 ```cpp file=.external/arduino-steami/examples/ISM330DL/Motion/Motion.ino
 

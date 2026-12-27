@@ -66,6 +66,8 @@ Capacity:    8384512 bytes
 Length:      1200 bytes
 ```
 
+[![Le programme interroge le DAPLink et écrit une fois ses réponses, dont le nom du fichier, LOG.CSV. C'est le fichier que montre le lecteur STEAMI.](/img/diagrams/pilote-daplink-flash-infos-arduino.svg)](pathname:///img/diagrams/pilote-daplink-flash-infos-arduino.svg)
+
 La dernière ligne arrive quelques secondes après les autres : pour mesurer le fichier, le programme en relit le début. Il ne parcourt que les 40 premiers secteurs, soit 10 240 octets, en 8 secondes environ : pour un fichier plus long, la ligne devient `Length:      more than 10240 bytes`. Un fichier vide donne `Length:      0 bytes (empty file)`. Si la console reste vide, appuyer sur le bouton Reset de la carte.
 
 Les autres messages possibles :
@@ -89,6 +91,8 @@ La fonction `scanFileLength()` de l'exemple lit ensuite les secteurs un par un a
 ## data_logger {#data_logger}
 
 **Ce qu'on observe** : quand le fichier a déjà un nom, la console commence par l'afficher. Elle recopie ensuite le début du fichier, puis écrit une ligne `Logged: …` tout de suite, et une autre toutes les 10 secondes environ : le nombre de secondes depuis le démarrage du programme, puis la valeur lue sur l'entrée analogique `A0`. Chacune de ces lignes est ajoutée au fichier du lecteur **STEAMI**. Sur une V1c dont le fichier s'appelait déjà `MESURES.CSV` et dont le programme a relu 0 octet, sans rien de branché sur la broche, la console a écrit par exemple `File: MESURES.CSV`, puis `Current content (first 0 bytes):` suivi d'une ligne vide, puis `Logged: 0,363`. Le fichier a gardé son nom : l'exemple ne l'appelle **LOG.CSV** que s'il n'en a pas encore, et dans ce cas la ligne `File: …` n'apparaît pas.
+
+[![Au lancement, le programme relit le début du fichier. Toutes les 10 secondes, il ajoute une ligne et l'écrit aussi dans la console. Après un débranchement et un rebranchement, le lecteur STEAMI montre les nouvelles lignes.](/img/diagrams/pilote-daplink-flash-journal-arduino.svg)](pathname:///img/diagrams/pilote-daplink-flash-journal-arduino.svg)
 
 Quand le fichier contient déjà des lignes, la console en recopie le début (1024 octets au plus) : à chaque nouveau démarrage, on y retrouve le début du relevé, c'est-à-dire l'en-tête et les premières lignes enregistrées. Dès que le fichier dépasse 1024 octets, ce ne sont donc plus les lignes les plus récentes qui s'affichent. `first 0 bytes` signifie que le fichier est vide, ou que le firmware DAPLink est trop ancien pour le relire (voir plus bas).
 
@@ -152,6 +156,8 @@ Read back: test 1
 Match.
 ```
 
+[![Au démarrage, le programme recopie NOTES.TXT, qui contient hello. Envoyer test 1 depuis la console l'ajoute au fichier ; le programme la relit et écrit Match.](/img/diagrams/pilote-daplink-flash-relire-arduino.svg)](pathname:///img/diagrams/pilote-daplink-flash-relire-arduino.svg)
+
 L'affichage du contenu prend du temps : environ 0,2 seconde par bloc de 256 octets, et jusqu'à 13 secondes pour les 16 premiers Ko, la limite du programme. Un fichier vide donne `0 bytes (empty file)`.
 
 Les autres messages possibles :
@@ -204,6 +210,8 @@ temperature;humidity;pressure
 25.4;48.0;1013.6
 ```
 
+[![Le programme efface le fichier, y écrit quatre lignes et les relit dans la console. Après un débranchement et un rebranchement, le lecteur STEAMI montre DATA.CSV, qui s'ouvre dans un tableur.](/img/diagrams/pilote-daplink-flash-csv-arduino.svg)](pathname:///img/diagrams/pilote-daplink-flash-csv-arduino.svg)
+
 `Flash erased.` peut se faire attendre : l'effacement dure de moins d'une seconde à une vingtaine de secondes selon la taille de l'ancien fichier. Après un débranchement puis un rebranchement de la carte, le lecteur **STEAMI** montre le fichier **DATA.CSV** avec ces quatre lignes : l'en-tête, puis trois relevés de température, d'humidité et de pression. Ces valeurs sont écrites dans le programme : elles ne viennent d'aucun capteur. Le rebranchement relance l'exemple, qui efface le fichier et le réécrit à l'identique.
 
 Le programme s'arrête plus tôt dans ces cas :
@@ -242,6 +250,8 @@ Length: 1200 bytes
 
 Type ERASE and press Enter to erase the file. Any other line cancels.
 ```
+
+[![Le programme écrit le nom et la longueur du fichier, puis attend. Envoyer ERASE efface le fichier ; toute autre ligne annule.](/img/diagrams/pilote-daplink-flash-effacer-arduino.svg)](pathname:///img/diagrams/pilote-daplink-flash-effacer-arduino.svg)
 
 La ligne `Length:` arrive quelques secondes après la première : comme [flash_info](#flash_info), le programme ne parcourt que les 40 premiers secteurs du fichier, et écrit `Length: more than 10240 bytes` pour un fichier plus long. La suite dépend de la ligne envoyée :
 

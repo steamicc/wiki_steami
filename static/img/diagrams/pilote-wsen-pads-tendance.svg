@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La pression monte, baisse ou ne bouge pas</title>
+  <desc id="desc">V1a et V1b seulement. Carte immobile : stable. Après deux étages de montée : falling, la pression baisse. En redescendant : rising.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="417" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">La pression monte, baisse ou ne bouge pas</text>
+  <rect class="pan" x="24" y="54" width="212" height="108" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <rect x="74" y="122.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="74" y="93.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="74" y="64.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <g><rect x="121.5" y="143.0" width="5.5" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="135.7" y="143.0" width="4.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="126.3" y="129.0" width="27.4" height="8.0" rx="2" fill="#bdbdb9"/><rect x="127.6" y="128.0" width="25.0" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="163.2" y="133.5" width="3.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="164.4" y="131.0" width="1.3" height="3.0" rx="1" fill="#2b2b2b"/><rect x="158.3" y="134.5" width="3.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="120.0" y="136.5" width="56.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="171.1" y="136.5" width="4.9" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <text class="detail" x="80" y="141.0" text-anchor="start">bas</text>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">La carte ne bouge pas</text>
+  <text class="detail" x="256" y="91" text-anchor="start">V1a et V1b seulement ; une ligne toutes les 10 secondes</text>
+  <rect class="con" x="256" y="102" width="520" height="50" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">P: 1008.423 hPa, Pressure is N/A</text>
+  <text class="c" x="268" y="140" xml:space="preserve">P: 1008.419 hPa, Pressure is stable</text>
+  <rect class="pan" x="24" y="174" width="212" height="108" rx="8"/>
+  <clipPath id="s174"><rect x="25" y="175" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s174)">
+  <rect x="74" y="242.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="74" y="213.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="74" y="184.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <g><rect x="121.5" y="205.0" width="5.5" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="135.7" y="205.0" width="4.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="126.3" y="191.0" width="27.4" height="8.0" rx="2" fill="#bdbdb9"/><rect x="127.6" y="190.0" width="25.0" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="163.2" y="195.5" width="3.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="164.4" y="193.0" width="1.3" height="3.0" rx="1" fill="#2b2b2b"/><rect x="158.3" y="196.5" width="3.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="120.0" y="198.5" width="56.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="171.1" y="198.5" width="4.9" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <text class="detail" x="80" y="203.0" text-anchor="start">haut</text>
+  </g>
+  <text class="nom" x="256" y="192" text-anchor="start">Deux étages plus haut</text>
+  <text class="detail" x="256" y="211" text-anchor="start">la pression baisse, comme avant la pluie</text>
+  <rect class="con" x="256" y="222" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="242" xml:space="preserve">P: 1007.688 hPa, Pressure is falling</text>
+  <rect class="pan" x="24" y="294" width="212" height="108" rx="8"/>
+  <clipPath id="s294"><rect x="25" y="295" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s294)">
+  <rect x="74" y="362.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="74" y="333.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="74" y="304.0" width="112" height="29" rx="0" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <g><rect x="121.5" y="383.0" width="5.5" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="135.7" y="383.0" width="4.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="126.3" y="369.0" width="27.4" height="8.0" rx="2" fill="#bdbdb9"/><rect x="127.6" y="368.0" width="25.0" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="163.2" y="373.5" width="3.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="164.4" y="371.0" width="1.3" height="3.0" rx="1" fill="#2b2b2b"/><rect x="158.3" y="374.5" width="3.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="120.0" y="376.5" width="56.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="171.1" y="376.5" width="4.9" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <text class="detail" x="80" y="381.0" text-anchor="start">bas</text>
+  </g>
+  <text class="nom" x="256" y="312" text-anchor="start">De retour en bas</text>
+  <text class="detail" x="256" y="331" text-anchor="start">la pression remonte</text>
+  <rect class="con" x="256" y="342" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="362" xml:space="preserve">P: 1008.421 hPa, Pressure is rising</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Compter ce qui passe devant le mur</title>
+  <desc id="desc">La carte vise un mur à 640 mm : c’est le fond. Un objet passe entre les deux, la distance devient plus courte et le compteur augmente.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="417" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Compter ce qui passe devant le mur</text>
+  <rect class="pan" x="24" y="54" width="212" height="108" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <rect x="208" y="62.0" width="12" height="92" rx="0" fill="#c9b79a" stroke="#57606a" stroke-width="1.5"/>
+  <text x="196" y="148" text-anchor="end" font-size="11" font-weight="400" fill="#57606a">mur</text>
+  <g transform="rotate(90 70 108.0)"><g><rect x="37.8" y="106.0" width="6.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="55.1" y="106.0" width="4.8" height="4.5" rx="1" fill="#e8dcc0"/><rect x="43.7" y="92.0" width="33.3" height="8.0" rx="2" fill="#bdbdb9"/><rect x="45.2" y="91.0" width="30.3" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="88.5" y="96.5" width="4.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="89.9" y="94.0" width="1.6" height="3.0" rx="1" fill="#2b2b2b"/><rect x="82.5" y="97.5" width="4.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="36.0" y="99.5" width="68.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="98.0" y="99.5" width="6.0" height="6.5" rx="1.5" fill="#d2b827"/></g></g>
+  <path d="M80 108.0 L206 91.0 L206 125.0 Z" fill="#ffd8a8" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">La carte vise le mur, vue de côté</text>
+  <text class="detail" x="256" y="91" text-anchor="start">le programme mesure d’abord la distance du fond</text>
+  <rect class="con" x="256" y="102" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">Background: 640 mm. Counting objects...</text>
+  <rect class="pan" x="24" y="174" width="212" height="108" rx="8"/>
+  <clipPath id="s174"><rect x="25" y="175" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s174)">
+  <rect x="208" y="182.0" width="12" height="92" rx="0" fill="#c9b79a" stroke="#57606a" stroke-width="1.5"/>
+  <text x="196" y="268" text-anchor="end" font-size="11" font-weight="400" fill="#57606a">mur</text>
+  <g transform="rotate(90 70 228.0)"><g><rect x="37.8" y="226.0" width="6.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="55.1" y="226.0" width="4.8" height="4.5" rx="1" fill="#e8dcc0"/><rect x="43.7" y="212.0" width="33.3" height="8.0" rx="2" fill="#bdbdb9"/><rect x="45.2" y="211.0" width="30.3" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="88.5" y="216.5" width="4.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="89.9" y="214.0" width="1.6" height="3.0" rx="1" fill="#2b2b2b"/><rect x="82.5" y="217.5" width="4.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="36.0" y="219.5" width="68.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="98.0" y="219.5" width="6.0" height="6.5" rx="1.5" fill="#d2b827"/></g></g>
+  <path d="M80 228.0 L142 219.0 L142 237.0 Z" fill="#ffd8a8" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="142" y="213.0" width="26" height="30" rx="4" fill="#8ecbff" stroke="#0969da" stroke-width="1.5"/>
+  <path d="M155 208.0 L155 186.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="155.0,186.0 158.9,194.1 151.1,194.1 155.0,186.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="192" text-anchor="start">Un objet passe devant</text>
+  <text class="detail" x="256" y="211" text-anchor="start">la distance devient plus courte que le fond</text>
+  <rect class="con" x="256" y="222" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="242" xml:space="preserve">Object detected! Count: 1</text>
+  <rect class="pan" x="24" y="294" width="212" height="108" rx="8"/>
+  <clipPath id="s294"><rect x="25" y="295" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s294)">
+  <rect x="208" y="302.0" width="12" height="92" rx="0" fill="#c9b79a" stroke="#57606a" stroke-width="1.5"/>
+  <text x="196" y="388" text-anchor="end" font-size="11" font-weight="400" fill="#57606a">mur</text>
+  <g transform="rotate(90 70 348.0)"><g><rect x="37.8" y="346.0" width="6.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="55.1" y="346.0" width="4.8" height="4.5" rx="1" fill="#e8dcc0"/><rect x="43.7" y="332.0" width="33.3" height="8.0" rx="2" fill="#bdbdb9"/><rect x="45.2" y="331.0" width="30.3" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="88.5" y="336.5" width="4.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="89.9" y="334.0" width="1.6" height="3.0" rx="1" fill="#2b2b2b"/><rect x="82.5" y="337.5" width="4.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="36.0" y="339.5" width="68.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="98.0" y="339.5" width="6.0" height="6.5" rx="1.5" fill="#d2b827"/></g></g>
+  <path d="M80 348.0 L142 339.0 L142 357.0 Z" fill="#ffd8a8" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="142" y="333.0" width="26" height="30" rx="4" fill="#8ecbff" stroke="#0969da" stroke-width="1.5"/>
+  <path d="M155 328.0 L155 306.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="155.0,306.0 158.9,314.1 151.1,314.1 155.0,306.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text class="nom" x="256" y="312" text-anchor="start">Un autre passe</text>
+  <text class="detail" x="256" y="331" text-anchor="start">chaque passage compte une fois</text>
+  <rect class="con" x="256" y="342" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="362" xml:space="preserve">Object detected! Count: 2</text>
+</svg>

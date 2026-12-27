@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" width="800" height="334"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le fichier disparaît</title>
+  <desc id="desc">Le programme efface le fichier LOG.CSV et écrit Done. Flash is empty. Après un débranchement et un rebranchement, le lecteur STEAMI ne montre plus de fichier.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="333" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le fichier disparaît</text>
+  <rect class="pan" x="24" y="54" width="212" height="144" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="142" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <rect x="46" y="82.0" width="168" height="88" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="46" y="82.0" width="168" height="20" rx="6" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="56" y="97.0" text-anchor="start">STEAMI</text>
+  <rect x="60" y="112.0" width="26" height="34" rx="3" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="94" y="134.0" text-anchor="start">LOG.CSV</text>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">Au lancement</text>
+  <text class="detail" x="256" y="91" text-anchor="start">l’effacement commence aussitôt, sans question</text>
+  <rect class="con" x="256" y="102" width="520" height="86" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">Current file: LOG.CSV</text>
+  <text class="c" x="268" y="140" xml:space="preserve">Erasing flash...</text>
+  <text class="c" x="268" y="158" xml:space="preserve">Done. Flash is empty.</text>
+  <text class="c" x="268" y="176" xml:space="preserve">ERROR: 0x00</text>
+  <rect class="pan" x="24" y="210" width="212" height="108" rx="8"/>
+  <clipPath id="s210"><rect x="25" y="211" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s210)">
+  <rect x="46" y="220.0" width="168" height="88" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="46" y="220.0" width="168" height="20" rx="6" fill="#d0d7de" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="56" y="235.0" text-anchor="start">STEAMI</text>
+  <text x="130" y="276" text-anchor="middle" font-size="12" font-weight="400" fill="#57606a">(aucun fichier)</text>
+  </g>
+  <text class="nom" x="256" y="228" text-anchor="start">Débrancher la carte, puis la rebrancher</text>
+  <text class="detail" x="256" y="247" text-anchor="start">un fichier vide n’est pas montré</text>
+  <rect class="con" x="256" y="258" width="520" height="32" rx="6"/>
+  <text class="c0" x="268" y="278" xml:space="preserve">(le lecteur est vide)</text>
+</svg>

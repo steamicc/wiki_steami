@@ -39,6 +39,8 @@ Raw data
 {'rev': 131, 'name': 'STeaMi-01', 'tc': {'bme': {'g': 1, 'o': -0.5}}}
 ```
 
+[![Le programme lit la zone de configuration, gardée par le DAPLink, et écrit la révision, le nom de la carte et ses calibrations. Un champ absent est suivi de not set ou de none.](/img/diagrams/pilote-config-lire.svg)](pathname:///img/diagrams/pilote-config-lire.svg)
+
 Un champ absent est suivi de `(not set)`, une rubrique de calibration vide de `(none)`. Seuls les capteurs qui ont une calibration de température ont une ligne. La dernière rubrique, `Raw data`, montre le contenu décodé de la zone, avec ses clés courtes ; l'ordre des clés peut y différer de celui du texte de la zone.
 
 Une zone vide donne `(not set)` et `(none)` partout, et `{}` sous `Raw data`. **Une zone qui ne contient pas de JSON valide donne exactement la même sortie** : `load()` la prend pour une zone vide, sans message d'erreur. Une zone qui paraît vide sur une carte calibrée mérite donc une seconde lecture, et, avant toute écriture, un essai d'un exemple de calibration, qui signale le JSON invalide (voir [Les précautions des exemples](./ecriture.md#les-précautions-des-exemples)).

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 418" width="800" height="418"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le compteur en binaire, sur quatre LED</title>
+  <desc id="desc">Quatre LED branchées sur P25, P24, P29 et P28. Au départ, 0000 : elles sont toutes allumées, car une LED s’allume quand son bit vaut 0. Après cinq appuis sur la flèche du haut, 0101 : P24 et P28 sont éteintes. La flèche de gauche remet le compteur à zéro.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="417" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Le compteur en binaire, sur quatre LED</text>
+  <rect class="pan" x="24" y="54" width="212" height="108" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <circle cx="64.0" cy="94.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="64.0" cy="94.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="64" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="64" y="144" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P25</text>
+  <circle cx="108.0" cy="94.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="108.0" cy="94.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="108" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="108" y="144" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P24</text>
+  <circle cx="152.0" cy="94.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="152.0" cy="94.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="152" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="152" y="144" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P29</text>
+  <circle cx="196.0" cy="94.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="196.0" cy="94.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="196" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="196" y="144" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P28</text>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">Au départ</text>
+  <text class="detail" x="256" y="91" text-anchor="start">le bit vaut 0 : la LED est allumée</text>
+  <rect class="con" x="256" y="102" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">UP=+1  DOWN=-1  LEFT=reset  RIGHT=print</text>
+  <rect class="pan" x="24" y="174" width="212" height="108" rx="8"/>
+  <clipPath id="s174"><rect x="25" y="175" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s174)">
+  <circle cx="64.0" cy="214.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="64.0" cy="214.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="64" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="64" y="264" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P25</text>
+  <circle cx="108.0" cy="214.0" r="10" fill="#d9dde2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="108" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">1</text>
+  <text x="108" y="264" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P24</text>
+  <circle cx="152.0" cy="214.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="152.0" cy="214.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="152" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="152" y="264" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P29</text>
+  <circle cx="196.0" cy="214.0" r="10" fill="#d9dde2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="196" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">1</text>
+  <text x="196" y="264" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P28</text>
+  </g>
+  <text class="nom" x="256" y="192" text-anchor="start">Après cinq appuis sur la flèche du haut</text>
+  <text class="detail" x="256" y="211" text-anchor="start">les bits à 1 éteignent P24 et P28</text>
+  <rect class="con" x="256" y="222" width="520" height="50" rx="6"/>
+  <text class="c" x="268" y="242" xml:space="preserve">Value: 4  Binary: 0100</text>
+  <text class="c" x="268" y="260" xml:space="preserve">Value: 5  Binary: 0101</text>
+  <rect class="pan" x="24" y="294" width="212" height="108" rx="8"/>
+  <clipPath id="s294"><rect x="25" y="295" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s294)">
+  <circle cx="64.0" cy="334.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="64.0" cy="334.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="64" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="64" y="384" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P25</text>
+  <circle cx="108.0" cy="334.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="108.0" cy="334.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="108" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="108" y="384" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P24</text>
+  <circle cx="152.0" cy="334.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="152.0" cy="334.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="152" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="152" y="384" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P29</text>
+  <circle cx="196.0" cy="334.0" r="17" fill="#ff5a4f" stroke="none" stroke-width="1.5" opacity=".28"/>
+  <circle cx="196.0" cy="334.0" r="10" fill="#f03a2e" stroke="#57606a" stroke-width="1.5"/>
+  <text x="196" y="366" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">0</text>
+  <text x="196" y="384" text-anchor="middle" font-size="11" font-weight="400" fill="#57606a">P28</text>
+  </g>
+  <text class="nom" x="256" y="312" text-anchor="start">Un appui sur la flèche de gauche</text>
+  <text class="detail" x="256" y="331" text-anchor="start">le compteur revient à zéro</text>
+  <rect class="con" x="256" y="342" width="520" height="32" rx="6"/>
+  <text class="c" x="268" y="362" xml:space="preserve">Value: 0  Binary: 0000</text>
+</svg>

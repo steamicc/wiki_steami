@@ -47,6 +47,8 @@ Error:       0x00
 Config zone: yes, 1024 bytes
 ```
 
+[![Le programme interroge le DAPLink sur le bus I²C : adresse 0x3B, identifiant 0x4C, zone de configuration de 1024 octets. Si le DAPLink ne répond pas, une seule ligne : DAPLink bridge not found.](/img/diagrams/pilote-daplink-bridge-infos-arduino.svg)](pathname:///img/diagrams/pilote-daplink-bridge-infos-arduino.svg)
+
 Suit la ligne `Stored:`, avec le nombre d'octets de la zone de configuration, puis le texte de la zone sur une seule ligne : sur une carte configurée, c'est le texte JSON du driver `SteamiConfig` (voir [Exemples STEAMI_CONFIG](./steami-config/index.md)). Chaque octet qui n'est pas un caractère imprimable s'affiche comme un point. Le programme ne fait plus rien ensuite. Si la console reste vide, appuyer sur le bouton Reset de la carte.
 
 Les autres messages possibles :
@@ -80,6 +82,8 @@ Release: 2026-11-29.5
 Number:  5
 Date:    20261129
 ```
+
+[![Un firmware récent donne sa release, son numéro et sa date, par exemple 2026-11-29.5. Un firmware trop ancien ne connaît pas la question : le programme propose de le mettre à jour.](/img/diagrams/pilote-daplink-bridge-version-arduino.svg)](pathname:///img/diagrams/pilote-daplink-bridge-version-arduino.svg)
 
 Avec un firmware compilé localement, les trois lignes donnent `dev`, `0` et `0`. Avec un firmware antérieur à 2026-11-29.5, qui n'a pas la commande GET_VERSION, le programme écrit à la place :
 
