@@ -82,6 +82,8 @@ Relevé sur le Rotary Button :
 
 ## Le voyant {#voyant}
 
+[![Trois rythmes du voyant sur quatre secondes. Un éclat bref toutes les 500 ms : le module entend l'annonce de la carte. Allumé une seconde puis éteint une seconde : il n'entend aucun client. Un éclat long parmi des éclats brefs : il vient sans doute de redémarrer.](/img/diagrams/jacdac-voyant.svg)](pathname:///img/diagrams/jacdac-voyant.svg)
+
 | Voyant                               | Signification                            |
 | ------------------------------------ | ---------------------------------------- |
 | Éclat bref toutes les 500 ms         | Le module entend l'annonce d'un client   |

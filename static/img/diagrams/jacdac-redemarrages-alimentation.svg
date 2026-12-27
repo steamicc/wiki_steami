@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" width="800" height="424"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Redémarrages en 90 s selon l'alimentation</title>
+  <desc id="desc">Nombre de redémarrages en 90 secondes de trois Keycap Button. a687 : 45 avec la carte seule, 38 avec la carte et un module Power, 12 avec le module Power seul. 5bed : 17, 22 et 0. 2b0e : 5, 6 et 0. Sans le 5 V de la carte, ils redémarrent beaucoup moins. Un quatrième bouton, 910e, redémarre autant dans les deux cas.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="423" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Redémarrages en 90 s selon l’alimentation</text>
+  <rect x="28" y="58" width="16" height="16" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="71" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">Carte seule</text>
+  <rect x="228" y="58" width="16" height="16" rx="3" fill="#e8a06a" stroke="none" stroke-width="1.5"/>
+  <text x="250" y="71" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">Carte et module Power</text>
+  <rect x="428" y="58" width="16" height="16" rx="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text x="450" y="71" text-anchor="start" font-size="13" font-weight="400" fill="#1f2328">Module Power seul</text>
+  <text x="104" y="130" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328">a687</text>
+  <text x="104" y="148" text-anchor="end" font-size="11.5" font-weight="400" fill="#57606a">Keycap Button</text>
+  <rect x="120" y="96" width="567.0" height="20" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="695" y="111" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">45</text>
+  <rect x="120" y="121" width="478.8" height="20" rx="3" fill="#e8a06a" stroke="none" stroke-width="1.5"/>
+  <text x="606.8" y="136" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">38</text>
+  <rect x="120" y="146" width="151.2" height="20" rx="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text x="279.2" y="161" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">12</text>
+  <text x="104" y="222" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328">5bed</text>
+  <text x="104" y="240" text-anchor="end" font-size="11.5" font-weight="400" fill="#57606a">Keycap Button</text>
+  <rect x="120" y="188" width="214.2" height="20" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="342.2" y="203" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">17</text>
+  <rect x="120" y="213" width="277.2" height="20" rx="3" fill="#e8a06a" stroke="none" stroke-width="1.5"/>
+  <text x="405.2" y="228" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">22</text>
+  <text x="131" y="253" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">0</text>
+  <text x="104" y="314" text-anchor="end" font-size="15" font-weight="700" fill="#1f2328">2b0e</text>
+  <text x="104" y="332" text-anchor="end" font-size="11.5" font-weight="400" fill="#57606a">Keycap Button</text>
+  <rect x="120" y="280" width="63.0" height="20" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="191" y="295" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">5</text>
+  <rect x="120" y="305" width="75.6" height="20" rx="3" fill="#e8a06a" stroke="none" stroke-width="1.5"/>
+  <text x="203.6" y="320" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">6</text>
+  <text x="131" y="345" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">0</text>
+  <line x1="120.0" y1="88.0" x2="120.0" y2="356.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="400" y="384" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Sans le 5 V de la carte, ces trois boutons redémarrent beaucoup moins.</text>
+  <text x="400" y="404" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Un quatrième, 910e, redémarre autant dans les deux cas.</text>
+</svg>

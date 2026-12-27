@@ -21,9 +21,7 @@ L'émulateur sert à essayer un programme sans posséder le kit, à répéter ex
 - Un câble USB par carte.
 - Un câble Jacdac dont le **conducteur 5 V est coupé**.
 
-```text
-ordinateur ── USB ── carte émulateur ══ données et masse ══ carte à tester ── USB ── ordinateur
-```
+[![Deux cartes STeaMi reliées par un câble Jacdac dont le conducteur 5 V est coupé : seules les données et la masse passent. À gauche, la carte émulateur se présente comme un Slider. À droite, la carte à tester contient le programme à essayer. Dans le port série de l'émulateur, plug slider branche le module et level le place à 75 % : la carte à tester lit 75 %. Chaque carte a son câble USB vers l'ordinateur.](/img/diagrams/jacdac-emulateur.svg)](pathname:///img/diagrams/jacdac-emulateur.svg)
 
 :::danger Ne pas relier les deux 5 V
 Chaque carte produit son propre 5 V sur le connecteur Jacdac. Avec un câble complet, deux alimentations se retrouvent l'une contre l'autre. Avant de brancher, vérifier au multimètre que le contact 5 V n'est plus relié d'un bout à l'autre du câble, et que les données et la masse le sont encore.

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 482" width="800" height="482"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le trajet d'une lecture, couche par couche</title>
+  <desc id="desc">La question descend : le programme demande curseur.position(), le module trouve le Slider sur la ligne, le service demande le registre 0x101, le bus fabrique la trame et attend, le port envoie les impulsions, les pauses et les octets. Le Slider répond 00 80. La réponse remonte : le port cherche une trame juste, le bus trie les paquets, le service convertit 0x8000 en 50 %, et le programme reçoit 50 %. Seul le port connaît la carte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="481" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le trajet d’une lecture, couche par couche</text>
+  <text x="268" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#57606a">la question descend</text>
+  <text x="560" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#57606a">la réponse remonte</text>
+  <rect x="24" y="86" width="752" height="48" rx="8" fill="#e7f1fd" stroke="#0969da" stroke-width="1.5"/>
+  <text x="40" y="116" text-anchor="start" font-size="15" font-weight="700" fill="#0969da">Programme</text>
+  <text x="268" y="116" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">curseur.position()</text>
+  <text x="560" y="116" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">50 %</text>
+  <path d="M140 132 L140 146" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="140.0,146.0 136.1,137.9 143.9,137.9 140.0,146.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M690 146 L690 132" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="690.0,132.0 693.9,140.1 686.1,140.1 690.0,132.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="144" width="752" height="48" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <text x="40" y="174" text-anchor="start" font-size="15" font-weight="700" fill="#00796b">Module</text>
+  <text x="268" y="174" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">trouve le Slider sur la ligne</text>
+  <text x="560" y="174" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328"></text>
+  <path d="M140 190 L140 204" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="140.0,204.0 136.1,195.9 143.9,195.9 140.0,204.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M690 204 L690 190" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="690.0,190.0 693.9,198.1 686.1,198.1 690.0,190.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="202" width="752" height="48" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <text x="40" y="232" text-anchor="start" font-size="15" font-weight="700" fill="#00796b">Service</text>
+  <text x="268" y="232" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">demande le registre 0x101</text>
+  <text x="560" y="232" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">0x8000 devient 50 %</text>
+  <path d="M140 248 L140 262" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="140.0,262.0 136.1,253.9 143.9,253.9 140.0,262.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M690 262 L690 248" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="690.0,248.0 693.9,256.1 686.1,256.1 690.0,248.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="260" width="752" height="48" rx="8" fill="#e8eaf6" stroke="#303f9f" stroke-width="1.5"/>
+  <text x="40" y="290" text-anchor="start" font-size="15" font-weight="700" fill="#303f9f">Bus</text>
+  <text x="268" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">fabrique la trame, attend</text>
+  <text x="560" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">trie les paquets reçus</text>
+  <path d="M140 306 L140 320" fill="none" stroke="#1f2328" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="140.0,320.0 136.1,311.9 143.9,311.9 140.0,320.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M690 320 L690 306" fill="none" stroke="#1a7f37" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="690.0,306.0 693.9,314.1 686.1,314.1 690.0,306.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="318" width="752" height="48" rx="8" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="40" y="348" text-anchor="start" font-size="15" font-weight="700" fill="#bc4c00">Port</text>
+  <text x="268" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">impulsions, pauses, octets</text>
+  <text x="560" y="348" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">cherche une trame juste</text>
+  <path d="M140 366 V396 H330" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="336.0,396.0 327.9,399.9 327.9,392.1 336.0,396.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="236" y="416" text-anchor="middle" font-size="13" font-weight="400" fill="#1f2328">65 11 04 01 …</text>
+  <rect x="340" y="378" width="120" height="56" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="2.2"/>
+  <rect x="343" y="393.0" width="12" height="6" rx="1.5" fill="#d4b106" stroke="none" stroke-width="1.5"/>
+  <rect x="343" y="403.0" width="12" height="6" rx="1.5" fill="#d4b106" stroke="none" stroke-width="1.5"/>
+  <rect x="343" y="413.0" width="12" height="6" rx="1.5" fill="#d4b106" stroke="none" stroke-width="1.5"/>
+  <text x="406" y="411" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">Slider</text>
+  <path d="M464 406 H690 V374" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="690.0,366.0 693.9,374.1 686.1,374.1 690.0,366.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="576" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#1a7f37">00 80</text>
+  <text x="400" y="462" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Seul le port connaît la carte : les autres couches ne touchent ni aux broches ni à l’USART.</text>
+</svg>

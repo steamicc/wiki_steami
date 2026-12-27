@@ -17,12 +17,16 @@ Comment les bibliothèques de la carte appliquent la norme avec l'USART1 du STM3
 
 L'USART1 a deux broches : PB6 pour émettre, PB7 pour recevoir. Sur la carte, elles sont reliées ensemble, puis à la ligne du connecteur par une résistance de 220 Ω et un filtre (33 pF et une perle de ferrite de 1 kΩ). C'est le filtre recommandé par Jacdac.
 
+[![PB6, qui émet, et PB7, qui écoute, sont reliées ensemble sur la carte. La ligne passe ensuite par une résistance de 220 ohms et un filtre de 33 pF et une ferrite, puis arrive au connecteur Jacdac. La carte entend donc ses propres trames et doit les ignorer. Au repos, PB6 lâche la ligne, sinon aucun module ne peut répondre.](/img/diagrams/jacdac-cablage.svg)](pathname:///img/diagrams/jacdac-cablage.svg)
+
 Deux conséquences :
 
 - la carte **reçoit ses propres trames**. Un pilote ignore les commandes qu'il lit, puisqu'elles viennent de lui ou d'un autre client ;
 - au repos, PB6 ne doit **pas** tenir la ligne à 3,3 V.
 
 ## La broche d'émission change de rôle
+
+[![Au repos, PB6 est en drain ouvert : elle lâche la ligne, qui reste haute. Elle met la ligne à 0 pour l'impulsion de départ, la laisse haute pendant la pause, envoie les octets en sortie normale, remet la ligne à 0 pour l'impulsion de fin, puis lâche la ligne. Les modules ne peuvent répondre que lorsque PB6 a lâché la ligne.](/img/diagrams/jacdac-broche-emission.svg)](pathname:///img/diagrams/jacdac-broche-emission.svg)
 
 | Moment                         | Réglage de PB6                                  | Effet                                                 |
 | ------------------------------ | ----------------------------------------------- | ----------------------------------------------------- |

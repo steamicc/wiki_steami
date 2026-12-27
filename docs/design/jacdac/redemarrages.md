@@ -53,6 +53,8 @@ Un module Power du kit B, relié à un chargeur, a été ajouté à la chaîne. 
 | Carte et module Power                          | retiré | retiré | 20     | 0      |
 | Module Power seul                              | retiré | retiré | 0      | 0      |
 
+[![Nombre de redémarrages en 90 secondes de trois Keycap Button. a687 : 45 avec la carte seule, 38 avec la carte et un module Power, 12 avec le module Power seul. 5bed : 17, 22 et 0. 2b0e : 5, 6 et 0. Sans le 5 V de la carte, ils redémarrent beaucoup moins. Un quatrième bouton, 910e, redémarre autant dans les deux cas.](/img/diagrams/jacdac-redemarrages-alimentation.svg)](pathname:///img/diagrams/jacdac-redemarrages-alimentation.svg)
+
 Aucun des autres modules (curseurs, bouton rotatif, aimants, capteur de lumière, anneau) n'a redémarré pendant ces essais de 90 s. Des essais plus longs en ont montré deux autres : voir [Une carte qui se tait](#muette).
 
 ### Un seul module

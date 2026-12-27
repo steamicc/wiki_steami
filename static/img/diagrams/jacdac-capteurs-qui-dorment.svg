@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" width="800" height="376"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Réveiller un capteur avant de le lire</title>
+  <desc id="desc">Après la mise sous tension, le capteur dort : il répond des zéros ou ne répond pas. La carte écrit 1 dans son registre ; il se prépare pendant moins de 0,2 seconde, puis il est prêt et la mesure est valable. S'il redémarre, il se rendort et la bibliothèque recommence. Temps de réveil relevés : température 175 ms, humidité 109 ms, accéléromètre 77 ms.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="375" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Réveiller un capteur avant de le lire</text>
+  <rect x="24" y="66" width="180" height="92" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="114" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Endormi</text>
+  <text x="114" y="119" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">répond des zéros,</text>
+  <text x="114" y="138" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">ou ne répond pas</text>
+  <rect x="310" y="66" width="180" height="92" rx="10" fill="#fff8d6" stroke="#9a6700" stroke-width="2"/>
+  <text x="400" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">En préparation</text>
+  <text x="400" y="129" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">moins de 0,2 s</text>
+  <rect x="596" y="66" width="180" height="92" rx="10" fill="#e6f4ea" stroke="#1a7f37" stroke-width="2"/>
+  <text x="686" y="106" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Prêt</text>
+  <text x="686" y="129" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">la mesure est valable</text>
+  <text x="114" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2328"></text>
+  <path d="M210 112 L304 112" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="304.0,112.0 295.9,115.9 295.9,108.1 304.0,112.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="257" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#bc4c00">la carte</text>
+  <text x="257" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#bc4c00">écrit 1</text>
+  <path d="M496 112 L590 112" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="590.0,112.0 581.9,115.9 581.9,108.1 590.0,112.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M686 162 V186 H114 V166" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="114.0,160.0 117.9,168.1 110.1,168.1 114.0,160.0" fill="#57606a" stroke="#57606a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="206" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">le module redémarre : il se rendort, la bibliothèque recommence</text>
+  <text class="nom" x="24" y="248" text-anchor="start">Temps de réveil relevés</text>
+  <text x="150" y="280" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Température</text>
+  <rect x="164" y="264" width="455.0" height="24" rx="4" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <text x="629" y="281" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">175 ms</text>
+  <text x="150" y="314" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Humidité</text>
+  <rect x="164" y="298" width="283.40000000000003" height="24" rx="4" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <text x="457.4" y="315" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">109 ms</text>
+  <text x="150" y="348" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">Accéléromètre</text>
+  <rect x="164" y="332" width="200.20000000000002" height="24" rx="4" fill="#9a6700" stroke="none" stroke-width="1.5"/>
+  <text x="374.2" y="349" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">77 ms</text>
+</svg>

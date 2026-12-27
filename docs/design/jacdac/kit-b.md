@@ -55,6 +55,8 @@ La bibliothèque reconnaît un module à ses services. Le capteur à ultrasons a
 
 Après la mise sous tension, l'Env Sensor et l'Accelerometer dorment. Endormi, un capteur répond des zéros, d'anciennes valeurs ou rien, et l'accéléromètre n'envoie aucun geste.
 
+[![Après la mise sous tension, le capteur dort : il répond des zéros ou ne répond pas. La carte écrit 1 dans son registre ; il se prépare pendant moins de 0,2 seconde, puis il est prêt et la mesure est valable. S'il redémarre, il se rendort et la bibliothèque recommence. Temps de réveil relevés : température 175 ms, humidité 109 ms, accéléromètre 77 ms.](/img/diagrams/jacdac-capteurs-qui-dorment.svg)](pathname:///img/diagrams/jacdac-capteurs-qui-dorment.svg)
+
 | Registre | Rôle                                       | Origine                  |
 | -------- | ------------------------------------------ | ------------------------ |
 | `0x001`  | écrire 1 pour mesurer, 0 pour dormir       | norme, essayé sur le kit |
