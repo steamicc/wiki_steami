@@ -20,6 +20,8 @@ La pile s'installe avec l'onglet **Wireless Stack** de [DapLink-EasyFlash](https
 
 Le journal et les durées ci-dessous ont été relevés avec la v1.4.1. Le même passage fait l'[étape 3](./fus.md), puis enchaîne ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)) :
 
+[![Quatre moments dans le journal de DapLink-EasyFlash. 1, effacer la pile en place : Delete current wireless stack. 2, installer la pile 1.20.0 : Send UPGRADE command. 3, relire : wireless stack v1.20.0 running. 4, terminé : v1.20.0 is now flashed. Il faut 36 à 43 secondes entre le clic sur Start et la dernière ligne, sur une V1c. Choisir BLE HCI Layer, pas BLE HCI Layer extended, qui est plus grosse.](/img/diagrams/fabrication-pile-radio.svg)](pathname:///img/diagrams/fabrication-pile-radio.svg)
+
 | Ligne du journal                                   | Ce que fait l'outil                                                                                                                                                           |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Delete current wireless stack`                    | Commande `DELETE` de l'opérateur : efface la pile en place, s'il y en a une                                                                                                   |

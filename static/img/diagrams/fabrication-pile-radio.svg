@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Installer la pile radio : ce que dit le journal</title>
+  <desc id="desc">Quatre moments dans le journal de DapLink-EasyFlash. 1, effacer la pile en place : Delete current wireless stack. 2, installer la pile 1.20.0 : Send UPGRADE command. 3, relire : wireless stack v1.20.0 running. 4, terminé : v1.20.0 is now flashed. Il faut 36 à 43 secondes entre le clic sur Start et la dernière ligne, sur une V1c. Choisir BLE HCI Layer, pas BLE HCI Layer extended, qui est plus grosse.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="359" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Installer la pile radio : ce que dit le journal</text>
+  <rect x="24" y="64" width="176" height="154" rx="10" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="50.0" cy="91.0" r="14" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
+  <text x="72" y="96" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Effacer</text>
+  <text x="112" y="130" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">la pile en place</text>
+  <rect x="34" y="150" width="156" height="54" rx="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="112" y="173" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">Delete current</text>
+  <text x="112" y="192" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">wireless stack</text>
+  <path d="M202 140 L214 140" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="214.0,140.0 205.9,143.9 205.9,136.1 214.0,140.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="216" y="64" width="176" height="154" rx="10" fill="#e8eaf6" stroke="#303f9f" stroke-width="1.5"/>
+  <circle cx="242.0" cy="91.0" r="14" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <text x="242" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
+  <text x="264" y="96" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Installer</text>
+  <text x="304" y="130" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">la pile 1.20.0</text>
+  <rect x="226" y="150" width="156" height="54" rx="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="304" y="173" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">Send UPGRADE</text>
+  <text x="304" y="192" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">command</text>
+  <path d="M394 140 L406 140" fill="none" stroke="#303f9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="406.0,140.0 397.9,143.9 397.9,136.1 406.0,140.0" fill="#303f9f" stroke="#303f9f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="408" y="64" width="176" height="154" rx="10" fill="#e7f1fd" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="434.0" cy="91.0" r="14" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="434" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text>
+  <text x="456" y="96" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Relire</text>
+  <text x="496" y="130" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">la pile tourne</text>
+  <rect x="418" y="150" width="156" height="54" rx="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="496" y="173" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">wireless stack</text>
+  <text x="496" y="192" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">v1.20.0 running</text>
+  <path d="M586 140 L598 140" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="598.0,140.0 589.9,143.9 589.9,136.1 598.0,140.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="600" y="64" width="176" height="154" rx="10" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <circle cx="626.0" cy="91.0" r="14" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text x="626" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text>
+  <text x="648" y="96" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Terminé</text>
+  <text x="688" y="130" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">passer à l’étape 5</text>
+  <rect x="610" y="150" width="156" height="54" rx="6" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="688" y="173" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">v1.20.0 is now</text>
+  <text x="688" y="192" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e6edf3" xml:space="preserve">flashed !</text>
+  <path d="M30 240 H764" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M30 233 V247 M764 233 V247" fill="none" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="266" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">36 à 43 s entre le clic sur Start et la dernière ligne, sur une V1c</text>
+  <rect x="24" y="286" width="370" height="54" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <circle cx="48.0" cy="313.0" r="11" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M43 313 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="70" y="318" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">choisir BLE HCI Layer</text>
+  <rect x="406" y="286" width="370" height="54" rx="8" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="591" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">pas « BLE HCI Layer extended »</text>
+  <text x="591" y="328" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">elle marche aussi, mais elle est plus grosse</text>
+</svg>

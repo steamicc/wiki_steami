@@ -11,6 +11,8 @@ La configuration d'usine est rangée dans la **config zone** du STM32F103 : une 
 
 En fabrication, deux valeurs y sont écrites : la révision de la carte (`board_revision`, clé `rev`) et son nom (`board_name`, clé `name`).
 
+[![La config zone occupe 1 Ko de la flash du STM32F103, à 0x0800BC00, entre le bootloader et le firmware DAPLink. Elle contient la révision, 131 pour une V1c de série, et le nom, par exemple STeaMi-01. Elle est gardée après une mise à jour du DAPLink ou de MicroPython. Un effacement complet par SWD la vide et les tests de qualification la modifient : il faut alors la réécrire.](/img/diagrams/fabrication-configuration-usine.svg)](pathname:///img/diagrams/fabrication-configuration-usine.svg)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

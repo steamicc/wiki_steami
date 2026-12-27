@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 328" width="800" height="328"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un programme relais entre l'ordinateur et le FUS</title>
+  <desc id="desc">DapLink-EasyFlash, sur l'ordinateur, écrit d'abord un programme relais, l'opérateur, sur le premier cœur du STM32WB55. Il lui envoie ensuite des commandes comme VERSION ou UPGRADE par le port série, à 115 200 bauds. L'opérateur les relaie au FUS, le programme du second cœur qui installe les piles. MicroPython remplacera l'opérateur à l'étape 5.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="327" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un programme relais entre l'ordinateur et le FUS</text>
+  <g transform="translate(48 92) scale(0.9)">  <rect x="0" y="0" width="190" height="120" rx="8" fill="#1f2328" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M-22 134 L0 120 H190 L212 134 Z" fill="#d9dde2" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+  <text x="134" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">DapLink-EasyFlash</text>
+  <text x="134" y="161" text-anchor="middle" font-size="13" font-weight="400" fill="#c9d1d9">sur l’ordinateur</text>
+  <rect x="424" y="64" width="352" height="212" rx="12" fill="#e0f2f1" stroke="#00796b" stroke-width="2"/>
+  <text x="600" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#00796b">STM32WB55</text>
+  <rect x="444" y="112" width="136" height="132" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="512" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">L'opérateur</text>
+  <text x="512" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">premier cœur</text>
+  <text x="512" y="202" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">programme relais</text>
+  <rect x="640" y="112" width="118" height="132" rx="8" fill="#ffffff" stroke="#303f9f" stroke-width="1.5"/>
+  <text x="699" y="164" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Le FUS</text>
+  <text x="699" y="183" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">second cœur</text>
+  <text x="699" y="202" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">installe les piles</text>
+  <path d="M236 134 L436 134" fill="none" stroke="#bc4c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="436.0,134.0 427.9,137.9 427.9,130.1 436.0,134.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="336" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">1. écrit l'opérateur</text>
+  <path d="M236 196 L436 196" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="436.0,196.0 427.9,199.9 427.9,192.1 436.0,196.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="330" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#0969da">2. envoie ses commandes</text>
+  <text x="336" y="216" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">port série, 115 200 bauds</text>
+  <path d="M588 178 L632 178" fill="none" stroke="#303f9f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="632.0,178.0 623.9,181.9 623.9,174.1 632.0,178.0" fill="#303f9f" stroke="#303f9f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="588.0,178.0 596.1,174.1 596.1,181.9 588.0,178.0" fill="#303f9f" stroke="#303f9f" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="610" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="#303f9f">relaie</text>
+  <text x="400" y="308" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">L'opérateur reste en place après l'installation. MicroPython le remplace à l'étape 5.</text>
+</svg>
