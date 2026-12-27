@@ -33,7 +33,7 @@
 #
 # Blocs : chaque fois que la branche est faite ou refaite, les blocs des
 # samples cités par les pages Blocs (<Blocs sample="…">, static/blocs/) sont
-# régénérés par scripts/blocs/generer.sh, comme dans le workflow blocs.yml
+# régénérés par generer.sh du paquet @steamicc/docusaurus-steami, comme dans le workflow blocs.yml
 # (programmes de la nouvelle archive du sample, outils de steamicc/interfaces
 # au commit que cette archive épingle dans son interfaces.json), et entrent
 # dans le même commit du robot. Si des programmes sont en échec (blocs-echecs.md) ou si
@@ -415,10 +415,10 @@ jobs:
         run: |
           set -euo pipefail
           statut=0
-          bash scripts/blocs/generer.sh .external/interfaces || statut=$?
+          bash node_modules/@steamicc/docusaurus-steami/src/outils/blocs/generer.sh .external/interfaces || statut=$?
           fusion_auto=true
           if [ "$statut" -ne 0 ]; then
-            echo "::warning::Blocs : scripts/blocs/generer.sh a échoué (code $statut) : la PR n'aura pas de fusion automatique."
+            echo "::warning::Blocs : generer.sh du paquet @steamicc/docusaurus-steami a échoué (code $statut) : la PR n'aura pas de fusion automatique."
             fusion_auto=false
           fi
           # blocs-echecs.md : une ligne « - » par programme en échec.
@@ -556,7 +556,7 @@ jobs:
             echo "Régénération des blocs (run ${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID:-}) : pas de fusion automatique."
             echo
             if [ "$STATUT" != "0" ]; then
-              echo "\`scripts/blocs/generer.sh\` a échoué (code $STATUT) : outillage en panne (navigateur, py2vitta…) ou tous les programmes cités en échec."
+              echo "\`generer.sh\` du paquet @steamicc/docusaurus-steami a échoué (code $STATUT) : outillage en panne (navigateur, py2vitta…) ou tous les programmes cités en échec."
               echo
             fi
             if [ -f blocs-echecs.md ]; then

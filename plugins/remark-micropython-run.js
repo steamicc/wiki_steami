@@ -244,7 +244,7 @@ function lireFichiersAnnexes(chemins, racine) {
 }
 
 // Ni le programme lui-même, ni sa variante pour les blocs de Vittascience
-// (main-vittascience.py, lue par scripts/blocs/extraire.mjs) : pas des annexes.
+// (main-vittascience.py, lue par outils/blocs/extraire.mjs du paquet) : pas des annexes.
 const PAS_ANNEXES = new Set(['main.py', 'main-vittascience.py']);
 
 /**

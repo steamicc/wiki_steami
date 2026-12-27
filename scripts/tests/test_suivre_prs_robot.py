@@ -25,6 +25,8 @@ RACINE = Path(__file__).resolve().parents[2]
 FLUX = RACINE / ".github" / "workflows"
 FAUX_GH = Path(__file__).resolve().parent / "faux_gh.py"
 ROBOT = "semantic-release-updater"
+# Les outils que les robots lancent depuis le paquet commun aux deux wikis.
+OUTILS_DU_PAQUET = "node_modules/@steamicc/docusaurus-steami/src/outils"
 # Contenu écrit par le faux curl quand aucun fichier n'est fourni.
 TELECHARGE = b"archive"
 
@@ -785,7 +787,7 @@ class TestBlocsProgrammesSample(unittest.TestCase):
         # Pas de hooks husky : ni installés par npm ci, ni lancés par le commit.
         self.assertEqual(etape(self.NOM, "Installe les dépendances")["env"]["HUSKY"], 0)
         self.assertEqual(etape(self.NOM, "Commite et pousse la branche")["env"]["HUSKY"], 0)
-        self.assertIn("bash scripts/blocs/generer.sh .external/interfaces",
+        self.assertIn("bash node_modules/@steamicc/docusaurus-steami/src/outils/blocs/generer.sh .external/interfaces",
                       etape(self.NOM, "Régénère les blocs")["run"])
 
     def test_jeton_jamais_dans_la_config_git(self):
@@ -948,11 +950,12 @@ class TestBlocsProgrammesSample(unittest.TestCase):
     def regenerer(self, echecs, code_generer=0):
         """Étape « Régénère les blocs » avec des scripts factices."""
         bac = Bac(self)
-        (bac.travail / "scripts" / "blocs").mkdir(parents=True)
+        (bac.travail / "scripts").mkdir(parents=True)
+        (bac.travail / OUTILS_DU_PAQUET / "blocs").mkdir(parents=True)
         for f in ("fetch-examples.sh", "fetch-micropython-sample.sh"):
             (bac.travail / "scripts" / f).write_text("exit 0\n", encoding="utf-8")
         ecrire = "" if echecs is None else f"printf '%s' '{echecs}' > blocs-echecs.md\n"
-        (bac.travail / "scripts" / "blocs" / "generer.sh").write_text(
+        (bac.travail / OUTILS_DU_PAQUET / "blocs" / "generer.sh").write_text(
             f"{ecrire}exit {code_generer}\n", encoding="utf-8")
         git("init", "-q", cwd=bac.travail)
         resume = bac.dir / "resume.md"

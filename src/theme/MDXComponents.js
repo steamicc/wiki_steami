@@ -9,7 +9,7 @@ import MDXComponents from '@theme-original/MDXComponents';
 import EssayerMicroPython from '@steamicc/docusaurus-steami/essayer-micropython';
 import LienSample from '@site/src/components/LienSample';
 import Blocs from '@steamicc/docusaurus-steami/blocs';
-import Bloc from '@site/src/components/Bloc';
+import Bloc from '@steamicc/docusaurus-steami/bloc';
 import PhotosJacdac from '@site/src/components/PhotosJacdac';
 import EcouteurRadio from '@steamicc/docusaurus-steami/ecouteur-radio';
 
