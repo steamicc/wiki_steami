@@ -117,7 +117,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           EXIGER_BUILD: '1'
-        run: node --test scripts/isolation-build.test.mjs
+        run: node node_modules/@steamicc/docusaurus-steami/src/controles/site.mjs
 
       # Une page absente des menus (unlisted) ne doit pas sortir dans la recherche.
       - name: Test de la recherche

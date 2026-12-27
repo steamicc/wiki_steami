@@ -359,7 +359,7 @@ jobs:
             exit 1
           fi
           # Le service worker de « Simuler » est servi par le site lui-même : sa
-          # copie suit le paquet (scripts/isolation-build.test.mjs les compare).
+          # copie suit le paquet (controles/site.mjs du paquet les compare).
           copie=()
           if [ "$PAQUET" = docusaurus-steami ]; then
             copie=(static/isolation.js)

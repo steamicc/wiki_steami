@@ -86,9 +86,9 @@ DEMO_ARCHIVE=/chemin/vers/steami-demo.zip npm run build
 
 ## Isolation des pages
 
-Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pages ne peut pas envoyer. Un service worker, `static/isolation.js`, les ajoute aux pages, aux cadres et aux workers du wiki. Il ne garde rien en cache. Le premier clic sur **Simuler** l'enregistre (`simuler/isolation.mjs` du paquet) puis recharge la page une fois. Il reste ensuite dans le navigateur, y compris pour `localhost`, et toutes les pages du wiki sont isolées. Une page isolée n'affiche ni `<object>`, ni contenu d'un autre site (`scripts/contenu-isolable.test.mjs`).
+Le simulateur a besoin d'une page isolée, donc de deux en-têtes que GitHub Pages ne peut pas envoyer. Un service worker, `static/isolation.js`, les ajoute aux pages, aux cadres et aux workers du wiki. Il ne garde rien en cache. Le premier clic sur **Simuler** l'enregistre (`simuler/isolation.mjs` du paquet) puis recharge la page une fois. Il reste ensuite dans le navigateur, y compris pour `localhost`, et toutes les pages du wiki sont isolées. Une page isolée n'affiche ni `<object>`, ni contenu d'un autre site (même contrôle).
 
-**Ne jamais supprimer ni déplacer `static/isolation.js`** : les navigateurs qui l'ont reçu le garderaient, et tout le wiki y resterait isolé. Le build échoue s'il manque (`scripts/isolation-build.test.mjs`).
+**Ne jamais supprimer ni déplacer `static/isolation.js`** : les navigateurs qui l'ont reçu le garderaient, et tout le wiki y resterait isolé. Le build échoue s'il manque (contrôle `site.mjs` du paquet, lancé par `npm run test:js` et après le build).
 
 ### Retirer l'isolation
 
@@ -98,8 +98,8 @@ Le retrait se fait en deux temps. En un seul, les cadres, schémas cliquables co
    - copier `node_modules/@steamicc/docusaurus-steami/src/service-worker/isolation-retrait-1.js` à la place de `static/isolation.js` : les pages ne sont plus isolées, et les cadres passent encore ;
    - retirer le bouton **Simuler** et les mots `simuler` des blocs de code : un clic rechargerait la page sans effet ;
    - supprimer le robot `.github/workflows/suivre-demo.yml` ;
-   - dans `scripts/isolation-build.test.mjs`, comparer à cette version.
-2. Quelques semaines plus tard, dans une autre PR, copier `isolation-retrait-2.js`, du même dossier, à la place de `static/isolation.js` : il se désinstalle des navigateurs. Laisser ce fichier en ligne pour toujours, car un navigateur peut revenir des mois après.
+   - dans `package.json`, mettre `"fichier": "isolation-retrait-1"` dans `steami.isolation` : le contrôle compare alors à cette version.
+2. Quelques semaines plus tard, dans une autre PR, copier `isolation-retrait-2.js`, du même dossier, à la place de `static/isolation.js` (et `"fichier": "isolation-retrait-2"`) : il se désinstalle des navigateurs. Laisser ce fichier en ligne pour toujours, car un navigateur peut revenir des mois après.
 
 Un navigateur reçoit la nouvelle version à sa visite suivante, qui est encore isolée ; celle d'après ne l'est plus. Compter 10 minutes pour les caches de GitHub Pages. Un lecteur qui n'est pas revenu entre les deux temps peut voir des cadres vides pendant une visite ; recharger la page suffit.
 
