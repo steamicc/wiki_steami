@@ -760,7 +760,8 @@ class TestBlocsProgrammesSample(unittest.TestCase):
     def test_etapes_de_la_regeneration_avant_le_commit(self):
         titres = [e.get("name") for e in etapes(self.NOM)]
         ordre = ["Crée la branche et épingle la nouvelle archive", "Cherche des samples cités en blocs",
-                 "Lit le commit d'interfaces épinglé par le sample", "Installe les dépendances",
+                 # npm ci d'abord : le script qui récupère l'archive vient du paquet commun.
+                 "Installe les dépendances", "Lit le commit d'interfaces épinglé par le sample",
                  "Régénère les blocs", "Commite et pousse la branche", "Ouvre la PR",
                  "Signale les échecs des blocs", "Décide de la fusion automatique",
                  "Active la fusion automatique"]
@@ -840,9 +841,10 @@ class TestBlocsProgrammesSample(unittest.TestCase):
     def lire_commit(self, interfaces):
         """Étape « Lit le commit d'interfaces épinglé par le sample » avec un fetch factice."""
         bac = Bac(self)
-        (bac.travail / "scripts").mkdir(parents=True)
+        outils = bac.travail / OUTILS_DU_PAQUET
+        outils.mkdir(parents=True)
         cible = ".external/micropython-steami-sample"
-        (bac.travail / "scripts" / "fetch-micropython-sample.sh").write_text(
+        (outils / "fetch-micropython-sample.sh").write_text(
             f"mkdir -p {cible}\nprintf '%s' '{interfaces}' > {cible}/interfaces.json\n",
             encoding="utf-8")
         return bac.lancer(etape(self.NOM, "Lit le commit d'interfaces épinglé par le sample")["run"],
@@ -952,8 +954,9 @@ class TestBlocsProgrammesSample(unittest.TestCase):
         bac = Bac(self)
         (bac.travail / "scripts").mkdir(parents=True)
         (bac.travail / OUTILS_DU_PAQUET / "blocs").mkdir(parents=True)
-        for f in ("fetch-examples.sh", "fetch-micropython-sample.sh"):
-            (bac.travail / "scripts" / f).write_text("exit 0\n", encoding="utf-8")
+        (bac.travail / "scripts" / "fetch-examples.sh").write_text("exit 0\n", encoding="utf-8")
+        (bac.travail / OUTILS_DU_PAQUET / "fetch-micropython-sample.sh").write_text(
+            "exit 0\n", encoding="utf-8")
         ecrire = "" if echecs is None else f"printf '%s' '{echecs}' > blocs-echecs.md\n"
         (bac.travail / OUTILS_DU_PAQUET / "blocs" / "generer.sh").write_text(
             f"{ecrire}exit {code_generer}\n", encoding="utf-8")

@@ -2,7 +2,7 @@
 # suivre-daplink.yml : suit les releases du firmware DAPLink de la STeaMi
 # (steamicc/DAPLink), dont la release et le sha256 du fichier
 # stm32f103xb_steami32_if_crc.bin sont épinglés dans daplink.json. Le check
-# `build` (npm run prebuild, scripts/fetch-firmwares.sh) télécharge ce
+# `build` (npm run prebuild, fetch-firmwares.sh du paquet @steamicc/docusaurus-steami) télécharge ce
 # firmware et revérifie le sha256.
 #
 # Une fois par jour, à la demande et après chaque release DAPLink (déclenché
@@ -310,7 +310,7 @@ jobs:
 
           Cette PR change seulement \`daplink.json\` : la release et le sha256 du fichier \`$BINAIRE\`, calculé sur le fichier de la release.
 
-          Le check \`build\` télécharge le firmware et revérifie le sha256 (\`scripts/fetch-firmwares.sh\`, lancé par \`npm run prebuild\`). Un échec indique un firmware illisible ou un sha256 incohérent : ne pas fusionner.
+          Le check \`build\` télécharge le firmware et revérifie le sha256 (\`fetch-firmwares.sh\` du paquet commun, lancé par \`npm run prebuild\`). Un échec indique un firmware illisible ou un sha256 incohérent : ne pas fusionner.
 
           La fusion automatique (squash) est activée : la PR est fusionnée dès que le check \`build\` est vert. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant.
           EOT
