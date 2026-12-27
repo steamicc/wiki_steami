@@ -75,6 +75,8 @@ Notions expliquées dans [Trames, services et événements](./trames.md).
 
 ## Le trajet d'une lecture
 
+[![La question descend : le programme demande curseur.position(), le module trouve le Slider sur la ligne, le service demande le registre 0x101, le bus fabrique la trame et attend, le port envoie les impulsions, les pauses et les octets. Le Slider répond 00 80. La réponse remonte : le port cherche une trame juste, le bus trie les paquets, le service convertit 0x8000 en 50 %, et le programme reçoit 50 %. Seul le port connaît la carte.](/img/diagrams/jacdac-trajet-lecture.svg)](pathname:///img/diagrams/jacdac-trajet-lecture.svg)
+
 Ce qui se passe quand un programme MicroPython appelle `Slider().position()` :
 
 ```text

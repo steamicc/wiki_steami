@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Lire le voyant d'un module</title>
+  <desc id="desc">Trois rythmes du voyant sur quatre secondes. Un éclat bref toutes les 500 ms : le module entend l'annonce de la carte. Allumé une seconde puis éteint une seconde : il n'entend aucun client. Un éclat long parmi des éclats brefs : il vient sans doute de redémarrer.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="363" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Lire le voyant d’un module</text>
+  <rect x="24" y="64" width="266" height="72" rx="8" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <circle cx="52.0" cy="100.0" r="12" fill="#ffd43b" stroke="#1a7f37" stroke-width="2"/>
+  <text x="76" y="95" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Éclats brefs</text>
+  <text x="76" y="116" text-anchor="start" font-size="13" font-weight="400" fill="#57606a">le module entend la carte</text>
+  <rect x="308" y="64" width="468" height="72" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="324.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="376.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="428.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="480.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="532.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="584.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="636.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="688.0" y="84" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="150" width="266" height="72" rx="8" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="52.0" cy="186.0" r="12" fill="#ffd43b" stroke="#bc4c00" stroke-width="2"/>
+  <text x="76" y="181" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Allumé 1 s, éteint 1 s</text>
+  <text x="76" y="202" text-anchor="start" font-size="13" font-weight="400" fill="#57606a">il n’entend aucun client</text>
+  <rect x="308" y="150" width="468" height="72" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="324.0" y="170" width="104.0" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="532.0" y="170" width="104.0" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="24" y="236" width="266" height="72" rx="8" fill="#fdecec" stroke="#c62828" stroke-width="1.5"/>
+  <circle cx="52.0" cy="272.0" r="12" fill="#ffd43b" stroke="#c62828" stroke-width="2"/>
+  <text x="76" y="267" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Un éclat long</text>
+  <text x="76" y="288" text-anchor="start" font-size="12.5" font-weight="400" fill="#57606a">il vient sans doute de redémarrer</text>
+  <rect x="308" y="236" width="468" height="72" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <rect x="324.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="376.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="428.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="480.0" y="256" width="43.7" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="532.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="584.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="636.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <rect x="688.0" y="256" width="6.2" height="32" rx="2" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <path d="M324 326 h416.0" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M324.0 321 v10" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="324" y="347" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">0 s</text>
+  <path d="M428.0 321 v10" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="428" y="347" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">1 s</text>
+  <path d="M532.0 321 v10" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="532" y="347" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">2 s</text>
+  <path d="M636.0 321 v10" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="636" y="347" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">3 s</text>
+  <path d="M740.0 321 v10" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="740" y="347" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">4 s</text>
+</svg>
