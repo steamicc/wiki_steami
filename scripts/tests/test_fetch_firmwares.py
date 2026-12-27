@@ -10,8 +10,8 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 FICHIERS_DU_SCRIPT = [
     "scripts/fetch-firmwares.sh",
-    "scripts/bibliotheques-micropython.mjs",
-    "plugins/bibliotheques.js",
+    "node_modules/@steamicc/docusaurus-steami/src/outils/bibliotheques-micropython.mjs",
+    "node_modules/@steamicc/docusaurus-steami/src/greffon/bibliotheques.cjs",
 ]
 
 MPY_VERSION = "v9.8.7"

@@ -83,7 +83,7 @@ const config = {
     // Manifeste et code des programmes en blocs (static/blocs/), pour <Blocs>.
     './plugins/blocs',
     // Bibliothèques MicroPython que le bouton « Essayer » installe, pour <EssayerMicroPython>.
-    './plugins/bibliotheques',
+    '@steamicc/docusaurus-steami/greffon/bibliotheques',
     // Sondes MicroPython et Arduino pour le composant <EcouteurRadio>.
     '@steamicc/docusaurus-steami/greffon/sonde-ecouteur',
     // Index de la recherche, écrit à la fin du build, pour src/components/Recherche.

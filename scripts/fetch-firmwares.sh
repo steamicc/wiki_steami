@@ -2,7 +2,7 @@
 # Récupère les firmwares et la pile radio épinglés servis par le wiki :
 #   - MicroPython (release micropython-steami-lib, micropython.json)
 #     -> static/micropython/{firmware.bin,index.json}
-#   - bibliothèques absentes du firmware (même release, plugins/bibliotheques.js)
+#   - bibliothèques absentes du firmware (même release, greffon/bibliotheques du paquet @steamicc/docusaurus-steami)
 #     -> static/micropython/lib/{index.json,<bibliothèque>/*.mpy}
 #   - DAPLink (release steamicc/DAPLink, daplink.json)
 #     -> static/daplink/{firmware.bin,firmware.json} (format du Codespace)
@@ -70,7 +70,7 @@ MPY_VERSION=$(node -p "require('./micropython.json').version")
 MPY_SHA=$(node -p "require('./micropython.json').sha256")
 MPY_DEST="static/micropython"
 MPY_RELEASE="${BASE}/steamicc/micropython-steami-lib/releases/download/${MPY_VERSION}"
-BIB_OUTIL="scripts/bibliotheques-micropython.mjs"
+BIB_OUTIL="node_modules/@steamicc/docusaurus-steami/src/outils/bibliotheques-micropython.mjs"
 
 bibliotheques_a_jour() {
   [ "$FORCE" != "1" ] && node "$BIB_OUTIL" a-jour "$MPY_DEST/lib" "$MPY_VERSION"
