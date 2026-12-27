@@ -8,9 +8,9 @@
 # (le bloc tel qu'il apparaît dans la boîte à outils de l'éditeur) et le
 # manifeste static/blocs/blocs-isoles.json.
 #
-# Le travail est fait par scripts/blocs/generer.sh avec les outils de
+# Le travail est fait par generer.sh du paquet @steamicc/docusaurus-steami avec les outils de
 # steamicc/interfaces (py2vitta.py, render-blocks.mjs, et son navigateur pour
-# scripts/blocs/rendre-blocs.mjs) au commit que le sample
+# rendre-blocs.mjs du même paquet) au commit que le sample
 # épingle dans son interfaces.json (racine de l'archive de la release épinglée
 # par exemples-micropython-sample.json). Changer d'éditeur passe par une
 # release du sample, que suivre-programmes-sample.yml épingle.
@@ -122,7 +122,7 @@ jobs:
       - name: Régénère les blocs
         id: generation
         working-directory: wiki
-        run: bash scripts/blocs/generer.sh ../interfaces
+        run: bash node_modules/@steamicc/docusaurus-steami/src/outils/blocs/generer.sh ../interfaces
 
       # Les échecs sont visibles dans le résumé du run, même sans PR.
       - name: Résume les échecs

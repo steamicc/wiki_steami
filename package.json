@@ -2,6 +2,9 @@
   "name": "wiki-steami",
   "version": "0.0.0",
   "private": true,
+  "steami": {
+    "pagesBlocs": "docs/software/blocs"
+  },
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "npm run prebuild && docusaurus start",
@@ -33,7 +36,7 @@
     "lint:micropython-blocks": "python3 scripts/check-micropython-blocks.py",
     "lint:file-sizes": "python3 scripts/check-file-sizes.py",
     "lint:classement": "node scripts/classement.mjs",
-    "lint:blocs": "node scripts/blocs/verifier.mjs",
+    "lint:blocs": "node node_modules/@steamicc/docusaurus-steami/src/outils/blocs/verifier.mjs",
     "optimize:image": "python3 scripts/optimize-image.py",
     "prepare": "husky"
   },
@@ -43,7 +46,7 @@
     "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.0.0",
     "@steamicc/board-connection": "0.12.1",
-    "@steamicc/docusaurus-steami": "0.4.0",
+    "@steamicc/docusaurus-steami": "0.5.0",
     "clsx": "^2.0.0",
     "js-yaml": "4.3.2",
     "pagefind": "1.6.0",

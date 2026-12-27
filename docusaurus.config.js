@@ -81,7 +81,7 @@ const config = {
     './plugins/jumelles',
     './plugins/croquis-ble',
     // Manifeste et code des programmes en blocs (static/blocs/), pour <Blocs>.
-    './plugins/blocs',
+    '@steamicc/docusaurus-steami/greffon/blocs',
     // Bibliothèques MicroPython que le bouton « Essayer » installe, pour <EssayerMicroPython>.
     '@steamicc/docusaurus-steami/greffon/bibliotheques',
     // Sondes MicroPython et Arduino pour le composant <EcouteurRadio>.
