@@ -15,6 +15,8 @@ La lecture des versions est celle de [Vérifier la pile installée](/docs/softwa
 mpremote connect /dev/ttyACM0 exec "import stm; print(stm.rfcore_fw_version(0)); print(stm.rfcore_fw_version(1))"
 ```
 
+[![La commande écrit deux lignes. La première, qui commence par (1, 2, 0, donne la version du FUS, 1.2.0. La seconde, qui commence par (1, 20, 0, donne celle de la pile radio, 1.20.0. Une seconde ligne à zéro veut dire qu'aucune pile n'est installée : refaire l'étape 4. Une première ligne qui commence par 2 signale un FUS trop récent : mettre la carte de côté. Ces lignes ne prouvent pas que la radio émet et reçoit.](/img/diagrams/qualification-bluetooth.svg)](pathname:///img/diagrams/qualification-bluetooth.svg)
+
 | Ligne | Programme  | Attendu                                |
 | ----- | ---------- | -------------------------------------- |
 | 1     | FUS        | Commence par `(1, 2, 0` : FUS 1.2.0    |

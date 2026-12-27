@@ -15,6 +15,8 @@ make test-board_leds PORT=/dev/ttyACM0
 
 ## Résultat attendu
 
+[![La LED RGB, sous l'écran, s'allume en rouge, en vert, puis en bleu, une seconde chaque fois, puis en blanc quand les trois couleurs sont allumées ensemble. La LED Bluetooth, bleue, au-dessus de l'écran, s'allume ensuite une seconde. L'opérateur confirme chaque allumage.](/img/diagrams/qualification-leds.svg)](pathname:///img/diagrams/qualification-leds.svg)
+
 | Broche (STM32WB55) | Ce que fait le test                                               | Question posée à l'opérateur                            |
 | ------------------ | ----------------------------------------------------------------- | ------------------------------------------------------- |
 | `LED_RED` (PC12)   | Allume 1 s, puis éteint                                           | La LED rouge s'est-elle allumée puis éteinte ?          |

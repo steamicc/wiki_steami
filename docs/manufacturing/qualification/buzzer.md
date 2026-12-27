@@ -15,6 +15,8 @@ make test-board_buzzer PORT=/dev/ttyACM0
 
 ## Résultat attendu
 
+[![1. Un bip : un la à 440 Hz pendant une demi-seconde. 2. Un balayage du grave à l'aigu, de 200 à 2 000 Hz. 3. Une mélodie : le début de l'Hymne à la joie. Le programme ne s'entend pas jouer : après chaque son, il demande ce qui a été entendu.](/img/diagrams/qualification-buzzer.svg)](pathname:///img/diagrams/qualification-buzzer.svg)
+
 | Ce que joue le test                           | Question posée à l'opérateur                                   |
 | --------------------------------------------- | -------------------------------------------------------------- |
 | La 440 Hz pendant 500 ms                      | Avez-vous entendu un bip (La 440Hz) ?                          |

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 308" width="800" height="308"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois sons à reconnaître</title>
+  <desc id="desc">1. Un bip : un la à 440 Hz pendant une demi-seconde. 2. Un balayage du grave à l'aigu, de 200 à 2 000 Hz. 3. Une mélodie : le début de l'Hymne à la joie. Le programme ne s'entend pas jouer : après chaque son, il demande ce qui a été entendu.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="307" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois sons à reconnaître</text>
+  <rect x="24" y="62" width="244" height="196" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="48.0" cy="88.0" r="14" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="93" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
+  <text x="70" y="93" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Un bip</text>
+  <text x="146" y="240" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">la, 440 Hz, pendant 0,5 s</text>
+  <rect x="278" y="62" width="244" height="196" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="302.0" cy="88.0" r="14" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="302" y="93" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
+  <text x="324" y="93" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Du grave à l’aigu</text>
+  <text x="400" y="240" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">de 200 à 2 000 Hz</text>
+  <rect x="532" y="62" width="244" height="196" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="556.0" cy="88.0" r="14" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="556" y="93" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text>
+  <text x="578" y="93" text-anchor="start" font-size="15" font-weight="700" fill="#1f2328">Une mélodie</text>
+  <text x="654" y="240" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">début de l’Hymne à la joie</text>
+  <polyline points="64.0,165.0 69.2,147.9 74.4,139.2 79.6,143.4 84.8,158.3 90.0,176.5 95.2,189.0 100.4,189.6 105.6,178.0 110.8,159.9 116.0,144.4 121.2,139.1 126.4,146.6 131.6,163.3 136.8,180.8 142.0,190.5 147.2,187.5 152.4,173.3 157.6,155.0 162.8,141.7 168.0,139.9 173.2,150.6 178.4,168.4 183.6,184.6 188.8,191.0 194.0,184.5 199.2,168.4 204.4,150.5 209.6,139.9 214.8,141.7 220.0,155.1 225.2,173.4" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M304 212.0 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M314 206.8 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M324 201.6 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M334 196.4 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M344 191.2 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M354 186.0 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M364 180.8 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M374 175.6 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M384 170.4 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M394 165.2 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M404 160.0 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M414 154.8 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M424 149.6 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M434 144.39999999999998 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M444 139.2 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M454 134.0 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M464 128.8 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M474 123.6 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M484 118.39999999999999 h10" fill="none" stroke="#0969da" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="306" y="184" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">grave</text>
+  <text x="480" y="206" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">aigu</text>
+  <line x1="552.0" y1="140.0" x2="756.0" y2="140.0" stroke="#57606a" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="552.0" y1="153.0" x2="756.0" y2="153.0" stroke="#57606a" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="552.0" y1="166.0" x2="756.0" y2="166.0" stroke="#57606a" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="552.0" y1="179.0" x2="756.0" y2="179.0" stroke="#57606a" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="552.0" y1="192.0" x2="756.0" y2="192.0" stroke="#57606a" stroke-width="1.2" stroke-linecap="round"/>
+  <ellipse cx="572" cy="192.0" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 572 192.0)"/>
+  <line x1="578.6" y1="190.0" x2="578.6" y2="156.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="596" cy="192.0" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 596 192.0)"/>
+  <line x1="602.6" y1="190.0" x2="602.6" y2="156.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="620" cy="185.5" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 620 185.5)"/>
+  <line x1="626.6" y1="183.5" x2="626.6" y2="149.5" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="644" cy="179.0" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 644 179.0)"/>
+  <line x1="650.6" y1="177.0" x2="650.6" y2="143.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="668" cy="179.0" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 668 179.0)"/>
+  <line x1="674.6" y1="177.0" x2="674.6" y2="143.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="692" cy="185.5" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 692 185.5)"/>
+  <line x1="698.6" y1="183.5" x2="698.6" y2="149.5" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="716" cy="192.0" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 716 192.0)"/>
+  <line x1="722.6" y1="190.0" x2="722.6" y2="156.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="740" cy="198.5" rx="7.5" ry="5.4" fill="#1f2328" transform="rotate(-18 740 198.5)"/>
+  <line x1="746.6" y1="196.5" x2="746.6" y2="162.5" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <text x="400" y="288" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Le programme ne s’entend pas jouer : après chaque son, il demande ce qui a été entendu.</text>
+</svg>

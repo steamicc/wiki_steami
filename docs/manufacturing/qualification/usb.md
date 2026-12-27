@@ -29,6 +29,8 @@ D'après la configuration du firmware ([`usb_config.c`](https://github.com/steam
 
 La préparation se sert déjà de trois de ces fonctions, et la qualification de la dernière :
 
+[![Par le même câble, la carte présente quatre fonctions. Le lecteur STEAMI est prouvé par la copie de MicroPython à l'étape 5, CMSIS-DAP par l'installation de la pile radio aux étapes 3 et 4, le port série par mpremote à l'étape 6 et par les tests. Il reste à essayer WebUSB avec le bouton du wiki, depuis Chrome ou Edge.](/img/diagrams/qualification-usb.svg)](pathname:///img/diagrams/qualification-usb.svg)
+
 | Fonction          | Étape qui s'en sert                                                                                                                                                                                           |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Stockage de masse | [Étape 5](../preparation/micropython.md) : copie du firmware MicroPython sur le lecteur **STEAMI**                                                                                                            |

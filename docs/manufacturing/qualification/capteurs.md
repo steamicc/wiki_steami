@@ -18,6 +18,8 @@ Sur cette page :
 
 Poser la carte à plat et ne plus la toucher pendant les tests de l'accéléromètre et du gyroscope. Prévoir un objet à placer devant le capteur de distance.
 
+[![1. Poser la carte à plat et ne plus la toucher, pour l'accélération, la rotation et le champ magnétique. 2. Placer un objet au-dessus : le capteur de distance regarde vers le haut. 3. Brancher une batterie pour la jauge et la tension, sinon ces tests échouent. Le programme vérifie que chaque mesure est plausible, puis demande un avis sur les valeurs affichées.](/img/diagrams/qualification-capteurs.svg)](pathname:///img/diagrams/qualification-capteurs.svg)
+
 <ReleaseTabs>
 <Release releases="v1c">
 
