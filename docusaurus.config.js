@@ -64,6 +64,8 @@ const config = {
             ],
             require('@steamicc/docusaurus-steami/remark/micropython-run'),
             require('@steamicc/docusaurus-steami/remark/exemple-encadre'),
+            // Rend au texte de remplacement des images les signes que Docusaurus échappe deux fois.
+            require('@steamicc/docusaurus-steami/remark/texte-images'),
           ],
         },
         blog: false,
