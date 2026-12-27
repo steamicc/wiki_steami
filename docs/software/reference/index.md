@@ -12,6 +12,6 @@ Ces pages décrivent la carte en détail, pour comparer les langages ou écrire 
 
 - [Compatibilité par composant](./compatibility.md) : le support de chaque composant de la carte en blocs, en MicroPython et en Arduino.
 - [Interface USB (DAPLink)](./daplink/index.md) : les fonctions du firmware de l'interface USB, son protocole I2C, l'organisation de sa flash et son API MicroPython.
-- [CODAL et MakeCode](./codal.md) : les anciens environnements, qui ne sont plus suivis, gardés pour l'historique.
+- [CODAL et MakeCode](./codal.md) : la programmation en C++ avec CODAL, dont le support est en cours de reprise.
 
 Pour mettre à jour l'interface USB ou résoudre un problème de connexion, voir [Préparer et dépanner](../preparer/index.md).
