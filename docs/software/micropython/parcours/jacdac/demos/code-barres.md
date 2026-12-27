@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : une bille lit un
 
 # Lecteur de code à barres
 
+![Un personnage fait passer une bille devant une grande feuille de barres noires, fines et larges ; un autre attend à la caisse](/img/software/jacdac/demo-code-barres-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

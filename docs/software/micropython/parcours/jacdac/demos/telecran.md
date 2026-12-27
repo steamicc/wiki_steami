@@ -8,6 +8,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : dessiner sur l'�
 
 # Télécran
 
+![Deux personnages tournent chacun un bouton d'un grand écran à dessin ; une maison y est tracée d'un seul trait](/img/software/jacdac/demo-telecran-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

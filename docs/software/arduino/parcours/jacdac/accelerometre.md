@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # L'accéléromètre Jacdac
 
+![Un personnage secoue une grande boule à neige ; un autre garde l'équilibre sur une planche à bascule](/img/software/jacdac/jacdac-accelerometre-banniere.webp)
+
 Le module Accelerometer du kit Jacdac B de KittenBot mesure les forces sur trois axes, en g : 1 g est l'effet de la pesanteur. Il reconnaît aussi des gestes. Au bout de son câble, il se tient dans la main ou se fixe sur un objet, loin de la carte.
 
 <PhotosJacdac modules={['accelerometer']} />

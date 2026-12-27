@@ -9,6 +9,8 @@ description: 'Le module Jacdac Light Sensor sur la carte STeaMi en MicroPython :
 
 # Le capteur de lumière Jacdac
 
+![Un personnage ouvre un rideau ; la lumière du soleil éclaire un autre qui porte des lunettes noires](/img/software/jacdac/jacdac-lumiere-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

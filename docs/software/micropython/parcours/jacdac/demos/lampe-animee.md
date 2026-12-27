@@ -8,6 +8,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : cinq animations 
 
 # Lampe animée
 
+![Un personnage passe la main au-dessus d'une lampe ronde d'où sortent des volutes de couleur ; un autre l'admire](/img/software/jacdac/demo-lampe-animee-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

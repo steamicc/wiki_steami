@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Arrosage automatique
 
+![Un personnage verse quelques gouttes avec une tasse sur une plante assoiffée ; un autre apporte un seau d'eau](/img/software/jacdac/demo-arrosage-banniere.webp)
+
 Quand la terre devient trop sèche, une petite pompe arrose la plante pendant 3 secondes. Le croquis attend ensuite 20 secondes, le temps que l'eau descende, puis recommence si la terre est encore sèche. La molette règle le seuil, de 30 % au départ. L'anneau montre l'humidité, en bleu, ou en orange sous le seuil.
 
 Après cinq doses sans effet, la réserve est sans doute vide : la pompe s'arrête, l'anneau devient rouge et l'écran demande « Réserve vide ? ». Remplir la réserve, puis appuyer sur la molette.

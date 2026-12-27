@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur de ligne Jacdac
 
+![Une longue ligne noire serpente ; un personnage la suit à la loupe, un autre y marche comme un funambule](/img/software/jacdac/jacdac-ligne-banniere.webp)
+
 Le module Line Sensor du Climate Action Kit de Forward Education distingue une surface claire d'une surface sombre, en trois points alignés sur un bord. À chaque point, il éclaire la surface et mesure la lumière qui revient : une feuille blanche en renvoie beaucoup, un trait noir très peu. Un petit robot suit ainsi une ligne tracée au sol. La face qui porte la bille et les trois capteurs se tourne vers la surface.
 
 <PhotosJacdac modules={['line-sensor']} />

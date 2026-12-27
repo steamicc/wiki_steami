@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Baguette magique
 
+![Un magicien agite sa baguette ; elle laisse une traînée d'étincelles bleues, vertes et roses](/img/software/jacdac/demo-baguette-banniere.webp)
+
 L'accéléromètre, au bout d'une baguette, commande une bande de LED. Le tenir à plat, composants vers le haut et texte lisible, puis faire un geste. L'effet continue jusqu'au geste suivant, et l'écran en donne le nom.
 
 | Geste                                  | Effet                                           |

@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Canne vibrante
 
+![Un personnage aux yeux bandés avance avec une canne vers un mur de coussins ; un autre marche derrière lui](/img/software/jacdac/demo-canne-banniere.webp)
+
 Un joueur ferme les yeux et avance avec le sonar pointé devant lui. Plus un obstacle est proche, plus les vibrations sont rapprochées et fortes. Au-delà de 150 cm, rien ne vibre ; à moins de 20 cm, la vibration est presque continue. L'écran montre la distance à la personne qui guide. Le bouton **A** met en pause, puis reprend.
 
 <video src="/img/software/jacdac/canne.webm" poster="/img/software/jacdac/canne.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : un obstacle approche, la barre se remplit du vert au rouge et le vibreur s'emballe, puis l'obstacle s'éloigne"></video>

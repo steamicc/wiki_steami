@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le vibreur Jacdac
 
+![Un gros réveil saute sur une table en vibrant ; un personnage tremble avec lui, un autre rit](/img/software/jacdac/jacdac-vibreur-banniere.webp)
+
 Le module Haptic Output du kit Jacdac B de KittenBot porte un petit moteur vibrant, comme un téléphone. Il donne une information par le toucher, sans regarder l'écran ni faire de bruit.
 
 <PhotosJacdac modules={['haptic-output']} />

@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Pong, chacun sa moitié
 
+![Une arène ronde partagée en deux couleurs ; chaque personnage défend son côté avec un bouclier](/img/software/jacdac/demo-pong-moities-banniere.webp)
+
 Un Pong où les buts sont le bord de l'écran rond : le joueur vert défend la moitié gauche, le jaune la moitié droite, comme leurs scores. Chacun fait monter et descendre sa raquette, un arc, avec son curseur.
 
 Si la balle sort de l'écran, celui dont c'est la moitié l'a manquée et l'autre marque un point. Le premier à 5 gagne, et le bouton A de la carte relance une partie.

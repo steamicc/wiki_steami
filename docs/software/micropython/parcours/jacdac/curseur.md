@@ -9,6 +9,8 @@ description: 'Le module Jacdac Slider sur la carte STeaMi en MicroPython : lire 
 
 # Le curseur Jacdac
 
+![Un personnage pousse une grosse boule le long d'un rail ; un autre est assis dessus, les bras en l'air](/img/software/jacdac/jacdac-curseur-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

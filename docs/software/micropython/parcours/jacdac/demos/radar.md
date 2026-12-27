@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : des bips de plus
 
 # Radar de recul
 
+![Une petite voiture envoie des ondes vers une pile de cartons ; un personnage lève les mains pour l'arrêter](/img/software/jacdac/demo-radar-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

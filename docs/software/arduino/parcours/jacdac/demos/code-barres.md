@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Lecteur de code à barres
 
+![Un personnage fait passer une bille devant une grande feuille de barres noires, fines et larges ; un autre attend à la caisse](/img/software/jacdac/demo-code-barres-banniere.webp)
+
 La bille du capteur de ligne roule sur des barres noires et la carte affiche le nombre qu'elles codent, de 0 à 15. L'anneau montre ce nombre en binaire : vert pour 1, bleu pour 0. Si la lecture est mauvaise, l'écran affiche « Relire » et l'anneau devient rouge.
 
 <video src="/img/software/jacdac/code-barres.webm" poster="/img/software/jacdac/code-barres.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la bille traverse sept barres noires, puis l'écran affiche le nombre 5 et l'anneau 0101 en vert et bleu"></video>

@@ -9,6 +9,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : deux joueurs, de
 
 # Course à deux joueurs
 
+![Deux personnages courent sur une piste vers le ruban d'arrivée](/img/software/jacdac/demo-course-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

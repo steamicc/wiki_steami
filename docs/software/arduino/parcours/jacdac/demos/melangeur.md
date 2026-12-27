@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Mélangeur de couleurs
 
+![Trois personnages éclairent un mur en rouge, en vert et en bleu ; au centre, les trois lumières donnent du blanc](/img/software/jacdac/demo-melangeur-banniere.webp)
+
 Fabriquer une couleur avec ses trois composantes, comme le fait un écran ou une LED : un curseur dose le rouge, l'autre le vert, et le bouton rotatif le bleu. L'anneau de LED montre la couleur obtenue, et l'écran les trois doses, en barres et en nombres de 0 à 255. À essayer : rouge et vert, vert et bleu, les trois à fond.
 
 <video src="/img/software/jacdac/melangeur.webm" poster="/img/software/jacdac/melangeur.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : les deux curseurs et le bouton rotatif dosent le rouge, le vert et le bleu, et l'anneau montre le mélange"></video>

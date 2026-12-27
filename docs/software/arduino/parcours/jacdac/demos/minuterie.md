@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Minuterie d'escalier
 
+![Un personnage tourne un minuteur ; un autre lit à la lumière d'une lanterne](/img/software/jacdac/demo-minuterie-banniere.webp)
+
 Comme dans une cage d'escalier, la lumière s'éteint toute seule. Un appui sur le bouton carré allume la lampe, le curseur règle la durée, de 5 à 60 secondes, et les LED jaunes de l'anneau montrent le temps qui reste. Un nouvel appui repart pour toute la durée. S'il fait déjà jour, la lampe reste éteinte et l'énergie est économisée.
 
 <video src="/img/software/jacdac/minuterie.webm" poster="/img/software/jacdac/minuterie.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : un appui allume la lampe, les LED de l'anneau s'éteignent une à une, puis la lampe s'éteint"></video>

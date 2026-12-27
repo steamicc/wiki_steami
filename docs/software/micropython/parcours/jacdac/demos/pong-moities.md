@@ -8,6 +8,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : un Pong à deux 
 
 # Pong, chacun sa moitié
 
+![Une arène ronde partagée en deux couleurs ; chaque personnage défend son côté avec un bouclier](/img/software/jacdac/demo-pong-moities-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : un relais met en
 
 # Ventilation automatique
 
+![Un ventilateur à pile rafraîchit un personnage qui a chaud ; un autre surveille un grand thermomètre](/img/software/jacdac/demo-ventilation-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

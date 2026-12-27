@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Plante qui a soif
 
+![Une plante fanée au visage triste, une plante verte au visage content ; entre les deux, un personnage tient un arrosoir](/img/software/jacdac/demo-plante-banniere.webp)
+
 L'écran donne un visage à une plante en pot : content quand la terre est humide, triste quand elle sèche. Un bip prévient au moment où la plante commence à avoir soif.
 
 <video src="/img/software/jacdac/plante.webm" poster="/img/software/jacdac/plante.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la terre sèche, le visage devient triste, puis redevient content après l'arrosage"></video>

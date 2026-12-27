@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Roue de la chance
 
+![Un personnage lance une grande roue de huit couleurs ; un autre saute de joie](/img/software/jacdac/demo-roue-chance-banniere.webp)
+
 Une lumière blanche tourne sur l'anneau de LED, et une LED verte marque la cible. Il faut appuyer sur le bouton carré quand la lumière passe sur la cible : un point, une nouvelle cible, et la roue accélère. Un appui à côté coûte une vie, sur trois. L'écran affiche le score et les vies. À la fin de la partie, un appui en relance une.
 
 <video src="/img/software/jacdac/roue-chance.webm" poster="/img/software/jacdac/roue-chance.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules : une lumière blanche tourne sur l'anneau ; un appui sur la LED verte marque un point, un appui à côté coûte une vie"></video>

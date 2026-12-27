@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Serre automatique
 
+![Une serre pleine de tomates, la fenêtre du toit ouverte ; un personnage y a chaud, un autre lit le thermomètre](/img/software/jacdac/demo-serre-banniere.webp)
+
 La fenêtre de la serre s'ouvre toute seule quand il fait trop chaud. Le curseur règle la température voulue, de 15 à 35 °C. Au-dessus, le servomoteur ouvre la fenêtre peu à peu : fermée à la température voulue, elle est grande ouverte 5 °C plus haut. Si l'air est très humide (80 % ou plus), elle reste entrouverte. L'anneau est bleu quand la fenêtre est fermée, vert quand elle est un peu ouverte, rouge quand elle est presque ouverte en grand.
 
 <video src="/img/software/jacdac/serre.webm" poster="/img/software/jacdac/serre.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la température monte, le servomoteur ouvre la fenêtre peu à peu et l'anneau passe du bleu au vert puis au rouge"></video>

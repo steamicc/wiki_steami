@@ -9,6 +9,8 @@ description: 'Les modules Jacdac Keycap Button et Rotary Button sur la carte STe
 
 # Les boutons Jacdac
 
+![Un personnage saute à pieds joints sur un gros bouton carré ; un autre tourne un gros bouton rond](/img/software/jacdac/jacdac-boutons-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ces programmes utilisent la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

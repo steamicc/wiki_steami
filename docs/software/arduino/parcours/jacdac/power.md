@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le module d'alimentation Jacdac
 
+![Un cuisinier sert de la soupe dans une marmite en forme de batterie à deux personnages affamés](/img/software/jacdac/jacdac-power-banniere.webp)
+
 Le module Power du kit Jacdac B de KittenBot alimente la chaîne de modules avec un chargeur USB-C. Il est nécessaire avec les servomoteurs, le relais et le ruban de LED, qui demandent plus de courant que la carte n'en donne.
 
 <PhotosJacdac modules={['power']} />

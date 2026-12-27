@@ -8,6 +8,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : composer un ryth
 
 # Boîte à rythmes
 
+![Un personnage joue de la batterie ; un autre tourne un anneau de huit lampes, dont trois allumées](/img/software/jacdac/demo-boite-rythmes-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

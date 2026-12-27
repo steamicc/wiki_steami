@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Barrière de parking
 
+![Une barrière rouge et blanche se lève devant une petite voiture ; un personnage tient un compteur](/img/software/jacdac/demo-barriere-banniere.webp)
+
 Un appui sur le bouton carré lève la barrière et l'anneau passe du rouge au vert. Le capteur de lumière, posé au sol sous la barrière, voit passer la voiture, qui lui cache la lumière. La barrière redescend ensuite et l'écran compte une voiture de plus. Si une voiture s'arrête dessous, la barrière attend ; si elle arrive pendant la descente, la barrière remonte. Sans voiture, la barrière se referme au bout de 8 secondes.
 
 <video src="/img/software/jacdac/barriere.webm" poster="/img/software/jacdac/barriere.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : la barrière se lève, l'anneau passe au vert, une voiture cache le capteur de lumière, puis la barrière redescend et le compte augmente"></video>

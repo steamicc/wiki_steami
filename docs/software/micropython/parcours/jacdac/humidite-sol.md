@@ -9,6 +9,8 @@ description: "Le module Jacdac Moisture Sensor sur la carte STeaMi en MicroPytho
 
 # Le capteur d'humidité du sol Jacdac
 
+![Un pot de fleur vu en coupe, sec en haut et humide en bas ; un personnage enfonce une sonde dans la terre](/img/software/jacdac/jacdac-humidite-sol-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.

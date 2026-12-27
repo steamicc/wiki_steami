@@ -8,6 +8,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : brancher les mod
 
 # Plug and play
 
+![Un personnage emboîte des briques de couleur en file ; deux autres arrivent, chacun avec la sienne](/img/software/jacdac/demo-plug-and-play-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

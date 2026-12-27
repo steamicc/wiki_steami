@@ -8,6 +8,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : le jeu de la cou
 
 # 1, 2, 3, soleil
 
+![Un personnage se retourne contre son mur ; derrière lui, deux autres s'immobilisent, une jambe en l'air](/img/software/jacdac/demo-un-deux-trois-soleil-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

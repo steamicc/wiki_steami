@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : un instrument de
 
 # Thérémine avec des modules Jacdac
 
+![Un personnage bouge les mains au-dessus d'une boîte à antenne ; des notes en sortent et un autre écoute](/img/software/jacdac/demo-theremine-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

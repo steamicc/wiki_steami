@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Pong circulaire
 
+![Deux personnages tournent au bord d'une arène ronde, une raquette courbe à la main ; une balle la traverse](/img/software/jacdac/demo-pong-rond-banniere.webp)
+
 Un Pong pour deux où les raquettes, un arc vert et un arc jaune, tournent tout autour de l'écran rond. Chacun renvoie la balle à son tour : elle a la couleur de celui qui doit la renvoyer. Si elle sort de l'écran, l'autre joueur marque un point, et le premier à 5 gagne.
 
 Les deux arcs arrêtent la balle. Celui qui vient de jouer a donc intérêt à s'écarter : s'il la renvoie encore, elle garde sa couleur et sauve son adversaire mal placé. Un appui sur un bouton rotatif relance une partie.

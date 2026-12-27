@@ -9,6 +9,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : le jeu de mémoi
 
 # Simon avec des modules Jacdac
 
+![Un personnage saute sur une dalle verte qui s'allume ; un autre se souvient d'une suite : rouge, vert, bleu](/img/software/jacdac/demo-simon-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

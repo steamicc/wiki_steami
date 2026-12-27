@@ -9,6 +9,8 @@ description: 'Démo Jacdac sur la carte STeaMi en MicroPython : un servomoteur m
 
 # Thermomètre à aiguille
 
+![Une aiguille montre l'orange sur un cadran allant du bleu au rouge ; un personnage grelotte à gauche, un autre a chaud à droite](/img/software/jacdac/demo-thermometre-aiguille-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

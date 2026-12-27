@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # L'œuf à porter
 
+![Un personnage concentré porte un œuf dans une cuillère ; un autre pleure le sien, cassé par terre](/img/software/jacdac/demo-oeuf-banniere.webp)
+
 Porter le module accéléromètre comme un œuf dans une cuillère, pendant 30 secondes, sans le secouer. L'œuf a 8 points de solidité, les 8 LED vertes de l'anneau. Un petit choc en retire un, un gros choc trois, et le vibreur vibre : l'œuf se fend. S'il tombe, il est cassé tout de suite. Au bout des 30 secondes, l'œuf est sauvé. Secouer le module lance la partie suivante.
 
 <video src="/img/software/jacdac/oeuf.webm" poster="/img/software/jacdac/oeuf.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et des modules simulés : le compte à rebours défile, des chocs fêlent l'œuf et éteignent des LED vertes de l'anneau, puis une chute le casse et l'écran affiche CASSÉ"></video>

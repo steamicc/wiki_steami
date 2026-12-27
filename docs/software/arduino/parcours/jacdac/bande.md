@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le ruban de LED avec Jacdac
 
+![Trois personnages défilent en portant un long ruban de petites lampes aux couleurs de l'arc-en-ciel](/img/software/jacdac/jacdac-bande-banniere.webp)
+
 Le module RGB Strip du kit Jacdac B de KittenBot commande un ruban de LED de couleur, branché sur son bornier à trois vis. Le ruban se programme comme l'[anneau de LED](./anneau.md), avec les mêmes méthodes.
 
 <PhotosJacdac modules={['rgb-strip']} />

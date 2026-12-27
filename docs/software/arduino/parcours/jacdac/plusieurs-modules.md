@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Plusieurs modules du même type
 
+![Deux jumeaux portent la même écharpe, l'une avec un point, l'autre avec deux ; un personnage montre celui de droite](/img/software/jacdac/jacdac-plusieurs-modules-banniere.webp)
+
 Avec deux modules du même type, deux boutons carrés par exemple, chaque objet doit savoir quel module est le sien. La bibliothèque propose deux façons de le dire.
 
 ## Par un numéro

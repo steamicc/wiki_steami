@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur d'aimant Jacdac
 
+![Un personnage avance avec un gros aimant en fer à cheval ; l'aiguille d'un cadran monte devant un autre, surpris](/img/software/jacdac/jacdac-aimant-banniere.webp)
+
 Le module Magnet Sensor du kit Jacdac A de KittenBot mesure le champ magnétique d'un aimant proche. La bibliothèque donne sa force en pourcentage, et dit quand un aimant arrive.
 
 <PhotosJacdac modules={['magnet-sensor']} />

@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le capteur solaire Jacdac
 
+![Un personnage prend le soleil dans un transat ; un autre tient une jauge jaune presque pleine](/img/software/jacdac/jacdac-soleil-banniere.webp)
+
 Le module Solar Sensor du Climate Action Kit de Forward Education mesure la lumière qu'il reçoit. La bibliothèque la donne en pourcentage, de 0 (obscurité) à 100.
 
 <PhotosJacdac modules={['solar-sensor']} />

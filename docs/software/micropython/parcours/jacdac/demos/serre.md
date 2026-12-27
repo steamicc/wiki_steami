@@ -9,6 +9,8 @@ description: "Démo Jacdac sur la carte STeaMi en MicroPython : un servomoteur o
 
 # Serre automatique
 
+![Une serre pleine de tomates, la fenêtre du toit ouverte ; un personnage y a chaud, un autre lit le thermomètre](/img/software/jacdac/demo-serre-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](../index.md#installer) d'abord.

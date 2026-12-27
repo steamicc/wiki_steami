@@ -9,6 +9,8 @@ description: 'Le module Jacdac Servo sur la carte STeaMi en MicroPython : placer
 
 # Les servomoteurs avec Jacdac
 
+![Un grand rapporteur en demi-cercle ; un personnage déplace le bras, un autre montre où l'arrêter](/img/software/jacdac/jacdac-servo-banniere.webp)
+
 :::info Bibliothèque installée par le bouton
 
 Ce programme utilise la bibliothèque `jacdac`, qui n'est pas dans le firmware. Le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'[installer](./index.md#installer) d'abord.
