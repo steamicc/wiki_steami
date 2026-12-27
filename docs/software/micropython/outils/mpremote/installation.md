@@ -9,6 +9,8 @@ description: Installer mpremote avec pip, pipx ou uv pour piloter la carte STeaM
 
 # Installer mpremote
 
+[![Étape 1, installer : pip install mpremote ; si pip refuse, sur Debian ou Ubuntu récents, pipx install mpremote ou uv tool install mpremote. Étape 2, vérifier : mpremote version affiche un numéro. Étape 3, sous Linux seulement : ajouter l'utilisateur au groupe dialout, puis rouvrir la session.](/img/diagrams/mpremote-installer.svg)](pathname:///img/diagrams/mpremote-installer.svg)
+
 mpremote est un programme Python : il faut [Python 3](https://www.python.org/downloads/) sur l'ordinateur. Dans un terminal :
 
 ```bash
@@ -30,6 +32,8 @@ mpremote version
 ```text
 mpremote 1.29.0
 ```
+
+![Dans un terminal, pip install mpremote se termine par Successfully installed mpremote-1.29.0, puis mpremote version affiche mpremote 1.29.0](/img/software/mpremote/installation.webp)
 
 Le numéro dépend de la version installée. Pour mettre à jour : `pip install --upgrade mpremote`, ou `pipx upgrade mpremote`.
 

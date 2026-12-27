@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Installer mpremote en trois étapes</title>
+  <desc id="desc">Étape 1, installer : pip install mpremote ; si pip refuse, sur Debian ou Ubuntu récents, pipx install mpremote ou uv tool install mpremote. Étape 2, vérifier : mpremote version affiche un numéro. Étape 3, sous Linux seulement : ajouter l'utilisateur au groupe dialout, puis rouvrir la session.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="459" rx="12"/>
+  <text class="titre" x="24" y="40" text-anchor="start">Installer mpremote en trois étapes</text>
+  <rect x="24" y="62" width="752" height="152" rx="8" fill="#e0f2f1" stroke="#00796b" stroke-width="1.5"/>
+  <circle cx="50.0" cy="89.0" r="14" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+  <text class="nom" x="74" y="94" text-anchor="start">Installer</text>
+  <rect x="74" y="110" width="300" height="34" rx="5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="86" y="132" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#7ee787" xml:space="preserve">$ pip install mpremote</text>
+  <text class="detail" x="224" y="166" text-anchor="middle">la commande de base, avec Python 3</text>
+  <path class="fleche" d="M382 127 H470" marker-end="url(#fl)"/>
+  <text class="detail" x="426" y="117" text-anchor="middle" style="fill:#bc4c00">si pip refuse</text>
+  <rect x="476" y="110" width="276" height="34" rx="5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="488" y="132" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#7ee787" xml:space="preserve">$ pipx install mpremote</text>
+  <text class="detail" x="614" y="166" text-anchor="middle">Debian ou Ubuntu récents</text>
+  <text class="detail" x="614" y="186" text-anchor="middle">ou uv tool install mpremote</text>
+  <rect x="24" y="230" width="752" height="96" rx="8" fill="#e8eaf6" stroke="#303f9f" stroke-width="1.5"/>
+  <circle cx="50.0" cy="257.0" r="14" fill="#303f9f" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text>
+  <text class="nom" x="74" y="262" text-anchor="start">Vérifier</text>
+  <rect x="74" y="276" width="300" height="34" rx="5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="86" y="298" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#7ee787" xml:space="preserve">$ mpremote version</text>
+  <path class="fleche" d="M382 293 H470" marker-end="url(#fl)"/>
+  <text x="484" y="298" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#1f2328" xml:space="preserve">mpremote 1.29.0</text>
+  <rect x="24" y="342" width="752" height="96" rx="8" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="50.0" cy="369.0" r="14" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="50" y="374" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text>
+  <text class="nom" x="74" y="374" text-anchor="start">Sous Linux, une seule fois : autoriser le port série</text>
+  <rect x="74" y="388" width="420" height="34" rx="5" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="86" y="410" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#7ee787" xml:space="preserve">$ sudo usermod -aG dialout $USER</text>
+  <text class="detail" x="512" y="410" text-anchor="start">puis fermer et rouvrir la session</text>
+</svg>
