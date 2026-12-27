@@ -53,6 +53,7 @@ Une fois le programme terminé ou arrêté, la ligne `>>>` sous la console envoi
 
 - **Entrée** envoie la commande. **↑** et **↓** retrouvent les précédentes.
 - Une ligne finie par `:` ouvre un bloc : écrire la suite, puis une ligne vide pour l'envoyer.
+- Au début d'une ligne, **Retour arrière** recule d'un niveau de décalage, par exemple pour écrire `else:`.
 - **Interrompre**, ou Ctrl+C, arrête une commande trop longue.
 
 Quand le programme s'est terminé seul ou sur une erreur, ses variables sont encore là : taper leur nom donne leur valeur. **Arrêter** et **Interrompre** remettent la mémoire de la carte à zéro.
