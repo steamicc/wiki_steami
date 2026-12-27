@@ -19,6 +19,8 @@ Une mise à jour du FUS ne peut pas être annulée. Pendant qu'elle a lieu, ne p
 
 DapLink-EasyFlash ne parle pas directement au FUS. Il écrit d'abord sur le premier cœur un programme relais, l'**opérateur** (`wireless_stack/wb55_operator.hex`), par OpenOCD et l'interface CMSIS-DAP du DAPLink de la carte ([`configs/wb5x.cfg`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/configs/wb5x.cfg)). L'opérateur reçoit ensuite des commandes texte par le port série du DAPLink, à 115 200 bauds, et répond en JSON. Ce n'est pas un programme officiel de ST ; ses sources sont dans le dossier [`fus-operator/`](https://github.com/steamicc/DapLink-EasyFlash/tree/v1.4.1/fus-operator) de DapLink-EasyFlash (voir [Sources de l'opérateur](#sources-de-lopérateur)) :
 
+[![DapLink-EasyFlash, sur l'ordinateur, écrit d'abord un programme relais, l'opérateur, sur le premier cœur du STM32WB55. Il lui envoie ensuite des commandes comme VERSION ou UPGRADE par le port série, à 115 200 bauds. L'opérateur les relaie au FUS, le programme du second cœur qui installe les piles. MicroPython remplacera l'opérateur à l'étape 5.](/img/diagrams/fabrication-fus-operateur.svg)](pathname:///img/diagrams/fabrication-fus-operateur.svg)
+
 | Commande  | Effet                                                                          |
 | --------- | ------------------------------------------------------------------------------ |
 | `VERSION` | Donne la version du FUS et celle de la pile radio                              |
@@ -43,6 +45,8 @@ Le dépôt [codal-steami-samples](https://github.com/steamicc/codal-steami-sampl
 ## Déroulement
 
 Cette étape et la suivante se font dans le même passage de l'onglet **Wireless Stack**, décrit dans [Pile radio](./pile-radio.md#avec-daplink-easyflash). Après l'écriture de l'opérateur (ligne `Flash operator` du journal), l'outil lit la version du FUS (ligne `FUS update`) et décide ([`tab_wireless_stack.rs`](https://github.com/steamicc/DapLink-EasyFlash/blob/v1.4.1/src/ui/tab_wireless_stack.rs)) :
+
+[![L'outil lit la version du FUS. FUS 0.5, 1.0 ou 1.1 : il installe le FUS 1.2.0 puis relit la version. FUS 1.2 : déjà à jour, rien à installer. Dans ces deux cas, il passe à l'étape 4, la pile radio. FUS 2.x ou inconnu : il s'arrête sans modifier la pile radio, et la carte est mise de côté. La mise à jour du FUS ne s'annule pas : ne pas débrancher la carte, ne pas appuyer sur Reset.](/img/diagrams/fabrication-fus-decision.svg)](pathname:///img/diagrams/fabrication-fus-decision.svg)
 
 | FUS lu     | Ce que fait la v1.4.1                                                                                                          |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |

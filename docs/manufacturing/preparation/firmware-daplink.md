@@ -43,6 +43,8 @@ La fin du script ne prouve pas que le DAPLink a accepté le fichier : voir le [r
 
 ## Résultat attendu
 
+[![Copier le fichier stm32f103xb_steami32_if_crc.bin sur le lecteur MAINTENANCE. Si le lecteur STEAMI apparaît, la copie a réussi : passer à l'étape suivante. Si le lecteur MAINTENANCE revient avec un fichier FAIL.TXT, la copie a échoué : lire la cause dans ce fichier et recommencer.](/img/diagrams/fabrication-firmware-daplink.svg)](pathname:///img/diagrams/fabrication-firmware-daplink.svg)
+
 Une fois la copie terminée, le bootloader lance le firmware : le lecteur **MAINTENANCE** disparaît et le lecteur **STEAMI** apparaît. Si le lecteur **MAINTENANCE** revient avec un fichier `FAIL.TXT`, la copie a échoué : ce fichier en donne la cause ([`vfs_user.c`](https://github.com/steamicc/DAPLink/blob/release_letssteam/source/daplink/drag-n-drop/vfs_user.c)). Recommencer la copie. DapLink-EasyFlash ne lit pas ce fichier. Il contient `DETAILS.TXT`, qui donne notamment la version du bootloader et celle du firmware d'interface.
 
 La release du firmware se lit par la commande CMSIS-DAP 0x9F, propre à la STeaMi. Sous Linux, depuis un clone de la branche `release_letssteam` du [DAPLink](https://github.com/steamicc/DAPLink/tree/release_letssteam) ([`steami_version.py`](https://github.com/steamicc/DAPLink/blob/release_letssteam/tools/steami_version.py), accès en écriture au périphérique `/dev/hidrawN` nécessaire) :

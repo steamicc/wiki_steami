@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 316" width="800" height="316"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Copier le firmware DAPLink, puis regarder quel lecteur revient</title>
+  <desc id="desc">Copier le fichier stm32f103xb_steami32_if_crc.bin sur le lecteur MAINTENANCE. Si le lecteur STEAMI apparaît, la copie a réussi : passer à l'étape suivante. Si le lecteur MAINTENANCE revient avec un fichier FAIL.TXT, la copie a échoué : lire la cause dans ce fichier et recommencer.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="315" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Copier le firmware DAPLink, puis regarder quel lecteur revient</text>
+  <rect x="24" y="122" width="176" height="92" rx="8" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <path d="M38 151 h17 l9 9 v25 h-26 Z" fill="#ffffff" stroke="#bc4c00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="74" y="166" text-anchor="start" font-size="12" font-weight="700" fill="#1f2328">stm32f103xb_</text>
+  <text x="74" y="182" text-anchor="start" font-size="12" font-weight="700" fill="#1f2328">steami32_if_</text>
+  <text x="74" y="198" text-anchor="start" font-size="12" font-weight="700" fill="#1f2328">crc.bin</text>
+  <text x="112" y="142" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">le fichier</text>
+  <path d="M206 168 L250 168" fill="none" stroke="#bc4c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="250.0,168.0 241.9,171.9 241.9,164.1 250.0,168.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="258" y="122" width="168" height="92" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="258" y="122" width="168" height="24" rx="8" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="268" y="139" text-anchor="start" font-size="13" font-weight="700" fill="#1f2328">MAINTENANCE</text>
+  <text x="342" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">copier ici</text>
+  <path d="M432 150 C470 150 470 108 510 108" fill="none" stroke="#1a7f37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="514.0,108.0 505.9,111.9 505.9,104.1 514.0,108.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M432 186 C470 186 470 246 510 246" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="514.0,246.0 505.9,249.9 505.9,242.1 514.0,246.0" fill="#c62828" stroke="#c62828" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="518" y="62" width="160" height="92" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="518" y="62" width="160" height="24" rx="8" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="528" y="79" text-anchor="start" font-size="13" font-weight="700" fill="#1f2328">STEAMI</text>
+  <text x="606" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#1a7f37">réussi</text>
+  <circle cx="606.0" cy="137.0" r="11" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M601 137 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="736" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">étape</text>
+  <text x="736" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">suivante</text>
+  <rect x="518" y="200" width="160" height="92" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="518" y="200" width="160" height="24" rx="8" fill="#eaeef2" stroke="#57606a" stroke-width="1.5"/>
+  <text x="528" y="217" text-anchor="start" font-size="13" font-weight="700" fill="#1f2328">MAINTENANCE</text>
+  <path d="M532 240 h17 l9 9 v25 h-26 Z" fill="#fdecec" stroke="#c62828" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="566" y="262" text-anchor="start" font-size="13" font-weight="700" fill="#1f2328">FAIL.TXT</text>
+  <circle cx="656.0" cy="257.0" r="11" fill="#c62828" stroke="none" stroke-width="1.5"/>
+  <path d="M651.5 252.5 l9 9 m0 -9 l-9 9" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="735" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">lire la cause,</text>
+  <text x="736" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#1f2328">recommencer</text>
+</svg>

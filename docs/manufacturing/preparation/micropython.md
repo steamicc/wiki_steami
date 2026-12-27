@@ -29,6 +29,8 @@ Contrôle facultatif du fichier téléchargé, à comparer au champ `sha256` de 
 
 Copier le fichier sur le lecteur **STEAMI** de la carte. Le DAPLink écrit le STM32WB55 par SWD, puis le redémarre sur le nouveau programme (voir [Chaîne de démarrage](/docs/hardware/main-components/stm32f103#chaîne-de-démarrage)).
 
+[![1. Copier le fichier .bin sur le lecteur STEAMI : le lecteur disparaît puis revient. 2. Le DAPLink écrit le programme sur le premier cœur du STM32WB55 par SWD ; la pile radio du second cœur n'est pas effacée. 3. Vérifier avant de débrancher : pas de FAIL.TXT sur le lecteur, et la version relue par le port série. Le lecteur revient même après un échec.](/img/diagrams/fabrication-micropython.svg)](pathname:///img/diagrams/fabrication-micropython.svg)
+
 Depuis un clone de micropython-steami-lib, le script [`deploy_usb.py`](https://github.com/steamicc/micropython-steami-lib/blob/main/scripts/deploy_usb.py) prend le premier lecteur nommé `STeaMi` qu'il trouve, y copie le fichier et, sous Linux et macOS, vide les caches d'écriture :
 
 <CodeBlock language="bash">{`python3 scripts/deploy_usb.py ${fichier}`}</CodeBlock>

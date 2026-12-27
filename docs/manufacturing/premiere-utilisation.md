@@ -9,6 +9,8 @@ Cette page décrit l'état d'une carte préparée et qualifiée, tel que l'utili
 
 ## Ce que trouve l'utilisateur
 
+[![À la livraison, la carte présente le lecteur STEAMI dès qu'elle est branchée. Elle contient le DAPLink et MicroPython dans la version du wiki, la pile radio BLE HCI Layer 1.20.0, et dans sa config zone la révision 131 et son nom. Le programme d'accueil reste à définir. Il reste à brancher la carte et à lancer un premier programme depuis le wiki.](/img/diagrams/fabrication-livraison.svg)](pathname:///img/diagrams/fabrication-livraison.svg)
+
 | Élément                | État à la livraison                                                                                                                                                                                                                                                      |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Lecteur **STEAMI**     | Apparaît dès que la carte est branchée en USB-C sur un ordinateur. Il contient les fichiers du DAPLink, dont `DETAILS.TXT`, et le fichier rangé dans la flash W25Q64 s'il y en a un (contenu **à définir**, voir [Flash W25Q64](./qualification/flash.md#après-le-test)) |
