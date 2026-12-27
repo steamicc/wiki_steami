@@ -40,7 +40,7 @@ Depuis la v1.4.1 de DapLink-EasyFlash, les sources de l'opérateur sont dans le 
 - **le lien entre ces sources et le binaire** : `wb55_operator.hex` a été compilé à partir d'une version un peu différente des sources, qui n'a pas été publiée. Il contient en plus le message `Unknown command '%s'`, absent de `FUS_WS_Operator.cpp`. Une compilation du dossier donne les mêmes commandes et les mêmes réponses, sans message pour une commande inconnue, et un fichier hex différent ;
 - **la reconstruction** : avec l'outil de compilation CODAL ([letssteam/codal](https://github.com/letssteam/codal)) et l'image Docker `letssteam/makecode-toolchain:latest`, puis `head -n -1` pour produire `wb55_operator_no_end.hex`. Le README précise que ces étapes n'ont pas été refaites depuis la copie.
 
-Le dépôt [codal-steami-samples](https://github.com/steamicc/codal-steami-samples) est archivé sur GitHub depuis le 2026-11-28 : il reste consultable en lecture seule, avec les fichiers d'origine dans [`samples/Peripherals/FUS_WS_Operator`](https://github.com/steamicc/codal-steami-samples/tree/main/samples/Peripherals/FUS_WS_Operator), mais ne reçoit plus de modifications. Son README renvoie vers `fus-operator/`.
+Les fichiers d'origine se lisent dans [codal-steami-samples, au commit `47c3b98`](https://github.com/steamicc/codal-steami-samples/tree/47c3b98/samples/Peripherals/FUS_WS_Operator). Les sources de l'opérateur sont maintenues dans `fus-operator/`.
 
 ## Déroulement
 

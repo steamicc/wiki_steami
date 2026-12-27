@@ -106,7 +106,7 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 
 - [Compatibilité par composant](./reference/compatibility.md) : le support de chaque composant de la carte en blocs, en MicroPython et en Arduino.
 - [Interface USB (DAPLink)](./reference/daplink/index.md) : le firmware qui relie l'ordinateur à la carte, son protocole I2C et son API.
-- [CODAL et MakeCode](./reference/codal.md) : les anciens environnements, qui ne sont plus suivis, gardés pour l'historique.
+- [CODAL et MakeCode](./reference/codal.md) : la programmation en C++ avec CODAL, dont le support est en cours de reprise.
 
 ## Ressources
 
