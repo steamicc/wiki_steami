@@ -8,6 +8,8 @@ description: Les pilotes MicroPython de la carte STeaMi, leurs exemples et les c
 
 La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) réunit les pilotes des composants de la carte et la couche `steami`, déjà inclus dans le firmware MicroPython, sauf les pilotes des capteurs propres aux V1a et V1b (`wsen-pads`, `wsen-hids`, `apds9960`), installés à part sur ces cartes (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque#les-pilotes-des-v1a-et-v1b)). Un pilote bas niveau (driver dans les bibliothèques) s'adresse directement à un composant précis ; la couche `steami` choisit au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../../un-programme/index.md)). Ce tableau donne, pour chacun, ses exemples et son code source.
 
+[![Pour lire une mesure, le programme utilise la classe par fonction, comme Temperature : elle choisit le composant, et le même programme marche sur toutes les cartes. Pour un réglage du composant, le programme utilise directement le pilote, comme bme280, sur les cartes qui portent ce composant. Dans les deux cas, c'est le pilote qui parle au composant par le bus I2C.](/img/diagrams/reference-deux-chemins.svg)](pathname:///img/diagrams/reference-deux-chemins.svg)
+
 ## Pilotes disponibles {#drivers-disponibles}
 
 | Pilote                                                                                            | Composant                                                                       | Exemples                                                    | Code source                                                                                         |

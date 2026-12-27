@@ -12,6 +12,8 @@ L'installation habituelle est décrite dans [Installation](../demarrer/installat
 
 ## Installation sans accès à Internet
 
+[![1. Télécharger : sur un poste connecté, prendre le fichier Source code (zip). 2. Copier ce fichier sur chaque poste, par clé USB par exemple. 3. Ajouter : dans l'Arduino IDE, menu Croquis, Inclure une bibliothèque, Ajouter la bibliothèque .ZIP. Refaire les mêmes étapes avec STM32duinoBLE si les exemples Bluetooth sont utilisés.](/img/diagrams/reference-bibliotheque-zip.svg)](pathname:///img/diagrams/reference-bibliotheque-zip.svg)
+
 Dans une salle sans accès au gestionnaire de bibliothèques :
 
 1. Sur un poste connecté, ouvrir la [dernière version de arduino-steami](https://github.com/steamicc/arduino-steami/releases/latest) et télécharger **Source code (zip)**.

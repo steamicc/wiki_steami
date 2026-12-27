@@ -7,6 +7,8 @@ sidebar_position: 1
 
 Matrice détaillée du support de chaque composant et de chaque fonction de la carte STeaMi selon l'environnement de programmation maintenu : les blocs Vittascience, MicroPython ou Arduino. Les composants qui n'existent que sur certaines releases portent leur release entre parenthèses ; les autres sont communs aux trois releases, V1a, V1b et V1c (voir [Révisions](/docs/hardware/revisions)).
 
+[![Les blocs couvrent l'usage courant de chaque fonction et passent, comme MicroPython, par la couche steami, qui reconnaît la carte et choisit le composant. Arduino passe par la bibliothèque STeaMi, qui fait la même chose. MicroPython et Arduino donnent accès à toutes les fonctions et à tous les réglages. Sans bloc : le bus I2C, le bus SPI, les modules Jacdac et les autres services Bluetooth.](/img/diagrams/reference-trois-langages.svg)](pathname:///img/diagrams/reference-trois-langages.svg)
+
 | Composant ou fonction                           | Blocs | MicroPython | Arduino |
 | ----------------------------------------------- | :---: | :---------: | :-----: |
 | Accéléromètre (ISM330DL)                        |  ✅   |     ✅      |   ✅    |

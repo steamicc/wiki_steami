@@ -11,6 +11,8 @@ import OctopartButton from '@site/src/components/OctopartButton';
 Cette liste reprend la nomenclature de l'indice B1 (V1b). Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
+[![Face arrière d'une V1c. D1 protège l'USB des décharges électrostatiques. T1, T2 et T3 sont des transistors, T4 un double MOSFET ; T2 commande le buzzer. D7 et D15 sont des diodes Schottky. D8, D9, D11, D22 et D23 protègent le connecteur de bord. F1, le fusible, est sous l'écran.](/img/hardware/reperes/semi-conducteurs.webp)](pathname:///img/hardware/reperes/semi-conducteurs.webp)
+
 ## Diodes de protection ESD
 
 | Composant     | Description                                                 | Fabricant                                                        | Référence                                               | Qté | Repères                                                       | Datasheet |

@@ -15,6 +15,8 @@ Le dépôt [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib) 
 Le `Makefile` est écrit pour Linux et macOS. Sous Windows, utiliser [WSL](https://learn.microsoft.com/fr-fr/windows/wsl/) ou appeler PlatformIO directement (extension PlatformIO de Visual Studio Code).
 :::
 
+[![1. make setup, une seule fois, installe les outils. 2. make test-native lance les tests sur l'ordinateur. 3. make flash- suivi du nom d'un exemple l'envoie sur la carte. 4. make test-hardware lance les tests sur la carte connectée. 5. make ci fait toutes les vérifications avant de proposer la modification. Seules les étapes 3 et 4 demandent une carte.](/img/diagrams/reference-contribuer.svg)](pathname:///img/diagrams/reference-contribuer.svg)
+
 ## Prérequis
 
 - une carte **STeaMi** et un câble USB de données ;

@@ -8,6 +8,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Écran et audio
 
+[![Photos d'une V1c. L'écran TFT rond, 240 × 240 pixels en couleur, est sur la face avant. Le buzzer, LS1, est sur la face arrière.](/img/hardware/reperes/ecran-son.webp)](pathname:///img/hardware/reperes/ecran-son.webp)
+
 ## Écran
 
 <ReleaseTabs>

@@ -36,6 +36,8 @@ Pour aller plus loin, la bibliothèque fournit des exemples plus complets, rang�
 
 Les capteurs dépendent de la release de la carte (voir [Révisions de la carte](/docs/hardware/revisions#capteurs-internes)). La V1c remplace les deux capteurs Würth (WSEN-HIDS et WSEN-PADS) et l'APDS-9960 par un seul BME280. Chaque classe utilise le composant de ce tableau :
 
+[![Photos des deux faces d'une V1c. Face avant : le BME280 mesure la température, l'humidité et la pression ; le VL53L1X, la distance ; l'IMP34DT05 est le microphone. Face arrière : l'ISM330DL mesure le mouvement, le LIS2MDL sert de boussole et le BQ27441 suit la batterie. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.](/img/hardware/reperes/capteurs.webp)](pathname:///img/hardware/reperes/capteurs.webp)
+
 | Fonction                                                 | Classes                      | V1a et V1b                 | V1c                 |
 | -------------------------------------------------------- | ---------------------------- | -------------------------- | ------------------- |
 | [Température](../explorer/environnement/index.md)        | `Temperature`                | WSEN-HIDS, sinon WSEN-PADS | BME280              |

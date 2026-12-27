@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Du code modifié à la vérification</title>
+  <desc id="desc">1. make setup, une seule fois, installe les outils. 2. make test-native lance les tests sur l'ordinateur. 3. make flash- suivi du nom d'un exemple l'envoie sur la carte. 4. make test-hardware lance les tests sur la carte connectée. 5. make ci fait toutes les vérifications avant de proposer la modification. Seules les étapes 3 et 4 demandent une carte.</desc>
+  <defs><clipPath id="sc"><path d="M297.65 7.09 A212.27 212.27 0 0 1 500.07 155.45 A3.5 3.5 0 0 1 496.73 160 L459.25 160 A7.25 7.25 0 0 0 459.25 174.5 L498.35 174.5 A6.3 6.3 0 0 1 504.65 180.8 L504.65 226.2 A6.3 6.3 0 0 1 498.35 232.5 L459.25 232.5 A7.25 7.25 0 0 0 459.25 247 L501.1 247 A3.5 3.5 0 0 1 504.6 250.59 A141 141 0 0 1 482.89 322.25 A117.2 117.2 0 0 0 465.16 393.93 L479.78 581.2 A16.7 16.7 0 0 1 463.13 599.2 L132.16 599.2 A16.7 16.7 0 0 1 115.51 581.2 L130.13 393.93 A117.2 117.2 0 0 0 112.4 322.25 A141 141 0 0 1 90.69 250.59 A3.5 3.5 0 0 1 94.19 247 L136.05 247 A7.25 7.25 0 0 0 136.05 232.5 L96.95 232.5 A6.3 6.3 0 0 1 90.65 226.2 L90.65 180.8 A6.3 6.3 0 0 1 96.95 174.5 L136.05 174.5 A7.25 7.25 0 0 0 136.05 160 L98.56 160 A3.5 3.5 0 0 1 95.22 155.45 A212.27 212.27 0 0 1 297.65 7.09 Z"/></clipPath><g id="steami" transform="translate(-297.65 -218.67)"><g transform="translate(252 14) rotate(-14)"><rect x="-32" y="-26" width="64" height="46" rx="8" fill="currentColor" stroke="#8b9096" stroke-width="3"/></g><path d="M297.65 7.09 A212.27 212.27 0 0 1 500.07 155.45 A3.5 3.5 0 0 1 496.73 160 L459.25 160 A7.25 7.25 0 0 0 459.25 174.5 L498.35 174.5 A6.3 6.3 0 0 1 504.65 180.8 L504.65 226.2 A6.3 6.3 0 0 1 498.35 232.5 L459.25 232.5 A7.25 7.25 0 0 0 459.25 247 L501.1 247 A3.5 3.5 0 0 1 504.6 250.59 A141 141 0 0 1 482.89 322.25 A117.2 117.2 0 0 0 465.16 393.93 L479.78 581.2 A16.7 16.7 0 0 1 463.13 599.2 L132.16 599.2 A16.7 16.7 0 0 1 115.51 581.2 L130.13 393.93 A117.2 117.2 0 0 0 112.4 322.25 A141 141 0 0 1 90.69 250.59 A3.5 3.5 0 0 1 94.19 247 L136.05 247 A7.25 7.25 0 0 0 136.05 232.5 L96.95 232.5 A6.3 6.3 0 0 1 90.65 226.2 L90.65 180.8 A6.3 6.3 0 0 1 96.95 174.5 L136.05 174.5 A7.25 7.25 0 0 0 136.05 160 L98.56 160 A3.5 3.5 0 0 1 95.22 155.45 A212.27 212.27 0 0 1 297.65 7.09 Z" fill="#1a1a1a"/><g clip-path="url(#sc)" fill="#d2b827"><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(122.68 135.72) rotate(-154)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(142.16 103.47) rotate(-143)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(167.5 75.59) rotate(-132)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(197.76 53.13) rotate(-121)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(397.53 53.13) rotate(-59)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(427.79 75.59) rotate(-48)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(453.14 103.47) rotate(-37)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(472.61 135.72) rotate(-26)"/><path d="M116 580 H480" stroke="#d2b827" stroke-width="42" stroke-dasharray="8 4"/><path d="M129.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M201.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M281.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M362.1 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M433.1 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><rect x="97" y="188" width="45" height="7.5" rx="3.7"/><rect x="453" y="188" width="45" height="7.5" rx="3.7"/><rect x="97" y="199.5" width="45" height="7.5" rx="3.7"/><rect x="453" y="199.5" width="45" height="7.5" rx="3.7"/><rect x="97" y="211" width="45" height="7.5" rx="3.7"/><rect x="453" y="211" width="45" height="7.5" rx="3.7"/></g><g fill="#ffffff"><circle cx="146.4" cy="553.7" r="11"/><circle cx="218.4" cy="553.7" r="11"/><circle cx="298.4" cy="553.7" r="11"/><circle cx="378.6" cy="553.7" r="11"/><circle cx="449.6" cy="553.7" r="11"/></g><rect x="220" y="260" width="156" height="131" rx="3" fill="#bdbdb9"/><circle cx="297.7" cy="218.7" r="144.4" fill="#bdbdb9"/><circle cx="297.7" cy="218.7" r="131.4" fill="#0b0b0c"/><rect x="278.6" y="412" width="38" height="38" rx="4" fill="#f3f3f3"/><circle cx="297.6" cy="431" r="12" fill="#d5d8dc"/><g transform="translate(187 476) rotate(45)"><rect x="-20.5" y="-20.5" width="41" height="41" rx="4" fill="#9a9da1"/><circle r="11.9" fill="#050505"/></g><g transform="translate(297.6 482.6) rotate(0)"><rect x="-18.0" y="-18.0" width="36" height="36" rx="4" fill="#9a9da1"/><circle r="10.4" fill="#050505"/></g><g transform="translate(379.3 481.8) rotate(-39.3)"><rect x="-17.5" y="-17.5" width="35" height="35" rx="4" fill="#9a9da1"/><circle r="10.1" fill="#050505"/></g><g transform="translate(413.6 454.9) rotate(-39.3)"><rect x="-17.5" y="-17.5" width="35" height="35" rx="4" fill="#9a9da1"/><circle r="10.1" fill="#050505"/></g><g transform="translate(433.8 135.2) rotate(-31.5)"><rect x="-9" y="-17" width="18" height="34" rx="2" fill="#3a3a40"/><path d="M-7 -14 h14 v11 h-14 Z M-7 3 h14 v11 h-14 Z" fill="#d6a03a"/></g></g></defs>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="329" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Du code modifié à la vérification</text>
+  <rect x="16" y="66" width="144" height="214" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="1.6"/>
+  <text x="88" y="94" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#1f2328" xml:space="preserve">make setup</text>
+  <text x="88" y="246" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">une seule fois</text>
+  <text x="88" y="264" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">installe les outils</text>
+  <g transform="translate(45 128) scale(0.45)">  <rect x="0" y="0" width="190" height="120" rx="8" fill="#1f2328" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M-22 134 L0 120 H190 L212 134 Z" fill="#d9dde2" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+  <text x="58" y="152" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#7ee787" xml:space="preserve">$ make</text>
+  <rect x="172" y="66" width="144" height="214" rx="10" fill="#f6f8fa" stroke="#0969da" stroke-width="1.6"/>
+  <text x="244" y="94" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#0969da" xml:space="preserve">make test-native</text>
+  <text x="244" y="246" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">tests sur</text>
+  <text x="244" y="264" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">l’ordinateur</text>
+  <g transform="translate(201 128) scale(0.45)">  <rect x="0" y="0" width="190" height="120" rx="8" fill="#1f2328" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M-22 134 L0 120 H190 L212 134 Z" fill="#d9dde2" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+  <circle cx="244.0" cy="153.0" r="11" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M239 153 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="328" y="66" width="144" height="214" rx="10" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.6"/>
+  <text x="400" y="94" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#1a7f37" xml:space="preserve">make flash-…</text>
+  <text x="400" y="246" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">envoie un exemple</text>
+  <text x="400" y="264" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">sur la carte</text>
+  <g transform="translate(400 150) rotate(0) scale(0.2)" color="#c9cdd3"><use href="#steami"/></g>
+  <rect x="484" y="66" width="144" height="214" rx="10" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.6"/>
+  <text x="556" y="94" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#1a7f37" xml:space="preserve">make test-hardware</text>
+  <text x="556" y="246" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">tests sur la carte</text>
+  <text x="556" y="264" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">connectée</text>
+  <g transform="translate(556 150) rotate(0) scale(0.2)" color="#c9cdd3"><use href="#steami"/></g>
+  <rect x="640" y="66" width="144" height="214" rx="10" fill="#f6f8fa" stroke="#bc4c00" stroke-width="1.6"/>
+  <text x="712" y="94" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.2" font-weight="700" fill="#bc4c00" xml:space="preserve">make ci</text>
+  <text x="712" y="246" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">toutes les vérifications</text>
+  <text x="712" y="264" text-anchor="middle" font-size="12.5" font-weight="400" fill="#57606a">avant de proposer</text>
+  <g transform="translate(669 128) scale(0.45)">  <rect x="0" y="0" width="190" height="120" rx="8" fill="#1f2328" stroke="#57606a" stroke-width="1.5"/>
+  <path d="M-22 134 L0 120 H190 L212 134 Z" fill="#d9dde2" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+  <circle cx="712.0" cy="153.0" r="11" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M707 153 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="312" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Seules les deux étapes vertes demandent une carte.</text>
+</svg>

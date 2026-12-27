@@ -7,6 +7,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Batterie
 
+[![Face arrière d'une V1c. La batterie se branche sur J1. L'USB-C, J2, apporte l'énergie de la charge. U1, le BQ24075, charge la batterie. U2, le BQ27441, mesure la charge restante.](/img/hardware/reperes/batterie.webp)](pathname:///img/hardware/reperes/batterie.webp)
+
 | Composant                   | Description                      | Qte |
 | --------------------------- | -------------------------------- | --- |
 | Polymer Lithium-Ion Battery | Batterie LiPo 3,7 V, non fournie | 0   |

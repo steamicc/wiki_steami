@@ -33,6 +33,8 @@ Le driver sait aussi écrire la zone. Les exemples de calibration, boot_counter 
 
 ## Les précautions des exemples
 
+[![En haut, le programme lit la zone avec load(), change le nom dans la copie en mémoire, puis appelle save() : la révision et les calibrations sont conservées. En bas, le programme n'a pas lu la zone : la copie ne contient que le nouveau nom, et save() fait disparaître la révision et les calibrations. save() efface toute la zone, puis réécrit toute la copie.](/img/diagrams/reference-ecrire-zone-arduino.svg)](pathname:///img/diagrams/reference-ecrire-zone-arduino.svg)
+
 Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone avec `load()`, sinon il efface les autres. Le risque vient d'une lecture ratée : elle ne signale pas d'erreur et laisse une zone qui paraît vide (voir [show_config](./lecture.md#show_config)). Les quatre exemples de calibration, boot_counter et populate_demo_config ouvrent donc la zone avec la même fonction, `openConfig()`, qui prend ses précautions :
 
 1. elle vérifie le pont avec `bridge.begin()`, puis la présence de la zone avec `config.begin()`, et sinon écrit `DAPLink bridge not detected.` ou `No config zone: update the DAPLink firmware of the board.` ;
