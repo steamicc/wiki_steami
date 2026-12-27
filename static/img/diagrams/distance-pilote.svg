@@ -24,21 +24,18 @@
   <rect class="fond" x="0.5" y="0.5" width="799" height="333" rx="12"/>
   <text class="titre" x="24" y="38" text-anchor="start">Un cône de lumière, pas un point</text>
   <polyline points="119.2,70.0 160.0,240.0 200.8,70.0" fill="#fff3c4" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect class="carte" x="33" y="246" width="150" height="16" rx="5"/>
-  <rect x="66.0" y="239" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect x="154" y="240" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(216 0) scale(-1 1)"><rect x="37.1" y="256.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="75.1" y="256.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="50.0" y="242.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="53.3" y="241.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="148.8" y="246.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="151.8" y="244.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="135.6" y="247.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="33.0" y="249.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="169.8" y="249.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <rect x="154" y="240" width="12" height="10" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
   <text class="nom" x="120" y="292" text-anchor="middle">La lumière va et revient</text>
   <text class="detail" x="120" y="314" text-anchor="middle">la durée donne la distance</text>
   <polyline points="374.2,70.0 415.0,240.0 455.8,70.0" fill="#fff3c4" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect class="carte" x="288" y="246" width="150" height="16" rx="5"/>
-  <rect x="321.0" y="239" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect x="409" y="240" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(726 0) scale(-1 1)"><rect x="292.1" y="256.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="330.1" y="256.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="305.0" y="242.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="308.3" y="241.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="403.8" y="246.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="406.8" y="244.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="390.6" y="247.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="288.0" y="249.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="424.8" y="249.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <rect x="409" y="240" width="12" height="10" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
   <text class="nom" x="375" y="292" text-anchor="middle">Main au bord du cône</text>
   <text class="detail" x="375" y="314" text-anchor="middle">mesurée</text>
   <polyline points="609.2,70.0 650.0,240.0 690.8,70.0" fill="#fff3c4" stroke="#9a6700" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <rect class="carte" x="523" y="246" width="150" height="16" rx="5"/>
-  <rect x="556.0" y="239" width="84.00000000000001" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
-  <rect x="644" y="240" width="12" height="6" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(1196 0) scale(-1 1)"><rect x="527.1" y="256.0" width="14.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="565.1" y="256.0" width="10.6" height="4.5" rx="1" fill="#e8dcc0"/><rect x="540.0" y="242.0" width="73.5" height="8.0" rx="2" fill="#bdbdb9"/><rect x="543.3" y="241.0" width="66.9" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="638.8" y="246.5" width="9.6" height="4.0" rx="1" fill="#9a9da1"/><rect x="641.8" y="244.0" width="3.5" height="3.0" rx="1" fill="#2b2b2b"/><rect x="625.6" y="247.5" width="9.6" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="523.0" y="249.5" width="150.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="659.8" y="249.5" width="13.2" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <rect x="644" y="240" width="12" height="10" rx="1.5" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
   <text class="nom" x="610" y="292" text-anchor="middle">Main à côté</text>
   <text class="detail" x="610" y="314" text-anchor="middle">pas vue</text>
   <path d="M195 101 h-50 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 h48 z" fill="#ffe3c9" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>

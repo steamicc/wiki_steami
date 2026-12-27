@@ -35,8 +35,7 @@
   <path class="fleche" d="M238 211 H290" marker-end="url(#fl)"/>
   <path class="fleche" d="M509 211 H561" marker-end="url(#fl)"/>
   <g transform="rotate(14 129 116)">
-  <rect class="carte" x="64" y="108" width="130" height="16" rx="5"/>
-  <rect x="92" y="101" width="74" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(258 0) scale(-1 1)"><rect x="67.5" y="118.0" width="12.7" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="100.5" y="118.0" width="9.2" height="4.5" rx="1" fill="#e8dcc0"/><rect x="78.7" y="104.0" width="63.7" height="8.0" rx="2" fill="#bdbdb9"/><rect x="81.6" y="103.0" width="58.0" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="164.4" y="108.5" width="8.3" height="4.0" rx="1" fill="#9a9da1"/><rect x="167.0" y="106.0" width="3.1" height="3.0" rx="1" fill="#2b2b2b"/><rect x="152.9" y="109.5" width="8.3" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="64.0" y="111.5" width="130.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="182.6" y="111.5" width="11.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
   </g>
   <circle cx="385.0" cy="112.0" r="15" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
   <circle cx="385.0" cy="112.0" r="7" fill="#f2cc60" stroke="none" stroke-width="1.5"/>
