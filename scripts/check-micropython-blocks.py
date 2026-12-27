@@ -58,7 +58,10 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DESTRUCTIFS_DEFAUT = Path(__file__).resolve().parent / "micropython-exemples-destructifs.txt"
 LISTEUR = Path(__file__).resolve().parent / "blocs-micropython.mjs"
-BIBLIOTHEQUES_JS = Path(__file__).resolve().parent.parent / "plugins" / "bibliotheques.js"
+BIBLIOTHEQUES_JS = (
+    Path(__file__).resolve().parent.parent
+    / "node_modules/@steamicc/docusaurus-steami/src/greffon/bibliotheques.cjs"
+)
 DOSSIER_LIB = ".external/micropython-steami-lib/lib"
 EXEMPLE_LIB = re.compile(r"^\.external/micropython-steami-lib/lib/([^/]+/examples/[^/]+\.py)$")
 DOSSIER_SAMPLE = ".external/micropython-steami-sample"
@@ -92,7 +95,7 @@ def modules_du_driver(dossier):
 
 
 def dossiers_pilotes_v1ab():
-    """Dossiers de lib/ des pilotes V1a/V1b, lus dans plugins/bibliotheques.js."""
+    """Dossiers de lib/ des pilotes V1a/V1b, lus dans le greffon bibliotheques du paquet commun."""
     code = "process.stdout.write(JSON.stringify(require(process.argv[1]).PILOTES_V1AB.map((p) => p.dossier)))"
     sortie = subprocess.run(
         ["node", "-e", code, str(BIBLIOTHEQUES_JS)], capture_output=True, text=True, check=True

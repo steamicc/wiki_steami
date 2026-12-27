@@ -24,7 +24,7 @@
  *                                                 qui n'a pas de composant)
  *                                               → attribut dependances='["jacdac"]' : les
  *                                                 bibliothèques déclarées par le package.json
- *                                                 du dossier (plugins/bibliotheques.js), que
+ *                                                 du dossier (greffon/bibliotheques du paquet @steamicc/docusaurus-steami), que
  *                                                 le bouton installe ; refus si ce ne sont pas
  *                                                 celles que le programme importe
  *
@@ -55,7 +55,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { resolveAllowedPath, PROGRAMME_SAMPLE } = require('./remark-code-file');
 const { encoderProjet } = require('./projet-editeur');
-const { BIBLIOTHEQUES, dependancesDeclarees, PILOTES_V1AB } = require('./bibliotheques');
+const {
+  BIBLIOTHEQUES,
+  dependancesDeclarees,
+  PILOTES_V1AB,
+} = require('@steamicc/docusaurus-steami/greffon/bibliotheques');
 const {
   pourSimuler,
   refusSimuler,
