@@ -34,24 +34,24 @@
   <text class="detail" x="462" y="123" text-anchor="middle">module pH</text>
   <text class="detail" x="462" y="139" text-anchor="middle">et sa sonde</text>
   <line class="sep" x1="24" y1="188" x2="776" y2="188"/>
-  <path d="M153 268 H227 L222 326 H158 Z" fill="#f2cc60"/>
-  <rect x="183" y="206" width="14" height="16" rx="3" fill="#1f2328"/><rect x="185" y="222" width="10" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="190" cy="299" r="6" fill="#ddf4ff" stroke="#1f2328" stroke-width="1.5"/>
-  <path d="M149 246 L157 327 H223 L231 246" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round"/>
-  <text class="detail" x="190" y="349" text-anchor="middle" style="fill:#1f2328">jus de citron</text>
-  <text class="nom" x="190" y="370" text-anchor="middle">pH 2,4</text>
-  <path d="M190 378 L193.0 402" stroke="#1f2328" stroke-width="1.5" fill="none"/><path d="M187.0 401 h12 l-6 9 Z" fill="#1f2328"/>
+  <path d="M156 268 H230 L225 326 H161 Z" fill="#f2cc60"/>
+  <rect x="186" y="206" width="14" height="16" rx="3" fill="#1f2328"/><rect x="188" y="222" width="10" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="193" cy="299" r="6" fill="#ddf4ff" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M152 246 L160 327 H226 L234 246" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="detail" x="193" y="349" text-anchor="middle" style="fill:#1f2328">jus de citron</text>
+  <text class="nom" x="193" y="370" text-anchor="middle">pH 2,4</text>
+  <path class="fleche" d="M193 378 V410" marker-end="url(#fl)"/>
   <path d="M363 268 H437 L432 326 H368 Z" fill="#a5d8ff"/>
   <rect x="393" y="206" width="14" height="16" rx="3" fill="#1f2328"/><rect x="395" y="222" width="10" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="400" cy="299" r="6" fill="#ddf4ff" stroke="#1f2328" stroke-width="1.5"/>
   <path d="M359 246 L367 327 H433 L441 246" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round"/>
   <text class="detail" x="400" y="349" text-anchor="middle" style="fill:#1f2328">eau</text>
   <text class="nom" x="400" y="370" text-anchor="middle">pH 7</text>
-  <path d="M400 378 L400.0 402" stroke="#1f2328" stroke-width="1.5" fill="none"/><path d="M394.0 401 h12 l-6 9 Z" fill="#1f2328"/>
-  <path d="M533 268 H607 L602 326 H538 Z" fill="#d8ccf5"/>
-  <rect x="563" y="206" width="14" height="16" rx="3" fill="#1f2328"/><rect x="565" y="222" width="10" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="570" cy="299" r="6" fill="#ddf4ff" stroke="#1f2328" stroke-width="1.5"/>
-  <path d="M529 246 L537 327 H603 L611 246" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round"/>
-  <text class="detail" x="570" y="349" text-anchor="middle" style="fill:#1f2328">eau savonneuse</text>
-  <text class="nom" x="570" y="370" text-anchor="middle">pH 9,5</text>
-  <path d="M570 378 L512.5 402" stroke="#1f2328" stroke-width="1.5" fill="none"/><path d="M506.5 401 h12 l-6 9 Z" fill="#1f2328"/>
+  <path class="fleche" d="M400 378 V410" marker-end="url(#fl)"/>
+  <path d="M475 268 H549 L544 326 H480 Z" fill="#d8ccf5"/>
+  <rect x="505" y="206" width="14" height="16" rx="3" fill="#1f2328"/><rect x="507" y="222" width="10" height="76" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/><circle cx="512" cy="299" r="6" fill="#ddf4ff" stroke="#1f2328" stroke-width="1.5"/>
+  <path d="M471 246 L479 327 H545 L553 246" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round"/>
+  <text class="detail" x="512" y="349" text-anchor="middle" style="fill:#1f2328">eau savonneuse</text>
+  <text class="nom" x="512" y="370" text-anchor="middle">pH 9,5</text>
+  <path class="fleche" d="M512 378 V410" marker-end="url(#fl)"/>
   <linearGradient id="e"><stop offset="0" stop-color="#e5534b"/><stop offset=".3" stop-color="#f2cc60"/><stop offset=".5" stop-color="#2da44e"/><stop offset=".75" stop-color="#0969da"/><stop offset="1" stop-color="#8250df"/></linearGradient><rect x="85" y="412" width="630" height="16" rx="3" fill="url(#e)" stroke="#57606a" stroke-width="1.5"/>
   <path d="M85 428 v5" stroke="#57606a" stroke-width="1.5"/>
   <text class="detail" x="85" y="447" text-anchor="middle">0</text>
