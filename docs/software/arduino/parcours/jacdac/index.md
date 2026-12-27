@@ -159,7 +159,7 @@ Cette section couvre les modules de trois kits :
 
 Le [capteur de pH](./ph.md) (pH Sensor) de Forward Education, qui ne fait pas partie de ces kits, est présenté aussi.
 
-Les programmes du kit B et du Climate Action Kit ont été essayés avec des modules simulés par une seconde carte. Le capteur de pH n'a été essayé que dans le simulateur de STeaMi Python. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)). Ne pas brancher sur la carte le Breakout Board du Climate Action Kit : il a sa propre batterie, et la réunion des deux alimentations n'a pas été étudiée.
+Les programmes du kit B, du Climate Action Kit et du capteur de pH ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)). Ne pas brancher sur la carte le Breakout Board du Climate Action Kit : il a sa propre batterie, et la réunion des deux alimentations n'a pas été étudiée.
 
 <TOCInline toc={toc} />
 
