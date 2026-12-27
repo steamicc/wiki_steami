@@ -16,6 +16,8 @@ Une fonction range des lignes sous un nom, pour les réutiliser. Le programme pr
 
 ```
 
+![La fonction clignoter allume, attend, éteint, et recommence autant de fois que le dit le paramètre fois. Trois appels : clignoter(Led.RED) donne trois éclairs rouges, clignoter(Led.GREEN, 5) cinq éclairs verts, clignoter(Led.BLUE, fois=1) un éclair bleu.](/img/diagrams/bases-fonctions.svg)
+
 `couleur` et `fois` sont les **paramètres**. `fois=3` donne une valeur par défaut, utilisée quand l'appel n'en précise pas.
 
 **Défi** : ajouter un troisième paramètre, la durée de chaque clignotement.

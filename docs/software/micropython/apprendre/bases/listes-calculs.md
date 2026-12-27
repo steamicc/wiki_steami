@@ -24,6 +24,8 @@ Moyenne : 22.21
 Triées : [21.5, 21.5, 21.6, 21.9, 22.3, 22.4, 22.5, 22.7, 22.8, 22.9]
 ```
 
+![Dix barres, une par mesure : 21,5 ; 21,5 ; 21,6 ; 21,9 ; 22,4 ; 22,8 ; 22,9 ; 22,7 ; 22,5 et 22,3 degrés. Les deux plus basses sont en bleu, la plus haute en rouge. Une ligne pointillée marque la moyenne, 22,21 degrés.](/img/diagrams/bases-listes-calculs.svg)
+
 `append()` ajoute une valeur à la fin de la liste. La moyenne est la somme divisée par le nombre de valeurs : `sum(mesures) / len(mesures)`. `sorted()` donne une **nouvelle** liste triée, sans changer la première.
 
 **Défi** : afficher la médiane, la valeur du milieu de la liste triée.

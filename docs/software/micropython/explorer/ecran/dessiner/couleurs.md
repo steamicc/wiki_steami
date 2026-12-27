@@ -12,6 +12,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 ```
 
+![Écran rond de 240 pixels d'une V1c : neuf bandes, de haut en bas blanc, gris clair, gris, gris foncé, rouge, vert, bleu, jaune et orange](/img/software/micropython/jumelles/ecran-couleurs-v1c.webp)
+
 **Dossier** : <LienSample id="ecran/couleurs" />.
 
 Une couleur est un triplet `(rouge, vert, bleu)` de valeurs de 0 à 255. `steami_screen` en nomme neuf :

@@ -20,6 +20,8 @@ La console affiche :
 Il fait 21.5 °C, avec 45 % d'humidité.
 ```
 
+![Les valeurs mesurées, 21.5237 et 45.183, prennent la place des accolades de la phrase, arrondies à une décimale et sans décimale : Il fait 21.5 °C, avec 45 % d'humidité](/img/diagrams/bases-texte-formate.svg)
+
 Après le `:`, `.1f` demande une décimale et `.0f` aucune. La valeur gardée dans la variable ne change pas, seul l'affichage est arrondi.
 
 **Défi** : ajouter la pression à la phrase, en hectopascals.

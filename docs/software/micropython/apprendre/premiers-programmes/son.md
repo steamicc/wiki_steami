@@ -10,6 +10,8 @@ description: 'Une note tant que le bouton est appuyé.'
 
 Le buzzer joue un la, 440 Hz, tant que le bouton A est appuyé.
 
+![Deux courbes l’une sous l’autre. En haut, le bouton A est appuyé trois fois, plus ou moins longtemps. En bas, le buzzer reçoit un signal carré pendant chaque appui, et rien entre les appuis.](/img/diagrams/bases-son.svg)
+
 `tone(fréquence)` de la couche `steami` produit un signal carré à la fréquence demandée, en hertz, jusqu'au prochain `tone()` ou `no_tone()`. `tone(fréquence, durée)` s'arrête seul après la durée indiquée en millisecondes, sans bloquer le programme.
 
 ```python run simuler consigne="Activer le son, puis garder le doigt sur A : la note dure autant que l'appui."

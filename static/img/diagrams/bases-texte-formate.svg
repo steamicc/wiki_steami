@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" width="800" height="260"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Chaque accolade est remplacée par une valeur</title>
+  <desc id="desc">Dans le texte, {temperature:.1f} est remplacé par 21.5237 arrondi à une décimale, 21.5, et {humidite:.0f} par 45.183 arrondi sans décimale, 45. Le texte affiché est : Il fait 21.5 °C, avec 45 % d'humidité.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="259" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Chaque accolade est remplacée par une valeur</text>
+  <text x="400" y="92" text-anchor="middle" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1f2328">f"Il fait {temperature:.1f} °C, avec {humidite:.0f} % d'humidité."</text>
+  <text class="nom" x="24" y="152" text-anchor="start">Valeurs mesurées</text>
+  <text class="nom" x="24" y="222" text-anchor="start">Texte affiché</text>
+  <rect class="carte" x="200" y="128" width="170" height="38" rx="6"/>
+  <text x="285" y="153" text-anchor="middle" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#00796b">21.5237</text>
+  <rect class="carte" x="480" y="128" width="170" height="38" rx="6"/>
+  <text x="565" y="153" text-anchor="middle" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#00796b">45.183</text>
+  <path class="fleche" d="M285 104 V124" marker-end="url(#fl)"/>
+  <path class="fleche" d="M565 104 V124" marker-end="url(#fl)"/>
+  <path class="fleche" d="M285 170 V196" marker-end="url(#fl)"/>
+  <path class="fleche" d="M565 170 V196" marker-end="url(#fl)"/>
+  <text class="detail" x="298" y="187" text-anchor="start">.1f : une décimale</text>
+  <text class="detail" x="578" y="187" text-anchor="start">.0f : aucune décimale</text>
+  <rect class="gris" x="170" y="200" width="606" height="38" rx="8"/>
+  <text x="473" y="225" text-anchor="middle" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#1f2328">Il fait 21.5 °C, avec 45 % d'humidité.</text>
+</svg>
