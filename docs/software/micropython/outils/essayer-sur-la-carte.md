@@ -82,9 +82,9 @@ Quelques exemples modifient la carte de façon durable, par exemple en écrivant
 
 Une erreur Python arrête le programme. Le message « Le programme s'est arrêté sur une erreur : lire le message dans la console. » s'affiche, et la console montre le message d'erreur (_traceback_) en rouge, sous les lignes écrites par le programme avant l'erreur.
 
-![Encadré d'un programme d'essai qui lit valeurs[10] dans une liste de trois éléments : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge de « Traceback (most recent call last): », la ligne qui donne le numéro de ligne 3, et « IndexError: list index out of range » ; dessous, la ligne >>>](/img/software/micropython/essayer-micropython-08-erreur.webp)
+![Encadré d'un programme d'essai qui affiche temperatur au lieu de temperature : message d'erreur au-dessus du code, puis sous le code la console affiche « avant l'erreur », suivie en rouge du traceback et de « NameError: name 'temperatur' isn't defined » ; dessous, la ligne >>>, puis l'explication « Ligne 3 : Nom inconnu : temperatur » avec un conseil](/img/software/micropython/essayer-micropython-08-erreur.webp)
 
-La ligne `File "<stdin>", line 3` donne le numéro de la ligne du programme où l'erreur s'est produite.
+Sous la ligne `>>>`, un encadré explique l'erreur en français : la ligne du programme où elle s'est produite, ce qui ne va pas et ce qu'il faut vérifier. Dans le message d'origine, `File "<stdin>", line 3` donne ce même numéro de ligne. Une commande tapée dans la ligne `>>>` est expliquée de la même façon.
 
 ## Sans Chrome ni Edge
 
