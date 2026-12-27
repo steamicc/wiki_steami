@@ -298,6 +298,18 @@ Le bouton envoie toujours le croquis d'origine. Pour changer une durée ou corri
 
 ## Récupérer les mesures {#recuperer-les-mesures}
 
+Il y a deux façons de faire : depuis la page de l'activité, tant que la carte y est reliée, ou depuis le fichier de la carte.
+
+### Depuis la page de l'activité {#mesures-de-la-page}
+
+Pour un programme MicroPython lancé avec **Essayer sur la carte**, les mesures s'affichent sous le programme. Cliquer sur **Courbes** pour les voir en graphique, puis sur **Télécharger (CSV)** : il n'y a rien à débrancher. Le fichier contient les mesures reçues depuis le lancement, avec des virgules décimales et une première colonne `temps (s)`.
+
+Le faire avant de quitter ou de recharger la page, qui n'en garde rien.
+
+### Depuis le fichier de la carte {#mesures-de-la-carte}
+
+C'est la façon de faire quand la carte a mesuré seule, loin de l'ordinateur, ou avec un croquis Arduino.
+
 Pendant l'expérience, la carte écrit dans son fichier, mais l'ordinateur ne voit pas les nouvelles lignes. Pour qu'il relise le fichier, il faut éteindre complètement la carte, puis la rebrancher.
 
 [![Quatre étapes : débrancher le câble USB et la batterie, dont la prise est au dos ; rebrancher le câble USB, le lecteur STEAMI apparaît ; copier PENDULE.CSV et lui donner le nom du groupe ; ouvrir la copie dans le tableur](/img/diagrams/exao-accueil-recuperer.svg)](pathname:///img/diagrams/exao-accueil-recuperer.svg)

@@ -58,6 +58,18 @@ Une fois le programme terminé ou arrêté, la ligne `>>>` sous la console envoi
 
 Quand le programme s'est terminé seul ou sur une erreur, ses variables sont encore là : taper leur nom donne leur valeur. **Arrêter** et **Interrompre** remettent la mémoire de la carte à zéro.
 
+## Voir les courbes et télécharger les mesures {#courbes}
+
+Quand un programme affiche des nombres, **Courbes** apparaît sous la console dès la deuxième mesure. Cliquer dessus pour voir un graphique par grandeur. **Télécharger (CSV)** enregistre toutes ces mesures dans un fichier qu'un tableur en français ouvre directement.
+
+![Encadré du programme du ressort, avec des mesures simulées : la console remplie de lignes comme 4000;309, la ligne >>>, puis Courbes, déplié : le graphique distance_mm, une oscillation qui s'amortit, et le bouton Télécharger (CSV)](/img/software/micropython/essayer-micropython-10-courbes.webp)
+
+La page [Les courbes](./steami-python/courbes.md#ce-que-le-programme-doit-afficher) dit quelles lignes sont tracées. Les commandes tapées dans la ligne `>>>` ne le sont pas.
+
+La carte simulée du bouton **Simuler** a les mêmes courbes, sous le texte du programme.
+
+Lancer un autre programme, ou quitter la page, efface les mesures : les télécharger avant.
+
 ## Un programme lancé sans être enregistré
 
 Le programme tourne dans la mémoire vive (RAM) de la carte, sans être enregistré : il disparaît quand la carte redémarre. Le `main.py` de la carte et les fichiers qu'elle contient ne sont pas touchés : au prochain démarrage, la carte exécute de nouveau son propre `main.py`.
