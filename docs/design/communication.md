@@ -30,6 +30,8 @@ L'exigence FCT-33 demande du Quad-SPI. Sur les quatre indices de schéma (A, A1,
 
 Le STM32WB55RG a été choisi car il intègre nativement les stacks BLE 5.2, OpenThread et ZigBee, satisfaisant les exigences FCT-28 à FCT-31 avec un seul composant. La version BLE 5.2 dépasse l'exigence initiale (BLE 4.2) et apporte des améliorations de débit et de portée.
 
+[![La radio 2,4 GHz est dans le STM32WB55RG, avec un quartz de 32 MHz. Le signal traverse un filtre passe-bas MLPF-WB55-01E3, puis l'antenne de la carte. La même radio sait faire du Bluetooth BLE 5.2, dont la pile est livrée avec la carte, de l'OpenThread et du ZigBee, qui demandent une autre pile.](/img/diagrams/conception-radio.svg)](pathname:///img/diagrams/conception-radio.svg)
+
 - **Radio** : Transceiver 2.4 GHz intégré au STM32WB55RG
 - **Antenne** : Antenne interne intégrée sur le PCB
 - **Filtre RF** : MLPF-WB55-01E3 (passe-bas 2.45 GHz) pour la conformité EMC
@@ -38,6 +40,8 @@ Le STM32WB55RG a été choisi car il intègre nativement les stacks BLE 5.2, Ope
 ### Mémoire flash externe (FP15)
 
 La mémoire flash externe est connectée au microcontrôleur d'interface (STM32F103) et non au MCU applicatif (STM32WB55). Ce choix permet l'accès USB Mass Storage via DAPLink sans solliciter le processeur principal.
+
+[![La mémoire W25Q64 de 8 Mo est reliée en SPI au seul STM32F103. L'ordinateur y lit les fichiers par l'USB, sur le disque STEAMI. Le programme du STM32WB55 y écrit en demandant au STM32F103, par le bus I2C, à l'adresse 0x3B. L'ordinateur lit donc les fichiers sans solliciter le STM32WB55.](/img/diagrams/conception-flash-externe.svg)](pathname:///img/diagrams/conception-flash-externe.svg)
 
 - **Composant** : Winbond W25Q64JVZPIM
 - **Capacité** : 64 Mbit (8 Mo)

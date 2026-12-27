@@ -114,7 +114,7 @@
     <title>Buzzer</title>
     <rect class="sch-bloc sch-ihm" x="24" y="392" width="144" height="56" rx="6"/>
     <text class="sch-nom" x="96" y="416" text-anchor="middle">Buzzer</text>
-    <text class="sch-detail" x="96" y="434" text-anchor="middle">piézo SMT-0825</text>
+    <text class="sch-detail" x="96" y="434" text-anchor="middle">à bobine, SMT-0825</text>
   </a>
   <a class="sch-a" href="../../docs/hardware/main-components/sensors/imp34dt05" target="_top">
     <title>Microphone IMP34DT05</title>
