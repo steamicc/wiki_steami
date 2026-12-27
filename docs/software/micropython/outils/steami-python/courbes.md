@@ -47,6 +47,25 @@ Une ligne par mesure, faite seulement de nombres, avec ou sans nom :
 
 Le **point** dans un nom réunit donc plusieurs courbes sur un même graphique, ce qui convient aux valeurs de même unité. Sans point, chaque nom a son graphique et son échelle.
 
+### Un tableau de mesures {#tableau}
+
+Un programme qui remplit un fichier CSV affiche souvent les mêmes lignes dans la console : d'abord les noms des colonnes, séparés par des points-virgules, puis une ligne par mesure. L'éditeur les trace aussi :
+
+```text
+temps_ms;distance_mm
+0;120
+50;124
+100;135
+```
+
+- Chaque colonne de mesures a son graphique, qui porte son nom.
+- Une colonne `temps_ms` ou `temps_s`, suivie d'au moins une autre colonne, donne le temps de chaque ligne. La courbe est donc juste même si le programme affiche toutes ses mesures à la fin. Un temps qui repart de zéro commence une nouvelle série.
+- Les colonnes `serie`, `essai`, `point` et `reprise`, ainsi que les textes, ne sont pas tracées, mais elles restent dans le fichier CSV.
+
+C'est la forme des programmes des activités [ExAO](../../../pour-la-classe/exao/index.md).
+
+### Ce qui n'est pas tracé {#pas-trace}
+
 Une ligne qui contient autre chose, comme `Température : 21.5 °C`, n'est pas tracée : elle reste dans la console. Un nom s'écrit sans espace.
 
 Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/console.md#le-graphique) sont tracées aussi.
@@ -64,11 +83,12 @@ Les outils sont à droite des onglets, dans cet ordre :
 
 ## Limites
 
-- Le temps est relevé à l'arrivée dans le navigateur, à quelques millisecondes près ou davantage. Pour une mesure où le temps compte, le faire afficher par le programme avec les valeurs.
+- Le temps est relevé à l'arrivée dans le navigateur, à quelques millisecondes près ou davantage. Pour une mesure où le temps compte, le faire afficher par le programme, dans la colonne `temps_ms` d'un [tableau](#tableau).
 - Au-delà de 8 graphiques, ou de 6 courbes par graphique, les valeurs ne sont pas tracées.
 - Ajouter une pause dans la boucle, comme `sleep_ms(100)` : une courbe n'a pas besoin de milliers de points par seconde.
 
 ## Voir aussi
 
+- [Le bouton Essayer sur la carte](../essayer-sur-la-carte.md#courbes) : les mêmes courbes, dans une page du wiki.
 - [Explorer la carte](../../explorer/index.md) : des mesures à tracer.
 - [Graphe](../../explorer/ecran/widgets/graphe.md) : tracer une courbe sur l'écran de la carte.
