@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 Cette page part de ce qui s'affiche ou de ce qui ne se passe pas, et renvoie vers la page qui explique la solution. Les messages entre guillemets sont ceux que montrent le wiki, la page **Téléverser** du Codespace ou les outils.
 
+![Cinq questions, dans l'ordre, avec la partie de la page à lire. Le lecteur STEAMI n'apparaît pas : Brancher la carte. Le navigateur ne se connecte pas : Se connecter depuis le navigateur. Une mise à jour bloque : Mettre à jour l'interface USB. L'écran ou la radio se tait : Bluetooth et écran. Le programme s'arrête : Le programme.](/img/diagrams/accueil-depannage.svg)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

@@ -6,6 +6,8 @@ description: Enregistrer des mesures dans le fichier du disque USB de la carte S
 
 # Fichiers et réglages
 
+![Les fichiers de la carte, 240 Ko dans le STM32WB55 : aucun bloc n'y écrit : le site les liste et les ouvre. Le fichier du disque USB, 8 Mo dans la flash W25Q64 : un relevé de mesures à ouvrir sur l'ordinateur. La zone de configuration, 1 Ko dans le STM32F103 : le nom de la carte et ses calibrations.](/img/diagrams/accueil-fichiers-blocs.svg)
+
 ## Les fichiers de la carte (/flash)
 
 Aucun bloc n'écrit dans les fichiers de la carte ; le panneau **Fichiers** du site les liste et les ouvre. La page [Fichiers de la carte](./flash.md) détaille ce qui est possible.

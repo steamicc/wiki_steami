@@ -12,6 +12,8 @@ import DocCardList from '@theme/DocCardList';
 
 Les exemples STEAMI_BOARD montrent les **classes par fonction** de la bibliothèque STeaMi, comme `SteamiTemperature` ou `SteamiCompass`. Chaque classe mesure une grandeur (température, distance, cap…), ou dessine sur l'écran pour `SteamiDisplay` et `SteamiScreen`, et choisit elle-même le composant qui la sert sur la carte : le même programme tourne sur une V1a, une V1b ou une V1c. La page [Un programme, toutes les cartes, tous les langages](../../../../un-programme/index.md) présente ce principe, et plusieurs exemples existent aussi [en MicroPython](../../../../micropython/reference/exemples/steami-board/index.md).
 
+![Le même programme demande la température. Sur une V1c, le BME280 répond, et il donne aussi l'humidité et la pression. Sur une V1a ou une V1b, le WSEN-HIDS répond, et la pression vient du WSEN-PADS.](/img/diagrams/avance-carte-toutes.svg)
+
 Dans le groupe Carte, les [messages radio](./carte/radio-messages.md) s'échangent entre cartes Arduino ou MicroPython. Le croquis [Crypto](./carte/crypto.md) montre le chiffrement César et RSA sur une seule carte.
 
 Chaque exemple a sa page, rangée dans un des groupes ci-dessous.

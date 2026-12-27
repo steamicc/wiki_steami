@@ -18,6 +18,8 @@ Sur cette page :
 
 `(0, 0)` est le coin en haut à gauche de l'image, `x` va vers la droite et `y` vers le bas. Les propriétés de `Screen` donnent la géométrie de l'écran de la carte :
 
+![L'image est un carré de 240 pixels de côté, dont l'écran rond montre le disque inscrit. Le point (0, 0) est le coin en haut à gauche, x va vers la droite et y vers le bas. Le centre est (120, 120). Un point d'exemple est placé en (180, 60). Les coins ne s'affichent pas.](/img/diagrams/accueil-dessiner.svg)
+
 | Propriété                       | V1a, V1b (128 px) | V1c (240 px) |
 | ------------------------------- | :---------------: | :----------: |
 | `screen.width`, `screen.height` |        128        |     240      |

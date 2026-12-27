@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" width="800" height="230"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Préparer une séance</title>
+  <desc id="desc">Quatre étapes avant une séance : mettre les cartes à niveau depuis le navigateur ; calibrer les capteurs si la classe compare ses mesures ; vérifier les ordinateurs, Chrome ou Edge et des câbles de données ; choisir l’activité selon sa durée et son matériel.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="229" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Préparer une séance</text>
+  <line x1="112.0" y1="92.0" x2="688.0" y2="92.0" stroke="#d0d7de" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="112.0" cy="92.0" r="17" fill="#00796b" stroke="none" stroke-width="1.5"/>
+  <text x="112" y="98.8" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">1</text>
+  <rect x="24.0" y="122" width="176.0" height="88" rx="8" fill="#ffffff" stroke="#00796b" stroke-width="1.5"/>
+  <text class="nom" x="112.0" y="150" text-anchor="middle" style="fill:#00796b">Les cartes</text>
+  <text class="detail" x="112.0" y="174" text-anchor="middle">les mettre à niveau</text>
+  <text class="detail" x="112.0" y="194" text-anchor="middle">depuis le navigateur</text>
+  <circle cx="304.0" cy="92.0" r="17" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="304" y="98.8" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">2</text>
+  <rect x="216.0" y="122" width="176.0" height="88" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="304.0" y="150" text-anchor="middle" style="fill:#bc4c00">Les capteurs</text>
+  <text class="detail" x="304.0" y="174" text-anchor="middle">les calibrer, si la classe</text>
+  <text class="detail" x="304.0" y="194" text-anchor="middle">compare ses mesures</text>
+  <circle cx="496.0" cy="92.0" r="17" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="496" y="98.8" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">3</text>
+  <rect x="408.0" y="122" width="176.0" height="88" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text class="nom" x="496.0" y="150" text-anchor="middle" style="fill:#0969da">Les ordinateurs</text>
+  <text class="detail" x="496.0" y="174" text-anchor="middle">Chrome ou Edge,</text>
+  <text class="detail" x="496.0" y="194" text-anchor="middle">câbles de données</text>
+  <circle cx="688.0" cy="92.0" r="17" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text x="688" y="98.8" text-anchor="middle" font-size="19.5" font-weight="700" fill="#ffffff">4</text>
+  <rect x="600.0" y="122" width="176.0" height="88" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="688.0" y="150" text-anchor="middle" style="fill:#1a7f37">L’activité</text>
+  <text class="detail" x="688.0" y="174" text-anchor="middle">selon la durée</text>
+  <text class="detail" x="688.0" y="194" text-anchor="middle">et le matériel</text>
+</svg>

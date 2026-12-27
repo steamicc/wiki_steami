@@ -12,6 +12,8 @@ import micropython from '@site/micropython.json';
 
 Les exemples de ce groupe montrent l'écran rond : formes, texte et widgets, avec les classes `Screen`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../../un-programme/index.md)). Les mêmes exemples [en Arduino](../../../../../arduino/reference/exemples/steami-board/ecran/index.md).
 
+![Sept écrans ronds, un par widget : un titre avec une valeur et une barre, une jauge en arc, un graphe, un menu dont une ligne est choisie, une boussole, une montre à aiguilles et un visage souriant.](/img/diagrams/accueil-widgets.svg)
+
 <DocCardList />
 
 Les exemples STEAMI_SCREEN ne portent pas sur un composant : ils montrent la bibliothèque `steami_screen`, qui dessine sur l'écran rond de la carte. Elle ajoute aux formes et au texte des **widgets** qui se placent seuls sur l'écran rond : titre, valeur, barre, jauge, graphe, menu, boussole, montre et visages. Les exemples passent par la classe `Screen` de la couche `steami`, qui reconnaît la release de la carte, choisit son écran et offre toute l'interface de `steami_screen` : le même programme dessine la même image sur les deux écrans de la STeaMi, mise à l'échelle.

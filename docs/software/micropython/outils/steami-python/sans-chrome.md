@@ -8,6 +8,8 @@ description: Ce que l'éditeur STeaMi Python sait faire dans Firefox, Safari ou 
 
 L'éditeur parle à la carte par WebUSB, que seuls Chrome, Edge et les navigateurs de la même famille connaissent. Dans un autre navigateur, l'état de la carte, en haut à droite, le signale, et les boutons de la carte sont grisés. Le reste de l'éditeur marche.
 
+![Dans Firefox ou Safari, STeaMi Python permet d'écrire, de simuler, d'enregistrer et de partager un programme. La connexion directe à la carte demande Chrome ou Edge. Le fichier enregistré se lance sur la carte avec Thonny ou avec mpremote.](/img/diagrams/accueil-sans-chrome.svg)
+
 Il reste possible :
 
 - d'écrire un programme, de le lancer dans le [simulateur](./simulateur/index.md), de l'enregistrer dans un fichier et de le partager ;

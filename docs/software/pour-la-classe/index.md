@@ -12,6 +12,8 @@ Cette page aide à préparer une séance : choisir une activité, prévoir le ma
 
 ## Avant la séance
 
+![Quatre étapes avant une séance : mettre les cartes à niveau depuis le navigateur ; calibrer les capteurs si la classe compare ses mesures ; vérifier les ordinateurs, Chrome ou Edge et des câbles de données ; choisir l'activité selon sa durée et son matériel.](/img/diagrams/accueil-classe.svg)
+
 - **Mettre les cartes à niveau** : [Préparer une série de cartes](../preparer/preparer-cartes/index.md) les vérifie l'une après l'autre, depuis le navigateur.
 - **Calibrer les capteurs**, si la classe compare ses mesures : [Calibrer une série de cartes](../preparer/calibrer-cartes.md).
 - **Vérifier les ordinateurs** : Chrome ou Edge, et des câbles USB qui transportent les données. Sous Linux, une [règle udev](../preparer/linux-udev.md) est à installer une fois.

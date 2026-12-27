@@ -10,4 +10,6 @@ import DocCardList from '@theme/DocCardList';
 
 Les exemples de ce groupe montrent les boutons, la LED RGB et les pads, avec les classes `Buttons`, `Led`, `Pad`. Chaque exemple tourne sur toutes les cartes : la classe choisit le composant de la carte (voir [Un programme, toutes les cartes, tous les langages](../../../../../un-programme/index.md)). Les mêmes exemples [en Arduino](../../../../../arduino/reference/exemples/steami-board/entrees-sorties/index.md).
 
+![Face avant de la V1c. Les pads crocodile sont en arc autour de l'écran, la LED RGB est sous l'écran, le bouton MENU au milieu en bas, les boutons A et B à droite et le D-PAD à gauche.](/img/diagrams/accueil-entrees-sorties.svg)
+
 <DocCardList />

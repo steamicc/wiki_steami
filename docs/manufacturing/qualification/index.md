@@ -72,6 +72,8 @@ Les scénarios `daplink_bridge`, `daplink_flash` et `steami_config` effacent la 
 | 15  | [Bluetooth](./bluetooth.md)     | (aucun)                                                                                               | Scan Bluetooth                                                       |
 | 16  | [Connecteurs](./connecteurs.md) | `board_pins`                                                                                          | Continuité, STEMMA/Qwiic, Jacdac                                     |
 
+![Les deux faces de la V1c, avec le numéro des tests. Face avant : 8, capteurs ; 9, LED ; 10, boutons ; 12, écran ; 13, USB ; 16, connecteurs. Face arrière : 8, capteurs de mouvement ; 10, bouton RESET ; 11, buzzer ; 16, connecteurs Qwiic. Sans repère sur la carte : 7, bus I2C ; 14, flash W25Q64 ; 15, Bluetooth.](/img/diagrams/accueil-qualification.svg)
+
 Les scénarios des capteurs des V1a et V1b (`wsen_hids`, `wsen_pads`, `apds9960`) et de leur écran (`ssd1327`) sont sautés sur une V1c.
 
 ## Résultat attendu

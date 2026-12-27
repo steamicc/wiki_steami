@@ -14,6 +14,8 @@ La bibliothèque STeaMi est livrée avec des exemples, rangés par composant (da
 - **Comment ça marche** : les fonctions du driver qu'il appelle et ce qu'elles montrent du composant ;
 - un bouton pour l'envoyer sur la carte depuis la page.
 
+![Une page d'exemple se lit de haut en bas : ce qu'on observe et le geste à faire, le bouton Essayer sur la carte (envoyer l'exemple), le code complet, puis l'explication des fonctions qu'il appelle.](/img/diagrams/accueil-exemple-arduino.svg)
+
 Il n'y a rien à installer ni à compiler : chaque exemple est déjà compilé, et le programme envoyé correspond exactement au code affiché, issu de la même version de la bibliothèque. Les pages se lisent aussi sans carte.
 
 ## Essayer un exemple

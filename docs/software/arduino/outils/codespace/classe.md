@@ -8,6 +8,8 @@ description: 'Comptes, réseau, quota, énoncé du TP et réglage du tuteur : le
 
 ## Avant et pendant la séance
 
+![Quatre moments. Quelques jours avant : créer les comptes, demander le statut étudiant et préparer le dépôt modèle. Avant le cours : tester le réseau de l'établissement et ouvrir chaque Codespace une première fois. Pendant : reprendre le Codespace, en une trentaine de secondes. À la fin : sauvegarder avec steami-sauver, puis arrêter le Codespace.](/img/diagrams/accueil-codespace-classe.svg)
+
 - **Préparer avant la séance** : chaque élève crée son dépôt et son compte à l'avance, puis ouvre un Codespace une première fois (2 minutes). La reprise en classe ne prend ensuite qu'une trentaine de secondes.
 - **Vérifier le réseau** : l'établissement doit autoriser l'accès à `*.github.dev` (le Codespace et la page Téléverser en dépendent), ainsi qu'à `github.com`. À tester avant le cours.
 - **Arrêter le Codespace** en fin de séance : indicateur **Codespaces** en bas à gauche, puis **Stop Current Codespace**. Un Codespace allumé consomme le quota.

@@ -16,6 +16,8 @@ Jacdac est une norme ouverte de Microsoft pour brancher des modules à une carte
 
 La norme se lit en trois couches :
 
+![La norme Jacdac se lit en trois couches. Messages : qui parle, à qui, pour dire quoi, par exemple « le curseur est à 60 % ». Ligne : comment un octet passe sur le fil, en niveaux hauts et bas. Électrique : quelles tensions et quels courants, sur trois conducteurs, données, alimentation et masse.](/img/diagrams/accueil-jacdac-couches.svg)
+
 | Couche     | Question                                 | Page                                          |
 | ---------- | ---------------------------------------- | --------------------------------------------- |
 | Électrique | Quelles tensions, quels courants ?       | [Alimentation](./alimentation.md)             |

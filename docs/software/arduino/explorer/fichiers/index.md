@@ -9,6 +9,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Fichiers et réglages
 
+![Les fichiers de la carte, 240 Ko dans le STM32WB55 : pas disponibles en Arduino. Le fichier du disque USB, 8 Mo dans la flash W25Q64 : un relevé de mesures à ouvrir sur l'ordinateur. La zone de configuration, 1 Ko dans le STM32F103 : le nom de la carte et ses calibrations.](/img/diagrams/accueil-fichiers-arduino.svg)
+
 Les croquis de ces pages, sauf l'exemple **UsbFile** de la bibliothèque, viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample), où chacun est compilé pour la STeaMi. Ils y sont republiés sous licence GPL-3.0. Le bouton **Essayer sur la carte** au-dessus du croquis envoie sur la carte le programme compilé.
 
 Avant de commencer, installer la bibliothèque STeaMi : voir [Avant de commencer](../../reference/capteurs.md#avant-de-commencer) sur la page Les capteurs : classes et composants.
