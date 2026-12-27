@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois endroits qui gardent les données, carte éteinte</title>
+  <desc id="desc">Les fichiers de la carte, 240 Ko dans le STM32WB55 : pas disponibles en Arduino. Le fichier du disque USB, 8 Mo dans la flash W25Q64 : un relevé de mesures à ouvrir sur l’ordinateur. La zone de configuration, 1 Ko dans le STM32F103 : le nom de la carte et ses calibrations.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="305" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois endroits qui gardent les données, carte éteinte</text>
+  <rect x="24" y="60" width="240" height="226" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="144" y="186" text-anchor="middle" style="fill:#57606a">Les fichiers de la carte</text>
+  <text class="detail" x="144" y="208" text-anchor="middle">240 Ko, dans le STM32WB55</text>
+  <line x1="44.0" y1="222.0" x2="244.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="144" y="246" text-anchor="middle" style="fill:#1f2328">pas disponibles</text>
+  <text class="detail" x="144" y="266" text-anchor="middle" style="fill:#1f2328">en Arduino</text>
+  <rect x="280" y="60" width="240" height="226" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="400" y="186" text-anchor="middle" style="fill:#bc4c00">Le fichier du disque USB</text>
+  <text class="detail" x="400" y="208" text-anchor="middle">8 Mo, dans la flash W25Q64</text>
+  <line x1="300.0" y1="222.0" x2="500.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="400" y="246" text-anchor="middle" style="fill:#1f2328">un relevé de mesures</text>
+  <text class="detail" x="400" y="266" text-anchor="middle" style="fill:#1f2328">à ouvrir sur l’ordinateur</text>
+  <rect x="536" y="60" width="240" height="226" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="656" y="186" text-anchor="middle" style="fill:#1a7f37">La zone de configuration</text>
+  <text class="detail" x="656" y="208" text-anchor="middle">1 Ko, dans le STM32F103</text>
+  <line x1="556.0" y1="222.0" x2="756.0" y2="222.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="656" y="246" text-anchor="middle" style="fill:#1f2328">le nom de la carte</text>
+  <text class="detail" x="656" y="266" text-anchor="middle" style="fill:#1f2328">et ses calibrations</text>
+  <polyline points="66.0,82.0 164.0,82.0 178.0,96.0 178.0,126.0 66.0,126.0 66.0,82.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="122" y="110" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#57606a">main.py</text>
+  <polyline points="90.0,112.0 188.0,112.0 202.0,126.0 202.0,156.0 90.0,156.0 90.0,112.0" fill="#ffffff" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="146" y="140" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#57606a">notes.txt</text>
+  <line x1="76.0" y1="164.0" x2="212.0" y2="78.0" stroke="#cf222e" stroke-width="4" stroke-linecap="round"/>
+  <rect x="340" y="82" width="120" height="64" rx="7" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/>
+  <polyline points="328.0,150.0 472.0,150.0 463.0,158.0 337.0,158.0 328.0,150.0" fill="#57606a" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="106" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#bc4c00">STEAMI</text>
+  <rect x="362" y="114" width="76" height="22" rx="3" fill="#fff1e5" stroke="#bc4c00" stroke-width="1.2"/>
+  <text x="400" y="129" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#bc4c00">mesures</text>
+  <rect x="592" y="78" width="128" height="86" rx="6" fill="#eaf6ec" stroke="#1a7f37" stroke-width="1.5"/>
+  <text x="604" y="102" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">STeaMi-01</text>
+  <text x="604" y="124" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">V1c</text>
+  <text x="604" y="146" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1a7f37">-0.5 °C</text>
+</svg>

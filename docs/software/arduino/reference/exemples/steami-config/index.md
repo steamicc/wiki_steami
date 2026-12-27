@@ -9,6 +9,8 @@ import TOCInline from '@theme/TOCInline';
 
 La STeaMi a deux microcontrôleurs : le STM32WB55, qui exécute les programmes, et le STM32F103, qui exécute le firmware [DAPLink](/docs/software/reference/daplink) et gère la liaison USB avec l'ordinateur. Le firmware DAPLink réserve dans la mémoire flash du STM32F103 une **zone de configuration** de 1 Ko, qui garde des informations propres à chaque carte : son code de révision, son nom et les calibrations de ses capteurs. Ces informations y sont écrites sous forme de texte JSON, et le programme de la carte les lit par le bus I²C interne.
 
+![Le STM32WB55, qui exécute le programme, lit et écrit la zone de configuration par le bus I²C interne. Cette zone de 1 Ko se trouve dans le STM32F103, qui gère l'USB : elle garde le code de révision, le nom de la carte, les calibrations et un compteur de démarrages.](/img/diagrams/accueil-config.svg)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

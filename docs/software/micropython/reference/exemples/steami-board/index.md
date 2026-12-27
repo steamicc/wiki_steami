@@ -15,6 +15,8 @@ import micropython from '@site/micropython.json';
 
 Les exemples de la couche `steami` ne portent pas sur un composant : ils montrent les **classes par fonction** de la bibliothèque MicroPython, comme `Temperature` ou `Compass`. Chaque classe mesure une grandeur (température, distance, cap…), ou dessine sur l'écran pour `Screen`, et choisit elle-même le composant qui la sert sur la carte : le même programme tourne sur une V1c, une V1b ou une V1a. Plusieurs ont un équivalent parmi les [exemples STEAMI_BOARD](/docs/software/arduino/reference/exemples/steami-board) de la bibliothèque Arduino. La page [Un programme, toutes les cartes, tous les langages](../../../../un-programme/index.md) présente ce principe.
 
+![Le même programme demande la température. Sur une V1c, le BME280 répond, et il donne aussi l'humidité et la pression. Sur une V1a ou une V1b, le WSEN-HIDS répond, et la pression vient du WSEN-PADS.](/img/diagrams/avance-carte-toutes.svg)
+
 Dans le groupe Carte, les [messages radio](./carte/radio-messages.md) s'échangent entre cartes MicroPython ou Arduino.
 
 Chaque exemple a sa page, rangée dans un des groupes ci-dessous.

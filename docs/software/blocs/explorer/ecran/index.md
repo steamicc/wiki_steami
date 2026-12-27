@@ -18,6 +18,8 @@ Sur cette page :
 
 Les blocs qui dessinent (**[Écran] dessiner un cercle …**, **[Écran] afficher le titre …**, **[Écran] afficher le texte …**…) préparent l'image en mémoire. **[Écran] actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **[Écran] effacer l'écran**, **[Écran] définir le fond en …**, **[Écran] contrôler le pixel …** et **[Écran] faire défiler le texte …**.
 
+![Trois étapes, répétées indéfiniment : effacer l'écran, l'image repart de zéro ; dessiner, l'image se prépare en mémoire sans rien changer à l'écran ; actualiser l'écran, l'image apparaît.](/img/diagrams/accueil-ecran-blocs.svg)
+
 ### Si l'écran ne démarre pas
 
 Le code produit par les blocs démarre l'écran au début du programme (`steami_screen.begin()`). Si l'écran ne répond pas, la bibliothèque écrit un message codé dans la console, et les blocs de dessin ne font plus rien, sans arrêter le programme. Les messages sont expliqués dans [Si l'écran ne démarre pas](../../../micropython/explorer/ecran/index.md#si-lécran-ne-démarre-pas).

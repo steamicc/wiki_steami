@@ -8,6 +8,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Fichiers et réglages
 
+![Les fichiers de la carte, 240 Ko dans le STM32WB55 : le programme main.py et ses données. Le fichier du disque USB, 8 Mo dans la flash W25Q64 : un relevé de mesures à ouvrir sur l'ordinateur. La zone de configuration, 1 Ko dans le STM32F103 : le nom de la carte et ses calibrations.](/img/diagrams/accueil-fichiers.svg)
+
 Un programme MicroPython peut garder des données d'un démarrage à l'autre à trois endroits de la carte STeaMi :
 
 | Stockage                                       | Mémoire                                                                                                                               | Taille                | Depuis le programme                | Depuis l'ordinateur                                                                |

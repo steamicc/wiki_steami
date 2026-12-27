@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Chercher la panne dans l’ordre</title>
+  <desc id="desc">Cinq questions, dans l’ordre, avec la partie de la page à lire. Le lecteur STEAMI n’apparaît pas : Brancher la carte. Le navigateur ne se connecte pas : Se connecter depuis le navigateur. Une mise à jour bloque : Mettre à jour l’interface USB. L’écran ou la radio se tait : Bluetooth et écran. Le programme s’arrête : Le programme.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="379" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Chercher la panne dans l’ordre</text>
+  <rect x="24" y="60" width="340" height="50" rx="8" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
+  <circle cx="48.0" cy="85.0" r="12" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="89.8" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="72" y="81" text-anchor="start">Le lecteur STEAMI apparaît ?</text>
+  <text class="detail" x="72" y="100" text-anchor="start">sur l’ordinateur, carte branchée</text>
+  <path class="fleche" d="M370 85 H426" marker-end="url(#fl)"/>
+  <text class="detail" x="398" y="77" text-anchor="middle">non</text>
+  <rect x="434" y="60" width="342" height="50" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="452" y="91" text-anchor="start" style="fill:#cf222e">Brancher la carte</text>
+  <line x1="48.0" y1="110.0" x2="48.0" y2="122.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="24" y="122" width="340" height="50" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <circle cx="48.0" cy="147.0" r="12" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="151.8" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="72" y="143" text-anchor="start">Le navigateur se connecte ?</text>
+  <text class="detail" x="72" y="162" text-anchor="start">avec Chrome ou Edge</text>
+  <path class="fleche" d="M370 147 H426" marker-end="url(#fl)"/>
+  <text class="detail" x="398" y="139" text-anchor="middle">non</text>
+  <rect x="434" y="122" width="342" height="50" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="452" y="153" text-anchor="start" style="fill:#bc4c00">Se connecter depuis le navigateur</text>
+  <line x1="48.0" y1="172.0" x2="48.0" y2="184.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="24" y="184" width="340" height="50" rx="8" fill="#ffffff" stroke="#6639ba" stroke-width="1.5"/>
+  <circle cx="48.0" cy="209.0" r="12" fill="#6639ba" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="213.8" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="72" y="205" text-anchor="start">Une mise à jour bloque ?</text>
+  <text class="detail" x="72" y="224" text-anchor="start">DAPLink, lecteur MAINTENANCE</text>
+  <path class="fleche" d="M370 209 H426" marker-end="url(#fl)"/>
+  <text class="detail" x="398" y="201" text-anchor="middle">oui</text>
+  <rect x="434" y="184" width="342" height="50" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="452" y="215" text-anchor="start" style="fill:#6639ba">Mettre à jour l’interface USB</text>
+  <line x1="48.0" y1="234.0" x2="48.0" y2="246.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="24" y="246" width="340" height="50" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="48.0" cy="271.0" r="12" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="275.8" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">4</text>
+  <text class="nom" x="72" y="267" text-anchor="start">L’écran ou la radio se tait ?</text>
+  <text class="detail" x="72" y="286" text-anchor="start">écran noir, Bluetooth absent</text>
+  <path class="fleche" d="M370 271 H426" marker-end="url(#fl)"/>
+  <text class="detail" x="398" y="263" text-anchor="middle">oui</text>
+  <rect x="434" y="246" width="342" height="50" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="452" y="277" text-anchor="start" style="fill:#0969da">Bluetooth et écran</text>
+  <line x1="48.0" y1="296.0" x2="48.0" y2="308.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="24" y="308" width="340" height="50" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <circle cx="48.0" cy="333.0" r="12" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="337.8" text-anchor="middle" font-size="13.8" font-weight="700" fill="#ffffff">5</text>
+  <text class="nom" x="72" y="329" text-anchor="start">Le programme s’arrête ?</text>
+  <text class="detail" x="72" y="348" text-anchor="start">une erreur dans la console</text>
+  <path class="fleche" d="M370 333 H426" marker-end="url(#fl)"/>
+  <text class="detail" x="398" y="325" text-anchor="middle">oui</text>
+  <rect x="434" y="308" width="342" height="50" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="452" y="339" text-anchor="start" style="fill:#1a7f37">Le programme</text>
+</svg>

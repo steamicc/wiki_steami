@@ -12,6 +12,8 @@ Les exemples de ce groupe montrent la reconnaissance de la carte, le fichier du 
 
 Les [messages radio](./radio-messages.md) s'essaient sur deux cartes ou plus. On peut associer une carte MicroPython et une carte Arduino dans le même groupe.
 
+![Trois sujets. Reconnaître la carte : le programme sait s'il tourne sur une V1a, une V1b ou une V1c. Écrire un fichier : l'ordinateur le lit ensuite sur le lecteur STEAMI. Échanger des messages : entre cartes du même groupe, sans fil.](/img/diagrams/accueil-carte.svg)
+
 <DocCardList />
 
 La [station météo](/docs/software/micropython/projets/instruments/weather-station), plus complète, est parmi les projets.

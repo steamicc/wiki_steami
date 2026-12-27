@@ -16,6 +16,8 @@ La bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropytho
 - **Comment ça marche** : les fonctions du pilote qu'il appelle et ce qu'elles montrent du composant ;
 - un bouton pour le lancer sur la carte depuis la page.
 
+![Une page d'exemple se lit de haut en bas : ce qu'on observe et le geste à faire, le bouton Essayer sur la carte (lancer l'exemple), le code complet, puis l'explication des fonctions qu'il appelle.](/img/diagrams/accueil-exemple.svg)
+
 Il n'y a rien à installer à la main : les pilotes sont déjà dans le firmware MicroPython de la carte, sauf ceux des capteurs propres aux V1a et V1b, que le bouton installe la première fois, et le code affiché vient de la version de la bibliothèque gelée dans le firmware que le wiki propose d'installer. Les pages se lisent aussi sans carte.
 
 ## Essayer un exemple

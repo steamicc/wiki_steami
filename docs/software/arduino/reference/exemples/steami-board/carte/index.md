@@ -12,6 +12,8 @@ Les exemples de ce groupe montrent la reconnaissance de la carte, le fichier du 
 
 Les [messages radio](./radio-messages.md) s'essaient sur deux cartes ou plus. Une seule carte suffit pour le [chiffrement César et RSA](./crypto.md), présenté page par page sur l'écran.
 
+![Trois sujets. Reconnaître la carte : le programme sait s'il tourne sur une V1a, une V1b ou une V1c. Écrire un fichier : l'ordinateur le lit ensuite sur le lecteur STEAMI. Échanger des messages : entre cartes du même groupe, sans fil.](/img/diagrams/accueil-carte.svg)
+
 <DocCardList />
 
 La [station météo](/docs/software/arduino/projets/instruments/weather-station), plus complète, est parmi les projets.

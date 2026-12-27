@@ -3,9 +3,13 @@ sidebar_position: 2
 title: Brochage détaillé
 ---
 
+import DiagrammeCliquable from '@site/src/components/DiagrammeCliquable';
+
 # Brochage détaillé
 
 Cette section réunit les références qui couvrent la carte STeaMi dans son ensemble. Le brochage de chaque composant ou connecteur est sur la page de ce composant, dans les [composants principaux](../main-components/index.md). Pour repérer les connecteurs sur la carte, voir [Brochage et connecteurs](../../overview/pinout.md).
+
+<DiagrammeCliquable consigne="Cliquer sur une étiquette pour ouvrir sa page." src="/img/diagrams/carte-v1c-face-avant.svg" width={1000} height={780} alt="Face avant de la STeaMi V1c annotée : port USB-C, pastilles crocodile, Jacdac J5 et J6, écran rond, capteurs BME280, VL53L1X et micro IMP34DT05, LED RGB, boutons A, B, MENU, pavé directionnel, port SWD J8 et connecteur de bord micro:bit (0, 1, 2, 3V, GND)." />
 
 ## Références transverses
 

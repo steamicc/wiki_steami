@@ -13,6 +13,8 @@ Les tableaux de cette section reprennent la nomenclature de l'indice **B1** (V1b
 La colonne « Repères » donne les repères de la nomenclature B1, et ceux de la nomenclature de l'indice C pour les lignes propres à la V1c. Un même repère peut donc désigner deux composants différents selon la release (par exemple J2, micro-USB sur la V1b et USB-C sur la V1c), et certains repères de l'indice B1 n'existent plus sur la V1c (voir [plus bas](#v1c-nomenclature-de-lindice-c)).
 :::
 
+![Un repère du schéma, comme R47, se compose d'une lettre qui donne la famille et d'un numéro. R : résistance, C : condensateur, L, FB : inductance, ferrite, D : diode, T : transistor, F : fusible, U : circuit intégré, X : quartz, J : connecteur, LED : LED, SW : bouton, D-PAD, LS : buzzer.](/img/diagrams/accueil-reperes.svg)
+
 Pour les composants actifs principaux avec liens datasheets, voir [Composants principaux](../main-components/index.md).
 
 ## Sommaire par catégorie

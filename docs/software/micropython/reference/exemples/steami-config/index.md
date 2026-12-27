@@ -10,6 +10,8 @@ import micropython from '@site/micropython.json';
 
 La STeaMi a deux microcontrôleurs : le STM32WB55, qui exécute MicroPython, et le STM32F103, qui exécute le firmware [DAPLink](/docs/software/reference/daplink) et gère la liaison USB avec l'ordinateur. Le firmware DAPLink réserve dans la mémoire flash du STM32F103 une **zone de configuration** de 1 Ko, qui garde des informations propres à chaque carte : son code de révision, son nom, les calibrations de ses capteurs et un compteur de démarrages. Ces informations y sont écrites sous forme de texte JSON, et un programme MicroPython les lit par le [bus I²C interne](/docs/software/micropython/explorer/broches/i2c#bus-interne-i2c1), avec le driver `steami_config`.
 
+![Le STM32WB55, qui exécute le programme, lit et écrit la zone de configuration par le bus I²C interne. Cette zone de 1 Ko se trouve dans le STM32F103, qui gère l'USB : elle garde le code de révision, le nom de la carte, les calibrations et un compteur de démarrages.](/img/diagrams/accueil-config.svg)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />
