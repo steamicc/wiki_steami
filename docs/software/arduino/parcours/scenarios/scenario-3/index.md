@@ -63,11 +63,15 @@ ancres: ['scenario-3-relay-3'],
 
 Le scénario 3 est un petit maillage de six cartes : trois périphériques, `STeaMi-P1` à `STeaMi-P3`, et trois relais, `STeaMi-R1` à `STeaMi-R3`. P1 envoie sa distance à P2, P2 à P3 et P3 à P1, à travers les relais : un message arrive même quand le destinataire est hors de portée de l'émetteur.
 
+[![Six cartes : STeaMi-P1, P2 et P3 forment une boucle, les relais R1, R2 et R3 sont au milieu et répètent chaque message. P1 envoie sa distance à P2, P2 à P3 et P3 à P1. Une main à 114 mm de P1 allume la LED rouge de P2 ; la LED verte de P1 et la LED bleue de P3 restent éteintes.](/img/diagrams/scenario-3-chaine.svg)](pathname:///img/diagrams/scenario-3-chaine.svg)
+
 Chaque rôle a son croquis, à envoyer sur sa carte, écrit avec STM32duinoBLE : ce scénario n'a pas de version simplifiée. Une carte programmée en MicroPython peut tenir un des rôles (voir [Réseaux de cartes](/docs/software/arduino/parcours/scenarios)).
 
 **Matériel** : six cartes V1c, V1b ou V1a, une par rôle, chacune avec sa [pile radio](/docs/software/preparer/pile-radio).
 
 ## Les messages échangés
+
+[![STeaMi-P1 envoie 114 mm. Le relais R1, à portée, répète le message ; le relais R2, plus loin, le répète à son tour ; STeaMi-P2, hors de portée de P1, le reçoit après deux relais et allume sa LED rouge. Un relais jette un message déjà vu ou déjà passé par 3 relais.](/img/diagrams/scenario-3-trajet.svg)](pathname:///img/diagrams/scenario-3-trajet.svg)
 
 Les messages font 6 octets, masqués par un XOR avec 0x5A, après l'identifiant de fabricant 0xFFFF ; ils portent un numéro de séquence et le nombre de relais traversés. Leur format est dans le fichier `mesh.h`, recopié dans le dossier de chacun des six croquis ([dossier du croquis de P1](https://github.com/steamicc/arduino-steami-sample/tree/main/examples/activites/scenario-3-peripheral-1)).
 

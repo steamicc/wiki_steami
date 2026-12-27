@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 620" width="880" height="620"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Scénario 3 : chaque carte commande la LED de la suivante</title>
+  <desc id="desc">Six cartes : STeaMi-P1, P2 et P3 forment une boucle, les relais R1, R2 et R3 sont au milieu et répètent chaque message. P1 envoie sa distance à P2, P2 à P3 et P3 à P1. Une main à 114 mm de P1 allume la LED rouge de P2 ; la LED verte de P1 et la LED bleue de P3 restent éteintes.</desc>
+  <defs><clipPath id="sc"><path d="M297.65 7.09 A212.27 212.27 0 0 1 500.07 155.45 A3.5 3.5 0 0 1 496.73 160 L459.25 160 A7.25 7.25 0 0 0 459.25 174.5 L498.35 174.5 A6.3 6.3 0 0 1 504.65 180.8 L504.65 226.2 A6.3 6.3 0 0 1 498.35 232.5 L459.25 232.5 A7.25 7.25 0 0 0 459.25 247 L501.1 247 A3.5 3.5 0 0 1 504.6 250.59 A141 141 0 0 1 482.89 322.25 A117.2 117.2 0 0 0 465.16 393.93 L479.78 581.2 A16.7 16.7 0 0 1 463.13 599.2 L132.16 599.2 A16.7 16.7 0 0 1 115.51 581.2 L130.13 393.93 A117.2 117.2 0 0 0 112.4 322.25 A141 141 0 0 1 90.69 250.59 A3.5 3.5 0 0 1 94.19 247 L136.05 247 A7.25 7.25 0 0 0 136.05 232.5 L96.95 232.5 A6.3 6.3 0 0 1 90.65 226.2 L90.65 180.8 A6.3 6.3 0 0 1 96.95 174.5 L136.05 174.5 A7.25 7.25 0 0 0 136.05 160 L98.56 160 A3.5 3.5 0 0 1 95.22 155.45 A212.27 212.27 0 0 1 297.65 7.09 Z"/></clipPath><g id="steami" transform="translate(-297.65 -218.67)"><g transform="translate(252 14) rotate(-14)"><rect x="-32" y="-26" width="64" height="46" rx="8" fill="currentColor" stroke="#8b9096" stroke-width="3"/></g><path d="M297.65 7.09 A212.27 212.27 0 0 1 500.07 155.45 A3.5 3.5 0 0 1 496.73 160 L459.25 160 A7.25 7.25 0 0 0 459.25 174.5 L498.35 174.5 A6.3 6.3 0 0 1 504.65 180.8 L504.65 226.2 A6.3 6.3 0 0 1 498.35 232.5 L459.25 232.5 A7.25 7.25 0 0 0 459.25 247 L501.1 247 A3.5 3.5 0 0 1 504.6 250.59 A141 141 0 0 1 482.89 322.25 A117.2 117.2 0 0 0 465.16 393.93 L479.78 581.2 A16.7 16.7 0 0 1 463.13 599.2 L132.16 599.2 A16.7 16.7 0 0 1 115.51 581.2 L130.13 393.93 A117.2 117.2 0 0 0 112.4 322.25 A141 141 0 0 1 90.69 250.59 A3.5 3.5 0 0 1 94.19 247 L136.05 247 A7.25 7.25 0 0 0 136.05 232.5 L96.95 232.5 A6.3 6.3 0 0 1 90.65 226.2 L90.65 180.8 A6.3 6.3 0 0 1 96.95 174.5 L136.05 174.5 A7.25 7.25 0 0 0 136.05 160 L98.56 160 A3.5 3.5 0 0 1 95.22 155.45 A212.27 212.27 0 0 1 297.65 7.09 Z" fill="#1a1a1a"/><g clip-path="url(#sc)" fill="#d2b827"><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(122.68 135.72) rotate(-154)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(142.16 103.47) rotate(-143)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(167.5 75.59) rotate(-132)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(197.76 53.13) rotate(-121)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(397.53 53.13) rotate(-59)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(427.79 75.59) rotate(-48)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(453.14 103.47) rotate(-37)"/><path d="M0 -15 A15 15 0 0 0 0 15 H60 V-15 Z" transform="translate(472.61 135.72) rotate(-26)"/><path d="M116 580 H480" stroke="#d2b827" stroke-width="42" stroke-dasharray="8 4"/><path d="M129.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M201.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M281.9 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M362.1 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><path d="M433.1 553.5 a16.5 16.5 0 0 1 33 0 V603 h-33 Z"/><rect x="97" y="188" width="45" height="7.5" rx="3.7"/><rect x="453" y="188" width="45" height="7.5" rx="3.7"/><rect x="97" y="199.5" width="45" height="7.5" rx="3.7"/><rect x="453" y="199.5" width="45" height="7.5" rx="3.7"/><rect x="97" y="211" width="45" height="7.5" rx="3.7"/><rect x="453" y="211" width="45" height="7.5" rx="3.7"/></g><g fill="#ffffff"><circle cx="146.4" cy="553.7" r="11"/><circle cx="218.4" cy="553.7" r="11"/><circle cx="298.4" cy="553.7" r="11"/><circle cx="378.6" cy="553.7" r="11"/><circle cx="449.6" cy="553.7" r="11"/></g><rect x="220" y="260" width="156" height="131" rx="3" fill="#bdbdb9"/><circle cx="297.7" cy="218.7" r="144.4" fill="#bdbdb9"/><circle cx="297.7" cy="218.7" r="131.4" fill="#0b0b0c"/><rect x="278.6" y="412" width="38" height="38" rx="4" fill="#f3f3f3"/><circle cx="297.6" cy="431" r="12" fill="#d5d8dc"/><g transform="translate(187 476) rotate(45)"><rect x="-20.5" y="-20.5" width="41" height="41" rx="4" fill="#9a9da1"/><circle r="11.9" fill="#050505"/></g><g transform="translate(297.6 482.6) rotate(0)"><rect x="-18.0" y="-18.0" width="36" height="36" rx="4" fill="#9a9da1"/><circle r="10.4" fill="#050505"/></g><g transform="translate(379.3 481.8) rotate(-39.3)"><rect x="-17.5" y="-17.5" width="35" height="35" rx="4" fill="#9a9da1"/><circle r="10.1" fill="#050505"/></g><g transform="translate(413.6 454.9) rotate(-39.3)"><rect x="-17.5" y="-17.5" width="35" height="35" rx="4" fill="#9a9da1"/><circle r="10.1" fill="#050505"/></g><g transform="translate(433.8 135.2) rotate(-31.5)"><rect x="-9" y="-17" width="18" height="34" rx="2" fill="#3a3a40"/><path d="M-7 -14 h14 v11 h-14 Z M-7 3 h14 v11 h-14 Z" fill="#d6a03a"/></g></g></defs>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="879" height="619" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Scénario 3 : chaque carte commande la LED de la suivante</text>
+  <g transform="translate(150 128) rotate(0) scale(0.2)" color="#c9cdd3"><use href="#steami"/></g>
+  <text x="150" y="132" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff">STeaMi-P1</text>
+  <circle cx="150.0" cy="170.5" r="6" fill="#ffffff" stroke="#2ecc40" stroke-width="2.5"/>
+  <text class="nom" x="98" y="162" text-anchor="end" style="fill:#1a7f37">LED verte</text>
+  <text class="detail" x="98" y="181" text-anchor="end">éteinte</text>
+  <g transform="translate(730 128) rotate(0) scale(0.2)" color="#c9cdd3"><use href="#steami"/></g>
+  <text x="730" y="132" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff">STeaMi-P2</text>
+  <circle cx="730.0" cy="170.5" r="17" fill="#ff4136" stroke="none" stroke-width="1.5" opacity=".35"/>
+  <circle cx="730.0" cy="170.5" r="6.5" fill="#ff4136" stroke="#ffffff" stroke-width="1.5"/>
+  <text class="nom" x="782" y="162" text-anchor="start" style="fill:#cf222e">LED rouge</text>
+  <text class="detail" x="782" y="181" text-anchor="start">allumée</text>
+  <g transform="translate(440 440) rotate(0) scale(0.2)" color="#c9cdd3"><use href="#steami"/></g>
+  <text x="440" y="444" text-anchor="middle" font-size="8.6" font-weight="700" fill="#fff">STeaMi-P3</text>
+  <circle cx="440.0" cy="482.5" r="6" fill="#ffffff" stroke="#3d8bfd" stroke-width="2.5"/>
+  <text class="nom" x="492" y="474" text-anchor="start" style="fill:#0969da">LED bleue</text>
+  <text class="detail" x="492" y="493" text-anchor="start">éteinte</text>
+  <g transform="translate(132 0) scale(-1 1)"><g transform="translate(8 93) scale(.75)"><path d="M141 0 H20 q-9 0 -9 7 q0 6 8 6 h18 h-32 q-8 0 -8 6.5 q0 6.5 8 6.5 h30 h-26 q-8 0 -8 6 q0 6 8 6 h30 h-18 q-7 0 -7 5.5 q0 5.5 8 5.5 H141 z" fill="#ffe3c9" stroke="#57606a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+  <text class="nom" x="24" y="78" text-anchor="start">main à 114 mm</text>
+  <rect x="300" y="214" width="280" height="132" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(350 256) rotate(0) scale(0.145)" color="#c9cdd3"><use href="#steami"/></g>
+  <text x="350" y="260" text-anchor="middle" font-size="6.234999999999999" font-weight="700" fill="#fff">STeaMi-R1</text>
+  <g transform="translate(440 256) rotate(0) scale(0.145)" color="#c9cdd3"><use href="#steami"/></g>
+  <text x="440" y="260" text-anchor="middle" font-size="6.234999999999999" font-weight="700" fill="#fff">STeaMi-R2</text>
+  <g transform="translate(530 256) rotate(0) scale(0.145)" color="#c9cdd3"><use href="#steami"/></g>
+  <text x="530" y="260" text-anchor="middle" font-size="6.234999999999999" font-weight="700" fill="#fff">STeaMi-R3</text>
+  <text class="detail" x="440" y="334" text-anchor="middle">les relais répètent chaque message</text>
+  <path class="fleche" d="M206 118 H672" marker-end="url(#fl)"/>
+  <rect x="332" y="76" width="216" height="32" rx="6" fill="#e7f1fd" stroke="#0969da" stroke-width="1.5"/>
+  <text x="440" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#0969da">distance de P1 : 114 mm</text>
+  <path class="fleche" d="M722 222 Q706 410 512 440" marker-end="url(#fl)"/>
+  <text class="detail" x="690" y="372" text-anchor="start">distance de P2</text>
+  <path class="fleche" d="M368 440 Q174 410 158 222" marker-end="url(#fl)"/>
+  <text class="detail" x="190" y="372" text-anchor="end">distance de P3</text>
+  <rect x="24" y="560" width="832" height="40" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="440" y="585" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Moins de 300 mm : la LED de la carte suivante s’allume.  Sinon, elle s’éteint.</text>
+</svg>
