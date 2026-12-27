@@ -41,7 +41,7 @@ Il faut donc 8 × 10 = 80 bits pour un échantillon : 1,28 MHz / 80 = 16 kHz. É
 
 Les exemples n'utilisent que quelques fonctions du driver :
 
-- `begin()` configure SAI1 et le DMA, démarre l'horloge et attend les premiers échantillons, en 46 ms environ. L'interface lit deux microphones par fil de données, un sur chaque front de l'horloge : `begin()` cherche lequel des deux porte celui de la carte. Si aucun flot de bits n'arrive, `begin()` renvoie `False` ; les exemples écrivent alors `Microphone not detected` (suivi, sauf dans `sound_level.py`, de `- check that this is a STeaMi board.`) puis s'arrêtent avec `raise SystemExit`.
+- `begin()` configure SAI1 et le DMA, démarre l'horloge et attend que la sortie du microphone soit stable, en 150 ms environ : au démarrage, elle part loin de zéro, et les premiers niveaux seraient trop hauts de 10 dB environ. L'interface lit deux microphones par fil de données, un sur chaque front de l'horloge : `begin()` cherche lequel des deux porte celui de la carte. Si aucun flot de bits n'arrive, `begin()` renvoie `False` ; les exemples écrivent alors `Microphone not detected` (suivi, sauf dans `sound_level.py`, de `- check that this is a STeaMi board.`) puis s'arrêtent avec `raise SystemExit`.
 - `end()` arrête le microphone et libère SAI1, son canal DMA et la mémoire du driver.
 - `set_level_window_ms(ms)` règle la durée de la **fenêtre** sur laquelle le driver mesure le niveau sonore, de 1 à 4000 ms, 100 ms par défaut : une fenêtre courte (10 ms) attrape un claquement de mains, une fenêtre longue (200 ms ou plus) donne un niveau plus stable.
 - `level_ready()` indique qu'une fenêtre s'est terminée depuis la dernière lecture du niveau par cet objet.

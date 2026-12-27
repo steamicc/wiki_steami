@@ -39,7 +39,7 @@ Il faut donc 8 × 10 = 80 bits pour un échantillon : 1,28 MHz / 80 = 16 kHz. É
 
 Les exemples n'utilisent que quelques fonctions du driver :
 
-- `begin()` configure SAI1 et le DMA, démarre l'horloge et attend les premiers échantillons, en 50 ms environ. L'interface lit deux microphones par fil de données, un sur chaque front de l'horloge : `begin()` cherche lequel des deux porte celui de la carte. Si aucun flot de bits n'arrive, ou si la carte n'est pas une STeaMi, `begin()` renvoie `false` et les exemples écrivent `Microphone not detected - check that this is a STeaMi board.` puis s'arrêtent.
+- `begin()` configure SAI1 et le DMA, démarre l'horloge et attend que la sortie du microphone soit stable, en 150 ms environ : au démarrage, elle part loin de zéro, et les premiers niveaux seraient trop hauts de 10 dB environ. L'interface lit deux microphones par fil de données, un sur chaque front de l'horloge : `begin()` cherche lequel des deux porte celui de la carte. Si aucun flot de bits n'arrive, ou si la carte n'est pas une STeaMi, `begin()` renvoie `false` et les exemples écrivent `Microphone not detected - check that this is a STeaMi board.` puis s'arrêtent.
 - `setLevelWindowMs(ms)` règle la durée de la **fenêtre** sur laquelle le driver mesure le niveau sonore, 100 ms par défaut : une fenêtre courte (10 ms) attrape un claquement de mains, une fenêtre longue (200 ms ou plus) donne un niveau plus stable.
 - `levelReady()` indique qu'une fenêtre s'est terminée depuis la dernière lecture du niveau.
 - `level()` renvoie les valeurs de la dernière fenêtre terminée, ensemble : `rms`, `peak`, `dbfs` et `dbSpl`. `levelDbfs()` n'en renvoie qu'une. Avant la fin de la première fenêtre, `rms`, `dbfs` et `dbSpl` valent `NAN`, et `peak` vaut 0.
