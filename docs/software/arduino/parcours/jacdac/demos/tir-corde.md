@@ -35,7 +35,7 @@ Le connecteur de la carte ne fournit pas assez de courant pour une bande de LED.
 
 1. Brancher les quatre modules sur le connecteur Jacdac de la carte, dans n'importe quel ordre.
 2. Brancher la bande de LED sur le module RGB Strip, et le chargeur sur le module Power.
-3. Compter les LED de la bande. S'il n'y en a pas 30, écrire leur nombre dans `LONGUEUR`, au début du croquis (75 au plus).
+3. Compter les LED de la bande. S'il n'y en a pas 30, écrire leur nombre dans `LONGUEUR`, au début du croquis (32 au plus).
 4. Poser la bande entre les joueurs. Le joueur rouge, avec le bouton carré, se place au début de la bande, du côté du module. Le joueur bleu, avec le bouton rotatif, se place à l'autre bout.
 
 ## Jouer

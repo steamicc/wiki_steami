@@ -141,9 +141,9 @@ Le ruban se commande par de petits programmes lumineux (commande `0x81`), qui re
 | `0x007`  | courant maximal | 200 mA            |
 | `0x081`  | nombre de LED   | 15                |
 
-La bibliothèque limite le courant des LED à 60 mA, partagés avec les anneaux. Ce plafond est un choix de la bibliothèque, pas une garantie : le courant réellement disponible sur le connecteur de la carte est estimé entre 20 et 50 mA, voir [Alimentation](./alimentation.md#courant). Pour un ruban, brancher un module Power. La bibliothèque limite aussi à 75 le nombre de LED, pour qu'une image entière tienne dans une trame, et attend l'accusé de réception de chaque image.
+La bibliothèque limite le courant des LED à 60 mA, partagés avec les anneaux. Ce plafond est un choix de la bibliothèque, pas une garantie : le courant réellement disponible sur le connecteur de la carte est estimé entre 20 et 50 mA, voir [Alimentation](./alimentation.md#courant). Pour un ruban, brancher un module Power. Le module commande **32 LED au plus** (mesuré) : une longueur plus grande est acceptée, puis relue à 32. La bibliothèque accepte jusqu'à 75, pour qu'une image entière tienne dans une trame, sans prévenir de cette limite, et attend l'accusé de réception de chaque image.
 
-**Aucun ruban n'a encore été vu allumé.** À confirmer : l'accusé de réception du vrai module, l'effet de l'écriture de la longueur (le module redémarre-t-il ?) et la lumière obtenue avec 60 mA.
+**Aucun ruban n'a encore été vu allumé.** À confirmer : l'accusé de réception d'une image par le vrai module et la lumière obtenue avec 60 mA. Écrire la longueur ne fait pas redémarrer le module (mesuré).
 
 ## Module Power {#power}
 

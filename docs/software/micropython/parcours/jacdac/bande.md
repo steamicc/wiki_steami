@@ -29,7 +29,7 @@ Ce module demande plus de courant que le connecteur de la carte n'en donne. Bran
 
 ## Le programme
 
-Ce programme fait courir un point bleu le long du ruban, trois fois, puis l'éteint. Mettre dans `LONGUEUR` le nombre de LED du ruban, 75 au plus.
+Ce programme fait courir un point bleu le long du ruban, trois fois, puis l'éteint. Mettre dans `LONGUEUR` le nombre de LED du ruban, 32 au plus.
 
 ```python file=.external/micropython-steami-sample/examples/communication/jacdac-bande/main.py
 
@@ -57,7 +57,7 @@ Le ruban démarre à environ 10 % de luminosité, et la bibliothèque plafonne s
 
 | Méthode                           | Rôle                                                                                                                                                                                                                         |
 | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RgbStrip(number=0, length=None)` | l'objet du ruban ; `length` est son nombre de LED, 75 au plus ; sans lui, le module garde son réglage ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
+| `RgbStrip(number=0, length=None)` | l'objet du ruban ; `length` est son nombre de LED, 32 au plus ; sans lui, le module garde son réglage ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
 | `fill(couleur)`                   | allume tout le ruban d'une couleur                                                                                                                                                                                           |
 | `set_pixel(i, couleur)`           | prépare la LED `i`, la première est la 0                                                                                                                                                                                     |
 | `show()`                          | envoie les LED préparées                                                                                                                                                                                                     |
