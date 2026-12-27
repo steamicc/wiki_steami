@@ -27,8 +27,8 @@ Le fichier `BATTERIE.CSV` commence par exemple ainsi :
 
 ```text
 secondes;tension_V;charge_pct;courant_mA
-0;3.98;82;-48
-60;3.98;82;-47
+0;3.987;82;-48
+60;3.986;82;-47
 ```
 
 Le courant est négatif quand la batterie se décharge : garder le câble USB débranché pendant toute la mesure.
