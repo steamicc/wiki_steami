@@ -16,6 +16,8 @@ Une mesure est lue au moment où le bloc s'exécute. Pour suivre une mesure qui 
 
 Les blocs portent le nom du composant de la carte pour laquelle l'éditeur est ouvert, par exemple **[BME280] humidité** pour une V1c et **[WSEN_HIDS] humidité** pour une V1a ou une V1b (voir [Quel composant pour quelle fonction](/docs/software/blocs/explorer/avance/carte/toutes-les-cartes#quel-composant-pour-quelle-fonction)). Le programme, lui, lit le bon capteur sur les trois révisions. Le tableau des composants de chaque révision est dans [Capteurs en MicroPython](../../micropython/reference/capteurs.md#quel-composant-répond-selon-la-release).
 
+[![Photos des deux faces d'une V1c. Face avant : le BME280 mesure la température, l'humidité et la pression ; le VL53L1X, la distance ; l'IMP34DT05 est le microphone. Face arrière : l'ISM330DL mesure le mouvement, le LIS2MDL sert de boussole et le BQ27441 suit la batterie. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.](/img/hardware/reperes/capteurs.webp)](pathname:///img/hardware/reperes/capteurs.webp)
+
 ### Reconnaître la carte
 
 Le capteur de lumière, de couleur et de gestes n'existe que sur les V1a et V1b : ses blocs n'apparaissent que dans l'éditeur ouvert pour ces révisions. Lancés sur une V1c, ils renvoient 0 : voir [Reconnaître la carte](../explorer/avance/carte/index.md).

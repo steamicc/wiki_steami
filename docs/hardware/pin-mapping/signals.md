@@ -3,11 +3,21 @@ sidebar_position: 8
 title: 'Signaux'
 ---
 
+import { FigureBrochage } from '@site/src/components/BrochageEdge';
+
 # Table des signaux
 
 Liste complète de tous les signaux de la carte STeaMi avec leurs broches associées.
 
 ## Signaux du connecteur Edge
+
+<FigureBrochage
+  clair="/img/diagrams/brochage-edge-v1c.svg"
+  sombre="/img/diagrams/brochage-edge-v1c-sombre.svg"
+  alt="Brochage du connecteur de bord de la STeaMi V1c : les 25 contacts dans l'ordre physique, avec pour chacun son nom, ses fonctions (analogique, GPIO, PWM, SPI2, I2C3, bouton partagé, alimentation, masse) et sa broche STM32WB55. Les anneaux pour pince crocodile sont P0, P1, P2, 3V3 et GND."
+  resume="Les contacts de gauche à droite sur la carte, vue côté écran."
+  largeurMax={610}
+/>
 
 | Signal              | Broche associée | Description                         |
 | ------------------- | --------------- | ----------------------------------- |

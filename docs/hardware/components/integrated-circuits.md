@@ -11,6 +11,10 @@ import OctopartButton from '@site/src/components/OctopartButton';
 Les repères sont ceux de la nomenclature de l'indice B1 (V1b), sauf pour la ligne du BME280 (V1c), qui donne celui de la nomenclature de l'indice C. Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
+[![Face arrière d'une V1c. U6 : STM32WB55, les programmes. U7 : filtre de la radio. U8 : MCP23009E, les entrées supplémentaires. U9 : LIS2MDL, la boussole. U17 : STM32F103, l'interface USB. U1 : BQ24075, le chargeur. U2 : BQ27441, la jauge. U21 : DIO7003, l'interrupteur d'alimentation. U10 : ISM330DL, le mouvement. U19 : LD3985, le 3,3 V de l'interface. U20 : W25Q64, la mémoire flash.](/img/hardware/reperes/circuits-arriere.webp)](pathname:///img/hardware/reperes/circuits-arriere.webp)
+
+[![Face avant d'une V1c. U14 : BME280, température, humidité et pression. U11 : VL53L1X, distance. U5 : IMP34DT05, microphone. U22 : AP3015, le 5 V des modules Jacdac. U3, le TPS63000, qui fabrique le 3,3 V, est sous l'écran.](/img/hardware/reperes/circuits-avant.webp)](pathname:///img/hardware/reperes/circuits-avant.webp)
+
 ## Microcontrôleurs
 
 | Composant                                        | Description                                                            | Fabricant                                                                                     | Référence                                               | Qté | Repères | Datasheet                                                       |

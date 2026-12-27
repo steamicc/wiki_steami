@@ -69,6 +69,8 @@ Serial.println(id, HEX);
 
 ### Nom et unité
 
+[![pressureHpa() se lit en deux parties : la grandeur, la pression, puis l'unité, l'hectopascal. De même, distanceMm() donne des millimètres, voltageMv() donne des millivolts, accelerationG() des g. temperature() n'a pas de suffixe : elle donne l'unité usuelle, le degré Celsius.](/img/diagrams/reference-nom-unite-arduino.svg)](pathname:///img/diagrams/reference-nom-unite-arduino.svg)
+
 Le nom de la méthode est celui de la grandeur. Quand l'unité n'est pas l'unité usuelle, elle est ajoutée en suffixe :
 
 | Méthode                                | Unité                     |
@@ -115,6 +117,8 @@ if (sensor.dataReady()) {
 ```
 
 ## Mesure continue ou ponctuelle
+
+[![setContinuous() : le capteur mesure à son rythme et le programme lit quand il veut. triggerOneShot() : une mesure est lancée et le programme continue pendant ce temps, puis lit le résultat. readOneShot() : une mesure est lancée, le programme attend et reçoit le résultat.](/img/diagrams/reference-continu-ponctuel-arduino.svg)](pathname:///img/diagrams/reference-continu-ponctuel-arduino.svg)
 
 Les capteurs d'environnement et le magnétomètre ont deux modes :
 

@@ -13,6 +13,8 @@ Cette liste reprend la nomenclature de l'indice B1 (V1b). Les composants retiré
 
 Toutes les résistances de la carte STeaMi, principalement en boîtier 0402.
 
+[![Boîtiers des résistances dessinés à la même échelle : 0402, 1 × 0,5 mm, pour presque toutes ; 0603, 1,6 × 0,8 mm, pour deux seulement ; 1206, 3,2 × 1,6 mm, pour une seule, de 15 ohms. Le code donne la taille en centièmes de pouce : 0402 signifie 0,04 × 0,02 pouce, soit 1 × 0,5 mm.](/img/diagrams/reference-boitiers-resistances.svg)](pathname:///img/diagrams/reference-boitiers-resistances.svg)
+
 | Valeur                         | Description                                  | Fabricant                                                                                   | Référence                                                         | Qté | Repères                                                                                                                                 |
 | ------------------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | 0 Ohm - 0402                   | Strap 0R 5% 0.0625W                          | [Yageo](https://www.yageo.com/)                                                             | RC0402JR-100RL <br/><OctopartButton q="RC0402JR-100RL" />         | 27  | R4, R6, R10, R11, R20, R24, R25, R30, R48, R49, R50, R52, R60, R62, R68, R71, R72, R73, R74, R79, R83, R94, R95, R111, R112, R113, R114 |

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Lire d'abord, sinon les autres réglages disparaissent</title>
+  <desc id="desc">En haut, le programme lit la zone avec load(), change le nom dans la copie en mémoire, puis appelle save() : la révision et les calibrations sont conservées. En bas, le programme n'a pas lu la zone : la copie ne contient que le nouveau nom, et save() fait disparaître la révision et les calibrations. save() efface toute la zone, puis réécrit toute la copie.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="429" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Lire d’abord, sinon les autres réglages disparaissent</text>
+  <rect x="24" y="64" width="752" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="105" y="82" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">zone de la carte</text>
+  <text x="400" y="82" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">copie en mémoire</text>
+  <text x="695" y="82" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">zone après save()</text>
+  <rect x="40" y="92" width="130" height="96" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.8"/>
+  <rect x="50" y="101" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="105" y="117" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">révision</text>
+  <rect x="50" y="128" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="105" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">nom</text>
+  <rect x="50" y="155" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="105" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">calibrations</text>
+  <path d="M174 140 L331 140" fill="none" stroke="#1a7f37" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="331.0,140.0 322.9,143.9 322.9,136.1 331.0,140.0" fill="#1a7f37" stroke="#1a7f37" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="252" y="130" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1a7f37" xml:space="preserve">load()</text>
+  <rect x="335" y="92" width="130" height="96" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.8"/>
+  <rect x="345" y="101" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="400" y="117" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">révision</text>
+  <rect x="345" y="128" width="110" height="22" rx="4" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.2"/>
+  <text x="400" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bc4c00">nouveau nom</text>
+  <rect x="345" y="155" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="400" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">calibrations</text>
+  <path d="M469 140 L626 140" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="626.0,140.0 617.9,143.9 617.9,136.1 626.0,140.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="547" y="130" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2328" xml:space="preserve">save()</text>
+  <rect x="630" y="92" width="130" height="96" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.8"/>
+  <rect x="640" y="101" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="695" y="117" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">révision</text>
+  <rect x="640" y="128" width="110" height="22" rx="4" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.2"/>
+  <text x="695" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bc4c00">nouveau nom</text>
+  <rect x="640" y="155" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="695" y="171" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">calibrations</text>
+  <circle cx="547.0" cy="166.0" r="11" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <path d="M542 166 l4 4 l7 -8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="230" width="752" height="148" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="105" y="248" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">zone de la carte</text>
+  <text x="400" y="248" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">copie en mémoire</text>
+  <text x="695" y="248" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">zone après save()</text>
+  <rect x="40" y="258" width="130" height="96" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.8"/>
+  <rect x="50" y="267" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="105" y="283" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">révision</text>
+  <rect x="50" y="294" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="105" y="310" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">nom</text>
+  <rect x="50" y="321" width="110" height="22" rx="4" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.2"/>
+  <text x="105" y="337" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">calibrations</text>
+  <line x1="174.0" y1="306.0" x2="331.0" y2="306.0" stroke="#afb8c1" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <text x="252" y="296" text-anchor="middle" font-size="13" font-weight="700" fill="#c62828">pas de lecture</text>
+  <rect x="335" y="258" width="130" height="96" rx="8" fill="#ffffff" stroke="#57606a" stroke-width="1.8"/>
+  <rect x="345" y="267" width="110" height="22" rx="4" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.2"/>
+  <text x="400" y="283" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bc4c00">nouveau nom</text>
+  <path d="M469 306 L626 306" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="626.0,306.0 617.9,309.9 617.9,302.1 626.0,306.0" fill="#1f2328" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="547" y="296" text-anchor="middle" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1f2328" xml:space="preserve">save()</text>
+  <rect x="630" y="258" width="130" height="96" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1.8"/>
+  <rect x="640" y="267" width="110" height="22" rx="4" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.2"/>
+  <text x="695" y="283" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bc4c00">nouveau nom</text>
+  <circle cx="547.0" cy="332.0" r="11" fill="#c62828" stroke="none" stroke-width="1.5"/>
+  <path d="M542.5 327.5 l9 9 m0 -9 l-9 9" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400" y="412" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">save() efface toute la zone, puis réécrit toute la copie.</text>
+</svg>

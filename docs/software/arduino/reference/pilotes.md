@@ -8,6 +8,8 @@ description: Les pilotes Arduino de la carte STeaMi, leurs classes, leurs exempl
 
 La bibliothèque **STeaMi** du gestionnaire de bibliothèques ([arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib), voir [Installation](../demarrer/installation.md)) réunit les pilotes des composants de la carte et la couche `steami_board`, dont les classes par fonction font tourner un même croquis sur les trois releases, V1a, V1b et V1c. Un pilote bas niveau (driver dans les bibliothèques) s'adresse directement à un composant précis ; les classes de `steami_board` choisissent au contraire le composant de la carte pour chaque fonction (voir [Un programme, toutes les cartes, tous les langages](../../un-programme/index.md)). Ce tableau donne, pour chacun, sa classe, ses exemples et son code source.
 
+[![Pour lire une mesure, le programme utilise la classe par fonction, comme SteamiTemperature : elle choisit le composant, et le même programme marche sur toutes les cartes. Pour un réglage du composant, le programme utilise directement le pilote, comme SteamiBME280, sur les cartes qui portent ce composant. Dans les deux cas, c'est le pilote qui parle au composant par le bus I2C.](/img/diagrams/reference-deux-chemins-arduino.svg)](pathname:///img/diagrams/reference-deux-chemins-arduino.svg)
+
 ## Pilotes disponibles {#drivers-disponibles}
 
 | Pilote                                                                                        | Classe                                                            | Composant                                                             | Exemples                                                    | Code source                                                                                     |

@@ -11,6 +11,8 @@ import OctopartButton from '@site/src/components/OctopartButton';
 Les repères sont ceux de la nomenclature de l'indice B1 (V1b). Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
+[![Face avant d'une V1c. SW2 : la croix. SW3 : le bouton Menu. SW4 : le bouton B. SW5 : le bouton A. SW1, le bouton Reset, est sur la face arrière.](/img/hardware/reperes/mecaniques.webp)](pathname:///img/hardware/reperes/mecaniques.webp)
+
 ## Boutons et interrupteurs
 
 | Composant                                         | Description                                             | Fabricant                             | Référence                                                         | Qté | Repères       | Datasheet |

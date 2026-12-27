@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Du plus petit au plus gros</title>
+  <desc id="desc">Boîtiers des condensateurs dessinés à la même échelle : 0402, 1 × 0,5 mm, de 10 pF à 10 µF ; 0603, 1,6 × 0,8 mm, pour 220 nF et 47 µF ; 1210, 3,2 × 2,5 mm, pour 15 µF ; C17, la supercapacité de 200 mF, un disque de 6,8 mm placé sous l'écran. C17 est reliée à l'entrée de secours (VBAT) du STM32WB55.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="369" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Du plus petit au plus gros</text>
+  <rect x="75.0" y="253.0" width="30" height="15.0" rx="0" fill="#b08d57" stroke="none" stroke-width="1.5"/>
+  <rect x="75.0" y="253.0" width="6.6" height="15.0" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="98.4" y="253.0" width="6.6" height="15.0" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <text x="90" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#bc4c00">0402</text>
+  <text x="90" y="311" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">de 10 pF à 10 µF</text>
+  <rect x="196.0" y="244.0" width="48.0" height="24.0" rx="0" fill="#b08d57" stroke="none" stroke-width="1.5"/>
+  <rect x="196.0" y="244.0" width="10.56" height="24.0" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="233.44" y="244.0" width="10.56" height="24.0" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <text x="220" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#303f9f">0603</text>
+  <text x="220" y="311" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">220 nF, 47 µF</text>
+  <rect x="342.0" y="193.0" width="96.0" height="75.0" rx="0" fill="#b08d57" stroke="none" stroke-width="1.5"/>
+  <rect x="342.0" y="193.0" width="18.0" height="75.0" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <rect x="420.0" y="193.0" width="18.0" height="75.0" rx="0" fill="#c9cdd3" stroke="none" stroke-width="1.5"/>
+  <text x="390" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#1a7f37">1210</text>
+  <text x="390" y="311" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">15 µF</text>
+  <circle cx="620.0" cy="166.0" r="102" fill="#c9cdd3" stroke="#57606a" stroke-width="2"/>
+  <circle cx="620.0" cy="166.0" r="86" fill="#d9dde2" stroke="none" stroke-width="1.5"/>
+  <text x="620" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#7b1fa2">C17</text>
+  <text x="620" y="311" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">200 mF, sous l’écran</text>
+  <line x1="60.0" y1="346.0" x2="210.0" y2="346.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="60.0" y1="339.0" x2="60.0" y2="353.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="90.0" y1="339.0" x2="90.0" y2="353.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="120.0" y1="339.0" x2="120.0" y2="353.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="150.0" y1="339.0" x2="150.0" y2="353.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="180.0" y1="339.0" x2="180.0" y2="353.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <line x1="210.0" y1="339.0" x2="210.0" y2="353.0" stroke="#1f2328" stroke-width="2" stroke-linecap="round"/>
+  <text x="222" y="351" text-anchor="start" font-size="14" font-weight="700" fill="#1f2328">5 mm</text>
+  <text x="776" y="351" text-anchor="end" font-size="14" font-weight="400" fill="#1f2328">C17 est reliée à l’entrée de secours (VBAT) du STM32WB55.</text>
+</svg>

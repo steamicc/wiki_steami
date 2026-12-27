@@ -25,6 +25,8 @@ Pour aller plus loin, la bibliothèque STeaMi fournit des exemples plus complets
 
 ## Quel composant répond selon la release
 
+[![Photos des deux faces d'une V1c. Face avant : le BME280 mesure la température, l'humidité et la pression ; le VL53L1X, la distance ; l'IMP34DT05 est le microphone. Face arrière : l'ISM330DL mesure le mouvement, le LIS2MDL sert de boussole et le BQ27441 suit la batterie. La V1c n'a pas de capteur de lumière, de couleur ni de gestes.](/img/hardware/reperes/capteurs.webp)](pathname:///img/hardware/reperes/capteurs.webp)
+
 | Fonction                                                   | Classes                                       | V1a et V1b                 | V1c                   |
 | ---------------------------------------------------------- | --------------------------------------------- | -------------------------- | --------------------- |
 | [Mouvement](../explorer/mouvement/index.md)                | `SteamiAccelerometer`, `SteamiGyroscope`      | ISM330DL                   | ISM330DL              |

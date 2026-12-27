@@ -7,6 +7,8 @@ title: 'Non montés (DNP)'
 
 Ces composants sont prévus sur le PCB mais ne sont pas montés en production standard.
 
+[![Photos d'une V1c. Face avant : J8, cinq trous, est le port de service SWD. Face arrière : J9, trois trous, est un port série du STM32F103. Aucun connecteur n'y est soudé.](/img/hardware/reperes/non-montes.webp)](pathname:///img/hardware/reperes/non-montes.webp)
+
 | Composant             | Description                                           | Fabricant | Référence      | Qté | Repères                                                                             |
 | --------------------- | ----------------------------------------------------- | --------- | -------------- | --- | ----------------------------------------------------------------------------------- |
 | Resistor 0 Ohm - 0603 | Strap non monté                                       | -         | -              | 17  | R3, R7, R9, R29, R32, R51, R70, R75, R76, R77, R78, R82, R85, R92, R107, R109, R115 |

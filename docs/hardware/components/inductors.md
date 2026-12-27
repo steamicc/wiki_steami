@@ -11,6 +11,8 @@ import OctopartButton from '@site/src/components/OctopartButton';
 Cette liste reprend la nomenclature de l'indice B1 (V1b). Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
+[![Face arrière d'une V1c. L4, 10 µH, est à côté du STM32WB55. FB1, une ferrite, et L1, le filtre de mode commun, sont près de l'USB. FB2, une ferrite, est près du connecteur Jacdac J5. L2 et L5 sont sur la face avant ; L2 est sous l'écran.](/img/hardware/reperes/inductances.webp)](pathname:///img/hardware/reperes/inductances.webp)
+
 ## Inductances
 
 | Valeur | Description                                                             | Fabricant                                                        | Référence                                                     | Qté | Repères |

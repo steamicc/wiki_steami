@@ -47,6 +47,8 @@ print("Identifiant : 0x{:02X}".format(imu.device_id()))  # 0x6A
 
 ### Nom et unité
 
+[![pressure_hpa() se lit en deux parties : la grandeur, la pression, puis l'unité, l'hectopascal. De même, distance_mm() donne des millimètres, voltage_mv() donne des millivolts, acceleration_g() des g. temperature() n'a pas de suffixe : elle donne l'unité usuelle, le degré Celsius.](/img/diagrams/reference-nom-unite.svg)](pathname:///img/diagrams/reference-nom-unite.svg)
+
 Le nom de la méthode est celui de la grandeur. Quand l'unité n'est pas l'unité usuelle, elle est ajoutée en suffixe :
 
 | Méthode                       | Unité                     |
@@ -100,6 +102,8 @@ print(capteur.temperature())  # lance une mesure, puis la renvoie
 `data_ready()` renvoie `True` quand une nouvelle mesure est prête. Le BME280 ne signale pas les nouvelles mesures : pour lui, `True` veut seulement dire qu'aucune mesure n'est en cours.
 
 ## Mesure continue ou ponctuelle
+
+[![set_continuous() : le capteur mesure à son rythme et le programme lit quand il veut. trigger_one_shot() : une mesure est lancée et le programme continue pendant ce temps, puis lit le résultat. read_one_shot() : une mesure est lancée, le programme attend et reçoit le résultat.](/img/diagrams/reference-continu-ponctuel.svg)](pathname:///img/diagrams/reference-continu-ponctuel.svg)
 
 Les capteurs d'environnement et le magnétomètre ont deux modes :
 

@@ -11,6 +11,8 @@ import OctopartButton from '@site/src/components/OctopartButton';
 Les repères sont ceux de la nomenclature de l'indice B1 (V1b), sauf pour les lignes marquées V1c, qui donnent ceux de la nomenclature de l'indice C. Les composants retirés ou modifiés sur la V1c sont listés dans [BOM complète](./index.md#différences-selon-la-release).
 :::
 
+[![Face arrière d'une V1c. J2 : USB-C. J1 : batterie, au pas de 1,25 mm. J3 et J4 : Qwiic, au pas de 1 mm. J7, le connecteur de l'écran, est sur la face avant, sous l'écran.](/img/hardware/reperes/connecteurs.webp)](pathname:///img/hardware/reperes/connecteurs.webp)
+
 | Composant               | Description                                                                | Fabricant                                                           | Référence                                                                   | Qté | Repères | Datasheet |
 | ----------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- | --- | ------- | --------- |
 | USB3080-30-00-A         | Connecteur micro-USB B, Bottom-SMT (V1a, V1b)                              | [GCT](https://gct.co/)                                              | USB3080-30-00-A <br/><OctopartButton q="USB3080-30-00-A" />                 | 1   | J2      |           |

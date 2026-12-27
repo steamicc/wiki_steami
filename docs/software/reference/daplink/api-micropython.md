@@ -9,11 +9,7 @@ import micropython from '@site/micropython.json';
 
 Trois modules de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) parlent au DAPLink. `DaplinkBridge` gère la liaison I2C ; `DaplinkFlash` et `SteamiConfig` passent par lui :
 
-```text
-steami_config  ──┐
-                 ├──→  daplink_bridge  ──→  I2C (STM32F103)
-daplink_flash  ──┘
-```
+[![steami_config enregistre les réglages et daplink_flash écrit le fichier. Tous deux passent par daplink_bridge, le pont, qui parle au STM32F103 (DAPLink) par le bus I2C, à l'adresse 0x3B. Les réglages vont dans la zone de configuration, 1 Ko de la mémoire du STM32F103 ; le fichier va dans la mémoire flash W25Q64 et se voit sur le disque USB STeaMi.](/img/diagrams/reference-daplink-modules.svg)](pathname:///img/diagrams/reference-daplink-modules.svg)
 
 ## DaplinkBridge
 

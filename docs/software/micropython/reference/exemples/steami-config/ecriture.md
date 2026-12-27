@@ -29,6 +29,8 @@ Le driver sait aussi écrire la zone :
 
 ## Les précautions des exemples
 
+[![En haut, le programme lit la zone avec load_strict(), change le nom dans la copie en mémoire, puis appelle save() : la révision et les calibrations sont conservées. En bas, le programme n'a pas lu la zone : la copie ne contient que le nouveau nom, et save() fait disparaître la révision et les calibrations. save() efface toute la zone, puis réécrit toute la copie.](/img/diagrams/reference-ecrire-zone.svg)](pathname:///img/diagrams/reference-ecrire-zone.svg)
+
 Comme `save()` réécrit toute la zone, un programme qui change un seul champ doit d'abord lire la zone, sinon il efface les autres. D'après les commentaires des exemples, une lecture ratée ressemble à une zone vide. Les quatre exemples de calibration ouvrent donc la zone avec une même fonction, `open_config()`, recopiée dans chacun, qui prend ses précautions :
 
 1. elle vérifie la présence de la zone avec `has_config_zone()`, et sinon écrit `No config zone: update the DAPLink firmware of the board.` ; dans calibrate_microphone.py, c'est `Steami.config()` qui fait ce test, avant `open_config()`. Ce message s'affiche aussi quand le STM32F103 ne répond pas sur le bus, sauf dans calibrate_temperature.py, qui vérifie d'abord le pont et écrit alors `DAPLink bridge not detected.` ;

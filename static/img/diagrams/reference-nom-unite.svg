@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" width="800" height="310"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le nom d'une méthode dit la mesure et l'unité</title>
+  <desc id="desc">pressure_hpa() se lit en deux parties : la grandeur, la pression, puis l'unité, l'hectopascal. De même, distance_mm() donne des millimètres, voltage_mv() donne des millivolts, acceleration_g() des g. temperature() n'a pas de suffixe : elle donne l'unité usuelle, le degré Celsius.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="309" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le nom d’une méthode dit la mesure et l’unité</text>
+  <rect x="242.5" y="74" width="184.0" height="54" rx="6" fill="#e6f4ea" stroke="#1a7f37" stroke-width="1.5"/>
+  <rect x="434.5" y="74" width="96.0" height="54" rx="6" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="252.5" y="112" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="34" font-weight="700" fill="#1a7f37" xml:space="preserve">pressure</text>
+  <text x="441.5" y="112" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="34" font-weight="700" fill="#bc4c00" xml:space="preserve">_hpa</text>
+  <text x="536.5" y="112" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="34" font-weight="700" fill="#1f2328" xml:space="preserve">()</text>
+  <text x="338.5" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">la grandeur : la pression</text>
+  <text x="503.5" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#bc4c00">l’unité : hPa</text>
+  <rect x="24" y="176" width="370" height="52" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="38" y="208" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1a7f37" xml:space="preserve">distance</text>
+  <text x="105.6" y="208" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#bc4c00" xml:space="preserve">_mm</text>
+  <text x="130.95" y="208" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#1f2328" xml:space="preserve">()</text>
+  <text x="380" y="208" text-anchor="end" font-size="14" font-weight="400" fill="#57606a">millimètre</text>
+  <rect x="406" y="176" width="370" height="52" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="420" y="208" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1a7f37" xml:space="preserve">voltage</text>
+  <text x="479.15" y="208" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#bc4c00" xml:space="preserve">_mv</text>
+  <text x="504.5" y="208" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#1f2328" xml:space="preserve">()</text>
+  <text x="762" y="208" text-anchor="end" font-size="14" font-weight="400" fill="#57606a">millivolt</text>
+  <rect x="24" y="238" width="370" height="52" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="38" y="270" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1a7f37" xml:space="preserve">acceleration</text>
+  <text x="139.4" y="270" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#bc4c00" xml:space="preserve">_g</text>
+  <text x="156.3" y="270" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#1f2328" xml:space="preserve">()</text>
+  <text x="380" y="270" text-anchor="end" font-size="14" font-weight="400" fill="#57606a">g</text>
+  <rect x="406" y="238" width="370" height="52" rx="10" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="420" y="270" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#1a7f37" xml:space="preserve">temperature</text>
+  <text x="512.95" y="270" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#bc4c00" xml:space="preserve"></text>
+  <text x="512.95" y="270" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" font-weight="400" fill="#1f2328" xml:space="preserve">()</text>
+  <text x="762" y="270" text-anchor="end" font-size="14" font-weight="400" fill="#57606a">°C, sans suffixe</text>
+</svg>
