@@ -14,6 +14,8 @@ Dix-sept classes lisent ou pilotent une fonction de la carte sans que le program
 
 ## La forme commune
 
+![La méthode begin cherche le composant de la fonction et le démarre. S’il répond, read donne la mesure, par exemple 23,1 °C. S’il manque ou ne répond pas, un message s’affiche, le programme continue et read donne une valeur neutre, par exemple nan, qui signale l’absence de mesure.](/img/diagrams/pratique-classes-carte.svg)
+
 Les dix-sept classes ont les mêmes méthodes :
 
 | Méthode         | Rôle                                                                                                                                                                                                                                                                                                                                                                                                             |

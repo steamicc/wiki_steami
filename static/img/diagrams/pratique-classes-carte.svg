@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 252" width="800" height="252"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Une classe : une fonction, quel que soit le composant</title>
+  <desc id="desc">La méthode begin cherche le composant de la fonction et le démarre. S’il répond, read donne la mesure, par exemple 23,1 °C. S’il manque ou ne répond pas, un message s’affiche, le programme continue et read donne une valeur neutre, par exemple nan, qui signale l’absence de mesure.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="251" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Une classe : une fonction, quel que soit le composant</text>
+  <rect x="24" y="96" width="150" height="64" rx="8" fill="#eef7f6" stroke="#00796b" stroke-width="1.5"/>
+  <text class="nom" x="99" y="123" text-anchor="middle" style="fill:#00796b">begin()</text>
+  <text class="detail" x="99" y="144" text-anchor="middle">cherche et démarre</text>
+  <path class="fleche" d="M178 114 C210 114 214 92 244 92" marker-end="url(#fl)"/>
+  <path class="fleche" d="M178 142 C210 142 214 196 244 196" marker-end="url(#fl)"/>
+  <rect x="250" y="62" width="240" height="62" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="266" y="88" text-anchor="start" style="fill:#1a7f37">Le composant répond</text>
+  <text class="detail" x="266" y="108" text-anchor="start">la fonction est prête</text>
+  <rect x="250" y="166" width="240" height="62" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="266" y="192" text-anchor="start" style="fill:#bc4c00">Il manque ou se tait</text>
+  <text class="detail" x="266" y="212" text-anchor="start">message, et le programme continue</text>
+  <path class="fleche" d="M496 93 H526" marker-end="url(#fl)"/>
+  <path class="fleche" d="M496 197 H526" marker-end="url(#fl)"/>
+  <rect x="532" y="62" width="244" height="62" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="548" y="88" text-anchor="start">read() donne la mesure</text>
+  <text class="detail" x="548" y="108" text-anchor="start">par exemple 23,1 °C</text>
+  <rect x="532" y="166" width="244" height="62" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="548" y="192" text-anchor="start">read() donne une valeur neutre</text>
+  <text class="detail" x="548" y="212" text-anchor="start">par exemple nan : pas de mesure</text>
+</svg>

@@ -14,6 +14,8 @@ Deux sortes de bibliothèques de la carte ne sont pas dans le firmware : [`jacda
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 ```
 
+![Dans le firmware : la bibliothèque steami, l’écran et les pilotes communs à toutes les cartes, rien à installer. Dans /flash/lib : jacdac, pour les modules Jacdac, et les pilotes apds9960, wsen_hids et wsen_pads, pour les cartes V1a et V1b seulement. Installer MicroPython vide /flash.](/img/diagrams/pratique-bibliotheques.svg)
+
 L'ordinateur doit être connecté à Internet ; la carte, non. `mip` installe de même un paquet de [micropython-lib](https://github.com/micropython/micropython-lib), par son nom : `mpremote mip install nom-du-paquet`.
 
 Comme le reste de `/flash`, ces bibliothèques disparaissent à chaque installation du firmware : les réinstaller ensuite.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 210" width="800" height="210"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">MicroPython prend le premier module trouvé</title>
+  <desc id="desc">MicroPython cherche un module d’abord à la racine /flash, puis dans le firmware, puis dans /flash/lib. Une copie modifiée d’un pilote est chargée si elle est à la racine ; dans /flash/lib, elle est ignorée, car la version du firmware est trouvée avant.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="209" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">MicroPython prend le premier module trouvé</text>
+  <rect x="24" y="64" width="224" height="92" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <circle cx="48.0" cy="88.0" r="13" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="70" y="93" text-anchor="start">/flash</text>
+  <text class="detail" x="42" y="124" text-anchor="start">la racine de la carte</text>
+  <text class="detail" x="42" y="144" text-anchor="start" style="fill:#1a7f37">la copie modifiée est chargée</text>
+  <path class="fleche" d="M252 110 H282" marker-end="url(#fl)"/>
+  <rect x="288" y="64" width="224" height="92" rx="8" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <circle cx="312.0" cy="88.0" r="13" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="312" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text class="nom" x="334" y="93" text-anchor="start">firmware</text>
+  <text class="detail" x="306" y="124" text-anchor="start">les pilotes figés</text>
+  <text class="detail" x="306" y="144" text-anchor="start" style="fill:#0969da">la version d’origine</text>
+  <path class="fleche" d="M516 110 H546" marker-end="url(#fl)"/>
+  <rect x="552" y="64" width="224" height="92" rx="8" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
+  <circle cx="576.0" cy="88.0" r="13" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text x="576" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text class="nom" x="598" y="93" text-anchor="start">/flash/lib</text>
+  <text class="detail" x="570" y="124" text-anchor="start">les bibliothèques installées</text>
+  <text class="detail" x="570" y="144" text-anchor="start" style="fill:#cf222e">trop tard : copie ignorée</text>
+  <text class="detail" x="24" y="188" text-anchor="start">Pour essayer un pilote modifié, copier son dossier à la racine de la carte.</text>
+</svg>

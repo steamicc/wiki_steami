@@ -8,6 +8,8 @@ description: 'Poser ses questions à GitHub Copilot Chat, réglé pour expliquer
 
 Le Codespace contient un tuteur IA : **GitHub Copilot Chat**, dans le panneau de discussion de VS Code. Il est configuré pour aider à comprendre, pas pour faire le travail à la place de l'élève.
 
+![Le tuteur peut expliquer une notion pas à pas, aider à lire la première erreur, proposer un quiz et lancer la compilation. Il ne donne pas le programme complet, ne modifie aucun fichier, ne complète pas le code pendant la frappe et ne sauvegarde pas à la place de l’élève.](/img/diagrams/pratique-tuteur.svg)
+
 ## Ce que fait le tuteur
 
 - **Il explique** une notion avec une image concrète, pose des questions pour faire réfléchir, et donne l'aide par étapes : un indice avant un exemple, et jamais le programme complet.

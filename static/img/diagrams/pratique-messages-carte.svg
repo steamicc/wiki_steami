@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 248" width="800" height="248"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Lire un message de la carte</title>
+  <desc id="desc">Un message complet : [STeaMi] Battery: the BQ27441 did not answer. (E10). [STeaMi] indique que la bibliothèque parle, Battery la fonction en cause, le texte anglais explique que le composant ne répond pas, et E10 est le code qui dit la cause. Le programme continue.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="247" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Lire un message de la carte</text>
+  <rect x="24" y="58" width="752" height="52" rx="8" fill="#1f2328" stroke="#1f2328" stroke-width="1.5"/>
+  <text x="40" y="90" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#9aa4ae">[STeaMi]</text>
+  <line x1="40.0" y1="98.0" x2="112.4" y2="98.0" stroke="#9aa4ae" stroke-width="2" stroke-linecap="round"/>
+  <path d="M76 112 L82 138" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="82" y="158" text-anchor="middle">la bibliothèque</text>
+  <text class="detail" x="82" y="178" text-anchor="middle">de la carte parle</text>
+  <text x="130.4" y="90" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#79c0ff">Battery:</text>
+  <line x1="130.4" y1="98.0" x2="202.8" y2="98.0" stroke="#79c0ff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M167 112 L206 138" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="206" y="158" text-anchor="middle">la fonction</text>
+  <text class="detail" x="206" y="178" text-anchor="middle">qui a un problème</text>
+  <text x="220.8" y="90" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#ffffff">the BQ27441 … did not answer.</text>
+  <line x1="220.8" y1="98.0" x2="483.3" y2="98.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M352 112 L372 138" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="372" y="158" text-anchor="middle">l’explication, en anglais :</text>
+  <text class="detail" x="372" y="178" text-anchor="middle">le composant ne répond pas</text>
+  <text x="501.25000000000006" y="90" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="600" fill="#ffbf23">(E10)</text>
+  <line x1="501.3" y1="98.0" x2="546.5" y2="98.0" stroke="#ffbf23" stroke-width="2" stroke-linecap="round"/>
+  <path d="M524 112 L600 138" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="600" y="158" text-anchor="middle">le code</text>
+  <text class="detail" x="600" y="178" text-anchor="middle">qui dit la cause</text>
+  <line x1="24.0" y1="200.0" x2="776.0" y2="200.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="24" y="226" text-anchor="start">Le programme continue. Chaque message ne s’affiche qu’une fois.</text>
+</svg>
