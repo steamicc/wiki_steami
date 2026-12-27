@@ -7,7 +7,7 @@ description: 'Essayer dans le simulateur de STeaMi Python un programme qui utili
 
 # Brancher des modules Jacdac
 
-Le simulateur branche les modules Jacdac que le programme utilise : ceux des kits A et B de KittenBot, et ceux du Climate Action Kit (voir [Jacdac](../../../../parcours/jacdac/index.md)). Un programme se prépare ainsi sans avoir les modules.
+Le simulateur branche les modules Jacdac que le programme utilise : ceux des kits A et B de KittenBot, ceux du Climate Action Kit et le capteur de pH (voir [Jacdac](../../../../parcours/jacdac/index.md)). Un programme se prépare ainsi sans avoir les modules.
 
 ## Allumer un anneau avec un curseur
 
@@ -123,9 +123,15 @@ Le simulateur branche les modules que le programme crée : deux d'un même type 
 | **Sonar Sensor**    | la distance de l'obstacle, de 2 à 400 cm                                                       |
 | **Line Sensor**     | la clarté sous chacun des trois points ; au départ, une ligne noire passe sous celui du milieu |
 
+### Hors des kits
+
+| Module        | Dans le simulateur                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **pH Sensor** | le [pH du liquide](../../../../parcours/jacdac/ph.md), de 0 (très acide) à 14 (très basique) ; il part de 7, neutre |
+
 :::note[Et les vrais modules ?]
 
-Les modules simulés suivent la norme Jacdac. Ceux du kit B et du Climate Action Kit n'ont pas encore été comparés aux vrais : essayer le programme avec les modules et ajuster ses seuils. Le vrai module Ultrasonic Sensor cesse de répondre au bout d'un moment (voir [le kit B](../../../../../../design/jacdac/kit-b.md)).
+Les modules simulés suivent la norme Jacdac. Ceux du kit B et du Climate Action Kit, et le capteur de pH, n'ont pas encore été comparés aux vrais : essayer le programme avec les modules et ajuster ses seuils. Le vrai module Ultrasonic Sensor cesse de répondre au bout d'un moment (voir [le kit B](../../../../../../design/jacdac/kit-b.md)).
 
 :::
 
