@@ -14,6 +14,8 @@ Le robot suit une ligne noire sur fond blanc avec ses 3 capteurs infrarouges. Il
 
 Le robot part dès la mise sous tension : poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de le lancer. Le branchement et le pilote sont décrits dans [Robot KS4034F](/docs/software/arduino/parcours/robot).
 
+![Le robot vu de dessus, avec ses trois capteurs à l’avant. Ligne sous le capteur du centre : il avance. Ligne sous celui de gauche : il tourne à gauche, LED gauche allumée. Sous celui de droite : il tourne à droite, LED droite allumée. Aucune ligne : il s’arrête et fait clignoter ses LED.](/img/diagrams/parcours-robot-suivi-de-ligne.svg)
+
 **Matériel** : une carte (V1a, V1b ou V1c), le robot KS4034F avec ses piles, et une ligne noire sur fond blanc, par exemple du ruban adhésif noir sur une feuille.
 
 **Ce qu'on observe** : le robot suit la ligne ; ses LED montrent le sens de la correction. Le moniteur série donne l'état des capteurs toutes les 50 ms. MENU arrête le robot.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 314" width="800" height="314"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Trois écrans, toujours allumés</title>
+  <desc id="desc">Le programme mesure le courant avec un écran vide, tout noir, puis avec un texte, puis tout blanc. Sur les cartes V1a et V1b, un pixel noir est éteint. Sur la V1c, un rétroéclairage éclaire tout l’écran : la couleur change peu la consommation.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="313" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Trois écrans, toujours allumés</text>
+  <circle cx="136.0" cy="124.0" r="56" fill="#111111" stroke="#57606a" stroke-width="4"/>
+  <text class="nom" x="136" y="206" text-anchor="middle">Vide</text>
+  <text class="detail" x="136" y="226" text-anchor="middle">tous les pixels noirs</text>
+  <circle cx="400.0" cy="124.0" r="56" fill="#111111" stroke="#57606a" stroke-width="4"/>
+  <text x="400" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Texte</text>
+  <text class="nom" x="400" y="206" text-anchor="middle">Texte</text>
+  <text class="detail" x="400" y="226" text-anchor="middle">quelques pixels clairs</text>
+  <circle cx="664.0" cy="124.0" r="56" fill="#ffffff" stroke="#57606a" stroke-width="4"/>
+  <text class="nom" x="664" y="206" text-anchor="middle">Blanc</text>
+  <text class="detail" x="664" y="226" text-anchor="middle">tous les pixels clairs</text>
+  <line x1="24.0" y1="248.0" x2="776.0" y2="248.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="272" text-anchor="start" style="fill:#00796b">Sur V1a et V1b, un pixel noir est éteint.</text>
+  <text class="detail" x="24" y="294" text-anchor="start">Sur V1c, un rétroéclairage éclaire tout l’écran : la couleur change peu la consommation.</text>
+</svg>

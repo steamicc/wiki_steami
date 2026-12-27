@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 308" width="800" height="308"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Regarder dans sept directions, puis choisir</title>
+  <desc id="desc">La tourelle du robot vise sept angles, de −90° à +90°. Dans l’exemple, la plus grande distance, 180 centimètres, est à 60° : le robot pivote dans cette direction, puis avance pendant 2 secondes.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="307" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Regarder dans sept directions, puis choisir</text>
+  <line x1="180.0" y1="224.0" x2="134.8" y2="224.0" stroke="#9aa4ae" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="134.8" cy="224.0" r="3.5" fill="#9aa4ae" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="117.80000000000001" y="228.0" text-anchor="middle">−90°</text>
+  <line x1="184.6" y1="207.0" x2="156.1" y2="190.6" stroke="#9aa4ae" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="156.1" cy="190.6" r="3.5" fill="#9aa4ae" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="141.3404686224856" y="186.05" text-anchor="middle">−60°</text>
+  <line x1="197.0" y1="194.6" x2="166.2" y2="141.2" stroke="#9aa4ae" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="166.2" cy="141.2" r="3.5" fill="#9aa4ae" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="157.70000000000005" y="130.4855395338722" text-anchor="middle">−30°</text>
+  <line x1="214.0" y1="190.0" x2="214.0" y2="161.2" stroke="#9aa4ae" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="214.0" cy="161.2" r="3.5" fill="#9aa4ae" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="214.0" y="148.2" text-anchor="middle">0°</text>
+  <line x1="231.0" y1="194.6" x2="274.1" y2="119.9" stroke="#9aa4ae" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="274.1" cy="119.9" r="3.5" fill="#9aa4ae" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="282.6" y="109.18131460077504" text-anchor="middle">30°</text>
+  <line x1="243.4" y1="207.0" x2="367.8" y2="135.2" stroke="#1a7f37" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="367.8" cy="135.2" r="5" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="382.52854357645174" y="130.70000000000002" text-anchor="middle" style="fill:#1a7f37">60°</text>
+  <line x1="248.0" y1="224.0" x2="321.9" y2="224.0" stroke="#9aa4ae" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="321.9" cy="224.0" r="3.5" fill="#9aa4ae" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="338.9" y="228.0" text-anchor="middle">90°</text>
+  <g transform="translate(214 250) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(60) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <line x1="424.0" y1="60.0" x2="424.0" y2="290.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="446" y="74" text-anchor="start">Distances mesurées (exemple)</text>
+  <text class="detail" x="494" y="104" text-anchor="end">−90°</text>
+  <rect x="504" y="92" width="57.0" height="15" rx="2" fill="#c4cbd2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="569.0" y="104" text-anchor="start">60 cm</text>
+  <text class="detail" x="494" y="128" text-anchor="end">−60°</text>
+  <rect x="504" y="116" width="42.75" height="15" rx="2" fill="#c4cbd2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="554.75" y="128" text-anchor="start">45 cm</text>
+  <text class="detail" x="494" y="152" text-anchor="end">−30°</text>
+  <rect x="504" y="140" width="76.0" height="15" rx="2" fill="#c4cbd2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="588.0" y="152" text-anchor="start">80 cm</text>
+  <text class="detail" x="494" y="176" text-anchor="end">0°</text>
+  <rect x="504" y="164" width="38.0" height="15" rx="2" fill="#c4cbd2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="550.0" y="176" text-anchor="start">40 cm</text>
+  <text class="detail" x="494" y="200" text-anchor="end">30°</text>
+  <rect x="504" y="188" width="104.5" height="15" rx="2" fill="#c4cbd2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="616.5" y="200" text-anchor="start">110 cm</text>
+  <text class="detail" x="494" y="224" text-anchor="end">60°</text>
+  <rect x="504" y="212" width="171.0" height="15" rx="2" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="683.0" y="224" text-anchor="start" style="fill:#1a7f37">180 cm</text>
+  <text class="detail" x="494" y="248" text-anchor="end">90°</text>
+  <rect x="504" y="236" width="90.25" height="15" rx="2" fill="#c4cbd2" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="602.25" y="248" text-anchor="start">95 cm</text>
+  <text class="nom" x="446" y="284" text-anchor="start" style="fill:#1a7f37">Le robot pivote vers 60°, puis avance 2 s.</text>
+</svg>

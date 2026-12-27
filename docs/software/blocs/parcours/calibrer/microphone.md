@@ -16,6 +16,8 @@ Comparer le niveau du microphone à celui d'un sonomètre, corriger l'écart, pu
 
 **La référence** : un sonomètre ; une application de téléphone suffit, souvent en dB(A).
 
+![Un haut-parleur joue un son devant la carte et un sonomètre, posés l’un contre l’autre. La carte lit 86 dB en moyenne, le sonomètre 82 dB : l’écart est de 4 dB. Avec un son plus fort, la carte lit 96 dB et affiche 96 − 4 = 92 dB.](/img/diagrams/parcours-calibrer-microphone.svg)
+
 **Matériel** : une carte, V1a, V1b ou V1c, un sonomètre et un haut-parleur qui joue un bruit filtré sur un tiers d'octave autour de 1 kHz (un générateur de bruit en ligne en produit). Autour de 1 kHz, la pondération A du sonomètre change ce son de moins de 1 dB. Éviter un son pur : les réflexions de la salle changent son niveau de plusieurs dB à quelques centimètres près. Le son doit dépasser d'au moins 15 dB le bruit de la salle, et le téléphone doit être tout contre le microphone de la carte.
 
 ## Mesurer un son de référence {#microphone-mesurer}

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Où est la ligne sous les trois capteurs ?</title>
+  <desc id="desc">Le robot vu de dessus, avec ses trois capteurs à l’avant. Ligne sous le capteur du centre : il avance. Ligne sous celui de gauche : il tourne à gauche, LED gauche allumée. Sous celui de droite : il tourne à droite, LED droite allumée. Aucune ligne : il s’arrête et fait clignoter ses LED.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="329" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Où est la ligne sous les trois capteurs ?</text>
+  <rect x="106" y="64" width="12" height="170" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(112 178) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="-15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="0.0" cy="-54.0" r="5" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <path class="fleche" d="M170 198 V128" marker-end="url(#fl)"/>
+  <text class="nom" x="112" y="262" text-anchor="middle">Au centre</text>
+  <text class="detail" x="112" y="282" text-anchor="middle">avancer</text>
+  <rect x="283" y="64" width="12" height="170" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(304 178) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="-15.0" cy="-54.0" r="5" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="0.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <path class="fleche" d="M272 116 Q238 122 234 170" marker-end="url(#fl)"/>
+  <text class="nom" x="304" y="262" text-anchor="middle">À gauche</text>
+  <text class="detail" x="304" y="282" text-anchor="middle">tourner à gauche</text>
+  <rect x="505" y="64" width="12" height="170" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(496 178) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="-15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="0.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="15.0" cy="-54.0" r="5" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <path class="fleche" d="M528 116 Q562 122 566 170" marker-end="url(#fl)"/>
+  <text class="nom" x="496" y="262" text-anchor="middle">À droite</text>
+  <text class="detail" x="496" y="282" text-anchor="middle">tourner à droite</text>
+  <g transform="translate(688 178) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="-15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="0.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <text class="nom" x="688" y="262" text-anchor="middle">Perdue</text>
+  <text class="detail" x="688" y="282" text-anchor="middle">s’arrêter, LED clignotantes</text>
+  <circle cx="30.0" cy="308.0" r="5" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="42" y="313" text-anchor="start">capteur qui voit la ligne noire</text>
+  <circle cx="250.0" cy="308.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="detail" x="262" y="313" text-anchor="start">capteur qui voit le fond blanc</text>
+</svg>

@@ -12,6 +12,8 @@ Le programme mesure en boucle le courant moyen (10 mesures, une toutes les 0,5 s
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Installer le programme sur la carte, la redémarrer, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/micropython/parcours/consommation)).
 
+![Trois lignes de temps de deux secondes. Témoin : la radio est allumée, sans annonce. Annonce rapide : une annonce toutes les 100 millisecondes. Annonce lente : une annonce par seconde, soit dix fois moins. L’écart est la moyenne du cas moins celle du témoin.](/img/diagrams/parcours-consommation-annonces.svg)
+
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Programmes Bluetooth](/docs/software/micropython/explorer/radio/programmes)).
 
 **Ce qu'on observe** : l'écran affiche les trois moyennes, puis la série recommence 5 s plus tard. Les annonces tournent pendant les mesures et s'arrêtent à la fin de chaque série : chaque mesure commence sans l'annonce précédente.

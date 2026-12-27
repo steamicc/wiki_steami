@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 314" width="800" height="314"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Ce que fait le robot devant un obstacle</title>
+  <desc id="desc">Le robot vu de dessus, face à un mur. Voie libre : il avance. À moins de 20 centimètres : il s’arrête et allume ses deux LED. Il recule ensuite pendant une demi-seconde, puis tourne à droite pendant 0,7 seconde, et repart.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="313" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Ce que fait le robot devant un obstacle</text>
+  <rect x="79" y="66" width="66" height="14" rx="3" fill="#bc4c00" stroke="#1f2328" stroke-width="1.5"/>
+  <g transform="translate(112 200) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path class="fleche" d="M170 230 V160" marker-end="url(#fl)"/>
+  <path d="M100 142.0 Q112 128 124 142.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90 137.0 Q112 118 134 137.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="112" y="274" text-anchor="middle">Voie libre</text>
+  <text class="detail" x="112" y="294" text-anchor="middle">avancer</text>
+  <rect x="271" y="66" width="66" height="14" rx="3" fill="#bc4c00" stroke="#1f2328" stroke-width="1.5"/>
+  <g transform="translate(304 176) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path d="M292 118.0 Q304 104 316 118.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M282 113.0 Q304 94 326 113.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M362 80 V140" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="368" y="112" text-anchor="start" style="fill:#bc4c00">20</text>
+  <text class="detail" x="368" y="128" text-anchor="start" style="fill:#bc4c00">cm</text>
+  <text class="nom" x="304" y="274" text-anchor="middle">À moins de 20 cm</text>
+  <text class="detail" x="304" y="294" text-anchor="middle">s’arrêter, LED allumées</text>
+  <rect x="463" y="66" width="66" height="14" rx="3" fill="#bc4c00" stroke="#1f2328" stroke-width="1.5"/>
+  <g transform="translate(496 200) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path class="fleche" d="M554 156 V230" marker-end="url(#fl)"/>
+  <text class="nom" x="496" y="274" text-anchor="middle">Dégager</text>
+  <text class="detail" x="496" y="294" text-anchor="middle">reculer 0,5 s</text>
+  <rect x="655" y="66" width="66" height="14" rx="3" fill="#bc4c00" stroke="#1f2328" stroke-width="1.5"/>
+  <g transform="translate(688 200) rotate(0) scale(1)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path class="fleche" d="M688 140 Q740 142 750 192" marker-end="url(#fl)"/>
+  <text class="nom" x="688" y="274" text-anchor="middle">Contourner</text>
+  <text class="detail" x="688" y="294" text-anchor="middle">tourner à droite 0,7 s</text>
+</svg>

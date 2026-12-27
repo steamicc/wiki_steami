@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" width="800" height="290"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La carte chauffe : elle lit plus que l’air</title>
+  <desc id="desc">La carte, qui chauffe, affiche 27,8 °C ; à côté d’elle, un thermomètre indique 23,1 °C. L’écart est de 4,7 °C. Retiré à chaque mesure, il ramène la valeur corrigée à 23,1 °C, celle de l’air.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="289" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La carte chauffe : elle lit plus que l’air</text>
+  <g transform="translate(112 150) rotate(0) scale(1.25)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="112" y="136" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">27,8 °C</text>
+  <path d="M86 76 q-6 -7 0 -14 q6 -7 0 -14" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M112 76 q-6 -7 0 -14 q6 -7 0 -14" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M138 76 q-6 -7 0 -14 q6 -7 0 -14" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="112" y="240" text-anchor="middle">la carte</text>
+  <rect x="229" y="72" width="14" height="104" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="236.0" cy="182.0" r="13" fill="#cf222e" stroke="#57606a" stroke-width="1.5"/>
+  <rect x="233" y="118.8" width="6" height="61.2" rx="0" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="236" y="240" text-anchor="middle">le thermomètre</text>
+  <text class="nom" x="254" y="122" text-anchor="start" style="fill:#cf222e">23,1 °C</text>
+  <text class="detail" x="24" y="268" text-anchor="start">Côte à côte, une dizaine de minutes avant de mesurer.</text>
+  <line x1="344.0" y1="60.0" x2="344.0" y2="250.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="366" y="72" text-anchor="start">Avant et après la correction</text>
+  <line x1="372.0" y1="216.0" x2="772.0" y2="216.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="372.0" y1="194.2" x2="772.0" y2="194.2" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="detail" x="376" y="187.2" text-anchor="start" style="fill:#cf222e">l’air : 23,1 °C</text>
+  <rect x="490" y="109.6" width="70" height="106.4" rx="3" fill="#f4b183" stroke="#bc4c00" stroke-width="1.5"/>
+  <text class="nom" x="525" y="101.6" text-anchor="middle" style="fill:#bc4c00">27,8 °C</text>
+  <text class="detail" x="525" y="236" text-anchor="middle">mesure</text>
+  <rect x="680" y="194.2" width="70" height="21.80000000000001" rx="3" fill="#a8dab5" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="715" y="186.2" text-anchor="middle" style="fill:#1a7f37">23,1 °C</text>
+  <text class="detail" x="715" y="236" text-anchor="middle">corrigée</text>
+  <path d="M572 109.6 h8 V194.2 h-8" fill="none" stroke="#bc4c00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="590" y="157.8" text-anchor="start" style="fill:#bc4c00">écart</text>
+  <text class="nom" x="590" y="176.8" text-anchor="start" style="fill:#bc4c00">4,7 °C</text>
+  <text class="detail" x="366" y="268" text-anchor="start">Valeur corrigée = mesure − écart</text>
+</svg>

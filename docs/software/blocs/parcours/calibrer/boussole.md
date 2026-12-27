@@ -16,6 +16,8 @@ Trouver le champ propre de la carte en la faisant tourner, le retirer, puis vér
 
 **La référence** : une propriété du champ terrestre. Quand la carte tourne à plat, le champ terrestre garde la même intensité ; mesuré sur x et y, il décrit un cercle **centré sur zéro**. Le champ de la carte, qui tourne avec elle, décale ce cercle. Le centre du cercle est donc l'écart à corriger : sur chaque axe, il vaut (minimum + maximum) / 2.
 
+![La carte tourne à plat sur la table. Les points mesurés, champ sur x et champ sur y, forment un cercle décalé : son centre est le champ propre de la carte. En retirant ce centre à chaque mesure, le cercle se retrouve centré sur zéro.](/img/diagrams/parcours-calibrer-boussole.svg)
+
 **Matériel** : une carte, V1a, V1b ou V1c, loin des aimants, des câbles et des pièces métalliques (pieds de table, ordinateur). Une boussole, ou l'application boussole d'un téléphone, pour vérifier.
 
 ## Faire tourner la carte {#boussole-mesurer}

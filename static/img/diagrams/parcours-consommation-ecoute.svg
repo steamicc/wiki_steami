@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Se taire, écouter, annoncer</title>
+  <desc id="desc">Trois cas. T, le témoin : la carte n’écoute pas et n’annonce rien. S : elle écoute et reçoit les messages des autres cartes. A : elle envoie une annonce toutes les 150 millisecondes. L’écart est la moyenne du cas moins celle du témoin.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Se taire, écouter, annoncer</text>
+  <rect x="24" y="60" width="240" height="140" rx="8" fill="#eef7f6" stroke="#00796b" stroke-width="1.5"/>
+  <g transform="translate(144 128) rotate(0) scale(0.9)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="144" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">T</text>
+  <text class="nom" x="144" y="224" text-anchor="middle" style="fill:#00796b">T, le témoin</text>
+  <text class="detail" x="144" y="244" text-anchor="middle">ni écoute ni annonce</text>
+  <rect x="280" y="60" width="240" height="140" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(338 128) rotate(0) scale(0.9)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="338" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">S</text>
+  <path class="fleche" d="M462 122 H386" marker-end="url(#fl)"/>
+  <g transform="translate(484 128) rotate(0) scale(0.5)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <path d="M456 110 Q447 122 456 134" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M451 100 Q434 122 451 144" fill="none" stroke="#57606a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="400" y="224" text-anchor="middle">S, l’écoute</text>
+  <text class="detail" x="400" y="244" text-anchor="middle">la carte reçoit les autres cartes</text>
+  <rect x="536" y="60" width="240" height="140" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(594 128) rotate(0) scale(0.9)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="594" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">A</text>
+  <path d="M642 110 Q651 122 642 134" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M647 100 Q664 122 647 144" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M652 90 Q676 122 652 154" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="656" y="224" text-anchor="middle">A, l’annonce</text>
+  <text class="detail" x="656" y="244" text-anchor="middle">un message toutes les 150 ms</text>
+  <line x1="24.0" y1="266.0" x2="776.0" y2="266.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="290" text-anchor="start" style="fill:#00796b">Écart = moyenne du cas − moyenne du témoin</text>
+  <text class="detail" x="776" y="290" text-anchor="end">10 mesures par cas, toutes les 0,5 s</text>
+</svg>

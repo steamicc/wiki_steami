@@ -14,6 +14,8 @@ Le croquis teste les 4 moteurs un par un : chaque moteur tourne 1 s en avant, pu
 
 Les roues tournent dès la mise sous tension : poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de le lancer. Le branchement et le pilote sont décrits dans [Robot KS4034F](/docs/software/arduino/parcours/robot).
 
+![Le robot vu de dessus, quatre fois, l’avant en haut. Le programme fait tourner la roue avant droite, puis l’avant gauche, l’arrière droite et l’arrière gauche. Chaque roue tourne une seconde en avant, puis une seconde en arrière.](/img/diagrams/parcours-robot-moteurs.svg)
+
 **Matériel** : une carte (V1a, V1b ou V1c) et le robot KS4034F avec ses piles.
 
 **Ce qu'on observe** : chaque roue tourne dans un sens puis dans l'autre ; le moniteur série nomme le moteur testé.

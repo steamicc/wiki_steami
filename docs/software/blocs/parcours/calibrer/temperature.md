@@ -16,6 +16,8 @@ Comparer la température de la carte à celle d'un thermomètre, corriger l'éca
 
 **La référence** : un thermomètre posé à côté de la carte.
 
+![La carte, qui chauffe, affiche 27,8 °C ; à côté d’elle, un thermomètre indique 23,1 °C. L’écart est de 4,7 °C. Retiré à chaque mesure, il ramène la valeur corrigée à 23,1 °C, celle de l’air.](/img/diagrams/parcours-calibrer-temperature.svg)
+
 **Matériel** : une carte, V1a, V1b ou V1c, et un thermomètre. Laisser la carte, programme lancé, et le thermomètre une dizaine de minutes côte à côte, loin d'une main, d'une lampe, d'une fenêtre au soleil ou d'un ordinateur, avant de mesurer.
 
 ## Mesurer à côté d'un thermomètre {#temperature-mesurer}

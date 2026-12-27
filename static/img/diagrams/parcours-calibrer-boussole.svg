@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 302" width="800" height="302"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Un tour complet dessine un cercle</title>
+  <desc id="desc">La carte tourne à plat sur la table. Les points mesurés, champ sur x et champ sur y, forment un cercle décalé : son centre est le champ propre de la carte. En retirant ce centre à chaque mesure, le cercle se retrouve centré sur zéro.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="301" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Un tour complet dessine un cercle</text>
+  <g transform="translate(104 150) rotate(0) scale(0.95)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <path d="M44 118 A66 66 0 0 1 104 76" fill="none" stroke="#0969da" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 68 L120 77 L104 86 Z" fill="#0969da"/>
+  <text class="nom" x="104" y="260" text-anchor="middle" style="fill:#0969da">Tourner la carte</text>
+  <text class="detail" x="104" y="280" text-anchor="middle">à plat, un tour au moins</text>
+  <line x1="226.0" y1="144.0" x2="434.0" y2="144.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="330.0" y1="58.0" x2="330.0" y2="230.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="428" y="137" text-anchor="start">x</text>
+  <text class="detail" x="337" y="68" text-anchor="start">y</text>
+  <circle cx="376.0" cy="110.0" r="46" fill="none" stroke="#bc4c00" stroke-width="2"/>
+  <circle cx="422.0" cy="110.0" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="418.5" cy="127.6" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="408.5" cy="142.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="393.6" cy="152.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="376.0" cy="156.0" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="358.4" cy="152.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="343.5" cy="142.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="333.5" cy="127.6" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="330.0" cy="110.0" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="333.5" cy="92.4" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="343.5" cy="77.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="358.4" cy="67.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="376.0" cy="64.0" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="393.6" cy="67.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="408.5" cy="77.5" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <circle cx="418.5" cy="92.4" r="4" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="330" y="260" text-anchor="middle" style="fill:#bc4c00">Champ mesuré</text>
+  <text class="detail" x="330" y="280" text-anchor="middle">le cercle est décalé</text>
+  <line x1="330.0" y1="144.0" x2="376.0" y2="110.0" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="376.0" cy="110.0" r="5" fill="#cf222e" stroke="none" stroke-width="1.5"/>
+  <text class="detail" x="376" y="97" text-anchor="middle" style="fill:#cf222e">centre</text>
+  <path class="fleche" d="M456 144 H530" marker-end="url(#fl)"/>
+  <text class="nom" x="493" y="132" text-anchor="middle" style="fill:#cf222e">− centre</text>
+  <line x1="548.0" y1="144.0" x2="756.0" y2="144.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="652.0" y1="58.0" x2="652.0" y2="230.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <text class="detail" x="750" y="137" text-anchor="start">x</text>
+  <text class="detail" x="659" y="68" text-anchor="start">y</text>
+  <circle cx="652.0" cy="144.0" r="46" fill="none" stroke="#1a7f37" stroke-width="2"/>
+  <circle cx="698.0" cy="144.0" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="694.5" cy="161.6" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="684.5" cy="176.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="669.6" cy="186.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="190.0" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="634.4" cy="186.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="619.5" cy="176.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="609.5" cy="161.6" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="606.0" cy="144.0" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="609.5" cy="126.4" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="619.5" cy="111.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="634.4" cy="101.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="652.0" cy="98.0" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="669.6" cy="101.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="684.5" cy="111.5" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <circle cx="694.5" cy="126.4" r="4" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" x="652" y="260" text-anchor="middle" style="fill:#1a7f37">Champ corrigé</text>
+  <text class="detail" x="652" y="280" text-anchor="middle">le cercle est centré sur zéro</text>
+  <circle cx="652.0" cy="144.0" r="5" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+</svg>

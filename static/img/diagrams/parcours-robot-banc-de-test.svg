@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 292" width="800" height="292"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Six tests à la suite</title>
+  <desc id="desc">Le robot vu de dessus, six fois. Le programme teste les moteurs un à un, puis les mouvements, les LED, le servomoteur de la tourelle, les trois capteurs de ligne et le capteur à ultrason. Deux démonstrations de 20 secondes, évitement d’obstacles et suivi de ligne, se lancent à la demande.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="291" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Six tests à la suite</text>
+  <g transform="translate(84.0 140) rotate(0) scale(0.82)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <text class="nom" x="84.0" y="210" text-anchor="middle">1. Moteurs</text>
+  <text class="detail" font-size="11" x="84.0" y="229" text-anchor="middle">les roues, une à une</text>
+  <text class="titre" x="147.0" y="144" text-anchor="middle">›</text>
+  <g transform="translate(210.4 140) rotate(0) scale(0.82)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path class="fleche" d="M256.4 162 V112" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="nom" x="210.4" y="210" text-anchor="middle">2. Mouvements</text>
+  <text class="detail" font-size="11" x="210.4" y="229" text-anchor="middle">avancer, reculer, virer</text>
+  <text class="titre" x="273.4" y="144" text-anchor="middle">›</text>
+  <g transform="translate(336.8 140) rotate(0) scale(0.82)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="8" fill="#ffd43b" stroke="none" stroke-width="1.5"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#e5383b" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <text class="nom" x="336.8" y="210" text-anchor="middle">3. LED</text>
+  <text class="detail" font-size="11" x="336.8" y="229" text-anchor="middle">gauche et droite</text>
+  <text class="titre" x="399.8" y="144" text-anchor="middle">›</text>
+  <g transform="translate(463.20000000000005 140) rotate(0) scale(0.82)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(35) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path d="M429.20000000000005 96 Q463.20000000000005 72 497.20000000000005 96" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="463.20000000000005" y="210" text-anchor="middle">4. Servomoteur</text>
+  <text class="detail" font-size="11" x="463.20000000000005" y="229" text-anchor="middle">la tourelle balaie</text>
+  <text class="titre" x="526.2" y="144" text-anchor="middle">›</text>
+  <rect x="584.6" y="72" width="10" height="120" rx="0" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g transform="translate(589.6 140) rotate(0) scale(0.82)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="-15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="0.0" cy="-54.0" r="5" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="15.0" cy="-54.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <text class="nom" x="589.6" y="210" text-anchor="middle">5. Ligne</text>
+  <text class="detail" font-size="11" x="589.6" y="229" text-anchor="middle">les trois capteurs</text>
+  <text class="titre" x="652.6" y="144" text-anchor="middle">›</text>
+  <g transform="translate(716.0 140) rotate(0) scale(0.82)">
+  <rect x="-38" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="-30" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-38" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="26" y="12" width="12" height="26" rx="4" fill="#2b2b2b" stroke="#1f2328" stroke-width="1.5"/>
+  <rect x="-27" y="-42" width="54" height="86" rx="9" fill="#4a90d9" stroke="#1f2328" stroke-width="2"/>
+  <rect x="-20" y="2" width="40" height="30" rx="4" fill="#2b2b2b" stroke="none" stroke-width="1.5"/>
+  <circle cx="0.0" cy="17.0" r="11" fill="#111111" stroke="#777777" stroke-width="1.5"/>
+  <g transform="translate(0 -26) rotate(0) scale(1)">
+  <rect x="-19" y="-10" width="38" height="13" rx="4" fill="#ffbf23" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="-9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="9.0" cy="-4.0" r="5" fill="#ffffff" stroke="#1f2328" stroke-width="1.5"/>
+  </g>
+  <circle cx="-20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  <circle cx="20.0" cy="-8.0" r="3.5" fill="#d0d7de" stroke="#1f2328" stroke-width="1"/>
+  </g>
+  <path d="M707.0 93.5 Q716.0 82 725.0 93.5" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M698.0 89.0 Q716.0 73 734.0 89.0" fill="none" stroke="#0969da" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="716.0" y="210" text-anchor="middle">6. Ultrason</text>
+  <text class="detail" font-size="11" x="716.0" y="229" text-anchor="middle">la distance</text>
+  <line x1="24.0" y1="246.0" x2="776.0" y2="246.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="24" y="272" text-anchor="start">Ensuite, à la demande : la démonstration d’évitement d’obstacles et celle du suivi de ligne, 20 s chacune.</text>
+</svg>

@@ -16,6 +16,8 @@ Le croquis existe en deux versions, à lire dans cet ordre : la **version simpli
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Envoyer le croquis, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/arduino/parcours/consommation)).
 
+![Trois cas. T, le témoin : la carte n’écoute pas et n’annonce rien. S : elle écoute et reçoit les messages des autres cartes. A : elle envoie une annonce toutes les 150 millisecondes. L’écart est la moyenne du cas moins celle du témoin.](/img/diagrams/parcours-consommation-ecoute.svg)
+
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Programmes Bluetooth](/docs/software/arduino/explorer/radio/programmes)). Pour que l'écoute reçoive quelque chose, d'autres cartes qui font tourner cette activité, en Arduino ou en MicroPython.
 
 **Ce qu'on observe** : l'écran affiche le nom de la carte, `STeaMi-` suivi des 2 derniers octets de son adresse, et les trois moyennes. Pendant l'écoute, le moniteur série écrit la valeur reçue des autres cartes `STeaMi-`.
