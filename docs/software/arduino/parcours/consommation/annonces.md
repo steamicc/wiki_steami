@@ -16,6 +16,8 @@ Le croquis existe en deux versions, à lire dans cet ordre : la **version simpli
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Envoyer le croquis, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/arduino/parcours/consommation)).
 
+![Trois lignes de temps de deux secondes. Témoin : la radio est allumée, sans annonce. Annonce rapide : une annonce toutes les 100 millisecondes. Annonce lente : une annonce par seconde, soit dix fois moins. L’écart est la moyenne du cas moins celle du témoin.](/img/diagrams/parcours-consommation-annonces.svg)
+
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c, et la pile radio (voir [Programmes Bluetooth](/docs/software/arduino/explorer/radio/programmes)). Une application comme nRF Connect, sur un téléphone, voit passer les deux annonces.
 
 **Ce qu'on observe** : l'écran affiche les trois moyennes. L'annonce est émise pendant la série de mesures.

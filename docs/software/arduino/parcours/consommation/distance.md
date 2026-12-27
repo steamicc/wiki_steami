@@ -14,6 +14,8 @@ Le croquis compare le courant moyen capteur de distance VL53L1X arrêté (OFF) e
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Envoyer le croquis, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/arduino/parcours/consommation)).
 
+![Premier cas, OFF : le capteur de distance est arrêté, c’est le témoin. Second cas, ON : il mesure en continu la distance d’un obstacle. L’écart est la moyenne ON moins la moyenne OFF.](/img/diagrams/parcours-consommation-distance.svg)
+
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c.
 
 **Ce qu'on observe** : l'écran affiche les deux moyennes, l'écart et la distance lue, puis le croquis recommence. Un tour dure environ 26 s.

@@ -16,6 +16,8 @@ Comparer l'accéléromètre à la pesanteur, corriger son décalage, puis vérif
 
 **La référence** : la pesanteur. Posée à plat sur une table horizontale, écran vers le haut, la carte devrait mesurer (0, 0, −1) g : 0 sur x et y, −1 g sur z, car la pesanteur tire vers le bas, à travers l'écran.
 
+![La carte vue de côté dans trois positions. À plat, écran vers le haut, l’axe z doit donner −1 g : c’est la mesure de départ. Sur un bord, 0 g ; écran vers le bas, +1 g : ces positions servent à vérifier. Exemple de calcul : une mesure de −0,97 g pour une référence de −1,00 g donne un écart de +0,03 g ; la mesure corrigée vaut −1,00 g.](/img/diagrams/parcours-calibrer-accelerometre.svg)
+
 **Matériel** : une carte, V1a, V1b ou V1c, et une table bien horizontale ; un niveau à bulle, ou l'application niveau d'un téléphone, aide à le vérifier.
 
 ## Mesurer à plat {#accelerometre-mesurer}

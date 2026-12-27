@@ -12,6 +12,8 @@ description: 'Avancer, reculer, tourner.'
 
 Le robot part dès le lancement du programme : poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de le lancer. Le branchement et le pilote sont décrits dans [Robot KS4034F](/docs/software/micropython/parcours/robot).
 
+![Le robot vu de dessus avance pendant 2 secondes, recule pendant 2 secondes, tourne à gauche pendant 1 seconde, puis à droite pendant 1 seconde. Il s’arrête une seconde entre deux mouvements.](/img/diagrams/parcours-robot-deplacements.svg)
+
 **Matériel** : une carte (V1a, V1b ou V1c) et le robot KS4034F avec ses piles.
 
 **Ce qu'on observe** : le robot enchaîne les quatre mouvements ; la console les annonce.

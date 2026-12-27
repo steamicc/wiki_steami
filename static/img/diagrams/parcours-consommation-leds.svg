@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 262" width="800" height="262"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Huit cas, une seule mesure à la fois</title>
+  <desc id="desc">Le programme mesure d’abord le courant avec les trois LED éteintes : c’est le témoin. Il allume ensuite la rouge, la verte, la bleue, puis les paires, puis les trois. L’écart est la moyenne du cas moins la moyenne du témoin.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="261" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Huit cas, une seule mesure à la fois</text>
+  <rect x="24" y="62" width="87" height="104" rx="8" fill="#eef7f6" stroke="#00796b" stroke-width="1.5"/>
+  <text class="detail" x="67.5" y="84" text-anchor="middle">témoin</text>
+  <circle cx="44.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="67.5" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="91.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="67.5" y="190" text-anchor="middle" style="fill:#00796b">éteintes</text>
+  <rect x="119" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="162.5" y="84" text-anchor="middle">cas 1</text>
+  <circle cx="139.0" cy="124" r="13" fill="#e5383b" opacity="0.25"/>
+  <circle cx="139.0" cy="124.0" r="7.5" fill="#e5383b" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="162.5" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="186.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="162.5" y="190" text-anchor="middle">rouge</text>
+  <rect x="214" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="257.5" y="84" text-anchor="middle">cas 2</text>
+  <circle cx="234.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="257.5" cy="124" r="13" fill="#2da44e" opacity="0.25"/>
+  <circle cx="257.5" cy="124.0" r="7.5" fill="#2da44e" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="281.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="257.5" y="190" text-anchor="middle">verte</text>
+  <rect x="309" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="352.5" y="84" text-anchor="middle">cas 3</text>
+  <circle cx="329.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="352.5" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="376.0" cy="124" r="13" fill="#1f6feb" opacity="0.25"/>
+  <circle cx="376.0" cy="124.0" r="7.5" fill="#1f6feb" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="352.5" y="190" text-anchor="middle">bleue</text>
+  <rect x="404" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="447.5" y="84" text-anchor="middle">cas 4</text>
+  <circle cx="424.0" cy="124" r="13" fill="#e5383b" opacity="0.25"/>
+  <circle cx="424.0" cy="124.0" r="7.5" fill="#e5383b" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="447.5" cy="124" r="13" fill="#2da44e" opacity="0.25"/>
+  <circle cx="447.5" cy="124.0" r="7.5" fill="#2da44e" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="471.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="447.5" y="190" text-anchor="middle">R + V</text>
+  <rect x="499" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="542.5" y="84" text-anchor="middle">cas 5</text>
+  <circle cx="519.0" cy="124" r="13" fill="#e5383b" opacity="0.25"/>
+  <circle cx="519.0" cy="124.0" r="7.5" fill="#e5383b" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="542.5" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="566.0" cy="124" r="13" fill="#1f6feb" opacity="0.25"/>
+  <circle cx="566.0" cy="124.0" r="7.5" fill="#1f6feb" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="542.5" y="190" text-anchor="middle">R + B</text>
+  <rect x="594" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="637.5" y="84" text-anchor="middle">cas 6</text>
+  <circle cx="614.0" cy="124.0" r="7.5" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <circle cx="637.5" cy="124" r="13" fill="#2da44e" opacity="0.25"/>
+  <circle cx="637.5" cy="124.0" r="7.5" fill="#2da44e" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="661.0" cy="124" r="13" fill="#1f6feb" opacity="0.25"/>
+  <circle cx="661.0" cy="124.0" r="7.5" fill="#1f6feb" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="637.5" y="190" text-anchor="middle">V + B</text>
+  <rect x="689" y="62" width="87" height="104" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="detail" x="732.5" y="84" text-anchor="middle">cas 7</text>
+  <circle cx="709.0" cy="124" r="13" fill="#e5383b" opacity="0.25"/>
+  <circle cx="709.0" cy="124.0" r="7.5" fill="#e5383b" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="732.5" cy="124" r="13" fill="#2da44e" opacity="0.25"/>
+  <circle cx="732.5" cy="124.0" r="7.5" fill="#2da44e" stroke="#1f2328" stroke-width="1.5"/>
+  <circle cx="756.0" cy="124" r="13" fill="#1f6feb" opacity="0.25"/>
+  <circle cx="756.0" cy="124.0" r="7.5" fill="#1f6feb" stroke="#1f2328" stroke-width="1.5"/>
+  <text class="nom" x="732.5" y="190" text-anchor="middle">R + V + B</text>
+  <line x1="24.0" y1="216.0" x2="776.0" y2="216.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="24" y="240" text-anchor="start" style="fill:#00796b">Écart = moyenne du cas − moyenne du témoin</text>
+  <text class="detail" x="776" y="240" text-anchor="end">10 mesures par cas, une par seconde</text>
+</svg>

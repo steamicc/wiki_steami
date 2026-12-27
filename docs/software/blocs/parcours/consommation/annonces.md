@@ -12,6 +12,8 @@ La jauge de batterie mesure le courant moyen de la carte dans trois cas : la rad
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Téléverser le programme, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/blocs/parcours/consommation)).
 
+![Trois lignes de temps de deux secondes. Témoin : la radio est allumée, sans annonce. Annonce rapide : une annonce toutes les 100 millisecondes. Annonce lente : une annonce par seconde, soit dix fois moins. L’écart est la moyenne du cas moins celle du témoin.](/img/diagrams/parcours-consommation-annonces.svg)
+
 **Matériel** : une carte avec sa batterie et la [pile radio](/docs/software/preparer/pile-radio).
 
 <Blocs sample="activites/battery-ble-mode" alt="Programme en blocs : trois fonctions, mesurer_moyenne qui attend 1 seconde puis fait la moyenne de 10 mesures du courant de la batterie, changé de signe, à 0,5 seconde d'intervalle, annoncer qui annonce un nom et un entier aléatoire entre 0 et 255 sur 2 octets à l'intervalle donné, et afficher_ecart qui écrit dans la console un courant et son écart au témoin ; au démarrage, démarrer la jauge de batterie et, sans jauge, afficher BATTERIE et Pas de jauge puis attendre sans fin ; arrêter l'écoute des appareils ; répéter indéfiniment, temoin reçoit la moyenne mesurée, puis annoncer STM32WB55_FAST toutes les 100 ms, rapide reçoit la moyenne, arrêter la diffusion, annoncer STM32WB55_SLOW toutes les 1000 ms, lente reçoit la moyenne, arrêter la diffusion, chaque fois avec l'écart écrit dans la console ; effacer l'écran, afficher le sous-titre T:, ADV R: et ADV L: avec les trois courants arrondis à 1 décimale en mA, actualiser l'écran, attendre 5 secondes et effacer l'écran" />

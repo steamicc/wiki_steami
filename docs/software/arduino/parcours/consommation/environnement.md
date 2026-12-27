@@ -14,6 +14,8 @@ Le croquis mesure le courant moyen (5 mesures, une toutes les 0,5 s) capteur au 
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Envoyer le croquis, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/arduino/parcours/consommation)).
 
+![Le capteur est d’abord laissé au repos : c’est le témoin, OFF. Le programme lit ensuite la température en boucle, puis l’humidité, puis les deux. L’écart est la moyenne du cas moins la moyenne du témoin.](/img/diagrams/parcours-consommation-environnement.svg)
+
 **Matériel** : une carte avec sa batterie, V1a, V1b ou V1c. Température et humidité viennent de la même puce : le WSEN-HIDS sur une V1a ou une V1b, le BME280 sur une V1c.
 
 **Ce qu'on observe** : l'écran affiche les moyennes et les dernières valeurs lues, puis le croquis recommence. Un tour dure environ 25 s.

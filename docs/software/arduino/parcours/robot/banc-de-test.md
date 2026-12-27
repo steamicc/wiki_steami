@@ -14,6 +14,8 @@ Un banc de test des moteurs, des mouvements, des LED, du servomoteur, des capteu
 
 Les roues tournent dès la mise sous tension : poser le robot sur une cale, roues en l'air, ou au sol avec de la place, avant de le lancer. Le branchement et le pilote sont décrits dans [Robot KS4034F](/docs/software/arduino/parcours/robot).
 
+![Le robot vu de dessus, six fois. Le programme teste les moteurs un à un, puis les mouvements, les LED, le servomoteur de la tourelle, les trois capteurs de ligne et le capteur à ultrason. Deux démonstrations de 20 secondes, évitement d’obstacles et suivi de ligne, se lancent à la demande.](/img/diagrams/parcours-robot-banc-de-test.svg)
+
 **Matériel** : une carte (V1a, V1b ou V1c), le robot KS4034F avec ses piles, et un terminal série qui envoie des caractères, comme le moniteur série de l'Arduino IDE.
 
 **Ce qu'on observe** : au démarrage, chaque roue tourne dans un sens puis dans l'autre, le robot enchaîne avance, recul et virages, les LED clignotent, la tourelle balaie, puis le moniteur série donne les capteurs de ligne et la distance ; il affiche ensuite le menu des tests. Laisser de la place autour du robot : il roule pendant le test des mouvements. MENU arrête le test ou la démonstration en cours : le croquis écrit `Interruption par l'utilisateur`, arrête le robot et réaffiche le menu.

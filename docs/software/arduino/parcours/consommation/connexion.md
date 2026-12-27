@@ -14,6 +14,8 @@ Deux cartes connectées par Bluetooth mesurent chacune leur courant : le périph
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Envoyer le croquis, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/arduino/parcours/consommation)).
 
+![À gauche, le périphérique mesure une distance et s’annonce. À droite, le central se connecte, écrit son nom, puis lit la distance chaque seconde. Le périphérique mesure son courant pendant l’annonce et pendant l’attente ; le central, pendant la recherche, la connexion et la lecture.](/img/diagrams/parcours-consommation-connexion.svg)
+
 ## Consommation d'une connexion BLE, côté périphérique {#battery-ble-talk-peripheral}
 
 La carte, nommée `STeaMi-` suivi des 2 derniers octets de son adresse, s'annonce toutes les 250 ms avec un service Environmental Sensing (0x181A) à deux caractéristiques : 0x2A6E, la distance du capteur VL53L1X en mm, mise à jour chaque seconde (lecture et notification), et `12345678-1234-5678-1234-56789abcdef0`, où le central écrit son nom. Un seul central se connecte à la fois.

@@ -12,6 +12,8 @@ Le programme mesure le courant moyen (10 mesures, une par seconde, après 2 s de
 
 La mesure ne vaut que sur batterie, **câble USB débranché**. Téléverser le programme, débrancher le câble, puis lire l'écran (voir [Consommation électrique](/docs/software/blocs/parcours/consommation)).
 
+![Le programme mesure d’abord le courant avec les trois LED éteintes : c’est le témoin. Il allume ensuite la rouge, la verte, la bleue, puis les paires, puis les trois. L’écart est la moyenne du cas moins la moyenne du témoin.](/img/diagrams/parcours-consommation-leds.svg)
+
 **Matériel** : une carte avec sa batterie.
 
 <Blocs sample="activites/battery-led" alt="Programme en blocs : trois fonctions, allumer qui allume ou éteint la LED rouge, la verte et la bleue selon trois indicateurs, mesurer_moyenne qui fait la moyenne de 10 mesures du courant de la batterie, changé de signe, à 1 seconde d'intervalle, mesurer_leds qui allume les LED choisies, attend 2 secondes, mesure la moyenne et éteint tout, et afficher_ecart qui écrit dans la console un courant et son écart au témoin ; au démarrage, démarrer la jauge de batterie et, sans jauge, afficher BATTERIE et Pas de jauge puis attendre sans fin ; répéter indéfiniment, effacer l'écran, attendre 1 seconde, temoin reçoit la moyenne, puis rouge, verte, bleue, rv, rb, vb et toutes reçoivent la mesure avec les LED correspondantes ; effacer l'écran, dessiner en sous-titre les 8 lignes T, R, V, B, R+V, R+B, V+B et RVB avec les courants arrondis à 1 décimale en mA, actualiser l'écran, écrire les résultats dans la console, attendre 10 secondes" />

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 244" width="800" height="244"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">La pesanteur sert de référence</title>
+  <desc id="desc">La carte vue de côté dans trois positions. À plat, écran vers le haut, l’axe z doit donner −1 g : c’est la mesure de départ. Sur un bord, 0 g ; écran vers le bas, +1 g : ces positions servent à vérifier. Exemple de calcul : une mesure de −0,97 g pour une référence de −1,00 g donne un écart de +0,03 g ; la mesure corrigée vaut −1,00 g.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="243" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La pesanteur sert de référence</text>
+  <text class="nom" x="102" y="72" text-anchor="middle" style="fill:#1f2328">Écran vers le haut</text>
+  <line x1="28.0" y1="170.0" x2="176.0" y2="170.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <g><rect x="62.3" y="164.0" width="8.2" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="83.6" y="164.0" width="6.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="69.5" y="150.0" width="41.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="71.4" y="149.0" width="37.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="124.8" y="154.5" width="5.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="126.5" y="152.0" width="2.0" height="3.0" rx="1" fill="#2b2b2b"/><rect x="117.5" y="155.5" width="5.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="60.0" y="157.5" width="84.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="136.6" y="157.5" width="7.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  <text class="nom" x="102" y="200" text-anchor="middle" style="fill:#00796b">z = −1 g</text>
+  <text class="detail" x="102" y="220" text-anchor="middle">la mesure de départ</text>
+  <text class="nom" x="274" y="72" text-anchor="middle" style="fill:#1f2328">Sur un bord</text>
+  <line x1="200.0" y1="170.0" x2="348.0" y2="170.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(274 128) rotate(90) scale(1)">
+  <g><rect x="-39.7" y="2.0" width="8.2" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="-18.4" y="2.0" width="6.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="-32.5" y="-12.0" width="41.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="-30.6" y="-13.0" width="37.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="22.8" y="-7.5" width="5.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="24.5" y="-10.0" width="2.0" height="3.0" rx="1" fill="#2b2b2b"/><rect x="15.5" y="-6.5" width="5.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="-42.0" y="-4.5" width="84.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="34.6" y="-4.5" width="7.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  </g>
+  <text class="nom" x="274" y="200" text-anchor="middle" style="fill:#00796b">z = 0 g</text>
+  <text class="detail" x="274" y="220" text-anchor="middle">pour vérifier</text>
+  <text class="nom" x="446" y="72" text-anchor="middle" style="fill:#1f2328">Écran vers le bas</text>
+  <line x1="372.0" y1="170.0" x2="520.0" y2="170.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(446 158) rotate(180) scale(1)">
+  <g><rect x="-39.7" y="2.0" width="8.2" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="-18.4" y="2.0" width="6.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="-32.5" y="-12.0" width="41.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="-30.6" y="-13.0" width="37.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="22.8" y="-7.5" width="5.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="24.5" y="-10.0" width="2.0" height="3.0" rx="1" fill="#2b2b2b"/><rect x="15.5" y="-6.5" width="5.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="-42.0" y="-4.5" width="84.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="34.6" y="-4.5" width="7.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
+  </g>
+  <text class="nom" x="446" y="200" text-anchor="middle" style="fill:#00796b">z = +1 g</text>
+  <text class="detail" x="446" y="220" text-anchor="middle">pour vérifier</text>
+  <line x1="544.0" y1="60.0" x2="544.0" y2="226.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="nom" x="562" y="72" text-anchor="start">Le calcul (exemple)</text>
+  <text class="detail" x="562" y="106" text-anchor="start">mesure</text>
+  <text class="nom" x="776" y="106" text-anchor="end" style="fill:#1f2328">−0,97 g</text>
+  <text class="detail" x="562" y="136" text-anchor="start">référence</text>
+  <text class="nom" x="776" y="136" text-anchor="end" style="fill:#00796b">−1,00 g</text>
+  <text class="detail" x="562" y="166" text-anchor="start">écart</text>
+  <text class="nom" x="776" y="166" text-anchor="end" style="fill:#bc4c00">+0,03 g</text>
+  <text class="detail" x="562" y="196" text-anchor="start">corrigée</text>
+  <text class="nom" x="776" y="196" text-anchor="end" style="fill:#1a7f37">−1,00 g</text>
+  <line x1="562.0" y1="146.0" x2="776.0" y2="146.0" stroke="#d0d7de" stroke-width="1" stroke-linecap="round"/>
+  <text class="detail" x="562" y="220" text-anchor="start">écart = mesure − référence</text>
+</svg>
