@@ -25,23 +25,20 @@
   <text class="titre" x="24" y="38" text-anchor="start">La pesanteur sert de référence</text>
   <text class="nom" x="102" y="72" text-anchor="middle" style="fill:#1f2328">Écran vers le haut</text>
   <line x1="28.0" y1="170.0" x2="176.0" y2="170.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
-  <rect class="carte" x="60" y="154" width="84" height="16" rx="5"/>
-  <rect x="78.48" y="147" width="47.040000000000006" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g><rect x="62.3" y="164.0" width="8.2" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="83.6" y="164.0" width="6.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="69.5" y="150.0" width="41.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="71.4" y="149.0" width="37.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="124.8" y="154.5" width="5.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="126.5" y="152.0" width="2.0" height="3.0" rx="1" fill="#2b2b2b"/><rect x="117.5" y="155.5" width="5.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="60.0" y="157.5" width="84.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="136.6" y="157.5" width="7.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
   <text class="nom" x="102" y="200" text-anchor="middle" style="fill:#00796b">z = −1 g</text>
   <text class="detail" x="102" y="220" text-anchor="middle">la mesure de départ</text>
   <text class="nom" x="274" y="72" text-anchor="middle" style="fill:#1f2328">Sur un bord</text>
   <line x1="200.0" y1="170.0" x2="348.0" y2="170.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate(274 128) rotate(90) scale(1)">
-  <rect class="carte" x="-42" y="-8" width="84" height="16" rx="5"/>
-  <rect x="-23.52" y="-15" width="47.040000000000006" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g><rect x="-39.7" y="2.0" width="8.2" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="-18.4" y="2.0" width="6.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="-32.5" y="-12.0" width="41.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="-30.6" y="-13.0" width="37.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="22.8" y="-7.5" width="5.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="24.5" y="-10.0" width="2.0" height="3.0" rx="1" fill="#2b2b2b"/><rect x="15.5" y="-6.5" width="5.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="-42.0" y="-4.5" width="84.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="34.6" y="-4.5" width="7.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
   </g>
   <text class="nom" x="274" y="200" text-anchor="middle" style="fill:#00796b">z = 0 g</text>
   <text class="detail" x="274" y="220" text-anchor="middle">pour vérifier</text>
   <text class="nom" x="446" y="72" text-anchor="middle" style="fill:#1f2328">Écran vers le bas</text>
   <line x1="372.0" y1="170.0" x2="520.0" y2="170.0" stroke="#57606a" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate(446 158) rotate(180) scale(1)">
-  <rect class="carte" x="-42" y="-8" width="84" height="16" rx="5"/>
-  <rect x="-23.52" y="-15" width="47.040000000000006" height="7" rx="2" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <g><rect x="-39.7" y="2.0" width="8.2" height="6.0" rx="1.5" fill="#c9cdd3" stroke="#8b9096" stroke-width="1"/><rect x="-18.4" y="2.0" width="6.0" height="4.5" rx="1" fill="#e8dcc0"/><rect x="-32.5" y="-12.0" width="41.1" height="8.0" rx="2" fill="#bdbdb9"/><rect x="-30.6" y="-13.0" width="37.5" height="3.5" rx="1.5" fill="#0b0b0c"/><rect x="22.8" y="-7.5" width="5.4" height="4.0" rx="1" fill="#9a9da1"/><rect x="24.5" y="-10.0" width="2.0" height="3.0" rx="1" fill="#2b2b2b"/><rect x="15.5" y="-6.5" width="5.4" height="3.0" rx="1" fill="#f3f3f3" stroke="#9aa4ae" stroke-width=".6"/><rect x="-42.0" y="-4.5" width="84.0" height="6.5" rx="1.5" fill="#1a1a1a"/><rect x="34.6" y="-4.5" width="7.4" height="6.5" rx="1.5" fill="#d2b827"/></g>
   </g>
   <text class="nom" x="446" y="200" text-anchor="middle" style="fill:#00796b">z = +1 g</text>
   <text class="detail" x="446" y="220" text-anchor="middle">pour vérifier</text>
