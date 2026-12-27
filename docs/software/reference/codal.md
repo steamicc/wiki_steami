@@ -34,7 +34,7 @@ Les pilotes des composants viennent de la bibliothèque Arduino de la carte, [ar
 | Modules Jacdac                                   | Toutes   |   ✅    |
 | Radio entre cartes (`SteamiRadio`)               | Toutes   | À venir |
 
-« Géré » veut dire que le pilote existe et se compile. Les exemples des capteurs, des LED et des boutons sont essayés sur la carte. Ceux de l'écran, du fichier du disque USB et du Bluetooth restent à essayer sur la V1c.
+« Géré » veut dire que le pilote existe et se compile. Les exemples passent tous par l'objet `Steami`. Les essais qui restent à faire sur la carte sont listés dans [codal-steami-samples#30](https://github.com/steamicc/codal-steami-samples/issues/30).
 
 ## Essayer un exemple
 
