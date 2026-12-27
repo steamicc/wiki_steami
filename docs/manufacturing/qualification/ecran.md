@@ -27,6 +27,8 @@ make test-steami_screen_v1c PORT=/dev/ttyACM0
 | Police Spleen, accents et degré                                | Police compilée dans le firmware ; pixels relus conformes                              |
 | Dimensions et temps du texte                                   | `max_chars`, `text_height` et temps d'affichage des widgets conformes                  |
 
+[![Sur une V1c, le programme vérifie que l'écran est reconnu, que les dessins s'exécutent sans erreur et qu'une image est envoyée en moins de 150 ms. Il ne voit pas l'écran : les couleurs, la netteté du texte, une zone éteinte ou des lignes sont à regarder soi-même. La liste de contrôle reste à définir.](/img/diagrams/qualification-ecran-v1c.svg)](pathname:///img/diagrams/qualification-ecran-v1c.svg)
+
 La plupart de ces tests ne vérifient que l'absence d'erreur : ils ne voient pas l'écran. Le scénario recommande de regarder l'écran, ou de le filmer, pour juger le dessin lui-même. Il ne dit pas quelle image attendre : le contrôle visuel de l'écran est **à définir**.
 
 </Release>
@@ -37,6 +39,8 @@ La plupart de ces tests ne vérifient que l'absence d'erreur : ils ne voient pas
 ```bash
 make test-ssd1327 PORT=/dev/ttyACM0
 ```
+
+[![Sur une V1a ou une V1b, l'écran affiche tour à tour un fond blanc uniforme, le texte STeaMi et Test OK, un dégradé de 16 bandes du noir au blanc, puis le texte STeaMi qui défile sans à-coups. Après chaque image, le programme pose une question à l'opérateur.](/img/diagrams/qualification-ecran-v1ab.svg)](pathname:///img/diagrams/qualification-ecran-v1ab.svg)
 
 | Ce que dessine le test | Question posée à l'opérateur                                        |
 | ---------------------- | ------------------------------------------------------------------- |

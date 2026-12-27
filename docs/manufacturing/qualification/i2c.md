@@ -22,6 +22,8 @@ Le test sort d'abord l'expandeur MCP23009E de son reset (broche `RST_EXPANDER`),
 <ReleaseTabs>
 <Release releases="v1c">
 
+[![Tableau des adresses du bus I2C interne. Six adresses doivent répondre sur une V1c : 0x1E pour le LIS2MDL, 0x20 pour le MCP23009E, 0x29 pour le VL53L1X, 0x3B pour le STM32F103, 0x6B pour l'ISM330DL et 0x76 pour le BME280. 0x55, la jauge BQ27441, ne répond que si une batterie est branchée. Une adresse qui manque, ou une réponse à une autre adresse, fait échouer le test.](/img/diagrams/qualification-i2c.svg)](pathname:///img/diagrams/qualification-i2c.svg)
+
 | Test                         | Attendu                                                                                            |
 | ---------------------------- | -------------------------------------------------------------------------------------------------- |
 | Adresses présentes           | 0x1E (LIS2MDL), 0x20 (MCP23009E), 0x29 (VL53L1X), 0x3B (STM32F103), 0x6B (ISM330DL), 0x76 (BME280) |

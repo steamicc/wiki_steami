@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" width="800" height="310"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Lire les deux lignes de versions</title>
+  <desc id="desc">La commande écrit deux lignes. La première, qui commence par (1, 2, 0, donne la version du FUS, 1.2.0. La seconde, qui commence par (1, 20, 0, donne celle de la pile radio, 1.20.0. Une seconde ligne à zéro veut dire qu'aucune pile n'est installée : refaire l'étape 4. Une première ligne qui commence par 2 signale un FUS trop récent : mettre la carte de côté. Ces lignes ne prouvent pas que la radio émet et reçoit.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="309" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Lire les deux lignes de versions</text>
+  <rect x="24" y="62" width="300" height="112" rx="8" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="48" y="108" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#ffd43b" xml:space="preserve">(1, 2, 0, …)</text>
+  <text x="48" y="150" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="20" font-weight="400" fill="#79c0ff" xml:space="preserve">(1, 20, 0, …)</text>
+  <rect x="430" y="62" width="346" height="52" rx="8" fill="#fff8d6" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="603" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Ligne 1 : le FUS</text>
+  <text x="603" y="104" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">version 1.2.0 attendue</text>
+  <path d="M330 102 L424 88" fill="none" stroke="#9a6700" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="424.0,88.0 416.6,93.1 415.4,85.3 424.0,88.0" fill="#9a6700" stroke="#9a6700" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="430" y="122" width="346" height="52" rx="8" fill="#e7f1fd" stroke="#0969da" stroke-width="1.5"/>
+  <text x="603" y="144" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Ligne 2 : la pile radio</text>
+  <text x="603" y="164" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">version 1.20.0 attendue</text>
+  <path d="M330 144 L424 148" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="424.0,148.0 415.7,151.6 416.1,143.7 424.0,148.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="196" width="370" height="62" rx="8" fill="#fff1e8" stroke="#bc4c00" stroke-width="1.5"/>
+  <text x="40" y="233" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#bc4c00" xml:space="preserve">(0, 0, 0, 0, 0)</text>
+  <text x="290" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">aucune pile radio :</text>
+  <text x="290" y="242" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">refaire l’étape 4</text>
+  <rect x="406" y="196" width="370" height="62" rx="8" fill="#fdecec" stroke="#c62828" stroke-width="1.5"/>
+  <text x="422" y="233" text-anchor="start" font-family="ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#c62828" xml:space="preserve">(2, …</text>
+  <text x="610" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2328">FUS trop récent :</text>
+  <text x="610" y="242" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">mettre la carte de côté</text>
+  <text x="400" y="290" text-anchor="middle" font-size="14" font-weight="400" fill="#1f2328">Ces lignes donnent les versions. Elles ne prouvent pas que la radio émet et reçoit.</text>
+</svg>

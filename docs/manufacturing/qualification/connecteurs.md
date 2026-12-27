@@ -7,6 +7,8 @@ sidebar_position: 10
 
 **Ce que le test vérifie** : les broches que l'utilisateur branche lui-même, sur le connecteur de bord, les pastilles crocodile, les connecteurs STEMMA/Qwiic et le connecteur Jacdac (voir [Connecteurs](/docs/hardware/main-components/connectors/)). Seul le connecteur de bord a un scénario, et ce scénario ne fait qu'un premier contrôle.
 
+[![Seul le connecteur de bord a un test : lecture de P0 à P4 et de P10, puis de P6 à P9, P12 et P16, sans rien brancher. Les tests des pastilles crocodile, du connecteur Jacdac et des connecteurs STEMMA/Qwiic restent à définir, comme le contrôle de la continuité des pistes, qui demandera un banc capable d'appliquer une tension.](/img/diagrams/qualification-connecteurs.svg)](pathname:///img/diagrams/qualification-connecteurs.svg)
+
 ## Connecteur de bord
 
 **Lancer** : scénario [`board_pins.yaml`](https://github.com/steamicc/micropython-steami-lib/blob/main/tests/scenarios/board_pins.yaml), automatique. Ne rien brancher sur le connecteur de bord pendant le test.
