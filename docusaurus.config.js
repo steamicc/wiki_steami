@@ -85,7 +85,7 @@ const config = {
     // Bibliothèques MicroPython que le bouton « Essayer » installe, pour <EssayerMicroPython>.
     './plugins/bibliotheques',
     // Sondes MicroPython et Arduino pour le composant <EcouteurRadio>.
-    './plugins/sonde-ecouteur',
+    '@steamicc/docusaurus-steami/greffon/sonde-ecouteur',
     // Index de la recherche, écrit à la fin du build, pour src/components/Recherche.
     './plugins/recherche',
   ],
