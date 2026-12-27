@@ -8,6 +8,8 @@ description: 'La température et la pression du WSEN-PADS, enregistrées toutes 
 
 # Suivre le temps qu'il fait (V1a, V1b)
 
+![Un nuage passe devant le soleil derrière la fenêtre ; un personnage trace une courbe qui descend](/img/software/explorer/environnement-meteo-banniere.webp)
+
 Cet exemple combine le capteur et le [fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb) de la carte, celui du lecteur **STEAMI** : il enregistre la température et la pression toutes les 5 secondes dans un fichier CSV. Il faut une V1a ou une V1b pour le WSEN-PADS. L’enregistrement demande aussi un pont DAPLink qui répond sur le bus I²C interne, dont la compatibilité avec cet exemple reste à vérifier sur ces deux révisions (voir [Exemples DAPLINK_FLASH](/docs/software/micropython/reference/exemples/daplink-flash)).
 
 :::warning

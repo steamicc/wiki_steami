@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Suivre le temps qu'il fait (V1a, V1b)
 
+![Un nuage passe devant le soleil derrière la fenêtre ; un personnage trace une courbe qui descend](/img/software/explorer/environnement-meteo-banniere.webp)
+
 Cet exemple combine le capteur et le fichier du lecteur USB **STEAMI**, présenté sur la page [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash) : il enregistre la température et la pression toutes les 5 secondes dans un fichier CSV. Il faut une V1a ou une V1b pour le WSEN-PADS. L’enregistrement demande aussi un DAPLink relié au bus I²C interne, dont la compatibilité avec cet exemple reste à vérifier sur ces deux révisions (voir [Exemples DAPLINK_FLASH](/docs/software/arduino/reference/exemples/daplink-flash)).
 
 Sur une V1c, l'exemple s'arrête sur `WSEN-PADS non détecté : vérifier le câblage.` avant de toucher au fichier : rien n'est effacé ni écrit.

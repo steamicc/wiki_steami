@@ -8,6 +8,8 @@ description: 'Accélérer un calcul avec native et viper, et mesurer le gain.'
 
 # Aller plus vite : `native` et `viper`
 
+![Trois personnages foncent vers l'arrivée : à pied, à vélo et sur une luge à réaction](/img/software/explorer/native-viper-banniere.webp)
+
 L'interpréteur exécute le bytecode instruction par instruction. Le firmware de la carte sait aussi compiler une fonction en code machine ARM (Thumb-2) au moment où elle est définie, avec un décorateur :
 
 - `@micropython.native` : la même fonction Python, compilée en code machine. Tout le langage reste permis ; le gain vient de la suppression de la boucle de l'interpréteur ;

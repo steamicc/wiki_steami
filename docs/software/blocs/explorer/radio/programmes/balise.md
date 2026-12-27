@@ -8,6 +8,8 @@ description: 'Annoncer sa température à tous les appareils voisins.'
 
 # Une balise
 
+![Un phare porte un thermomètre et envoie des ondes ; un personnage dans une barque et un autre sur un ponton les reçoivent](/img/software/explorer/radio-balise-banniere.webp)
+
 La carte devient une balise : elle annonce son nom Bluetooth, `STeaMi-` suivi de 4 caractères, et sa température en centièmes de degré, toutes les 200 ms. L'écran montre la température et le nom annoncé. Une application de scan Bluetooth sur un téléphone (nRF Connect, LightBlue…) lit l'annonce.
 
 **Matériel** : une carte et un téléphone avec une application de scan Bluetooth.

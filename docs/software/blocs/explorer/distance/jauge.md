@@ -6,6 +6,8 @@ description: "Une jauge ronde qui se remplit quand un objet s'approche."
 
 # Une jauge de distance à l'écran
 
+![Loin d'un grand anneau, le personnage le voit presque vide ; tout près, l'anneau est presque plein](/img/software/explorer/distance-jauge-banniere.webp)
+
 Une jauge ronde montre la proximité d'un objet : presque vide à 1 m, pleine quand il touche le capteur.
 
 ![Écran rond de la carte : RADAR, une jauge jaune et 450 mm au centre](/img/software/blocs/ecrans/radar.webp)

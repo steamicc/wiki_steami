@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un tableau de bord de charge
 
+![Un pilote à lunettes tient le volant derrière un tableau de bord : un cadran, une barre et un sablier](/img/software/explorer/batterie-tableau-de-bord-banniere.webp)
+
 Ce croquis montre à l'écran l'état de la batterie, sa charge, son courant et le temps restant, et les écrit chaque seconde dans le moniteur série.
 
 **Matériel** : la carte et sa batterie.

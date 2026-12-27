@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Le cap, carte à plat
 
+![Une grande boussole posée à plat ; un personnage part dans la direction de l'aiguille rouge](/img/software/explorer/boussole-a-plat-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, deux fois par seconde, le cap de la carte et la direction la plus proche, par exemple `Cap : 90 deg (E)`.
 
 ```cpp file=.external/arduino-steami-sample/examples/boussole/cap/cap.ino

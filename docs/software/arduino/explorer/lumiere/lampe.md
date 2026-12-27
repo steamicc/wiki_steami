@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Nommer la couleur dominante
 
+![Un personnage montre une pomme rouge ; l'autre répond par une bulle de la même couleur](/img/software/explorer/lumiere-lampe-banniere.webp)
+
 Ce croquis affiche sur l'écran la couleur dominante d'un objet. Il demande une V1a ou une V1b.
 
 ```cpp file=.external/arduino-steami-sample/examples/apds9960/color-lamp/color-lamp.ino

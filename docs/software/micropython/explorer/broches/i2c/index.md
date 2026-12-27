@@ -7,6 +7,8 @@ description: 'Les bus I2C interne et externe de la carte STeaMi en MicroPython :
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
+![Un chef de gare appelle trois personnages posés sur les deux mêmes rails ; un seul lève la main](/img/software/explorer/broches-i2c-banniere.webp)
+
 export const cartes = [
 {
 titre: 'Chercher les composants des deux bus',

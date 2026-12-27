@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Chien de garde (watchdog)
 
+![Un personnage retourne un sablier ; un chien de garde aboie vers un autre qui s'est endormi](/img/software/explorer/watchdog-banniere.webp)
+
 Le chien de garde redémarre la carte si le programme ne le recharge pas à temps : il sert à relancer un programme bloqué (bus qui ne répond plus, boucle sans fin), par exemple sur une station de mesure laissée seule. Le cœur STM32duino le fournit avec la bibliothèque `IWatchdog`, qui pilote le chien de garde indépendant (IWDG) du microcontrôleur (<a href={`https://github.com/stm32duino/Arduino_Core_STM32/blob/${outils.stm32duino}/libraries/IWatchdog/src/IWatchdog.h`}>IWatchdog.h</a>).
 
 Ce croquis le lance pour 5 secondes et le recharge dans `loop()`. Un appui sur A arrête les recharges : la carte redémarre 5 secondes plus tard, et le croquis l'annonce au démarrage suivant.

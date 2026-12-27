@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Entrée analogique
 
+![Un personnage tourne un gros bouton ; le niveau monte dans une éprouvette graduée](/img/software/explorer/broches-entree-analogique-banniere.webp)
+
 Une entrée analogique mesure une tension, pas seulement 0 ou 1. Ce croquis lit vingt fois la tension de P2 et l'écrit dans le moniteur série, en nombre brut et en volts.
 
 `analogRead()` mesure la tension d'une broche analogique : P0 à P4 et P10. Par défaut, elle donne un nombre sur 10 bits (0 à 1023) ; `analogReadResolution(16)` le donne sur 16 bits, comme `read_u16()` en MicroPython, de 0 (0 V) vers 65535 (la tension d'alimentation du microcontrôleur, environ 3,3 V). La valeur maximale réellement lue est à confirmer.

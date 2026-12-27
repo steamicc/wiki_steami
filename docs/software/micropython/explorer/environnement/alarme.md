@@ -8,6 +8,8 @@ description: "Le buzzer bipe quand l'humidité dépasse 70 % (V1a, V1b)."
 
 # Une alarme d'humidité
 
+![Un personnage prend un bain dans la vapeur ; un autre agite une cloche et ouvre la fenêtre](/img/software/explorer/environnement-alarme-banniere.webp)
+
 Ce programme surveille l'humidité de l'air : au-delà de 70 %, le buzzer sonne et un message s'écrit dans la console.
 
 **Matériel** : une V1a ou une V1b seule. Leur capteur WSEN-HIDS n'est pas sur la V1c.

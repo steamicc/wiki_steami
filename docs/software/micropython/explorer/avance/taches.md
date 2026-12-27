@@ -8,6 +8,8 @@ description: 'Mener plusieurs tâches en même temps dans un programme.'
 
 # `asyncio` : plusieurs tâches à la fois
 
+![Un cuisinier surveille à la fois deux casseroles, un four et un minuteur](/img/software/explorer/taches-banniere.webp)
+
 `asyncio` fait tourner plusieurs tâches dans un même programme, chacune à son rythme, sans timer ni callback : une tâche s'interrompt à chaque `await` et laisse la main aux autres. Le paquet est gelé dans le firmware ; c'est aussi sur lui que repose `aioble`, la bibliothèque Bluetooth.
 
 Le programme suivant fait trois choses en même temps, pendant 30 secondes : il fait clignoter la LED bleue, affiche la température sur l'écran toutes les deux secondes et compte les appuis sur le bouton A. Il passe par `steami.Screen` et `steami.Temperature` : le même programme tourne sur V1a, V1b et V1c.

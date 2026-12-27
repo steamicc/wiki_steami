@@ -8,6 +8,8 @@ description: "Arrêter le programme jusqu'à ce qu'un bouton soit pressé."
 
 # Attendre un appui
 
+![Un train attend devant une barrière baissée ; un personnage va appuyer sur le bouton rouge](/img/software/explorer/boutons-attendre-banniere.webp)
+
 Le bloc **attendre un appui pendant … ms et renvoyer le bouton** arrête le programme jusqu'au prochain appui sur l'un des sept boutons, et donne le nom de ce bouton : A, B, MENU, UP, DOWN, LEFT ou RIGHT. Les appuis faits avant ne comptent pas.
 
 Il attend au plus le nombre de millisecondes indiqué, puis donne **nul** (None en MicroPython) si aucun bouton n'a été appuyé. Le bloc **attendre l'appui sur un bouton**, lui, attend sans fin et ne donne rien. Ce programme écrit le nom de chaque bouton appuyé, et s'arrête sur MENU ou après 10 secondes sans appui :

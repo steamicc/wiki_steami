@@ -8,6 +8,8 @@ description: 'Faire varier une luminosité ou une vitesse.'
 
 # Sortie PWM
 
+![Un personnage pousse un curseur ; cinq ampoules brillent de plus en plus fort](/img/software/explorer/broches-pwm-banniere.webp)
+
 Ce programme fait s'allumer puis s'éteindre peu à peu, trois fois, une LED branchée sur P10.
 
 `machine.PWM` produit un signal carré dont la fréquence (`freq`, en hertz) et le rapport cyclique (`duty_u16`, de 0 à 65535) se règlent : de quoi faire varier la luminosité d'une LED ou piloter un servomoteur. Le firmware choisit le canal de timer d'après la broche ([machine_pwm.c](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/machine_pwm.c) et le [tableau des fonctions des broches](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/stm32wb55_af.csv)) :

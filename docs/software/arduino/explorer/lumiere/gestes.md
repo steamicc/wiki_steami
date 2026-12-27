@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Détecter les gestes
 
+![Une main ouverte, entourée de quatre flèches, entre deux personnages qui la regardent](/img/software/explorer/lumiere-gestes-banniere.webp)
+
 Ce croquis écrit dans le moniteur série le sens de chaque geste de la main au-dessus du capteur, lu avec `SteamiGesture`. Il demande une V1a ou une V1b. Le décodage des gestes n'a pas encore été vérifié sur une carte.
 
 ```cpp file=.external/arduino-steami-sample/examples/lumiere/gestes/gestes.ino

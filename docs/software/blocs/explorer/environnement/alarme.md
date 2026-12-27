@@ -8,6 +8,8 @@ description: "Deux bips quand l'air devient trop humide."
 
 # Une alarme d'humidité
 
+![Un personnage prend un bain dans la vapeur ; un autre agite une cloche et ouvre la fenêtre](/img/software/explorer/environnement-alarme-banniere.webp)
+
 Au-dessus de 70 % d'humidité, la moisissure peut s'installer dans une pièce. La carte mesure l'humidité chaque seconde et fait deux bips quand ce seuil est dépassé.
 
 <Blocs sample="wsen-hids/humidity-alert" alt="Programme en blocs : au démarrage, affecter à seuil la valeur 70 ; répéter indéfiniment : affecter à humidite l'humidité du BME280 arrondie avec 1 décimale, l'écrire dans la console ; si humidite > seuil, écrire Attention : humidité trop haute, puis répéter 2 fois jouer 1500 Hz pendant 200 ms et attendre 300 millisecondes ; attendre 1 seconde" />

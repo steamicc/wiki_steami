@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Messages radio
 
+![Un personnage à antenne lance un avion en papier ; deux autres en reçoivent chacun un](/img/software/explorer/messages-radio-banniere.webp)
+
 Les **messages radio** sont la façon la plus simple de faire communiquer deux cartes STeaMi ou plus : pas de connexion à ouvrir, pas d'appairage. Une carte envoie un message (un texte, un nombre ou une paire `nom = valeur`) ; toutes les cartes qui écoutent sur le même **groupe** le reçoivent dans une file d'attente.
 
 <TOCInline toc={toc} />

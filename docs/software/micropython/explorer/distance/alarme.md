@@ -8,6 +8,8 @@ description: "Le buzzer sonne à moins de 20 cm, de plus en plus aigu quand l'ob
 
 # Une alarme de proximité
 
+![Un personnage approche d'un bocal de biscuits à pas de loup ; un gardien siffle pour l'arrêter](/img/software/explorer/distance-alarme-banniere.webp)
+
 Ce programme transforme la carte en alarme : le buzzer sonne quand un objet est à moins de 20 cm du capteur de distance, et le son devient plus aigu quand l'objet s'approche.
 
 **Matériel** : la carte seule.

@@ -11,6 +11,8 @@ import micropython from '@site/micropython.json';
 
 # Bluetooth LE avancé
 
+![Deux personnages à antenne se serrent la main ; l'un ouvre une armoire où sont rangés un thermomètre, une ampoule et une cloche](/img/software/explorer/radio-ble-avance-banniere.webp)
+
 Pour aller au-delà des fonctions de `steami.Radio`, le firmware embarque la pile Bluetooth NimBLE de MicroPython ([`mpconfigboard.mk`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/mpconfigboard.mk)) et deux bibliothèques déjà installées ([`manifest.py`](https://github.com/steamicc/micropython-steami/blob/stm32-steami-rev1d-final/ports/stm32/boards/STEAM32_WB55RG/manifest.py)) :
 
 - [`aioble`](https://github.com/micropython/micropython-lib/tree/master/micropython/bluetooth/aioble), qui simplifie le Bluetooth avec `asyncio` : recherche d'appareils, annonces personnalisées, services GATT et connexions ;

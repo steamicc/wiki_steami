@@ -8,6 +8,8 @@ description: 'Une jauge monte quand une carte balise se rapproche.'
 
 # Détecteur de proximité
 
+![Un personnage à antenne avance pas à pas vers un autre, dont le tableau montre des barres de plus en plus hautes](/img/software/explorer/radio-proximite-banniere.webp)
+
 Ce programme estime si une carte est proche ou loin d'une autre, d'après la force du signal Bluetooth.
 
 Deux cartes font tourner le même programme. Pendant le compte à rebours de 10 secondes du démarrage, tenir le bouton **HAUT** fait de la carte la balise `Beacon_M1`. Sinon, elle devient le scanner : elle écoute la balise, fait la moyenne des deux dernières forces de signal et l'affiche en jauge de proximité, de 0 à 100 %. Plus la balise est proche, plus la jauge monte.

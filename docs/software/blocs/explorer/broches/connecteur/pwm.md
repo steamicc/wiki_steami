@@ -8,6 +8,8 @@ description: 'Faire varier une luminosité ou une vitesse.'
 
 # Sortie PWM
 
+![Un personnage pousse un curseur ; cinq ampoules brillent de plus en plus fort](/img/software/explorer/broches-pwm-banniere.webp)
+
 Trois blocs produisent un signal carré sur les broches P7, P10 et P11 : de quoi faire varier la luminosité d'une LED ou piloter un servomoteur.
 
 | Bloc                                                              | Ce qu'il fait                                                  |

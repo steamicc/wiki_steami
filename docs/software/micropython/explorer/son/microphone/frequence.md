@@ -8,6 +8,8 @@ description: "La hauteur d'un son : un sifflement, une note."
 
 # La fréquence dominante
 
+![Un gros tuba produit une onde large ; une petite flûte, une onde serrée](/img/software/explorer/microphone-frequence-banniere.webp)
+
 Ce programme écrit dans la console, environ quatre fois par seconde, la fréquence du son le plus fort, par exemple `440 Hz`, ou `son trop faible`.
 
 ```python file=.external/micropython-steami-sample/examples/microphone/frequence/main.py

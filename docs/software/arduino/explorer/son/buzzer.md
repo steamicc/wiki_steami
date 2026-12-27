@@ -8,6 +8,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore frequence duree melodie -->
 
+![Un chef d'orchestre dirige un petit buzzer sur une estrade ; deux personnages dansent](/img/software/explorer/buzzer-banniere.webp)
+
 Installation de la bibliothèque STeaMi, origine des croquis et bouton **Essayer sur la carte** : voir [LED, boutons et pads](/docs/software/arduino/explorer/led-boutons).
 
 Le buzzer de la carte (un transducteur électromagnétique, sur la broche `SPEAKER`) se pilote avec les fonctions `tone()` et `noTone()` d'Arduino :

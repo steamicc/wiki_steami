@@ -8,6 +8,8 @@ description: "Ce qu'il reste et ce que la carte consomme."
 
 # Lire la charge, la tension et le courant
 
+![Un personnage perché sur un escabeau regarde le niveau d'une grande batterie ; un autre le note](/img/software/explorer/batterie-charge-banniere.webp)
+
 Ce programme écrit dans la console, toutes les 2 secondes, la charge, la tension et le courant de la batterie, avec `(en charge)` quand elle se recharge.
 
 ```python file=.external/micropython-steami-sample/examples/batterie/niveau/main.py

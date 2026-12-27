@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Une jauge de distance à l'écran
 
+![Loin d'un grand anneau, le personnage le voit presque vide ; tout près, l'anneau est presque plein](/img/software/explorer/distance-jauge-banniere.webp)
+
 Ce croquis fait de la carte un radar de recul : un anneau se remplit sur l'écran quand un objet s'approche, et la distance s'écrit au centre.
 
 **Matériel** : la carte seule.

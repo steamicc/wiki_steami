@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Naviguer dans un menu
 
+![Un personnage montre une ligne éclairée sur un grand menu ; un autre note la commande](/img/software/explorer/boutons-menu-banniere.webp)
+
 Un menu à l'écran se commande avec le D-PAD. L'écran affiche le titre `MENU`, une liste de trois entrées, `Batterie`, `Pression` et `Humidité`, et en bas `D:OK` et `G:Retour`, sur deux lignes. L'entrée choisie s'écrit en blanc, précédée de `>`, sur une barre gris foncé ; les autres sont en gris. Les valeurs, 4.01 V, 1013 hPa et 48.6 %, sont **écrites dans le programme** : ce ne sont pas des mesures. Sur une V1a ou une V1b, le même menu s'affiche en niveaux de gris sur l'écran de 128 pixels. Le moniteur série ne reçoit que les messages d'erreur de l'écran, s'il en a.
 
 ```cpp file=.external/arduino-steami-sample/examples/mcp23009e/menu-navigation/menu-navigation.ino

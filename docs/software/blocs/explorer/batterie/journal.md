@@ -6,6 +6,8 @@ description: 'Une ligne par minute, pour tracer la durée d’une charge.'
 
 # Enregistrer la batterie
 
+![Cinq batteries de moins en moins pleines ; un personnage note chaque niveau](/img/software/explorer/batterie-journal-banniere.webp)
+
 Combien de temps la batterie tient-elle ? Chaque minute, la carte ajoute une ligne au fichier du disque USB. L'ouvrir ensuite dans un tableur pour tracer la courbe.
 
 <Blocs sample="bq27441/battery-logger" confirmation="Renomme le fichier du disque USB de la carte en BATTERIE.CSV et y ajoute une ligne chaque minute, à chaque démarrage du programme. Les lignes déjà écrites restent." alt="Programme en blocs : au démarrage, nommer le fichier BATTERIE extension CSV et, s'il est vide, écrire les titres des colonnes ; tant que le nommage a réussi, écrire une ligne avec les secondes écoulées, la tension, la charge et le courant, séparés par des points-virgules, puis attendre 60 secondes" />

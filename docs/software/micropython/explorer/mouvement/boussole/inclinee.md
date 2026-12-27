@@ -8,6 +8,8 @@ description: "Corriger l'inclinaison avec l'accéléromètre."
 
 # Le cap, carte inclinée
 
+![Un bateau penche sur les vagues ; à bord, un personnage garde les yeux sur sa boussole](/img/software/explorer/boussole-inclinee-banniere.webp)
+
 Ce programme écrit deux caps côte à côte, deux fois par seconde : celui qui suppose la carte à plat, et celui qui est corrigé de l'inclinaison.
 
 ```python file=.external/micropython-steami-sample/examples/boussole/inclinee/main.py

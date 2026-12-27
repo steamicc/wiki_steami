@@ -8,6 +8,8 @@ description: 'La LED rouge clignote à 20 % de charge, le buzzer sonne à 5 %.'
 
 # Une alarme de batterie faible
 
+![Une grande batterie est presque vide ; un personnage agite une cloche, un autre bâille](/img/software/explorer/batterie-alarme-banniere.webp)
+
 Ce programme prévient quand la batterie se vide : la LED rouge s'allume à 20 % de charge ou moins, et le buzzer sonne en plus à 5 % ou moins.
 
 **Matériel** : la carte et sa batterie.

@@ -8,6 +8,8 @@ description: "Corriger l'inclinaison avec l'accéléromètre."
 
 # Le cap, carte inclinée
 
+![Un bateau penche sur les vagues ; à bord, un personnage garde les yeux sur sa boussole](/img/software/explorer/boussole-inclinee-banniere.webp)
+
 Le choix **cap** du bloc **[LIS2MDL] cap (°)** suppose la carte tenue à plat. Penchée, elle donne un cap faux : en France, une inclinaison de 20° suffit à le fausser d'une trentaine de degrés.
 
 Le choix **cap corrigé de l'inclinaison** corrige le cap avec l'accéléromètre. Il suit la même convention : 0° quand le haut de l'écran pointe vers le nord. Carte à plat, les deux caps sont égaux. Penchée jusqu'à 60° environ, la carte garde un cap compensé à peu près stable. Le préférer dès que la carte est tenue à la main pour lire l'écran, ou fixée de biais sur un robot ou un objet.

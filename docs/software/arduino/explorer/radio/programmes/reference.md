@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Comparer la carte à un thermomètre Xiaomi
 
+![Deux thermomètres côte à côte, l'un un peu plus haut que l'autre ; un personnage examine l'écart à la loupe](/img/software/explorer/radio-reference-banniere.webp)
+
 Ce croquis sert à **contrôler les capteurs de la carte** : il compare la température et l'humidité qu'elle mesure à celles d'un thermo-hygromètre du commerce, un Xiaomi **LYWSD03MMC** posé à côté d'elle, qui diffuse ses mesures dans ses annonces BLE. La carte écoute ces annonces, sans se connecter au thermomètre, et affiche les deux mesures et leur écart sur son écran : une photo de la carte suffit ensuite pour garder la trace de la comparaison.
 
 **Ce qu'on observe** : l'écran porte le titre `Référence BLE`, puis la ligne `Carte` avec la température et l'humidité de la carte, par exemple `26.1C 25.0%`. L'écran est redessiné chaque seconde. Tant qu'aucun thermomètre n'est reçu, il affiche en dessous `Xiaomi ?` et `recherche...` ; ensuite, il affiche :

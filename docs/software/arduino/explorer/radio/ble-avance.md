@@ -11,6 +11,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Bluetooth LE avancé
 
+![Deux personnages à antenne se serrent la main ; l'un ouvre une armoire où sont rangés un thermomètre, une ampoule et une cloche](/img/software/explorer/radio-ble-avance-banniere.webp)
+
 Pour aller au-delà des fonctions de `SteamiRadio`, la bibliothèque **STM32duinoBLE** (`#include <STM32duinoBLE.h>`) expose directement l'objet `BLE` : recherche active d'appareils, annonces personnalisées, services GATT et connexions. `SteamiRadio` s'appuie elle-même sur cet objet.
 
 <TOCInline toc={toc} />

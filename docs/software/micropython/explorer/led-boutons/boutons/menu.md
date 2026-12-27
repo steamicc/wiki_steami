@@ -8,6 +8,8 @@ description: 'Choisir une ligne au D-PAD et la valider.'
 
 # Naviguer dans un menu
 
+![Un personnage montre une ligne éclairée sur un grand menu ; un autre note la commande](/img/software/explorer/boutons-menu-banniere.webp)
+
 Un menu à l'écran se commande avec le D-PAD. L'écran affiche le titre `MENU`, une liste de trois entrées, `Batterie`, `Pression` et `Humidité`, et en bas `D:OK` et `G:Retour`. L'entrée choisie est précédée de `>` sur une bande sombre. Les valeurs, 4.01 V, 1013 hPa et 48.6 %, sont **écrites dans le programme** : ce ne sont pas des mesures.
 
 ```python file=.external/micropython-steami-sample/examples/mcp23009e/menu-navigation/main.py

@@ -8,6 +8,8 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore LPUART USART Jacdac jacdac -->
 
+![Deux personnages se parlent avec un téléphone à ficelle ; des perles avancent une par une le long du fil](/img/software/explorer/broches-uart-banniere.webp)
+
 <TOCInline toc={toc} />
 
 ## Connecteur Jacdac (USART1)

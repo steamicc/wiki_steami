@@ -8,6 +8,8 @@ description: "La charge sur une jauge à l'écran, la tension dans la console."
 
 # Lire la charge, la tension et le courant
 
+![Un personnage perché sur un escabeau regarde le niveau d'une grande batterie ; un autre le note](/img/software/explorer/batterie-charge-banniere.webp)
+
 Ce programme montre la charge sur une jauge à l'écran. Toutes les 2 secondes, il écrit aussi dans la console la tension, puis si la batterie est en charge. Le courant se lit avec le bloc **[BQ27441] état de charge (%)**, choix **courant moyen (mA)** :
 
 <Blocs sample="batterie/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Batterie, afficher la jauge de l'état de charge en % de 0 à 100, actualiser l'écran, écrire la tension en V dans la console, écrire en charge dans la console, attendre 2 secondes" />

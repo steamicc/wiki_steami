@@ -6,6 +6,8 @@ description: "Lire et régler la date et l'heure de la carte."
 
 # Horloge temps réel (RTC)
 
+![Un personnage règle les aiguilles d'une grande horloge ; un autre tient un chronomètre près d'un calendrier](/img/software/explorer/rtc-banniere.webp)
+
 L'horloge temps réel du microcontrôleur est cadencée par le quartz de 32 kHz de la carte. `machine.RTC().datetime()` donne la date et l'heure sous la forme `(année, mois, jour, jour de la semaine, heures, minutes, secondes, microsecondes)`, avec le jour de la semaine de 1 (lundi) à 7 (dimanche).
 
 ```python run

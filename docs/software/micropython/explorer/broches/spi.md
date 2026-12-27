@@ -8,6 +8,8 @@ import TOCInline from '@theme/TOCInline';
 
 <!-- cspell:ignore baudrate -->
 
+![Deux personnages échangent des billes au rythme d'un tambour battu par un troisième](/img/software/explorer/broches-spi-banniere.webp)
+
 <TOCInline toc={toc} />
 
 ## Bus interne (SPI1) : l'écran

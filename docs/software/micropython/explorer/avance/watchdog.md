@@ -8,6 +8,8 @@ description: 'Redémarrer la carte quand le programme ne répond plus.'
 
 # Chien de garde (watchdog)
 
+![Un personnage retourne un sablier ; un chien de garde aboie vers un autre qui s'est endormi](/img/software/explorer/watchdog-banniere.webp)
+
 Le chien de garde redémarre la carte si le programme ne le « nourrit » pas à temps : il sert à relancer un programme bloqué (bus qui ne répond plus, boucle infinie), par exemple sur une station de mesure laissée seule.
 
 ```python norun

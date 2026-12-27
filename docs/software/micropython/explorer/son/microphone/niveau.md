@@ -11,6 +11,8 @@ import micropython from '@site/micropython.json';
 
 # Le niveau sonore
 
+![Trois personnages : l'un chuchote, l'autre parle, le dernier crie dans un porte-voix](/img/software/explorer/microphone-niveau-banniere.webp)
+
 Ce programme mesure le bruit autour de la carte. Deux fois par seconde, il affiche le niveau sonore sur l'écran, en décibels (dB), et l'écrit dans la console.
 
 **Matériel** : la carte seule.

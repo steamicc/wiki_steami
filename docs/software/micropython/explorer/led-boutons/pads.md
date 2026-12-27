@@ -6,6 +6,8 @@ description: 'Réagir quand un fil relie un pad de la carte à GND.'
 
 <!-- cspell:ignore pullup -->
 
+![Un personnage tient un câble à pinces crocodile entre deux grands anneaux dorés](/img/software/explorer/pads-banniere.webp)
+
 Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'expandeur MCP23009E. Ils se pilotent avec la classe `Pad` de la couche `steami`, qui utilise l'expandeur partagé avec `Buttons`. Chaque pad se désigne par une constante de la couche `steami`, qui donne son numéro de GPIO ([const.py](https://github.com/steamicc/micropython-steami-lib/blob/main/lib/steami/steami/const.py)) :
 
 | Pad | Constante | GPIO de l'expandeur |

@@ -11,6 +11,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Mémoire
 
+![Des boîtes remplissent une étagère ; un personnage en apporte une de plus et cherche la place](/img/software/explorer/memoire-banniere.webp)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

@@ -6,6 +6,8 @@ description: 'Savoir où garder un fichier quand on programme en blocs.'
 
 # Fichiers de la carte
 
+![Un personnage range une feuille dans un meuble à tiroirs ; un autre lit la sienne](/img/software/explorer/fichiers-flash-banniere.webp)
+
 Le site enregistre le programme dans le fichier `main.py` de la carte, exécuté à chaque démarrage. Ce fichier est dans l'une des trois mémoires où la carte garde des données :
 
 [![Trois mémoires : les fichiers de la carte, visibles avec un outil MicroPython ; le fichier du disque USB, visible sur le lecteur STEAMI ; la zone de configuration, lue par un programme](/img/diagrams/fichiers-flash.svg)](pathname:///img/diagrams/fichiers-flash.svg)

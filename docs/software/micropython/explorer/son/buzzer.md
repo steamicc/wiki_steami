@@ -6,6 +6,8 @@ description: 'Jouer une note ou une mélodie avec le buzzer de la carte.'
 
 <!-- cspell:ignore frequence duree -->
 
+![Un chef d'orchestre dirige un petit buzzer sur une estrade ; deux personnages dansent](/img/software/explorer/buzzer-banniere.webp)
+
 Le buzzer de la carte (un transducteur électromagnétique, sur la broche `SPEAKER`) se pilote avec deux fonctions de la couche `steami`, les mêmes qu'en Arduino :
 
 - `tone(frequence)` joue un signal carré à cette fréquence, en hertz, jusqu'au prochain `tone()` ou `no_tone()` ;

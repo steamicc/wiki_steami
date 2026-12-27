@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Plusieurs tâches à la fois avec `millis()`
 
+![Un cuisinier surveille à la fois deux casseroles, un four et un minuteur](/img/software/explorer/taches-banniere.webp)
+
 Le cœur STM32duino n'a ni `asyncio` ni système multitâche. Le modèle Arduino est celui de `loop()`, qui tourne sans fin : chaque tâche est une fonction qui ne bloque jamais. Elle regarde l'heure avec `millis()` et ne fait son travail que quand son moment est venu, puis rend la main.
 
 Le croquis suivant fait trois choses en même temps, pendant 30 secondes : il fait clignoter la LED bleue, affiche la température sur l'écran toutes les deux secondes et compte les appuis sur le bouton A. Il passe par `SteamiScreen`, `SteamiTemperature` et `SteamiButtons` : le même croquis tourne sur V1a, V1b et V1c.

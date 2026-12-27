@@ -8,6 +8,8 @@ description: "L'accélération sur l'écran, avec l'orientation de la carte."
 
 # Accélération et vitesse de rotation
 
+![Un personnage file sur une planche à roulettes ; un autre tourne sur un tabouret](/img/software/explorer/mouvement-acceleration-banniere.webp)
+
 Ce programme affiche l'accélération sur l'axe z, arrondie à deux décimales, et l'orientation. La vitesse de rotation se lit avec le même bloc, **[ISM330DL] accélération …**, choix **gyroscope X, Y ou Z** :
 
 <Blocs sample="mouvement/imu" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Accélération, afficher la valeur arrondie de l'accélération Z avec 2 décimales en g, afficher le sous-titre orientation de la carte, actualiser l'écran, écrire l'orientation dans la console, attendre 500 millisecondes" />

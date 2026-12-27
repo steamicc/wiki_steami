@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un journal de la batterie
 
+![Cinq batteries de moins en moins pleines ; un personnage note chaque niveau](/img/software/explorer/batterie-journal-banniere.webp)
+
 Ce croquis note l'état de la batterie chaque minute dans un fichier du disque USB, pour voir combien de temps dure une charge.
 
 **Matériel** : la carte et sa batterie.

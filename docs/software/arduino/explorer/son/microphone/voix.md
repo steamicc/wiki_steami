@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Détecter la voix
 
+![Une lampe s'allume quand un personnage parle ; à côté d'un autre qui lit en silence, elle reste éteinte](/img/software/explorer/microphone-voix-banniere.webp)
+
 Ce croquis allume la LED verte tant que quelqu'un parle près de la carte, et ne réagit ni aux coups ni au bruit de fond.
 
 ```cpp file=.external/arduino-steami-sample/examples/imp34dt05/voice-activity-detector/voice-activity-detector.ino

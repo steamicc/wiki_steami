@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Suivre le temps qu'il fait (V1c)
 
+![Un nuage passe devant le soleil derrière la fenêtre ; un personnage trace une courbe qui descend](/img/software/explorer/environnement-meteo-banniere.webp)
+
 Ce croquis demande le capteur BME280, présent sur la V1c seulement. Il compare chaque mesure de pression à la précédente et n'enregistre rien : le programme MicroPython de la page [Suivre le temps qu'il fait (V1c)](/docs/software/micropython/explorer/environnement/meteo-bme280), lui, écrit ses mesures dans un fichier.
 
 ```cpp file=.external/arduino-steami-sample/examples/bme280/weather-station/weather-station.ino

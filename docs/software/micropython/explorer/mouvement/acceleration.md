@@ -8,6 +8,8 @@ description: "Les trois axes de l'accéléromètre et du gyroscope."
 
 # Accélération et vitesse de rotation
 
+![Un personnage file sur une planche à roulettes ; un autre tourne sur un tabouret](/img/software/explorer/mouvement-acceleration-banniere.webp)
+
 Ce programme écrit dans la console, cinq fois par seconde, l'accélération et la vitesse de rotation sur les trois axes, et `Secousse !` quand la carte est secouée. Le schéma des axes est sur la page [Mouvement](/docs/software/micropython/explorer/mouvement#les-axes-de-la-carte).
 
 ```python file=.external/micropython-steami-sample/examples/mouvement/imu/main.py

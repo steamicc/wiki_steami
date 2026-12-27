@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Timers et interruptions
 
+![Un métronome bat la mesure ; à chaque battement un personnage frappe un triangle pendant qu'un autre lit](/img/software/explorer/timers-banniere.webp)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

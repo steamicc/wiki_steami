@@ -11,6 +11,8 @@ import exemplesArduino from '@site/exemples-arduino.json';
 
 # La fréquence dominante
 
+![Un gros tuba produit une onde large ; une petite flûte, une onde serrée](/img/software/explorer/microphone-frequence-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, environ quatre fois par seconde, la fréquence du son le plus fort, par exemple `440 Hz`, ou `son trop faible`.
 
 ```cpp file=.external/arduino-steami-sample/examples/microphone/frequence/frequence.ino

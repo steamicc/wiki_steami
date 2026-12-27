@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Enregistrer le niveau sonore
 
+![Deux personnages bavardent à une table ; un troisième dessine des barres sur un rouleau de papier](/img/software/explorer/microphone-journal-banniere.webp)
+
 Ce croquis mesure le bruit d'une salle et en garde une ligne toutes les 10 secondes. Il **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](/docs/software/arduino/explorer/fichiers/disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage.
 
 **Matériel** : la carte seule.

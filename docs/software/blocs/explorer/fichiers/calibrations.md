@@ -6,6 +6,8 @@ description: 'Comprendre comment la carte corrige ses capteurs avec les calibrat
 
 # Calibrations des capteurs
 
+![Un personnage pose un poids sur une balance penchée ; un autre tient un niveau à bulle](/img/software/explorer/fichiers-calibrations-banniere.webp)
+
 ## Une calibration appliquée sans rien faire
 
 Les calibrations enregistrées dans la zone (température, accéléromètre, boussole, microphone) sont appliquées d'elles-mêmes : les blocs des capteurs donnent des mesures corrigées, sans rien à ajouter au programme.

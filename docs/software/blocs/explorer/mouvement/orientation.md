@@ -8,6 +8,8 @@ description: 'Savoir comment la carte est posée, détecter une chute libre.'
 
 # Orientation et chute
 
+![Le même personnage debout, couché sur le côté, la tête en bas, puis en train de tomber sur un coussin](/img/software/explorer/mouvement-orientation-banniere.webp)
+
 L'orientation est un texte que donne le bloc **[ISM330DL] orientation de la carte**, par exemple `SCREEN_UP` quand la carte est à plat, écran vers le haut. Le programme de la page [Accélération et vitesse de rotation](/docs/software/blocs/explorer/mouvement/acceleration) l'affiche.
 
 Ce programme joue un son aigu quand la carte tombe. Pendant la chute, la carte ne mesure presque plus la pesanteur : le bloc **[ISM330DL] carte en chute libre (seuil 0.3 g)** devient vrai quand l'intensité passe sous 0,3 g.

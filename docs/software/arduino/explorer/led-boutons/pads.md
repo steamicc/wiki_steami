@@ -6,6 +6,8 @@ description: 'Réagir quand un fil relie un pad de la carte à GND.'
 
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
+![Un personnage tient un câble à pinces crocodile entre deux grands anneaux dorés](/img/software/explorer/pads-banniere.webp)
+
 Installation de la bibliothèque STeaMi, origine des croquis et bouton **Essayer sur la carte** : voir [LED, boutons et pads](/docs/software/arduino/explorer/led-boutons).
 
 Les quatre pads pour pinces crocodile P24, P25, P28 et P29 ne sont pas des broches du microcontrôleur : ce sont les GPIO 0 à 3 de l'extenseur MCP23009E. Ils se pilotent avec la classe `SteamiPad`, qui utilise l'extenseur partagé avec `SteamiButtons`. Chaque pad se désigne par une constante `STEAMI_PAD_*` de la bibliothèque :

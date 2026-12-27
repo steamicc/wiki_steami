@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Entrée numérique
 
+![Un pont levé arrête un personnage ; le même pont baissé le laisse passer](/img/software/explorer/broches-entree-numerique-banniere.webp)
+
 Une entrée numérique lit 0 ou 1 sur une broche : de quoi savoir si un contact est fermé. Ce croquis surveille P1 pendant 15 secondes et écrit chaque changement dans le moniteur série.
 
 `pinMode(P1, INPUT_PULLUP)` met la broche en entrée avec la résistance de tirage interne : elle lit `HIGH` en l'air et `LOW` reliée à la masse. `INPUT_PULLDOWN` fait l'inverse, et `INPUT` seul la laisse flotter.

@@ -8,6 +8,8 @@ description: "Mesurer le bruit en dB et l'afficher."
 
 # Le niveau sonore
 
+![Trois personnages : l'un chuchote, l'autre parle, le dernier crie dans un porte-voix](/img/software/explorer/microphone-niveau-banniere.webp)
+
 Ce programme affiche le bruit autour de la carte sur l'écran, en décibels, et l'écrit dans la console deux fois par seconde :
 
 <Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />

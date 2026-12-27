@@ -10,6 +10,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Une balise
 
+![Un phare porte un thermomètre et envoie des ondes ; un personnage dans une barque et un autre sur un ponton les reçoivent](/img/software/explorer/radio-balise-banniere.webp)
+
 Une balise Bluetooth envoie de courtes annonces, sans se connecter : tout appareil à portée peut les lire. Ce programme fait de la carte une balise qui annonce sa température.
 
 La carte annonce son nom, `STeaMi-` suivi des deux derniers octets de son adresse, et sa température dans les données fabricant : l'identifiant 0xFFFF, réservé aux essais, puis la température en centièmes de degré (entier signé de 16 bits, petit-boutiste). L'annonce, non connectable, est mise à jour chaque seconde.

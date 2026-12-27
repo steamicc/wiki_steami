@@ -8,6 +8,8 @@ description: 'Le même programme sur V1a, V1b et V1c.'
 
 # Un programme pour toutes les cartes
 
+![Trois musiciens jouent la même partition au violon, au tambour et à la flûte](/img/software/explorer/carte-toutes-les-cartes-banniere.webp)
+
 Ce programme écrit la révision dans la console et sur l'écran, puis dit si la carte mesure la distance :
 
 <Blocs sample="carte/version" alt="Programme en blocs : au démarrage, effacer l'écran, écrire la version de la carte dans la console, afficher la version en titre, si la carte a la fonction distance, afficher le sous-titre « distance : oui », sinon « distance : non », actualiser l'écran" />

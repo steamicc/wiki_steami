@@ -7,6 +7,8 @@ description: 'Les bus SPI interne (écran) et externe (broches P13 à P16) de la
 import TOCInline from '@theme/TOCInline';
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
+![Deux personnages échangent des billes au rythme d'un tambour battu par un troisième](/img/software/explorer/broches-spi-banniere.webp)
+
 Les croquis sont complets, avec l'installation de la bibliothèque STeaMi : voir [Broches et bus](/docs/software/arduino/explorer/broches).
 
 <TOCInline toc={toc} />

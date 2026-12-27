@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Un journal d'humidité et de température
 
+![Un personnage note la température et l'humidité dans un grand cahier ; un autre tient un chronomètre](/img/software/explorer/environnement-journal-banniere.webp)
+
 Ce croquis note l'humidité et la température toutes les 5 secondes dans un fichier du disque USB, à ouvrir ensuite avec un tableur.
 
 **Matériel** : une V1a ou une V1b seule. Leur capteur WSEN-HIDS n'est pas sur la V1c.

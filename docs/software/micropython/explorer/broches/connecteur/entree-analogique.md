@@ -8,6 +8,8 @@ description: "Lire une tension, par exemple celle d'un potentiomètre."
 
 # Entrée analogique
 
+![Un personnage tourne un gros bouton ; le niveau monte dans une éprouvette graduée](/img/software/explorer/broches-entree-analogique-banniere.webp)
+
 Une entrée analogique mesure une tension, pas seulement 0 ou 1. Ce programme lit vingt fois la tension de P2 et l'écrit dans la console, en nombre brut et en volts.
 
 `machine.ADC` mesure la tension d'une broche analogique : P0 à P4 et P10. `read_u16()` donne un nombre de 0 (0 V) à 65535 (la tension d'alimentation du microcontrôleur, environ 3,3 V).

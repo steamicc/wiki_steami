@@ -11,6 +11,8 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Auto-test du buzzer
 
+![Un personnage souffle dans une trompette, la main à l'oreille pour s'entendre ; trois coches vertes sur un tableau](/img/software/explorer/microphone-auto-test-banniere.webp)
+
 La carte écoute son propre buzzer. Le croquis joue 2000, 3000 et 4000 Hz avec `tone()` et, pour chaque son, mesure la fréquence la plus forte entendue par le microphone, placé à côté du buzzer. Un son réussit quand la fréquence mesurée est à 2 % près de celle jouée. Les sons restent entre 2000 et 4000 Hz, la plage utile du buzzer, un petit transducteur électromagnétique qui résonne vers 3 kHz : pour un son plus grave, une harmonique sort plus fort que le son lui-même (1000 Hz s'entend à 3000 Hz). Quand la fréquence mesurée est un multiple de celle jouée, le croquis dit quelle harmonique il a entendue. Le test tourne une fois.
 
 **Matériel** : une carte, V1a, V1b ou V1c.

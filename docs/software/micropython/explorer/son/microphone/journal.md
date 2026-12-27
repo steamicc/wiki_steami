@@ -8,6 +8,8 @@ description: "Le bruit d'une salle, une ligne toutes les 10 secondes dans un fic
 
 # Enregistrer le niveau sonore
 
+![Deux personnages bavardent à une table ; un troisième dessine des barres sur un rouleau de papier](/img/software/explorer/microphone-journal-banniere.webp)
+
 Ce programme mesure le bruit d'une salle et en garde une ligne toutes les 10 secondes. Il **modifie la carte** : il écrit dans la flash externe du DAPLink, le [fichier du disque USB](/docs/software/micropython/explorer/fichiers/disque-usb), et en efface le contenu si le bouton A est tenu enfoncé au démarrage. Le bouton **Essayer sur la carte** demande d'abord une confirmation.
 
 **Matériel** : la carte seule.

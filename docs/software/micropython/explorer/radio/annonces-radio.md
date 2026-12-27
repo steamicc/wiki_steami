@@ -11,6 +11,8 @@ import micropython from '@site/micropython.json';
 
 # Annonces et proximité
 
+![Un crieur sur une caisse parle dans un porte-voix ; trois personnages l'écoutent, de près et de loin](/img/software/explorer/radio-annonces-banniere.webp)
+
 Contrairement aux [messages radio](./messages-radio.md) qui envoient un message ponctuel dans une file, les **annonces radio** fonctionnent comme une balise :
 
 - une carte **annonce** : elle diffuse en continu son nom et une petite valeur (un nombre entier ou un court texte), sans bloquer le programme ;

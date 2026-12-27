@@ -10,6 +10,8 @@ import TOCInline from '@theme/TOCInline';
 
 # Économie d'énergie
 
+![Un personnage court et sa batterie se vide ; un autre dort dans un hamac près d'un réveil, et la sienne reste pleine](/img/software/explorer/energie-banniere.webp)
+
 Sur cette page :
 
 <TOCInline toc={toc} maxHeadingLevel={2} />

@@ -8,6 +8,8 @@ description: 'Savoir comment la carte est posée, détecter une chute libre.'
 
 # Orientation et chute
 
+![Le même personnage debout, couché sur le côté, la tête en bas, puis en train de tomber sur un coussin](/img/software/explorer/mouvement-orientation-banniere.webp)
+
 Ce programme écrit dans la console la position de la carte chaque fois qu'elle change, et signale une chute.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/orientation.py

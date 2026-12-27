@@ -8,6 +8,8 @@ description: "La capacité restante, l'usure et l'autonomie estimées par la jau
 
 # Capacité, santé et temps restant
 
+![Un médecin écoute une batterie au stéthoscope ; un autre personnage regarde un sablier](/img/software/explorer/batterie-sante-banniere.webp)
+
 La jauge estime ce qui reste dans la batterie, son usure et le temps restant. Ce programme écrit ces valeurs dans la console chaque seconde.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/battery.py

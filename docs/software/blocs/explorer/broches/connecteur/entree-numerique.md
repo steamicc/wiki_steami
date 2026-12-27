@@ -6,6 +6,8 @@ description: 'Lire un contact branché sur une broche.'
 
 # Entrée numérique
 
+![Un pont levé arrête un personnage ; le même pont baissé le laisse passer](/img/software/explorer/broches-entree-numerique-banniere.webp)
+
 Une entrée numérique lit 0 ou 1 : de quoi savoir si un contact est fermé. Ce programme surveille P1 pendant 15 secondes et écrit chaque changement dans la console.
 
 ![Le connecteur de la carte STeaMi V1c et ses broches](/img/software/io/broches-v1c.webp)

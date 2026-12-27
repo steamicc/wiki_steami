@@ -8,6 +8,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Aller plus vite : `native` et `viper`
 
+![Trois personnages foncent vers l'arrivée : à pied, à vélo et sur une luge à réaction](/img/software/explorer/native-viper-banniere.webp)
+
 Sans objet en Arduino : le compilateur traduit déjà tout le croquis en code machine ARM (Thumb-2) avant le téléversement, et il n'y a pas d'interpréteur à contourner. Ce qui compte, c'est ce que fait la boucle et le type de ses variables : le processeur calcule directement sur des entiers de 32 bits (`int`, `uint32_t`), alors qu'un entier de 64 bits (`uint64_t`) demande plusieurs instructions.
 
 Pour savoir combien de temps prend un calcul, lire `micros()` avant et après :

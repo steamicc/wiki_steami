@@ -27,6 +27,8 @@ ancres: ['aller-plus-loin--les-drivers-partagés'],
 
 # Un programme pour toutes les cartes
 
+![Trois musiciens jouent la même partition au violon, au tambour et à la flûte](/img/software/explorer/carte-toutes-les-cartes-banniere.webp)
+
 Une V1c n'a pas les mêmes capteurs qu'une V1a ou une V1b. Un programme n'a pas à s'en occuper : il demande une température, et la classe `Temperature` choisit le capteur présent sur la carte.
 
 Ce programme affiche chaque seconde la température, la pression, l'altitude et la distance, sur les trois cartes :

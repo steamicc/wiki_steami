@@ -6,6 +6,8 @@ description: 'Chaque appui sur A, B ou Menu allume ou éteint une couleur de la 
 
 # Allumer une LED par bouton
 
+![Un personnage appuie sur un bouton rouge, un autre sur un vert, et leurs lampes s'allument ; la troisième reste éteinte](/img/software/explorer/boutons-allumer-banniere.webp)
+
 Un appui allume une couleur de la LED, le suivant l'éteint : A pour la rouge, B pour la verte, Menu pour la bleue.
 
 ![La carte STeaMi V1c avec sa LED allumée](/img/software/io/leds-v1c.webp)

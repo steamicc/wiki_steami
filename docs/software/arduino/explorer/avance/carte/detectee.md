@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Afficher la carte détectée
 
+![Un personnage fait l'appel avec sa liste ; deux répondent en levant la main, le troisième rêve](/img/software/explorer/carte-detectee-banniere.webp)
+
 Pour savoir quelle carte la bibliothèque a reconnue et quels composants répondent, l'exemple **Fichier → Exemples → STeaMi → STEAMI_BOARD → BoardInfo** affiche la release reconnue et l'état de chaque composant I²C de cette release. Le programme minimal est le suivant :
 
 ```cpp file=.external/arduino-steami-sample/examples/carte/carte-detectee/carte-detectee.ino

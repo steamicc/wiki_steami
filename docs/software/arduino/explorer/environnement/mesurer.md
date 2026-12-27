@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Mesurer la température, l'humidité et la pression
 
+![Trois personnages regardent un thermomètre, des gouttes d'eau et un baromètre](/img/software/explorer/environnement-mesurer-banniere.webp)
+
 Ce croquis écrit dans le moniteur série, chaque seconde, la température, l'humidité, la pression et l'altitude sur une ligne.
 
 ```cpp file=.external/arduino-steami-sample/examples/environnement/meteo/meteo.ino

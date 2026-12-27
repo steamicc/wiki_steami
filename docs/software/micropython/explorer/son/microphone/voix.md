@@ -8,6 +8,8 @@ description: "La LED verte s'allume tant que quelqu'un parle."
 
 # Détecter la voix
 
+![Une lampe s'allume quand un personnage parle ; à côté d'un autre qui lit en silence, elle reste éteinte](/img/software/explorer/microphone-voix-banniere.webp)
+
 Ce programme allume la LED verte tant que quelqu'un parle près de la carte, et ne réagit ni aux coups ni au bruit de fond.
 
 ```python file=.external/micropython-steami-sample/examples/imp34dt05/voice-activity-detector/main.py

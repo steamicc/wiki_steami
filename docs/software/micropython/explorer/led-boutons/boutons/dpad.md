@@ -8,6 +8,8 @@ description: 'Une fonction appelée à chaque appui sur une flèche.'
 
 # Réagir au D-PAD avec des fonctions
 
+![Un personnage saute sur une grande croix directionnelle ; sa flèche droite s'allume et un autre court vers la droite](/img/software/explorer/boutons-dpad-banniere.webp)
+
 Au lieu de demander sans cesse si une flèche est appuyée, un programme peut donner une fonction à appeler à chaque appui : un callback. Celui-ci compte les appuis sur UP pendant 15 secondes, par un callback et par `was_pressed()`, et écrit les deux nombres.
 
 `Buttons` suit les quatre flèches avec `watch_changes()`, une méthode du pilote [`mcp23009e`](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/mcp23009e) : un suivi que les callbacks du programme ne remplacent pas. Le programme peut donc enregistrer ses propres callbacks sur une flèche, avec `interrupt_on_falling()` (appui), `interrupt_on_rising()` (relâchement) ou `interrupt_on_change()` (les deux) de l'expandeur partagé `Steami.mcp23009e()`, sans gêner `Buttons`. Les numéros des flèches sont dans `mcp23009e.const` : `MCP23009_BTN_UP` (GP7), `MCP23009_BTN_DOWN` (GP5), `MCP23009_BTN_LEFT` (GP6) et `MCP23009_BTN_RIGHT` (GP4).

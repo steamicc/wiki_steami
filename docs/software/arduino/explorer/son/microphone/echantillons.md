@@ -10,6 +10,8 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 # Les échantillons
 
+![Un personnage siffle ; une onde faite de petits points arrive jusqu'à un autre](/img/software/explorer/microphone-echantillons-banniere.webp)
+
 Le microphone transforme le son en une suite de nombres, les échantillons, qui suivent la pression de l'air. Ce croquis en lit 100 ms à la fois, et écrit chaque seconde leur nombre, le plus petit et le plus grand.
 
 `readInto(tampon, nombre)` remplit un tableau de `int16_t` avec des échantillons neufs, des entiers de −32 768 à 32 767, à 16 000 par seconde. Elle jette d'abord les échantillons en attente, puis bloque le temps de remplir le tableau, `nombre / 16` millisecondes, et renvoie le nombre d'échantillons copiés : 0 sans microphone, et moins que `nombre` si le son cesse d'arriver en cours de route.

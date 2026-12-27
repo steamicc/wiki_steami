@@ -8,6 +8,8 @@ description: 'Compter chaque appui sur A et changer la LED verte à chaque fois.
 
 # Compter les tapes
 
+![Deux personnages appuient à toute vitesse sur leur bouton, chacun avec sa pile de jetons, devant un chronomètre](/img/software/explorer/boutons-compter-banniere.webp)
+
 Le bloc **nombre d'appuis sur le bouton …** compte chaque appui depuis la question précédente, même rapide : plusieurs tapes entre deux questions comptent toutes, là où **a été appuyé** n'en voit qu'une.
 
 Ce programme change l'état de la LED verte à chaque appui sur A et écrit dans la console le nombre d'appuis faits depuis la ligne précédente :

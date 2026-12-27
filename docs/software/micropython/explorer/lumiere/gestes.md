@@ -8,6 +8,8 @@ description: 'Une main qui passe à gauche, à droite, en haut ou en bas.'
 
 # Détecter les gestes
 
+![Une main ouverte, entourée de quatre flèches, entre deux personnages qui la regardent](/img/software/explorer/lumiere-gestes-banniere.webp)
+
 Ce programme écrit dans la console le sens de chaque geste de la main au-dessus du capteur, lu avec `Gesture`. Il demande une V1a ou une V1b. Le sens des gestes n'a pas encore été vérifié sur une carte.
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/gesture.py
