@@ -70,6 +70,6 @@ Le simulateur branche les modules que le programme crée : deux d'un même type 
 
 Les autres modules du kit B ne sont pas simulés : le programme tourne, mais ils y sont toujours absents.
 
-Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../../../parcours/jacdac/index.md#module-absent)). Au lancement suivant, les modules du kit A sont rebranchés ; **Servo** et **Module Power** restent débranchés jusqu'à un clic sur **Brancher**. Recharger la page rebranche tout. `identify()` fait clignoter la ligne du module dans le bloc.
+Un module débranché répond comme un module absent sur la carte : la console écrit une ligne `J01` (voir [Module absent](../../../../parcours/jacdac/index.md#module-absent)). Il reste débranché aux lancements suivants, jusqu'à un clic sur **Brancher**. Il revient aussi après un programme qui ne l'utilise pas, ou quand la page est rechargée. `identify()` fait clignoter la ligne du module dans le bloc.
 
 Pour voir ce que la carte et les modules se disent, ouvrir l'[analyseur logique](../../analyseur/jacdac.md).
