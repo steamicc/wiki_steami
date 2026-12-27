@@ -61,6 +61,8 @@ ancres: ['battery-ble-scan-adv'],
 
 # Mesurer la consommation
 
+![Une batterie géante remplie de liquide vert se vide par un robinet dans un verre mesureur ; un autre personnage surveille le niveau à la loupe](/img/software/parcours/parcours-consommation-banniere.webp)
+
 Ces activités mesurent le courant que la carte tire de sa batterie avec le bloc **batterie** (voir [Batterie](/docs/software/blocs/explorer/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, écran, capteur, radio. Chaque activité compare un témoin, la carte au repos, aux autres cas.
 
 :::note Avant de commencer

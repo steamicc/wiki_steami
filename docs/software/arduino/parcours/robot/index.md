@@ -6,6 +6,8 @@ description: 'Six croquis en Arduino pour piloter le robot Keyestudio KS4034F av
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
+![Un personnage conduit un petit robot à quatre roues le long d'une ligne noire ; plus loin, un autre lui fait signe de s'arrêter devant un cône](/img/software/parcours/parcours-robot-banniere.webp)
+
 export const cartes = [
 {
 titre: 'Tester les moteurs',

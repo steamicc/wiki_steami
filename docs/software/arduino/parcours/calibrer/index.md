@@ -45,6 +45,8 @@ ancres: ['microphone'],
 
 # Calibrer les capteurs
 
+![Un personnage pose un poids étalon sur une balance ; un autre règle la balance avec un tournevis pour que l'aiguille tombe sur le bon repère](/img/software/parcours/parcours-calibrer-banniere.webp)
+
 Un capteur ne mesure jamais exactement la grandeur qu'il vise. Son composant a ses propres défauts, et la carte qui le porte le perturbe : elle chauffe, elle porte des pièces aimantées. **Calibrer** un capteur, c'est comparer sa mesure à une **référence** connue, en déduire une **correction**, puis vérifier que la mesure corrigée est juste.
 
 Cette activité suit cette démarche pour les quatre capteurs dont la carte sait garder une calibration : l'accéléromètre, le capteur de température, la boussole et le microphone. Chaque page propose un croquis pour les élèves, au collège comme au lycée, puis un encart pour le lycée et une partie pour l'enseignant, qui enregistre la calibration sur la carte.
