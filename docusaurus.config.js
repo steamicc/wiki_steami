@@ -56,11 +56,14 @@ const config = {
           editUrl: 'https://github.com/steamicc/wiki_steami/edit/main/',
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
-          // remark-micropython-run après remark-code-file : il lit les blocs file= remplis.
+          // Greffons du paquet commun. remark/micropython-run après remark/code-file : il lit les blocs file= remplis.
           remarkPlugins: [
-            require('./plugins/remark-code-file'),
-            require('./plugins/remark-micropython-run'),
-            require('./plugins/remark-exemple-encadre'),
+            [
+              require('@steamicc/docusaurus-steami/remark/code-file'),
+              { conseil: '"npm run lint:arduino-examples" lists the Arduino ones.' },
+            ],
+            require('@steamicc/docusaurus-steami/remark/micropython-run'),
+            require('@steamicc/docusaurus-steami/remark/exemple-encadre'),
           ],
         },
         blog: false,
@@ -79,7 +82,7 @@ const config = {
     ],
     // Données du sélecteur MicroPython | Arduino | Blocs, vides sans le prebuild.
     './plugins/jumelles',
-    './plugins/croquis-ble',
+    '@steamicc/docusaurus-steami/greffon/croquis-ble',
     // Manifeste et code des programmes en blocs (static/blocs/), pour <Blocs>.
     '@steamicc/docusaurus-steami/greffon/blocs',
     // Bibliothèques MicroPython que le bouton « Essayer » installe, pour <EssayerMicroPython>.

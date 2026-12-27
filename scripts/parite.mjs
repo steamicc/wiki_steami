@@ -32,7 +32,10 @@ let deps = null;
 function dependances() {
   if (!deps) {
     const { createSlugger, parseMarkdownHeadingId } = require('@docusaurus/utils');
-    const { resolveAllowedPath, stripSampleHeader } = require('../plugins/remark-code-file.js');
+    const {
+      resolveAllowedPath,
+      stripSampleHeader,
+    } = require('@steamicc/docusaurus-steami/remark/code-file');
     deps = {
       createSlugger,
       parseMarkdownHeadingId,
@@ -524,7 +527,7 @@ export function comparerClasses(codeA, codeB, exclusions = EXCLUSIONS) {
 
 /**
  * Code d'une page : ses blocs Python ou C++, plus le contenu des blocs `file=`
- * résolus comme plugins/remark-code-file.js (relatifs à la racine du wiki).
+ * résolus comme remark/code-file du paquet commun (relatifs à la racine du wiki).
  * Un fichier absent ou refusé va dans `nonLus`, sans exception.
  */
 export function lireCode(_cheminPage, md, racineSite = process.cwd()) {

@@ -79,7 +79,7 @@ class ErreurRobot(Exception):
 
 def entete(titre, chemin):
     """En-tête des croquis du wiki dans le sample (retiré à l'affichage par
-    plugins/remark-code-file.js), suivi d'une ligne vide."""
+    remark/code-file du paquet commun), suivi d'une ligne vide."""
     return f"// Croquis de la page du wiki « {titre} ({chemin}) ».\n\n"
 
 

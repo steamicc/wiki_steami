@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Vérifie les blocs MicroPython exécutables des pages du wiki : ceux qui reçoivent
-le bouton « Essayer sur la carte » du plugin plugins/remark-micropython-run.js.
+le bouton « Essayer sur la carte » du greffon remark/micropython-run de @steamicc/docusaurus-steami.
 
 Les blocs sont listés par scripts/blocs-micropython.mjs, qui analyse les pages
 comme le build (même analyse Markdown/MDX, mêmes plugins remark) et rapporte la
