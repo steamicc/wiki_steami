@@ -35,6 +35,8 @@ for i in range(10):
 print("Moyenne :", moyenne(valeurs), "°C")
 ```
 
+![À gauche, main.py et mesure.py sont tous les deux sur la carte : l’import réussit et la moyenne s’affiche. À droite, mesure.py est resté sur l’ordinateur : l’import échoue avec le message ImportError, no module named mesure.](/img/diagrams/pratique-modules-sur-la-carte.svg)
+
 1. Écrire `mesure.py` sur l'ordinateur, puis l'importer sur la carte avec **Importer**.
 2. Écrire `main.py` dans l'éditeur, puis cliquer sur **Téléverser**.
 3. Après une modification de `mesure.py`, l'importer de nouveau, puis téléverser.

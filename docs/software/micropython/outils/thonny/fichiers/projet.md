@@ -35,6 +35,8 @@ for i in range(10):
 print("Moyenne :", moyenne(valeurs), "°C")
 ```
 
+![À gauche, main.py et mesure.py sont tous les deux sur la carte : l’import réussit et la moyenne s’affiche. À droite, mesure.py est resté sur l’ordinateur : l’import échoue avec le message ImportError, no module named mesure.](/img/diagrams/pratique-modules-sur-la-carte.svg)
+
 **F5** n'envoie que le contenu de l'onglet ouvert : `import mesure` cherche `mesure.py` **sur la carte**. Enregistrer donc `mesure.py` sur l'**appareil MicroPython** avant de lancer `main.py`. Sinon :
 
 ```text

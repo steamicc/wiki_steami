@@ -16,6 +16,8 @@ Pour corriger ou étendre un pilote, il faut que la carte charge la copie modifi
 | 2     | `.frozen`              | les pilotes et `steami`, figés dans le firmware |
 | 3     | `/flash`, `/flash/lib` | les bibliothèques installées                    |
 
+![MicroPython cherche un module d’abord à la racine /flash, puis dans le firmware, puis dans /flash/lib. Une copie modifiée d’un pilote est chargée si elle est à la racine ; dans /flash/lib, elle est ignorée, car la version du firmware est trouvée avant.](/img/diagrams/pratique-ordre-des-modules.svg)
+
 Un pilote copié dans `lib/` est donc **ignoré** : la version du firmware passe avant. Pour essayer une version modifiée, copier son dossier à la **racine** de la carte. Pour le pilote ISM330DL, depuis un clone de [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) :
 
 1. dans la partie **Cet ordinateur**, ouvrir `lib/ism330dl/` ;

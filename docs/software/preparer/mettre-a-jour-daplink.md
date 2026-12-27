@@ -12,6 +12,8 @@ Le STM32F103 de la carte exécute le firmware [DAPLink](https://github.com/steam
 
 Le firmware DAPLink se met à jour depuis le lecteur **MAINTENANCE**, que présente le bootloader du STM32F103. Quand le DAPLink de la carte est plus ancien que celui retenu par le wiki, la page Téléverser du Codespace et les boutons du wiki qui se connectent à la carte affichent ces étapes (voir [Mettre à jour le DAPLink depuis la page](../arduino/outils/codespace/depannage.md#mettre-à-jour-le-daplink-depuis-la-page)). Cette mise à jour n'efface ni le programme de la carte ni la config zone (voir [Architecture flash F103](../reference/daplink/flash-f103.md)).
 
+![Rebrancher le câble USB en maintenant le bouton Reset enfoncé : le lecteur MAINTENANCE apparaît. Copier le fichier .bin sur ce lecteur. Attendre que le lecteur STEAMI revienne. Si une batterie est branchée, la débrancher aussi avant de commencer.](/img/diagrams/pratique-daplink.svg)
+
 1. Télécharger [stm32f103xb_steami32_if_crc.bin](https://github.com/steamicc/DAPLink/releases/latest/download/stm32f103xb_steami32_if_crc.bin) (dernière release du DAPLink).
 2. Débrancher le câble USB de la carte, puis le rebrancher en maintenant le bouton **Reset** enfoncé : un lecteur **MAINTENANCE** apparaît à la place du lecteur de la carte (**STEAMI**). Relâcher alors le bouton. Si une batterie est branchée, la débrancher aussi : sinon la carte reste alimentée et le lecteur **MAINTENANCE** n'apparaît pas.
 3. Copier le fichier téléchargé sur le lecteur **MAINTENANCE**, puis attendre que le lecteur de la carte revienne.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 232" width="800" height="232"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le tuteur aide, l’élève écrit</title>
+  <desc id="desc">Le tuteur peut expliquer une notion pas à pas, aider à lire la première erreur, proposer un quiz et lancer la compilation. Il ne donne pas le programme complet, ne modifie aucun fichier, ne complète pas le code pendant la frappe et ne sauvegarde pas à la place de l’élève.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="231" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le tuteur aide, l’élève écrit</text>
+  <rect x="24" y="60" width="364" height="150" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5"/>
+  <text class="nom" x="44" y="88" text-anchor="start" style="fill:#1a7f37">Il peut</text>
+  <text class="nom" x="44" y="118" text-anchor="start" style="fill:#1a7f37">✓</text>
+  <text class="detail" x="66" y="118" text-anchor="start">expliquer une notion, pas à pas</text>
+  <text class="nom" x="44" y="144" text-anchor="start" style="fill:#1a7f37">✓</text>
+  <text class="detail" x="66" y="144" text-anchor="start">aider à lire la première erreur</text>
+  <text class="nom" x="44" y="170" text-anchor="start" style="fill:#1a7f37">✓</text>
+  <text class="detail" x="66" y="170" text-anchor="start">proposer un quiz</text>
+  <text class="nom" x="44" y="196" text-anchor="start" style="fill:#1a7f37">✓</text>
+  <text class="detail" x="66" y="196" text-anchor="start">lancer la compilation</text>
+  <rect x="412" y="60" width="364" height="150" rx="8" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
+  <text class="nom" x="432" y="88" text-anchor="start" style="fill:#cf222e">Il ne fait pas</text>
+  <text class="nom" x="432" y="118" text-anchor="start" style="fill:#cf222e">✗</text>
+  <text class="detail" x="454" y="118" text-anchor="start">donner le programme complet</text>
+  <text class="nom" x="432" y="144" text-anchor="start" style="fill:#cf222e">✗</text>
+  <text class="detail" x="454" y="144" text-anchor="start">modifier un fichier</text>
+  <text class="nom" x="432" y="170" text-anchor="start" style="fill:#cf222e">✗</text>
+  <text class="detail" x="454" y="170" text-anchor="start">compléter le code pendant la frappe</text>
+  <text class="nom" x="432" y="196" text-anchor="start" style="fill:#cf222e">✗</text>
+  <text class="detail" x="454" y="196" text-anchor="start">sauvegarder à la place de l’élève</text>
+</svg>

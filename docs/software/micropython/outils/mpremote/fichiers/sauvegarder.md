@@ -15,3 +15,5 @@ mpremote cp :main.py :mesures.csv .
 ```
 
 Plusieurs fichiers de la carte se copient d'un coup vers un même dossier de l'ordinateur, ici `.`. Les remettre ensuite avec `mpremote cp main.py :main.py`.
+
+![Trois étapes. Copier main.py et mesures.csv de la carte vers l’ordinateur. Installer MicroPython, ce qui vide la mémoire /flash de la carte. Remettre les fichiers de l’ordinateur vers la carte.](/img/diagrams/pratique-sauvegarder.svg)

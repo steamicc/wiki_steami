@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" width="800" height="306"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Mettre à jour le DAPLink en trois gestes</title>
+  <desc id="desc">Rebrancher le câble USB en maintenant le bouton Reset enfoncé : le lecteur MAINTENANCE apparaît. Copier le fichier .bin sur ce lecteur. Attendre que le lecteur STEAMI revienne. Si une batterie est branchée, la débrancher aussi avant de commencer.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="305" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Mettre à jour le DAPLink en trois gestes</text>
+  <rect x="24" y="60" width="240" height="146" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="144" y="232" text-anchor="middle">Rebrancher</text>
+  <text class="detail" x="144" y="252" text-anchor="middle">en maintenant Reset enfoncé</text>
+  <g transform="translate(90 128) rotate(0) scale(0.9)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text class="detail" x="150" y="146" text-anchor="start">câble rebranché</text>
+  <text class="nom" font-size="13" x="150" y="122" text-anchor="start" style="fill:#bc4c00">Reset enfoncé</text>
+  <text class="titre" x="272" y="138" text-anchor="middle">›</text>
+  <rect x="280" y="60" width="240" height="146" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="400" y="232" text-anchor="middle">Copier le fichier</text>
+  <text class="detail" x="400" y="252" text-anchor="middle">sur le lecteur MAINTENANCE</text>
+  <polyline points="332.0,78.0 454.0,78.0 468.0,92.0 468.0,114.0 332.0,114.0 332.0,78.0" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="400.0" y="102" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">….bin</text>
+  <path class="fleche" d="M400 118 V142" marker-end="url(#fl)"/>
+  <rect x="318" y="148" width="164" height="44" rx="6" fill="#ffffff" stroke="#bc4c00" stroke-width="2"/>
+  <rect x="328" y="161" width="22" height="18" rx="3" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text class="nom" font-size="12" x="358" y="175" text-anchor="start" style="fill:#bc4c00">MAINTENANCE</text>
+  <text class="titre" x="528" y="138" text-anchor="middle">›</text>
+  <rect x="536" y="60" width="240" height="146" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text class="nom" x="656" y="232" text-anchor="middle">Attendre</text>
+  <text class="detail" x="656" y="252" text-anchor="middle">le lecteur STEAMI revient</text>
+  <rect x="591" y="110" width="130" height="44" rx="6" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+  <rect x="601" y="123" width="22" height="18" rx="3" fill="#1a7f37" stroke="none" stroke-width="1.5"/>
+  <text class="nom" font-size="12" x="631" y="137" text-anchor="start" style="fill:#1a7f37">STEAMI</text>
+  <text class="detail" x="24" y="284" text-anchor="start">Avec une batterie, la débrancher aussi avant de rebrancher le câble : sinon la carte reste alimentée.</text>
+</svg>

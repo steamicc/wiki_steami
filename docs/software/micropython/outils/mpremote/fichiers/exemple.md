@@ -36,6 +36,8 @@ Sans git : sur la [page du dépôt](https://github.com/steamicc/micropython-stea
 
 Chaque exemple est un dossier autonome, dans `examples/<thème>/<exemple>/`, qui contient tous ses modules. Monter ce dossier : les modules d'aide deviennent importables sans rien copier sur la carte. La plupart des exemples tournent sans fin : les lancer depuis la console, où Ctrl-C les arrête.
 
+![Le dossier battery-screen de l’ordinateur contient main.py et show_lines.py. Avec mpremote mount, la carte lit ce dossier par le câble USB : import main trouve les deux fichiers, sans rien copier sur la carte.](/img/diagrams/pratique-mpremote-mount.svg)
+
 ```bash
 cd micropython-steami-sample/examples/activites/battery-screen
 mpremote mount . repl

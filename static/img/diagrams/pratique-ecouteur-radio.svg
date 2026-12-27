@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" width="800" height="312"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Le groupe trie l’affichage, il ne protège pas</title>
+  <desc id="desc">Deux cartes émettent, l’une dans le groupe 1, l’autre dans le groupe 7. Une troisième carte, la sonde, reçoit les deux messages sans rien émettre et les transmet par USB au navigateur, où l’écouteur les affiche tous les deux.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="311" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Le groupe trie l’affichage, il ne protège pas</text>
+  <g transform="translate(66 108) rotate(0) scale(0.68)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="66" y="103" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1</text>
+  <path d="M103 92 Q110 102 103 112" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M107 84 Q120 102 107 120" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 76 Q130 102 111 128" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="66" y="166" text-anchor="middle">groupe 1</text>
+  <text class="nom" x="186" y="86" text-anchor="middle" style="fill:#0969da">« Bonjour »</text>
+  <path d="M136 102 H236 L330 146" fill="none" stroke="#0969da" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="338.0,150.0 326.0,140.0 324.0,152.0" fill="#0969da" stroke="#0969da" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(66 226) rotate(0) scale(0.68)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="66" y="221" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">7</text>
+  <path d="M103 210 Q110 220 103 230" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M107 202 Q120 220 107 238" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M111 194 Q130 220 111 246" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="detail" x="66" y="284" text-anchor="middle">groupe 7</text>
+  <text class="nom" x="186" y="204" text-anchor="middle" style="fill:#bc4c00">« Rendez-vous »</text>
+  <path d="M136 220 H236 L330 176" fill="none" stroke="#bc4c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="338.0,172.0 326.0,170.0 324.0,181.0" fill="#bc4c00" stroke="#bc4c00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="translate(384 166) rotate(0) scale(1)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text x="384" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">tous</text>
+  <text class="nom" x="384" y="244" text-anchor="middle">carte sonde</text>
+  <text class="detail" x="384" y="263" text-anchor="middle">elle écoute, sans émettre</text>
+  <line x1="434.0" y1="166.0" x2="522.0" y2="166.0" stroke="#1f2328" stroke-width="3" stroke-linecap="round"/>
+  <text class="detail" x="478" y="156" text-anchor="middle">USB</text>
+  <rect x="540" y="84" width="220" height="132" rx="7" fill="#ffffff" stroke="#1f2328" stroke-width="2.5"/>
+  <polyline points="524.0,220.0 776.0,220.0 764.0,230.0 536.0,230.0" fill="#57606a" stroke="#1f2328" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="650.0" y="252" text-anchor="middle">l’écouteur, dans le navigateur</text>
+  <circle cx="562.0" cy="120.0" r="10" fill="#0969da" stroke="none" stroke-width="1.5"/>
+  <text x="562" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text class="nom" x="582" y="125" text-anchor="start">Bonjour</text>
+  <circle cx="562.0" cy="158.0" r="10" fill="#bc4c00" stroke="none" stroke-width="1.5"/>
+  <text x="562" y="163" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">7</text>
+  <text class="nom" x="582" y="163" text-anchor="start">Rendez-vous</text>
+</svg>

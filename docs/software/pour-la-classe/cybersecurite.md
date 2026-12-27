@@ -12,6 +12,8 @@ Le [kit cybersécurité](https://wiki.labaixbidouille.com/ressources/inovmicro-e
 
 Tout se joue par radio, entre des cartes STeaMi. Une équipe reçoit **trois cartes** (V1b ou V1c), qui tiennent chacune un rôle : un client, un serveur et, selon l'activité, une carte malveillante ou une autorité de certification. La partie III demande aussi un servomoteur.
 
+![Une carte cliente envoie par radio un message à une carte serveur. Une troisième carte, malveillante, l’entend aussi : elle peut écouter, deviner, imiter ou falsifier. Chaque partie du kit montre une attaque, puis la parade.](/img/diagrams/pratique-cybersecurite.svg)
+
 | Partie                        | Ce qu'on y fait                                                                                              |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | I. Découverte                 | Repérer la carte, ouvrir l'éditeur, envoyer un premier message par radio                                     |

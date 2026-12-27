@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 274" width="800" height="274"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Mettre ses fichiers à l’abri avant d’installer MicroPython</title>
+  <desc id="desc">Trois étapes. Copier main.py et mesures.csv de la carte vers l’ordinateur. Installer MicroPython, ce qui vide la mémoire /flash de la carte. Remettre les fichiers de l’ordinateur vers la carte.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="273" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">Mettre ses fichiers à l’abri avant d’installer MicroPython</text>
+  <rect x="24" y="60" width="240" height="146" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(68 134) rotate(0) scale(0.78)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text class="nom" x="144" y="232" text-anchor="middle">1. Copier</text>
+  <text class="detail" x="144" y="252" text-anchor="middle">de la carte vers l’ordinateur</text>
+  <polyline points="128.0,76.0 232.0,76.0 246.0,90.0 246.0,112.0 128.0,112.0 128.0,76.0" fill="#ffffff" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="187.0" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">main.py</text>
+  <polyline points="128.0,118.0 232.0,118.0 246.0,132.0 246.0,154.0 128.0,154.0 128.0,118.0" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="187.0" y="142" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">mesures.csv</text>
+  <text class="detail" x="187" y="194" text-anchor="middle">ordinateur</text>
+  <path class="fleche" d="M106 176 H240" marker-end="url(#fl)"/>
+  <rect x="280" y="60" width="240" height="146" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(324 134) rotate(0) scale(0.78)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text class="nom" x="400" y="232" text-anchor="middle">2. Installer MicroPython</text>
+  <text class="detail" x="400" y="252" text-anchor="middle">la mémoire de la carte est vidée</text>
+  <rect x="384" y="80" width="118" height="100" rx="6" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/>
+  <text class="nom" x="443" y="126" text-anchor="middle">/flash</text>
+  <text class="detail" x="443" y="146" text-anchor="middle" style="fill:#cf222e">vide</text>
+  <rect x="536" y="60" width="240" height="146" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <g transform="translate(580 134) rotate(0) scale(0.78)"><path d="M-34 -14 A36 36 0 1 1 34 -14 L31 46 Q31 50 27 50 L-27 50 Q-31 50 -31 46 Z" transform="translate(0 6)" fill="#2b2b2b"/><circle cy="-16" r="26" fill="#111" stroke="#777" stroke-width="2"/><rect x="-31" y="44" width="62" height="12" fill="#d9a441"/></g>
+  <text class="nom" x="656" y="232" text-anchor="middle">3. Remettre</text>
+  <text class="detail" x="656" y="252" text-anchor="middle">de l’ordinateur vers la carte</text>
+  <polyline points="640.0,76.0 744.0,76.0 758.0,90.0 758.0,112.0 640.0,112.0 640.0,76.0" fill="#ffffff" stroke="#0969da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="699.0" y="100" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">main.py</text>
+  <polyline points="640.0,118.0 744.0,118.0 758.0,132.0 758.0,154.0 640.0,154.0 640.0,118.0" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="699.0" y="142" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#1f2328">mesures.csv</text>
+  <text class="detail" x="699" y="194" text-anchor="middle">ordinateur</text>
+  <path class="fleche" d="M752 176 H618" marker-end="url(#fl)"/>
+</svg>

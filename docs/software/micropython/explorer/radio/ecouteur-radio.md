@@ -12,6 +12,8 @@ Les [messages radio](./messages-radio.md) échangés entre cartes STeaMi voyagen
 
 C'est un outil de mise au point (vérifier qu'un programme émet bien le message attendu) et de démonstration en classe (comprendre qu'un numéro de groupe filtre l'affichage mais ne protège pas la confidentialité).
 
+![Deux cartes émettent, l’une dans le groupe 1, l’autre dans le groupe 7. Une troisième carte, la sonde, reçoit les deux messages sans rien émettre et les transmet par USB au navigateur, où l’écouteur les affiche tous les deux.](/img/diagrams/pratique-ecouteur-radio.svg)
+
 ## Mode d'emploi
 
 - **Avec une carte STeaMi sonde en USB** : brancher une carte dédiée à l'écoute dans Chrome ou Edge, puis cliquer sur **Écouter**. Si la carte exécute MicroPython v0.72.0 ou plus récent, la sonde se lance directement en mémoire vive sans rien effacer sur la carte. Sinon, l'écouteur propose d'installer la sonde Arduino précompilée (qui remplace le programme de la carte) ou de [mettre à jour MicroPython](/docs/software/micropython/demarrer/installation).
