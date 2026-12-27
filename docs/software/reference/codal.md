@@ -34,7 +34,7 @@ Les pilotes des composants viennent de la bibliothèque Arduino de la carte, [ar
 | Modules Jacdac                                   | Toutes   |   ✅    |
 | Radio entre cartes (`SteamiRadio`)               | Toutes   | À venir |
 
-« Géré » veut dire que le pilote existe et se compile. Les exemples ont été écrits pour les premières versions de la carte et ne sont pas encore tous essayés sur la V1c.
+« Géré » veut dire que le pilote existe et se compile. Les exemples des capteurs, des LED et des boutons sont essayés sur la carte. Ceux de l'écran, du fichier du disque USB et du Bluetooth restent à essayer sur la V1c.
 
 ## Essayer un exemple
 
