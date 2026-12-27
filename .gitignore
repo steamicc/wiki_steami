@@ -13,7 +13,7 @@ static/demo/
 # Générés par scripts/parite.mjs (prebuild) : jamais édités à la main.
 docs/software/parite.md
 src/data/jumelles.json
-# Généré par scripts/croquis-ble.mjs (prebuild).
+# Généré par outils/croquis-ble.mjs du paquet commun (prebuild).
 src/data/croquis-ble.json
 # Liste des échecs écrite par generer.sh du paquet @steamicc/docusaurus-steami (corps de la PR de blocs.yml).
 blocs-echecs.md

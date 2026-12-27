@@ -105,7 +105,7 @@ CLOTURE = re.compile(r"^(`{3,}|~{3,})(.*)$")
 JETON = re.compile(r"""([\w-]+)=(?:"([^"]*)"|'([^']*)'|(\S*))|"[^"]*"|'[^']*'|(\S+)""")
 SETUP = re.compile(r"\bsetup\s*\(")
 LOOP = re.compile(r"\bloop\s*\(")
-# En-tête des croquis du wiki dans le sample, comme dans plugins/remark-code-file.js.
+# En-tête des croquis du wiki dans le sample, comme dans remark/code-file du paquet commun.
 ENTETE_SAMPLE = re.compile(r"^// Croquis de la page du wiki[^\n]*\n(?://[^\n]*\n)*\n*")
 
 

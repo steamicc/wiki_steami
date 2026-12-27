@@ -5,7 +5,7 @@
 # sha256). Elle contient examples/<page>/<exemple>/ (main.py et modules .py) et
 # un SHA256SUMS à la racine. Pas de clone git : le résultat est installé dans
 # .external/micropython-steami-sample/ (examples/<page>/<exemple>/main.py), où
-# plugins/remark-code-file.js les inclut par file=.
+# remark/code-file (@steamicc/docusaurus-steami) les inclut par file=.
 #
 # L'archive est traitée comme non fiable. Dans l'ordre : téléchargement, contrôle
 # du sha256 épinglé, refus des chemins absolus, des « .. » et des liens

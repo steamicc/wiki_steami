@@ -140,7 +140,7 @@ def _inclusion(ident, meta, ouvrant, fermant, suivante, confirm=None):
     groupe, nom = ident.split("/")
     indent = ouvrant[: len(ouvrant) - len(ouvrant.lstrip())]
     eol = fin_de_ligne(ouvrant)
-    # title=, showLineNumbers… : remark-code-file.js les garde après file=.
+    # title=, showLineNumbers… : remark/code-file (paquet commun) les garde après file=.
     reste = meta_sans_sample(meta)
     reste = f" {reste}" if reste else ""
     confirmation = f' confirmation="{_attribut_jsx(confirm)}"' if confirm else ""

@@ -1,7 +1,7 @@
 // Liste les blocs python des pages tels que le build les voit, et dit lesquels
 // reçoivent le bouton « Essayer sur la carte ». Utilisé par
 // scripts/check-micropython-blocks.py : le CI vérifie ainsi exactement les blocs
-// auxquels plugins/remark-micropython-run.js donne un bouton (blocs dans une
+// auxquels le greffon remark/micropython-run du paquet commun donne un bouton (blocs dans une
 // citation, une liste, meta séparé par une tabulation…).
 //
 // Analyse comme Docusaurus (format mdx) : mêmes prétraitements, mêmes plugins
@@ -28,7 +28,7 @@ const {
   escapeMarkdownHeadingIds,
   admonitionTitleToDirectiveLabel,
 } = require('@docusaurus/utils');
-const remarkMicropythonRun = require(path.join(SITE, 'plugins/remark-micropython-run.js'));
+const remarkMicropythonRun = require('@steamicc/docusaurus-steami/remark/micropython-run');
 
 // Mots-clés des admonitions par défaut de Docusaurus (note, tip, info…).
 const MOTS_CLES_ADMONITIONS = [
@@ -48,7 +48,7 @@ function pluginsDeLaDoc() {
   const classique = config.presets.find((p) => p[0] === 'classic');
   const plugins = (classique && classique[1].docs.remarkPlugins) || [];
   if (!plugins.includes(remarkMicropythonRun)) {
-    throw new Error('remark-micropython-run absent des remarkPlugins de docusaurus.config.js');
+    throw new Error('remark/micropython-run absent des remarkPlugins de docusaurus.config.js');
   }
   return plugins;
 }

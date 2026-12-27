@@ -1124,7 +1124,7 @@ class TestConversion(unittest.TestCase):
         texte = "# T\n\n" + bloc_md('title="Clignoter" showLineNumbers sample=premier-essai/clignoter {1-3}')
         nouveau, _ = self.convertir(texte, {"premier-essai/clignoter"})
         self.assertEqual(nouveau, IMPORT_ESSAYER + "\n\n# T\n\n" + inclusion("premier-essai/clignoter", meta=meta))
-        # remark-code-file.js lit file= puis garde le reste de la meta.
+        # remark/code-file lit file= puis garde le reste de la meta.
         (ligne,) = [l for l in nouveau.splitlines() if "file=" in l]
         self.assertTrue(ligne.startswith("```cpp file=.external/arduino-steami-sample/examples/premier-essai/"))
         self.assertTrue(ligne.endswith(" " + meta))
