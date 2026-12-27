@@ -19,6 +19,8 @@ Exemple **Humidity** de la bibliothèque STeaMi (**Fichier → Exemples → STea
 
 La console écrit `Humidity sensor: BME280` sur une V1c, puis l'humidité une fois par seconde, par exemple `45.2 %RH`.
 
+[![Au repos : 45.2 %RH. En soufflant doucement sur le capteur : 71.8 %RH.](/img/diagrams/exemple-humidite-arduino.svg)](pathname:///img/diagrams/exemple-humidite-arduino.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Humidity/Humidity.ino

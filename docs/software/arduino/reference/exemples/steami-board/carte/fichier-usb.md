@@ -21,6 +21,8 @@ Cet exemple **modifie la carte** : à chaque démarrage, il nomme le fichier du 
 
 `Erasing TEMP.CSV...`, puis toutes les 5 secondes, pendant une minute, la ligne ajoutée au fichier du disque USB : les secondes écoulées depuis le démarrage, puis la température, séparées par une virgule, par exemple `7,23.45`. Après douze lignes, la console écrit `Done: unplug and replug the board, then open TEMP.CSV.`, et le programme ne fait plus rien.
 
+[![Le fichier est effacé, puis une ligne s'ajoute toutes les 5 secondes pendant une minute. Après débranchement et rebranchement, le lecteur STEAMI montre TEMP.CSV.](/img/diagrams/exemple-fichier-usb-arduino.svg)](pathname:///img/diagrams/exemple-fichier-usb-arduino.svg)
+
 Débrancher alors la carte, et aussi la batterie si elle est branchée, puis la rebrancher : le disque USB montre `TEMP.CSV`, à ouvrir dans un tableur. Si le pont du DAPLink ne répond pas, la console écrit `The DAPLink bridge does not answer: nothing written.`
 
 ## Le programme

@@ -17,6 +17,8 @@ Exemple `orientation.py` de la couche `steami` ([micropython-steami-lib](https:/
 
 La console écrit `Accelerometer: ISM330DL`, puis une ligne chaque fois que l'orientation de la carte change. Posée à plat, écran vers le haut, la carte écrit `SCREEN_UP` ; retournée, `SCREEN_DOWN` ; dressée sur un bord, `TOP_EDGE_DOWN`, `BOTTOM_EDGE_DOWN`, `LEFT_EDGE_DOWN` ou `RIGHT_EDGE_DOWN`. Entre deux positions, ou secouée, elle écrit `MOVING`. Pendant une chute libre, `Falling!` s'écrit, plusieurs fois pour une même chute : laisser tomber la carte de quelques centimètres sur un coussin.
 
+[![Les six positions de la carte : debout connecteur en bas, BOTTOM_EDGE_DOWN ; tête en bas, TOP_EDGE_DOWN ; sur le bord droit, RIGHT_EDGE_DOWN ; sur le bord gauche, LEFT_EDGE_DOWN ; à plat écran vers le haut, SCREEN_UP ; à plat écran vers le bas, SCREEN_DOWN](/img/diagrams/axes-carte.svg)](pathname:///img/diagrams/axes-carte.svg)
+
 Si l'accéléromètre ne répond pas, l'exemple écrit `No accelerometer: no answer` et s'arrête.
 
 ## Le programme

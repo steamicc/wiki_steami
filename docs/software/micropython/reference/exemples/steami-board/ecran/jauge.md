@@ -21,6 +21,8 @@ L'écran devient noir, puis un anneau gris foncé, ouvert en bas, suit le bord d
 - jaune de 150 à 349 mm ;
 - gris clair à partir de 350 mm.
 
+<video src="/img/software/micropython/exemples/jauge-video.webm" poster="/img/software/micropython/exemples/jauge-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran : la main s'approche, l'anneau se vide, s'épaissit et passe du gris clair au jaune puis au blanc ; elle s'éloigne et l'anneau se remplit de nouveau"></video>
+
 L'écran ne change que quand la distance a bougé d'au moins 10 mm. Sur une V1a ou une V1b, la même disposition s'affiche sur l'écran de 128 pixels, et les trois couleurs deviennent trois gris proches : blanc, gris très clair et gris clair. L'épaisseur de l'anneau reste alors le signe le plus visible de la distance.
 
 La console ne reçoit que la ligne de la release : l'exemple n'écrit rien. Si le capteur ne répond pas, le programme s'arrête sur une `OSError` dès la création du driver.

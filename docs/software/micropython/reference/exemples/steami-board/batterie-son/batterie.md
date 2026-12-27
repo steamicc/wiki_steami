@@ -24,6 +24,8 @@ La console écrit `Battery gauge: BQ27441`, puis chaque seconde deux lignes. La 
   health 98 %, 24.5 C, not discharging
 ```
 
+[![Câble USB branché : le courant est positif et la ligne finit par charging. Câble débranché : le courant est négatif et la seconde ligne donne le temps restant.](/img/diagrams/exemple-batterie.svg)](pathname:///img/diagrams/exemple-batterie.svg)
+
 Le courant est positif pendant la charge, avec `(charging)` en fin de ligne. Pendant la décharge, la seconde ligne finit par le temps restant, par exemple `5 h 12 min left`.
 
 Sans batterie, la console écrit `[STeaMi] Battery: the BQ27441 battery gauge (I2C 0x55) did not answer. Plug in a battery, then reset the board. (E10)`, puis `No battery gauge: no answer`, et plus rien ensuite. Brancher la batterie, puis relancer l'exemple.

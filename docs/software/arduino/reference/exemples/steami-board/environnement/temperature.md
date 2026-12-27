@@ -19,6 +19,8 @@ Exemple **Temperature** de la bibliothèque STeaMi (**Fichier → Exemples → S
 
 La console écrit le capteur utilisé, `Temperature sensor: BME280` sur une V1c, puis la température une fois par seconde, par exemple `23.4 C`.
 
+[![Carte au repos : 23.4 C. Un doigt posé sur le capteur, en haut à droite de l'écran : la valeur monte, par exemple 25.1 C.](/img/diagrams/exemple-temperature.svg)](pathname:///img/diagrams/exemple-temperature.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Temperature/Temperature.ino

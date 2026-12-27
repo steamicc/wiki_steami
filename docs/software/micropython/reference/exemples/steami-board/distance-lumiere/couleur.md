@@ -17,6 +17,8 @@ Exemple `color.py` de la couche `steami` ([micropython-steami-lib](https://githu
 
 Sur une V1a ou une V1b seulement, la console écrit `Colour sensor: APDS-9960`, puis deux fois par seconde trois nombres, par exemple `r=120 g=98 b=75`. Sur une V1c, la console écrit le message `E20` de `Color`, puis `No colour sensor: not on this board`, et ensuite `no result` deux fois par seconde.
 
+[![V1a et V1b : une feuille de couleur au-dessus de la carte donne trois nombres, r=120 g=98 b=75. Sur une V1c, sans capteur de couleur, la console écrit no result.](/img/diagrams/exemple-couleur.svg)](pathname:///img/diagrams/exemple-couleur.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/color.py

@@ -17,6 +17,8 @@ Exemple `watch.py` de la bibliothèque `steami_screen` ([micropython-steami-lib]
 
 Une montre à aiguilles. Le cadran gris foncé porte douze graduations, plus longues et gris clair à 12, 3, 6 et 9, et ces quatre chiffres en blanc. Les aiguilles des heures et des minutes sont gris clair, la trotteuse, plus fine, est grise. La montre indique l'heure de l'horloge interne de la carte, et l'image est refaite deux fois par seconde. Sur une V1a ou une V1b, la même montre s'affiche en niveaux de gris sur l'écran de 128 pixels.
 
+![Écran rond d'une V1c pendant l'exemple watch.py : un cadran à douze graduations avec les chiffres 12, 3, 6 et 9 ; les aiguilles marquent 10 h 10 et la trotteuse est sur 20 secondes](/img/software/micropython/exemples/montre.webp)
+
 Tant que l'horloge interne n'a pas été réglée, elle part de 0 h quand le firmware la démarre, à la mise sous tension de la carte : la montre indique alors le temps écoulé depuis ce démarrage, et non l'heure. La console ne reçoit que la ligne de la release : l'exemple n'utilise aucun capteur.
 
 ## Le programme

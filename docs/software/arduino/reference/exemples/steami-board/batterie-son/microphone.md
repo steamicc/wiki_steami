@@ -25,6 +25,8 @@ Microphone: IMP34DT05
 50.4 dB SPL, peak 210, 103 Hz
 ```
 
+[![Dans le calme, la console écrit par exemple 48.7 dB SPL, peak 182. Un son plus fort près de la carte : 68.1 dB SPL, peak 1023, 999 Hz.](/img/diagrams/exemple-microphone-arduino.svg)](pathname:///img/diagrams/exemple-microphone-arduino.svg)
+
 Un son de 1 kHz joué par le haut-parleur de l'ordinateur donne alors des lignes comme `68.1 dB SPL, peak 1023, 999 Hz`. Les valeurs en dB SPL sont des **estimations** : sans étalonnage de la carte, elles ne remplacent pas un sonomètre (voir plus bas). Sous 50 dB SPL, la ligne s'arrête après le pic, sans fréquence. Près de ce seuil, la fréquence change d'une ligne à l'autre : elle suit le bruit de fond, comme ici le ronflement de l'ordinateur, autour de 100 Hz.
 
 Si le microphone n'envoie aucun son, la console écrit `[STeaMi] SteamiMicrophone: the IMP34DT05 microphone (PDM, MIC_CLK PA3 / MIC_IN PA10) sent no sound. Check the board or try another one. (E10)`, puis `No microphone: no answer`, et plus rien ensuite.

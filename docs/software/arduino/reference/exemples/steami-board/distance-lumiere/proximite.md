@@ -19,6 +19,8 @@ Exemple **Proximity** de la bibliothèque STeaMi (**Fichier → Exemples → STe
 
 La console écrit `Proximity sensor: VL53L1X`, puis cinq fois par seconde la proximité, de 0 à 254, par exemple `proximity 180 near`. La valeur augmente quand la main s'approche du capteur ; `near` s'ajoute sous 100 mm. Sans cible, ou au-delà de 255 mm, la ligne est `proximity 0`.
 
+[![Rien devant la carte : la console écrit proximity 0. La main à quelques centimètres : proximity 180 near.](/img/diagrams/exemple-proximite-arduino.svg)](pathname:///img/diagrams/exemple-proximite-arduino.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Proximity/Proximity.ino

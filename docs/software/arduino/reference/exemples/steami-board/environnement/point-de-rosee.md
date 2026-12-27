@@ -19,6 +19,8 @@ Exemple **DewPoint** de la bibliothèque STeaMi (**Fichier → Exemples → STea
 
 La console écrit `Humidity sensor: BME280` sur une V1c, puis chaque seconde l'humidité et le point de rosée, par exemple `45.2 %RH, dew point 10.8 C`.
 
+[![Au repos : 45.2 %RH, dew point 10.8 C. En soufflant doucement sur le capteur : 71.8 %RH, dew point 18.2 C.](/img/diagrams/exemple-humidite.svg)](pathname:///img/diagrams/exemple-humidite.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/DewPoint/DewPoint.ino

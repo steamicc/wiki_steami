@@ -19,6 +19,8 @@ Exemple **Orientation** de la bibliothèque STeaMi (**Fichier → Exemples → S
 
 La console écrit une ligne chaque fois que l'orientation de la carte change. Posée à plat, écran vers le haut, la carte écrit `SCREEN_UP` ; retournée, `SCREEN_DOWN` ; dressée sur un bord, `TOP_EDGE_DOWN`, `BOTTOM_EDGE_DOWN`, `LEFT_EDGE_DOWN` ou `RIGHT_EDGE_DOWN`. Entre deux positions, ou secouée, elle écrit `MOVING`. Tourner la carte lentement.
 
+[![Les six positions de la carte : debout connecteur en bas, BOTTOM_EDGE_DOWN ; tête en bas, TOP_EDGE_DOWN ; sur le bord droit, RIGHT_EDGE_DOWN ; sur le bord gauche, LEFT_EDGE_DOWN ; à plat écran vers le haut, SCREEN_UP ; à plat écran vers le bas, SCREEN_DOWN](/img/diagrams/axes-carte.svg)](pathname:///img/diagrams/axes-carte.svg)
+
 Si l'accéléromètre ne répond pas, la console écrit `No accelerometer: no answer` après le message `E10`, et plus rien ensuite : `orientation()` renvoie alors un texte vide, égal au texte de départ.
 
 ## Le programme

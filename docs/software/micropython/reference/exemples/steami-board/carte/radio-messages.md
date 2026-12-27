@@ -15,6 +15,8 @@ Exemple `radio_messages.py` de la couche `steami` de MicroPython.
 
 Lancer le programme sur deux cartes ou plus, toutes équipées de la [pile radio Bluetooth](../../../../../preparer/pile-radio/index.md). Au démarrage, chaque carte affiche son nom radio, par exemple `STeaMi-37DE`, et l'invite `A: send`. La console indique aussi le groupe, qui vaut `0` au départ.
 
+[![Un appui sur le bouton A de la première carte écrit Sending ping 1. La seconde carte écrit From 37DE : ('ping', 1).](/img/diagrams/exemple-radio-messages.svg)](pathname:///img/diagrams/exemple-radio-messages.svg)
+
 Appuyer sur **A** sur l'une des cartes. Son compteur augmente et elle envoie la valeur sous le nom `ping`. Sa console écrit par exemple `Sending ping 1`. Sur une autre carte, la console affiche `From 37DE : ('ping', 1)`. L'icône en haut de l'écran indique le départ ou l'arrivée du message.
 
 ## Le programme

@@ -17,6 +17,8 @@ Exemple **RadioMessages** de la bibliothèque STeaMi (**Fichier → Exemples →
 
 Téléverser le croquis sur deux cartes ou plus. Il demande la [pile radio Bluetooth](../../../../../preparer/pile-radio/index.md) sur chaque carte et la bibliothèque **STM32duinoBLE** dans l'IDE Arduino. Au démarrage, l'écran montre le nom radio de la carte, par exemple `STeaMi-37DE`, et l'invite `A: send`. Le moniteur série à 115 200 bauds affiche aussi le numéro du groupe.
 
+[![Un appui sur le bouton A de la première carte écrit Sending ping 1. La seconde carte écrit From 37DE : ping 1.](/img/diagrams/exemple-radio-messages-arduino.svg)](pathname:///img/diagrams/exemple-radio-messages-arduino.svg)
+
 Appuyer sur **A** envoie `ping` avec un compteur qui augmente de 1 à chaque appui. Sur l'autre carte, le moniteur série écrit par exemple `From 37DE : ping 1`. L'écran affiche le dernier message et son émetteur sous le nom de la carte. Une icône indique l'émission ou la réception dans la bande en haut de l'écran.
 
 ## Le programme

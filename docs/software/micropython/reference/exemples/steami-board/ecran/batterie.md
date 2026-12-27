@@ -19,6 +19,8 @@ Exemple `battery_demo.py` de la bibliothèque `steami_screen` ([micropython-stea
 
 L'écran affiche `Battery` en haut, puis la charge de la batterie en grands chiffres, par exemple `100`, avec `%` en dessous, et une barre horizontale remplie de vert depuis la gauche, en proportion de la charge. En bas, deux lignes en gris foncé : la tension en millivolts, par exemple `4164 mV`, et `BQ27441`, le nom de la jauge. L'image est refaite chaque seconde. Sur une V1a ou une V1b, la même disposition s'affiche en niveaux de gris sur l'écran de 128 pixels, la partie remplie de la barre en gris clair.
 
+![Écran rond d'une V1c pendant l'exemple battery_demo.py : Battery en haut, 76 en grands chiffres blancs, % en dessous, une barre verte aux trois quarts pleine, puis 3910 mV et BQ27441 en gris foncé](/img/software/micropython/exemples/batterie.webp)
+
 La console ne reçoit que les lignes de la bibliothèque. Sans batterie, la jauge ne répond pas : la console écrit `[STeaMi] Battery: the BQ27441 battery gauge (I2C 0x55) did not answer. Plug in a battery, then reset the board. (E10)`, et l'écran affiche `0`, une barre vide, dont seul le fond gris très foncé apparaît, et `--` à la place de la tension. Brancher la batterie, puis relancer l'exemple : une fonction qui a échoué n'est pas réessayée avant le redémarrage du programme.
 
 ## Le programme

@@ -17,6 +17,8 @@ Exemple `drawing_demo.py` de la bibliothèque `steami_screen` ([micropython-stea
 
 L'écran affiche une galerie de formes, centrée sur la partie ronde de la carte. Un cercle gris foncé suit le bord de l'écran, et une jauge en arc de cercle, ouverte vers le bas, est remplie de vert sur sa moitié gauche. En haut, `STeaMi` s'écrit en blanc et, juste en dessous, `20°C é` en jaune. Au milieu, un rectangle bleu dans un cadre gris clair, à gauche, fait face à un disque rouge, à droite. En bas, un trait gris horizontal passe au-dessus d'un triangle jaune pointe en haut. Sur une V1a ou une V1b, la même scène s'affiche en niveaux de gris, à la taille de l'écran, et la seconde ligne s'écrit `20°C e`, sans accent.
 
+![Écran rond d'une V1c pendant l'exemple drawing_demo.py : à gauche un arc vert, prolongé à droite par le fond gris de la jauge ; STeaMi en blanc et 20°C é en jaune ; un rectangle bleu et un disque rouge au-dessus d'un trait gris ; en bas un triangle jaune](/img/software/micropython/exemples/formes.webp)
+
 L'image ne change plus ensuite. Après la ligne de la release, la console écrit toutes les deux secondes le temps mis à envoyer l'image à l'écran, en microsecondes : `show(): <durée> us`, environ 74 000 sur une V1c. Si l'écran ne démarre pas, elle écrit `No screen:` suivi du texte de `error()`, par exemple `No screen: unknown board`, et le programme s'arrête.
 
 ## Le programme

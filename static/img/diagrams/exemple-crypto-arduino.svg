@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 436" width="800" height="436"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Chiffrer, puis retrouver la phrase</title>
+  <desc id="desc">L’écran montre Hello STeaMi, puis, après un appui sur A, Khoor VWhdPl, la même phrase décalée de 3 lettres, puis la phrase retrouvée. Les pages suivantes font de même avec RSA.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+      .pan    { fill: #f6f8fa; stroke: #d0d7de; }
+      .con    { fill: #1f2328; }
+      .c      { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #e6edf3; }
+      .c0     { font-family: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 13px; fill: #8b949e; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="435" rx="12"/>
+  <text class="titre" x="24" y="36" text-anchor="start">Chiffrer, puis retrouver la phrase</text>
+  <rect class="pan" x="24" y="54" width="212" height="126" rx="8"/>
+  <clipPath id="s54"><rect x="25" y="55" width="210" height="124" rx="7"/></clipPath>
+  <g clip-path="url(#s54)">
+  <circle cx="130.0" cy="117.0" r="48" fill="#0b0b0c" stroke="#bdbdb9" stroke-width="4"/>
+  <text x="130" y="99.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9aa0a6">Caesar clear</text>
+  <text x="130" y="125.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Hello STeaMi</text>
+  </g>
+  <text class="nom" x="256" y="72" text-anchor="start">La phrase de départ</text>
+  <text class="detail" x="256" y="91" text-anchor="start">la console, elle, écrit toutes les étapes d’un coup</text>
+  <rect class="con" x="256" y="102" width="520" height="68" rx="6"/>
+  <text class="c" x="268" y="122" xml:space="preserve">Caesar, shift 3: Hello STeaMi -&gt; Khoor VWhdPl -&gt; Hello STeaMi</text>
+  <text class="c0" x="268" y="140" xml:space="preserve">...</text>
+  <text class="c" x="268" y="158" xml:space="preserve">Both round trips are exact.</text>
+  <rect class="pan" x="24" y="192" width="212" height="108" rx="8"/>
+  <clipPath id="s192"><rect x="25" y="193" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s192)">
+  <circle cx="130.0" cy="246.0" r="48" fill="#0b0b0c" stroke="#bdbdb9" stroke-width="4"/>
+  <text x="130" y="228.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9aa0a6">Caesar +3</text>
+  <text x="130" y="254.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Khoor VWhdPl</text>
+  </g>
+  <text class="nom" x="256" y="210" text-anchor="start">Appuyer sur le bouton A</text>
+  <text class="detail" x="256" y="229" text-anchor="start">chaque lettre avance de 3 : H devient K, e devient h</text>
+  <rect class="con" x="256" y="240" width="520" height="32" rx="6"/>
+  <text class="c0" x="268" y="260" xml:space="preserve">(rien de plus dans la console)</text>
+  <rect class="pan" x="24" y="312" width="212" height="108" rx="8"/>
+  <clipPath id="s312"><rect x="25" y="313" width="210" height="106" rx="7"/></clipPath>
+  <g clip-path="url(#s312)">
+  <circle cx="130.0" cy="366.0" r="48" fill="#0b0b0c" stroke="#bdbdb9" stroke-width="4"/>
+  <text x="130" y="348.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9aa0a6">Caesar back</text>
+  <text x="130" y="374.0" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Hello STeaMi</text>
+  </g>
+  <text class="nom" x="256" y="330" text-anchor="start">Appuyer encore</text>
+  <text class="detail" x="256" y="349" text-anchor="start">la phrase revient ; les pages suivantes passent à RSA</text>
+  <rect class="con" x="256" y="360" width="520" height="32" rx="6"/>
+  <text class="c0" x="268" y="380" xml:space="preserve">(rien de plus dans la console)</text>
+</svg>

@@ -17,6 +17,8 @@ Exemple `pressure.py` de la couche `steami` ([micropython-steami-lib](https://gi
 
 La console écrit `Pressure sensor: BME280` sur une V1c, puis chaque seconde la pression et l'altitude qu'on en déduit, par exemple `1008.4 hPa, 41 m`.
 
+[![En bas : 1008.4 hPa, 41 m. Un étage plus haut : 1008.0 hPa, 44 m. La pression baisse et l'altitude calculée augmente.](/img/diagrams/exemple-pression.svg)](pathname:///img/diagrams/exemple-pression.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/pressure.py

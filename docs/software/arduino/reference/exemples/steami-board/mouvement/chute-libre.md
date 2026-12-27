@@ -19,6 +19,8 @@ Exemple **FreeFall** de la bibliothèque STeaMi (**Fichier → Exemples → STea
 
 À chaque chute libre de la carte, le buzzer bipe et la console écrit le numéro de la chute : `Fall 1`, `Fall 2`… Laisser tomber la carte de quelques centimètres sur un coussin. Rien ne s'écrit tant que la carte ne tombe pas.
 
+[![La carte tenue au-dessus d'un coussin : rien ne s'écrit. Lâchée de quelques centimètres : le buzzer bipe et la console écrit Fall 1.](/img/diagrams/exemple-chute-libre-arduino.svg)](pathname:///img/diagrams/exemple-chute-libre-arduino.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/FreeFall/FreeFall.ino

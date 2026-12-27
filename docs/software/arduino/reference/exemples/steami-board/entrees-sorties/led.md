@@ -19,6 +19,8 @@ Exemple **Led** de la bibliothèque STeaMi (**Fichier → Exemples → STeaMi �
 
 La console écrit `RGB LED: red, green, blue, then blue blinks.`, puis la LED RGB s'allume en rouge, en vert et en bleu, une demi-seconde chacun, pendant que la console écrit `red`, `green` et `blue`. Le bleu clignote ensuite quatre fois, la LED s'éteint une demi-seconde, puis tout recommence.
 
+[![La LED s'allume en rouge, en vert puis en bleu et la console écrit red, green, blue. Le bleu clignote ensuite quatre fois.](/img/diagrams/exemple-led-arduino.svg)](pathname:///img/diagrams/exemple-led-arduino.svg)
+
 ## Le programme
 
 ```cpp file=.external/arduino-steami/examples/STEAMI_BOARD/Led/Led.ino

@@ -17,6 +17,8 @@ Exemple `compass_calibration.py` de la couche `steami` ([micropython-steami-lib]
 
 La console écrit `Press A, then turn the board in every direction for 12 s.` Après un appui sur A, elle écrit `Calibrating...` : tourner lentement la carte dans tous les sens pendant 12 secondes. Elle écrit ensuite `Calibration saved: it is applied again after a reset.`, ou `Calibration not saved: turn the board more, or check the config zone.`, puis le cap deux fois par seconde, comme [compass](./boussole.md), par exemple `273 deg W`.
 
+[![Appuyer sur A, tourner la carte dans tous les sens pendant 12 secondes : la calibration est enregistrée, puis le cap s'écrit deux fois par seconde.](/img/diagrams/exemple-calibration-boussole.svg)](pathname:///img/diagrams/exemple-calibration-boussole.svg)
+
 Cet exemple **modifie la carte** : il écrit la calibration de la boussole dans la zone de configuration du DAPLink (clé `cm`). Les autres réglages de la zone sont gardés.
 
 ## Le programme

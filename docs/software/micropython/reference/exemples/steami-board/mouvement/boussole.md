@@ -17,6 +17,8 @@ Exemple `compass.py` de la couche `steami` ([micropython-steami-lib](https://git
 
 La console écrit `Compass ready. Press MENU to calibrate (12 s).`, puis deux fois par seconde le cap de la carte, en degrés, suivi de la direction la plus proche, par exemple `273 deg W`. Tenir la carte à plat, écran vers le haut : le cap vaut 0 quand le haut de l'écran (le bord de la carte qui porte, au dos, le connecteur USB) pointe vers le nord, et 90 vers l'est. Sans calibration, le cap est faux : appuyer sur MENU et tourner la carte dans tous les sens pendant 12 secondes, comme pour [magnetometer](./magnetometre.md).
 
+[![Carte à plat, vue de dessus. Haut de l'écran vers le nord : 0 deg N. Vers l'est : 90 deg E. Vers l'ouest : 273 deg W.](/img/diagrams/exemple-boussole.svg)](pathname:///img/diagrams/exemple-boussole.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/compass.py

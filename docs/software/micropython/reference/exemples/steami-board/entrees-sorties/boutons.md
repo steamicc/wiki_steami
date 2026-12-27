@@ -17,6 +17,8 @@ Exemple `buttons.py` de la couche `steami` ([micropython-steami-lib](https://git
 
 La console écrit `Buttons ready.`, puis une ligne à chaque appui et à chaque relâchement des sept boutons. Un appui écrit le nombre d'appuis vus depuis le tour précédent de la boucle et le total depuis le lancement, par exemple `A pressed (+1, total 1)` ; un relâchement écrit `A released`. Un bouton maintenu n'écrit qu'une ligne `pressed`, puis `released` quand on le lâche. Un bouton déjà enfoncé au démarrage ne compte pas comme un appui. Le bouton Reset ne fait pas partie des sept : il redémarre la carte.
 
+[![Appuyer sur le bouton A écrit A pressed (+1, total 1) ; le relâcher écrit A released. La flèche du haut du D-PAD écrit UP pressed (+1, total 1).](/img/diagrams/exemple-boutons.svg)](pathname:///img/diagrams/exemple-boutons.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/buttons.py

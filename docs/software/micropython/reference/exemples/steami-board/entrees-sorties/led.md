@@ -17,6 +17,8 @@ Exemple `led.py` de la couche `steami` ([micropython-steami-lib](https://github.
 
 La LED RGB s'allume en rouge, en vert, en bleu, puis en jaune, cyan, magenta et blanc, une demi-seconde chacun, pendant que la console écrit le nom de chaque couleur : `red`, `green`, `blue`, `yellow`… Le bleu clignote ensuite trois fois, puis tout recommence. **Arrêter** éteint la LED.
 
+[![La LED s'allume en rouge, en vert puis en bleu et la console écrit red, green, blue. Suivent yellow, cyan, magenta et white, puis trois éclats bleus.](/img/diagrams/exemple-led.svg)](pathname:///img/diagrams/exemple-led.svg)
+
 ## Le programme
 
 ```python file=.external/micropython-steami-lib/lib/steami/examples/led.py

@@ -21,6 +21,8 @@ Exemple **Battery** de la bibliothèque STeaMi (**Fichier → Exemples → STeaM
 
 La console écrit `Battery gauge: BQ27441`, puis chaque seconde une ligne avec la charge, la tension, le courant, la capacité restante sur la capacité de la batterie pleine, la santé de la batterie, sa température et le temps restant, par exemple `87 %, 3.95 V, 120 mA (charging), 560 / 640 mAh, health 98 %, 24.5 C, -1 min left`. Le courant est positif pendant la charge, avec `(charging)` après lui ; le temps restant vaut alors `-1`.
 
+[![Câble USB branché : le courant est positif, suivi de charging, et le temps restant vaut −1. Câble débranché : le courant est négatif et le temps restant est en minutes. Chaque mesure tient sur une seule ligne, coupée ici en deux.](/img/diagrams/exemple-batterie-arduino.svg)](pathname:///img/diagrams/exemple-batterie-arduino.svg)
+
 Sans batterie, la console écrit `[STeaMi] SteamiBattery: the BQ27441 battery gauge (I2C 0x55) did not answer. Plug in a battery, then reset the board. (E10)`, puis `No battery gauge: no answer`, et plus rien ensuite. Brancher la batterie, puis appuyer sur le bouton Reset.
 
 ## Le programme
