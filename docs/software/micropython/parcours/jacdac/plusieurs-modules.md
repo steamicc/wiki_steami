@@ -1,6 +1,6 @@
 ---
 title: Plusieurs modules du même type
-sidebar_position: 17
+sidebar_position: 18
 description: 'Deux boutons, deux curseurs ou deux anneaux Jacdac sur la carte STeaMi en MicroPython : numéro de module et choose().'
 ---
 
