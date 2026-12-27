@@ -35,13 +35,13 @@ Le fichier se pilote avec deux classes de la bibliothèque, l'une posée sur l'a
 
 Les exemples utilisent ces fonctions du driver `DaplinkFlash` :
 
-- `get_filename()` demande au DAPLink le nom du fichier, au format 8.3 des clés USB : 8 caractères au plus pour le nom, 3 pour l'extension. Elle renvoie le couple `(nom, extension)`, sans les espaces de remplissage. Si aucun nom n'a jamais été donné, la zone du nom est effacée : ses octets `0xFF` ne sont pas du texte, et la fonction lève une `UnicodeError`, comme le note un commentaire de `data_logger.py`. `flash_info.py`, `read_file.py` et `erase_flash.py` ne l'interceptent pas : sur un fichier sans nom, ils s'arrêtent sur cette erreur.
+- `get_filename()` demande au DAPLink le nom du fichier, au format 8.3 des clés USB : 8 caractères au plus pour le nom, 3 pour l'extension. Elle renvoie le couple `(nom, extension)`, sans les espaces de remplissage. Si aucun nom n'a jamais été donné, la zone du nom est effacée : ses octets `0xFF` ne sont pas du texte, et la fonction lève une `UnicodeError`, une sorte de `ValueError`. `flash_info.py`, `read_file.py` et `erase_flash.py` l'interceptent et écrivent `(never named)` à la place du nom ; `data_logger.py` donne alors un nom au fichier.
 - `set_filename("LOG", "CSV")` donne un nom au fichier. Le driver passe les lettres en majuscules, garde les 8 premiers caractères du nom et les 3 premiers de l'extension, et complète par des espaces. Il ne vérifie pas les caractères et ne relit pas le nom ; il rend la main dès la commande envoyée, et c'est la commande suivante qui attend que le DAPLink ait enregistré le nom. Changer le nom n'efface pas le contenu.
 - `write(texte)` ajoute `texte` à la **fin** du fichier. Le texte part en morceaux de 30 octets au plus, un par commande d'écriture, et le driver attend avant chacun que le DAPLink ait fini le précédent. Après le dernier, il attend encore, puis lit le registre d'erreur : s'il ne vaut pas 0 (fichier plein, par exemple), `write()` lève une `OSError`, `DAPLink Flash write error: 0x04` pour un fichier plein. Sinon, elle renvoie le nombre d'octets envoyés.
 - `write_line(texte)` fait la même chose avec `texte` suivi d'un retour à la ligne.
 - `clear_flash()` efface le contenu du fichier et garde son nom. Le DAPLink efface la mémoire par blocs de 64 Ko jusqu'à la fin du fichier, et ne fait rien d'autre pendant ce temps : de moins d'une seconde pour un petit fichier à une vingtaine de secondes pour une mémoire pleine. La fonction n'attend pas la fin : elle rend la main dès la commande envoyée, et c'est la commande suivante qui attend, 30 secondes au plus. Elle ne vérifie pas non plus que le fichier est vide ensuite.
 - `read_sector(n)` lit le bloc numéro `n` du fichier, 256 octets appelés **secteur**. Elle envoie le numéro sur deux octets, attend 200 ms pour laisser le DAPLink préparer sa réponse, puis lit les 256 octets, sans regarder le registre d'erreur.
-- `read()` relit le fichier depuis son début, secteur par secteur, et s'arrête au premier octet `0xFF`, la fin du fichier. Elle renvoie des `bytes`, que les exemples transforment en texte avec `decode()`. Chaque secteur prend un peu plus de 0,2 seconde : compter près d'une seconde par kilo-octet, et tout le fichier est gardé en mémoire vive. `read(1024)` renvoie exactement 1024 octets, sans s'arrêter à la fin du fichier : les `0xFF` qui suivent en font partie, et c'est au programme de couper au premier, comme le fait [`data_logger.py`](#data_logger).
+- `read()` relit le fichier depuis son début, secteur par secteur, et s'arrête au premier octet `0xFF`, la fin du fichier. Elle renvoie des `bytes`, que les exemples transforment en texte avec `decode()`. Chaque secteur prend un peu plus de 0,2 seconde : compter près d'une seconde par kilo-octet, et tout le fichier est gardé en mémoire vive. `read(1024)` renvoie exactement 1024 octets, sans s'arrêter à la fin du fichier : les `0xFF` qui suivent en font partie, et c'est au programme de couper au premier, comme le font [`data_logger.py`](#data_logger) et [`read_file.py`](#read_file).
 - `device_id()`, `busy()`, `_status()` et `_error()` appartiennent au pont : elles lisent l'identifiant du DAPLink (`0x4C`), son bit BUSY, son registre d'état brut et son registre d'erreur brut, ce qui le remet à 0.
 
 Avant chaque commande, le driver attend que le bit BUSY du DAPLink retombe, en relisant son registre d'état toutes les 5 ms. Au bout de 30 secondes, il abandonne avec l'erreur `OSError: DAPLink bridge busy timeout`.
@@ -51,7 +51,7 @@ Deux propriétés de la mémoire expliquent le fonctionnement du fichier :
 - Une flash effacée contient des octets `0xFF`, et le fichier s'arrête au premier `0xFF`. C'est ainsi que le DAPLink trouve la fin du fichier : avant chaque ajout, il la cherche en quelques lectures, quelle que soit la taille du fichier. Pour la même raison, le fichier ne peut pas contenir l'octet `0xFF` ; le texte, lui, n'en contient jamais.
 - Une flash ne se réécrit pas comme une mémoire vive : un octet déjà écrit ne peut plus être modifié sans effacer d'abord tout un bloc de la mémoire. Le DAPLink ne permet donc que deux façons de modifier le fichier, et le driver n'en propose pas d'autre : l'ajout à la fin (`write()`, `write_line()`) et l'effacement complet, `clear_flash()`. Le fichier peut atteindre 8 384 512 octets : les 8 Mo de la mémoire, moins les 4 derniers Ko, qui gardent le nom.
 
-**Avec un ancien firmware DAPLink** : `read_sector()` envoie le numéro du secteur sur deux octets, que les firmwares antérieurs à mars 2026 refusent. Avec un tel firmware, la relecture arrête le programme sur `OSError: DAPLink firmware too old or bridge not answering` : `read_file.py` n'affiche que le nom du fichier, `write_csv.py` s'arrête après `Data written.`, et `data_logger.py` s'arrête avant d'enregistrer une mesure. La page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) indique comment mettre le firmware à jour.
+**Avec un ancien firmware DAPLink** : `read_sector()` envoie le numéro du secteur sur deux octets, que les firmwares antérieurs à mars 2026 refusent. Avec un tel firmware, la relecture arrête le programme sur `OSError: DAPLink firmware too old or bridge not answering` : `read_file.py` n'affiche que le nom du fichier, `write_csv.py` s'arrête après `Data written.`, `erase_flash.py` après `Erasing flash...`, une fois l'effacement lancé, et `data_logger.py` s'arrête avant d'enregistrer une mesure. La page [Interface USB (DAPLink)](/docs/software/preparer/mettre-a-jour-daplink#mise-à-jour-du-firmware) indique comment mettre le firmware à jour.
 
 ## `flash_info.py` {#flash_info}
 
@@ -68,10 +68,10 @@ Filename: LOG.CSV
 
 [![Le programme interroge le DAPLink et écrit une fois ses réponses, dont le nom du fichier, LOG.CSV. C'est le fichier que montre le lecteur STEAMI.](/img/diagrams/pilote-daplink-flash-infos.svg)](pathname:///img/diagrams/pilote-daplink-flash-infos.svg)
 
-Le programme s'arrête plus tôt dans deux cas :
+Deux autres cas sont possibles :
 
 - le STM32F103 ne répond pas sur le bus I²C : le programme s'arrête sur une `OSError` dès la ligne `WHO_AM_I` ;
-- le fichier n'a jamais reçu de nom : le programme s'arrête sur une `UnicodeError` à la place de la ligne `Filename:` (voir [Le pilote en bref](#le-driver-en-bref)).
+- le fichier n'a jamais reçu de nom : la dernière ligne est `Filename: (never named)`.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/flash_info.py
 
@@ -150,7 +150,7 @@ La première ligne est l'en-tête, écrite quand le fichier était vide. Chaque 
 
 ## `read_file.py` {#read_file}
 
-**Ce qu'on observe** : la console écrit le nom du fichier, puis une ligne vide, puis son contenu, suivi de `---` et de sa longueur en octets. Le programme s'arrête ensuite. D'après le code de l'exemple, sur une carte dont le fichier **NOTES.TXT** ne contient que la ligne `hello` :
+**Ce qu'on observe** : la console écrit le nom du fichier, puis une ligne vide, puis le début de son contenu, 1024 octets au plus, suivi de `---` et du nombre d'octets affichés. Le programme s'arrête ensuite. D'après le code de l'exemple, sur une carte dont le fichier **NOTES.TXT** ne contient que la ligne `hello` :
 
 ```text
 Reading file: NOTES.TXT
@@ -158,18 +158,18 @@ Reading file: NOTES.TXT
 hello
 
 ---
-6 bytes
+6 bytes (first 1024 bytes at most)
 ```
 
 [![Le fichier NOTES.TXT ne contient que la ligne hello. Le programme écrit son nom, son contenu, puis sa longueur : 6 octets, 5 lettres et le retour à la ligne.](/img/diagrams/pilote-daplink-flash-relire.svg)](pathname:///img/diagrams/pilote-daplink-flash-relire.svg)
 
-La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur. Un firmware DAPLink trop ancien pour relire le fichier arrête le programme sur une `OSError` (voir [Le pilote en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde par kilo-octet. Comme pour [`flash_info.py`](#flash_info), un fichier qui n'a jamais reçu de nom arrête le programme sur une `UnicodeError`, et un DAPLink absent sur une `OSError`.
+La ligne vide avant `---` vient du retour à la ligne final du fichier, que `print()` suit du sien. Un fichier vide donne `(empty)` à la place du contenu et de la longueur. Un firmware DAPLink trop ancien pour relire le fichier arrête le programme sur une `OSError` (voir [Le pilote en bref](#le-driver-en-bref)). L'affichage prend du temps : un peu plus de 0,2 seconde par bloc de 256 octets, soit près d'une seconde pour les 1024 octets, que le fichier soit long ou court. Un fichier qui n'a jamais reçu de nom donne `Reading file: (never named)`, et un DAPLink absent arrête le programme sur une `OSError`.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/read_file.py
 
 ```
 
-**Comment ça marche** : `get_filename()` donne le nom, puis `read()`, sans argument, lit le fichier jusqu'à son premier octet `0xFF`. `decode()` transforme les octets lus en texte pour `print()`, et `len(content)` donne la longueur. Le programme garde tout le fichier en mémoire vive, puis une seconde copie sous forme de texte : il convient à un fichier de quelques kilo-octets, pas à un relevé de plusieurs centaines de kilo-octets, dont la lecture prendrait plusieurs minutes et pourrait manquer de mémoire.
+**Comment ça marche** : `get_filename()` donne le nom, puis `read(PREVIEW_BYTES)` lit les 1024 premiers octets, soit quatre secteurs. `split(b"\xff")[0]` les coupe au premier `0xFF`, la fin du fichier. `decode()` transforme les octets lus en texte pour `print()`, et `len(content)` donne leur nombre. Un fichier plus long n'est donc affiché qu'en partie : c'est voulu, car `read()` sans argument lirait tout le fichier, ce qui prendrait plusieurs minutes pour un relevé de plusieurs centaines de kilo-octets, et pourrait manquer de mémoire. Pour en voir davantage, augmenter `PREVIEW_BYTES` ; pour récupérer un long relevé, copier plutôt le fichier depuis le lecteur **STEAMI**.
 
 Le programme ne fait que lire. Il n'a pas d'équivalent exact dans les exemples Arduino : le croquis [read_back](../../../arduino/reference/exemples/daplink-flash.md#read_back) affiche aussi le fichier, mais y ajoute ensuite les lignes reçues par le moniteur série.
 
@@ -228,17 +228,17 @@ ERROR: 0x00
 
 [![Le programme efface le fichier LOG.CSV et écrit Done. Flash is empty. Après un débranchement et un rebranchement, le lecteur STEAMI ne montre plus de fichier.](/img/diagrams/pilote-daplink-flash-effacer.svg)](pathname:///img/diagrams/pilote-daplink-flash-effacer.svg)
 
-`Done. Flash is empty.` s'affiche une seconde après `Erasing flash...`, sans vérification : pour un gros fichier, le DAPLink continue d'effacer après la fin du programme, une vingtaine de secondes au plus pour une mémoire pleine. Après un débranchement puis un rebranchement de la carte, le fichier n'apparaît plus sur le lecteur **STEAMI** : un fichier vide n'y est pas montré. Il garde pourtant son nom, que la prochaine écriture réutilise.
+`Done. Flash is empty.` s'affiche quand l'effacement est fini : de moins d'une seconde après `Erasing flash...` pour un petit fichier à une vingtaine de secondes pour une mémoire pleine. Le programme relit alors le premier octet du fichier ; s'il n'est pas effacé, il écrit `Erase may have failed: the first byte is not 0xFF.` à la place. Après un débranchement puis un rebranchement de la carte, le fichier n'apparaît plus sur le lecteur **STEAMI** : un fichier vide n'y est pas montré. Il garde pourtant son nom, que la prochaine écriture réutilise.
 
-Sur un fichier qui n'a jamais reçu de nom, le programme s'arrête sur une `UnicodeError` à la place de la ligne `Current file:`, avant d'avoir rien effacé (voir [Le pilote en bref](#le-driver-en-bref)). Un DAPLink absent l'arrête de même sur une `OSError`.
+Sur un fichier qui n'a jamais reçu de nom, la première ligne est `Current file: (never named)`, et le programme efface quand même le contenu. Un DAPLink absent arrête le programme sur une `OSError`, avant tout effacement.
 
 ```python file=.external/micropython-steami-lib/lib/daplink_flash/examples/erase_flash.py confirm="Efface tout le contenu du fichier du disque USB dans la mémoire flash externe, sans rien demander ; son nom reste. L'effacement est définitif"
 
 ```
 
-**Comment ça marche** : `get_filename()` affiche le nom, puis `clear_flash()` envoie la commande d'effacement et rend la main aussitôt. `sleep_ms(1000)` attend une seconde, puis `_error()` lit le registre d'erreur. L'effacement va jusqu'à la fin du fichier : de moins d'une seconde pour un petit fichier à une vingtaine de secondes pour une mémoire pleine. Il garde le nom du fichier, et ne touche pas la zone de configuration, qui se trouve dans la flash interne du STM32F103 et non dans la W25Q64.
+**Comment ça marche** : `get_filename()` affiche le nom, puis `clear_flash()` envoie la commande d'effacement et rend la main aussitôt. C'est `read_sector(0)` qui attend la fin : comme toute commande, elle patiente tant que le DAPLink est occupé, 30 secondes au plus. Elle lit ensuite le premier secteur, dont le premier octet vaut `0xFF` si le fichier est vide. `_error()` lit enfin le registre d'erreur. L'effacement garde le nom du fichier, et ne touche pas la zone de configuration, qui se trouve dans la flash interne du STM32F103 et non dans la W25Q64.
 
-Le croquis Arduino qui efface le fichier, [gated_clear_flash](../../../arduino/reference/exemples/daplink-flash.md#gated_clear_flash), demande d'abord d'envoyer le mot `ERASE` par le moniteur série, et vérifie ensuite que le fichier est vide. Cet exemple MicroPython ne demande rien : la seule protection est la confirmation du bouton **Essayer sur la carte**. Enregistré comme `main.py`, il effacerait le fichier à chaque démarrage de la carte.
+Le croquis Arduino qui efface le fichier, [gated_clear_flash](../../../arduino/reference/exemples/daplink-flash.md#gated_clear_flash), demande d'abord d'envoyer le mot `ERASE` par le moniteur série. Cet exemple MicroPython ne demande rien : la seule protection est la confirmation du bouton **Essayer sur la carte**. Enregistré comme `main.py`, il effacerait le fichier à chaque démarrage de la carte.
 
 ## Pour aller plus loin
 
