@@ -26,7 +26,7 @@ Le tableau lit ce que la carte et les modules se disent. Il faut donc un program
 
 | Programme de la carte                                                                            | Ce que montre le tableau                                        |
 | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| [Le programme universel](../blocs/parcours/jacdac/index.md)                                      | tous les modules et leurs valeurs, sans rien écrire             |
+| [Le programme universel](../blocs/parcours/jacdac/index.md)                                      | tous les modules ; les valeurs des capteurs, sans rien écrire   |
 | Un programme [MicroPython](../micropython/parcours/jacdac/index.md) qui importe `jacdac`         | tous les modules ; les valeurs de ceux que le programme utilise |
 | Un programme [MakeCode](../blocs/outils/makecode/extensions.md) qui utilise une extension Jacdac | tous les modules ; les valeurs de ceux que le programme utilise |
 | Un croquis [Arduino](../arduino/parcours/jacdac/index.md)                                        | rien pour l'instant                                             |
