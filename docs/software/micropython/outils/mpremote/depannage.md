@@ -104,7 +104,7 @@ Le programme importe un module que la carte ne trouve pas.
 - **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet)).
 - **Un module d'aide d'un exemple du wiki** (`show_lines`, `servo`, `calibration`, `mesh`…) : récupérer le dossier complet de l'exemple et le monter (voir [Un exemple avec des modules d'aide](/docs/software/micropython/outils/mpremote/fichiers/exemple#un-exemple-avec-des-modules-daide)).
 - **Un module de la carte**, `steami` par exemple : le firmware n'est pas celui de la STeaMi, ou il est trop ancien (voir [Un nom inconnu du firmware](#un-nom-inconnu-du-firmware)).
-- **`jacdac`**, ou sur une V1a ou une V1b **`apds9960`**, **`wsen_hids`**, **`wsen_pads`** : ces bibliothèques ne sont pas dans le firmware et s'installent à part (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)).
+- **`apds9960`**, **`wsen_hids`** ou **`wsen_pads`**, sur une V1a ou une V1b : ces pilotes ne sont pas dans le firmware et s'installent à part (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)).
 
 ## `the driver … is not on this board` (E21)
 

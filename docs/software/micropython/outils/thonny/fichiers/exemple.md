@@ -37,7 +37,7 @@ Pour que l'exemple démarre seul, enregistrer aussi `main.py` sur la carte (voir
 
 ## Un exemple Jacdac
 
-Les programmes des pages [Jacdac](/docs/software/micropython/parcours/jacdac) importent la bibliothèque `jacdac`, absente du firmware. L'installer une fois (voir [Installer une bibliothèque](/docs/software/micropython/outils/thonny/fichiers/bibliotheque)), puis lancer l'exemple comme un fichier seul.
+Les programmes des pages [Jacdac](/docs/software/micropython/parcours/jacdac) demandent le pilote de chaque module, absent du firmware. Installer ces pilotes une fois (voir [Installer une bibliothèque](/docs/software/micropython/outils/thonny/fichiers/bibliotheque)), puis lancer l'exemple comme un fichier seul.
 
 ## Un exemple pour V1a ou V1b
 

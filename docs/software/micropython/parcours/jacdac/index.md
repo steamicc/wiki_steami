@@ -182,13 +182,13 @@ Le connecteur Jacdac de la carte (J5 et J6, sur la V1c et la V1b) relie les modu
 
 Les essais de cette section ont été faits sur une V1c. Sur une V1b, qui a les mêmes liaisons d'après son schéma, le fonctionnement est à confirmer.
 
-## Installer la bibliothèque {#installer}
+## Installer les pilotes des modules {#installer}
 
-La bibliothèque `jacdac` n'est pas incluse dans le firmware MicroPython : ses fichiers vont dans le dossier `/flash/lib` de la carte.
+La base de la bibliothèque `jacdac` est dans le firmware MicroPython : le bus, `jacdac.devices()` et `jacdac.choose()` marchent sans rien installer. Le pilote de chaque module (`Slider`, `RgbRing`…) s'y ajoute : un fichier par module, dans le dossier `/flash/lib` de la carte.
 
-**Avec le bouton**, il n'y a rien à faire : **Essayer sur la carte** l'installe la première fois, en quelques secondes, puis lance le programme. Les essais suivants ne l'installent plus. Les autres fichiers de la carte ne sont pas touchés. L'ordinateur doit être connecté à Internet pour cette installation. L'éditeur [STeaMi Python](../../outils/steami-python/carte.md#bibliotheques) fait de même avec tout programme qui importe `jacdac`.
+**Avec le bouton**, il n'y a rien à faire : **Essayer sur la carte** installe les pilotes la première fois, en quelques secondes, puis lance le programme. Les essais suivants ne les installent plus. Les autres fichiers de la carte ne sont pas touchés. L'ordinateur doit être connecté à Internet pour cette installation. L'éditeur [STeaMi Python](../../outils/steami-python/carte.md#bibliotheques) fait de même avec tout programme qui importe `jacdac`.
 
-**Avec [mpremote](../../outils/mpremote/index.md)**, l'installer avant de lancer un programme :
+**Avec [mpremote](../../outils/mpremote/index.md)**, les installer avant de lancer un programme :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
@@ -196,13 +196,16 @@ mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 
 Lancer ensuite le programme depuis son dossier, avec `mpremote mount . repl` puis `import main` à l'invite : Ctrl-C l'arrête, Ctrl-] quitte (voir [Un programme sans fin avec mount](../../outils/mpremote/commandes.md#un-programme-sans-fin-avec-mount)). `mip` installe les fichiers `.mpy` de la dernière release de micropython-steami-lib, compilés pour le firmware de cette release.
 
-**Avec [Thonny](../../outils/thonny/index.md)**, télécharger ces fichiers `jacdac*.mpy` depuis la [page des releases](https://github.com/steamicc/micropython-steami-lib/releases/latest) et les copier dans le dossier `/flash/lib` de la carte, à créer s'il n'existe pas.
+**Avec [Thonny](../../outils/thonny/index.md)**, télécharger ces fichiers `jacdac_*.mpy` depuis la [page des releases](https://github.com/steamicc/micropython-steami-lib/releases/latest) et les copier dans le dossier `/flash/lib` de la carte, à créer s'il n'existe pas.
 
 Supprimer les fichiers `jacdac*.mpy` restés à la racine de la carte, s'il y en a : MicroPython les trouve avant ceux de `/flash/lib`.
 
-Installer le firmware efface la mémoire `/flash`, donc la bibliothèque. Le bouton la remet à l'essai suivant ; avec mpremote ou Thonny, l'installer de nouveau.
+Installer le firmware efface la mémoire `/flash`, donc les pilotes. Le bouton les remet à l'essai suivant ; avec mpremote ou Thonny, les installer de nouveau.
 
-Un firmware plus ancien que la bibliothèque affiche le message `J03` : le programme marche, mais plus lentement. Mettre le firmware à jour, puis réinstaller la bibliothèque.
+Deux erreurs disent ce qui manque :
+
+- `AttributeError: Slider` (ou le nom d'un autre module) : son pilote n'est pas sur la carte ;
+- `ImportError: no module named 'jacdac'` : le firmware est trop ancien. Le [mettre à jour](/docs/software/micropython/demarrer/installation), puis installer les pilotes.
 
 ## Lister les modules
 

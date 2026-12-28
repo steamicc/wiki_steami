@@ -78,7 +78,7 @@ Certains programmes ont besoin de fichiers annexes, par exemple un module d'aide
 
 Les bibliothèques absentes du firmware font exception. Le bouton les installe la première fois dans le dossier `/flash/lib` de la carte, où elles restent pour les essais suivants :
 
-- **`jacdac`**, pour les programmes Jacdac (voir [Installer la bibliothèque](../parcours/jacdac/index.md#installer)) ;
+- **les pilotes `jacdac_…`**, pour les programmes Jacdac (voir [Installer les pilotes des modules](../parcours/jacdac/index.md#installer)) ;
 - **les pilotes des V1a et V1b** (`apds9960`, `wsen_hids`, `wsen_pads`), sur ces cartes seulement.
 
 **Arrêter** interrompt le programme et redémarre MicroPython sans exécuter le `main.py` de la carte : l'essai suivant part de zéro. Le premier programme lancé après une connexion part aussi de zéro, même si la carte exécutait autre chose avant. Si la carte ne répond plus, appuyer sur le bouton **Reset** de la carte, puis réessayer.

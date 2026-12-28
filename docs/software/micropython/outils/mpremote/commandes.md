@@ -190,13 +190,13 @@ tree :
 :/flash
 ├── boot.py
 └── lib
-    ├── jacdac.mpy
-    ├── jacdac_choose.mpy
+    ├── jacdac_accelerometer.mpy
+    ├── jacdac_envsensor.mpy
     …
-    └── jacdac_slider.mpy
+    └── jacdac_ultrasonicsensor.mpy
 ```
 
-Cette carte a la bibliothèque Jacdac dans `lib/` (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)) ; `tree` abrège ici sa liste de dix fichiers.
+Cette carte a les pilotes des modules Jacdac dans `lib/` (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)) ; la liste de `tree`, un fichier par module, est abrégée ici.
 
 `ls` donne la taille en octets puis le nom ; un nom qui finit par `/` est un dossier. `tree` montre tous les dossiers d'un coup.
 

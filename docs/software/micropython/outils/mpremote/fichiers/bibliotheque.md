@@ -8,13 +8,13 @@ description: "Ajouter à la carte un module que le firmware n'a pas."
 
 # Installer une bibliothèque
 
-Deux sortes de bibliothèques de la carte ne sont pas dans le firmware : [`jacdac`](/docs/software/micropython/parcours/jacdac#installer), et les pilotes des V1a et V1b. `mip` les télécharge sur l'ordinateur, puis copie leurs fichiers dans `/flash/lib` :
+Deux sortes de pilotes ne sont pas dans le firmware : ceux des [modules Jacdac](/docs/software/micropython/parcours/jacdac#installer), et ceux des V1a et V1b. `mip` les télécharge sur l'ordinateur, puis copie leurs fichiers dans `/flash/lib` :
 
 ```bash
 mpremote mip install github:steamicc/micropython-steami-lib/lib/jacdac
 ```
 
-![Dans le firmware : la bibliothèque steami, l’écran et les pilotes communs à toutes les cartes, rien à installer. Dans /flash/lib : jacdac, pour les modules Jacdac, et les pilotes apds9960, wsen_hids et wsen_pads, pour les cartes V1a et V1b seulement. Installer MicroPython vide /flash.](/img/diagrams/pratique-bibliotheques.svg)
+![Dans le firmware : la bibliothèque steami, l’écran et les pilotes communs à toutes les cartes, rien à installer. Dans /flash/lib : un fichier jacdac_… par module Jacdac, et les pilotes apds9960, wsen_hids et wsen_pads, pour les cartes V1a et V1b seulement. Installer MicroPython vide /flash.](/img/diagrams/pratique-bibliotheques.svg)
 
 L'ordinateur doit être connecté à Internet ; la carte, non. `mip` installe de même un paquet de [micropython-lib](https://github.com/micropython/micropython-lib), par son nom : `mpremote mip install nom-du-paquet`.
 

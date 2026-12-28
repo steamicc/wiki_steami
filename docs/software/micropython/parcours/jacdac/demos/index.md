@@ -40,7 +40,7 @@ Trente-huit programmes prêts à essayer : ouvrir un coffre-fort à l'oreille, j
 Chaque démo suppose :
 
 - les modules branchés sur le connecteur Jacdac de la carte, dans n'importe quel ordre ;
-- la bibliothèque `jacdac` sur la carte : le bouton **Essayer sur la carte** l'installe la première fois, en quelques secondes. Avec mpremote ou Thonny, l'installer d'abord (voir [Installer la bibliothèque](../index.md#installer)).
+- les pilotes des modules sur la carte : le bouton **Essayer sur la carte** les installe la première fois, en quelques secondes. Avec mpremote ou Thonny, les installer d'abord (voir [Installer les pilotes des modules](../index.md#installer)).
 
 **Arrêter** (ou Ctrl-C avec mpremote et Thonny) arrête une démo : l'anneau s'éteint et le buzzer se tait. Un module débranché n'arrête pas le programme : son effet disparaît, puis revient quand il est rebranché (voir [Module absent](../index.md#module-absent)).
 
