@@ -10,6 +10,13 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 
 export const cartes = [
 {
+titre: 'Modules Jacdac',
+texte: "Brancher des modules sans soudure et voir leurs mesures sur l'écran, sans programmer.",
+image: '/img/software/communication/jacdac-v1c.webp',
+alt: 'Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte',
+lien: '/docs/software/blocs/parcours/jacdac',
+},
+{
 titre: 'Réseaux de cartes',
 texte: 'Deux scénarios Bluetooth où capteurs, relais et actionneurs échangent des mesures.',
 image: '/img/software/micropython/activites/scenario-1-relay-v1c.webp',
@@ -38,7 +45,7 @@ Des séries d'activités sur un même thème, à suivre sur plusieurs séances. 
 
 <AccueilCartes cartes={cartes} />
 
-Les [modules Jacdac](../../micropython/parcours/jacdac/index.md) et le [robot KS4034F](../../micropython/parcours/robot/index.md) sont décrits en MicroPython.
+Le [robot KS4034F](../../micropython/parcours/robot/index.md) est décrit en MicroPython.
 
 Pour choisir une activité selon sa durée et son matériel, voir [Pour la classe](../../pour-la-classe/index.md).
 
