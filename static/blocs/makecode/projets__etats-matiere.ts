@@ -20,9 +20,13 @@ let temperature = 0
 let etat = ""
 let couleur = 0
 let les_x: number[] = []
+les_x = []
 let les_y: number[] = []
+les_y = []
 let les_vx: number[] = []
+les_vx = []
 let les_vy: number[] = []
+les_vy = []
 for (let count = 0; count < 15; count++) {
     les_x.push(64)
     les_y.push(80)

@@ -21,7 +21,9 @@ let nom = "Camille"
 let petit = screen.info(ScreenInfo.Width) == 128 && nom.length > 6
 let couleurs = [screen.color(0xffff55), screen.color(0x77ff77), screen.color(0xff5555), screen.color(0xffffff)]
 let places_x: number[] = []
+places_x = []
 let places_y: number[] = []
+places_y = []
 for (let i = 0; i <= 11; i++) {
     radians = i * (Math.PI / 6)
     places_x.push(64 + 56 * Math.cos(radians))

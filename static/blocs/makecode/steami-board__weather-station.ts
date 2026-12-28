@@ -16,6 +16,7 @@ function dessiner(page: number, courbe: number[]) {
 }
 let page = 0
 let pressions: number[] = []
+pressions = []
 forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed) || buttons.check(BoardButton.Right, ButtonState.WasPressed)) {
         page = (page + 1) % 4

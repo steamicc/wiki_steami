@@ -30,6 +30,7 @@ let RSSI_MIN = -90
 let RSSI_MAX = -30
 let CHOIX_MODE_S = 10
 let mesures_rssi: number[] = []
+mesures_rssi = []
 console.log("Tenir le bouton HAUT pour le mode BALISE, le relâcher pour le mode SCANNER.")
 let est_balise = false
 let reste = CHOIX_MODE_S
