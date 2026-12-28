@@ -80,6 +80,7 @@ Pour lire un seul module dans son propre programme, ajouter plutôt l'[extension
 
 ## Voir aussi
 
+- [Tableau de bord Jacdac](/docs/software/preparer/tableau-de-bord-jacdac) : les modules branchés et leurs valeurs en direct, sur l'ordinateur.
 - [Les extensions de MakeCode](../../outils/makecode/extensions.md) : les blocs de chaque module.
 - [Télécharger sur la carte](../../outils/makecode/telecharger.md) : l'envoi par USB et le fichier `.hex`.
 - La même famille de modules [en MicroPython](../../../micropython/parcours/jacdac/index.md) et [en Arduino](../../../arduino/parcours/jacdac/index.md).

@@ -6,6 +6,7 @@
 // <Selon vittascience="…" makecode="…" />, <Vittascience>, <MakeCode> et <ChoixEditeur /> : ce qu'une
 // page de blocs dit pour un éditeur ou pour l'autre (voir CONTRIBUTING.md) ;
 // <PhotosJacdac modules={['slider']} /> montre des modules Jacdac, avec le crédit.
+// <TableauJacdac /> montre les modules Jacdac branchés sur la carte, en direct.
 // Docusaurus : swizzle par enveloppe (le thème d'origine reste la base).
 import MDXComponents from '@theme-original/MDXComponents';
 import EssayerMicroPython from '@steamicc/docusaurus-steami/essayer-micropython';
@@ -14,6 +15,7 @@ import Blocs from '@steamicc/docusaurus-steami/blocs';
 import Bloc from '@steamicc/docusaurus-steami/bloc';
 import { ChoixEditeur, MakeCode, Selon, Vittascience } from '@steamicc/docusaurus-steami/selon';
 import PhotosJacdac from '@site/src/components/PhotosJacdac';
+import TableauJacdac from '@steamicc/docusaurus-steami/tableau-jacdac';
 import EcouteurRadio from '@steamicc/docusaurus-steami/ecouteur-radio';
 
 export default {
@@ -28,4 +30,5 @@ export default {
   ChoixEditeur,
   EcouteurRadio,
   PhotosJacdac,
+  TableauJacdac,
 };

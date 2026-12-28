@@ -23,6 +23,16 @@ lien: '/docs/software/preparer/calibrer-cartes',
 },
 ];
 
+export const verifier = [
+{
+titre: 'Tableau de bord Jacdac',
+texte: 'Voir dans le navigateur les modules branchés et leurs valeurs en direct.',
+image: '/img/software/tableau-jacdac.webp',
+alt: 'Six modules Jacdac et leurs valeurs : un curseur à 50 %, un anneau de LED allumé',
+lien: '/docs/software/preparer/tableau-de-bord-jacdac',
+},
+];
+
 export const reglages = [
 {
 titre: "L'interface USB (DAPLink)",
@@ -58,6 +68,10 @@ Ces pages concernent la carte et l'ordinateur plutôt que les programmes.
 ## Préparer une classe
 
 <AccueilCartes cartes={classe} />
+
+## Vérifier des modules
+
+<AccueilCartes cartes={verifier} />
 
 ## Régler une carte ou un ordinateur
 
