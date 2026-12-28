@@ -8,3 +8,7 @@
 # Fichier généré par npm, proche du seuil de 1 Mo des autres fichiers : une
 # mise à jour des dépendances ne doit pas faire échouer la CI.
 package-lock.json 2M  # 867 Ko
+
+# Programme prêt à copier sur la carte, compilé par MakeCode : le format .hex
+# écrit chaque octet en deux caractères.
+static/blocs/makecode/pret/steami-explorer-les-modules-jacdac.hex 2M  # 1,01 Mo

@@ -255,6 +255,7 @@ _Photos des modules : [catalogue Jacdac](https://github.com/microsoft/jacdac/tre
 
 ## Voir aussi
 
+- [Voir ses modules sur l'écran](../../../blocs/parcours/jacdac/index.md) : un programme tout prêt, sans rien écrire, pour découvrir ou vérifier un module.
 - [Connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac) : position sur la carte et brochage.
 - [Liaisons série (UART)](../../explorer/broches/uart.md) : la ligne Jacdac sans le protocole, avec un programme d'écho.
 - La [bibliothèque jacdac](https://github.com/steamicc/micropython-steami-lib/tree/main/lib/jacdac) dans micropython-steami-lib.

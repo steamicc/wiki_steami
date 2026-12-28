@@ -34,6 +34,10 @@ L'extension n'est ajoutée qu'au projet ouvert. Un projet peut en contenir plusi
 | `jacdac-light-level`, `jacdac-reflected-light`                           | lumière ambiante, lumière réfléchie             |
 | `jacdac-distance`, `jacdac-accelerometer`, `jacdac-magnetic-field-level` | distance, mouvement, aimant                     |
 
+## Voir les modules sans programmer
+
+Le programme [Voir ses modules Jacdac sur l'écran](../../parcours/jacdac/index.md) reconnaît tous les modules branchés et affiche leurs mesures. L'extension `jacdac-explorer` ajoute son unique bloc à un projet.
+
 ## Essayer sans module
 
 Quand un projet utilise une extension Jacdac, un second panneau s'ouvre sous la carte simulée, pour y ajouter des modules simulés. Il est en anglais.
@@ -44,4 +48,5 @@ MakeCode propose aussi d'importer une extension par son adresse. Celles écrites
 
 ## Voir aussi
 
+- [Voir ses modules Jacdac sur l'écran](../../parcours/jacdac/index.md)
 - [Le connecteur Jacdac](../../../micropython/explorer/broches/uart.md#connecteur-jacdac-usart1)
