@@ -40,7 +40,7 @@ forever(function () {
         depart = control.millis()
         avance = 0
         eclats = (eclats + 1) % 1000
-        radio.announceNamed(nom, eclats)
+        radio.announceNumber(eclats)
         console.log("Éclat " + eclats)
         allumee = true
         leds.setLed(LedColor.Green, true)

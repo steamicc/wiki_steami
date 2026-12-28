@@ -58,7 +58,7 @@ screen.subtitle("Démarrage...")
 pause(1000)
 if (est_balise) {
     radio.setInterval(50)
-    radio.announceName()
+    radio.announceNamed(NOM_BALISE, 0)
     console.log("Mode balise : annonce sous le nom " + NOM_BALISE)
     while (true) {
         screen.clear()

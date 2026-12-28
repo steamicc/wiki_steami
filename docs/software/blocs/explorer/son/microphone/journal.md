@@ -18,7 +18,7 @@ Quand la classe est-elle la plus bruyante ? Toutes les dix secondes environ, la 
 
 1. Lancer le programme et attendre une dizaine de secondes sans bruit : la console écrit une ligne, par exemple `0;48.2;61.5` : les secondes au début de la mesure, le niveau moyen et le plus fort. La même ligne s'ajoute au fichier `SONS.CSV`.
 2. Parler, puis taper une fois dans les mains : dans la ligne suivante, le plus fort monte plus que la moyenne.
-3. Arrêter le programme, puis le relancer : les secondes repartent de 0. Les anciennes lignes restent dans le fichier.
+3. Relancer le programme, par exemple avec le bouton RESET de la carte : les secondes repartent de 0. Les anciennes lignes restent dans le fichier.
 4. Débrancher la carte, et aussi la batterie si elle est branchée, puis rebrancher : le fichier est à jour sur l'ordinateur (voir [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-usb)). L'ouvrir avec un tableur.
 
 ## Comment ça marche
@@ -40,7 +40,7 @@ La carte n'a qu'un seul fichier. Le programme le renomme et ajoute ses lignes à
 <details>
 <summary>Une solution</summary>
 
-Placer le bloc qui écrit la ligne entre **allumer la LED bleue** et **éteindre la LED bleue**.
+Placer le bloc qui écrit la ligne entre deux blocs : le premier allume la LED bleue, le second l'éteint.
 
 </details>
 

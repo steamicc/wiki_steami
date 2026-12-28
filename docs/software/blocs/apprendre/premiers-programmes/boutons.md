@@ -29,7 +29,7 @@ L'arbitre dit « Top ! ». Le premier qui appuie allume sa LED : rouge pour le b
 - **Deux variables**, `a_actif` et `b_actif`, reçoivent l'état des boutons. Le bloc **le bouton … est appuyé** est vrai si le bouton est tenu en ce moment.
 - **Le bloc si / sinon si** examine trois cas, dans l'ordre : les deux boutons sont relâchés, A est appuyé, B est appuyé.
 - **Le drapeau** : la variable `tour_libre` retient si quelqu'un a déjà gagné. Le premier appui la passe à faux, et les deux derniers cas deviennent impossibles. Elle revient à vrai quand les deux boutons sont relâchés.
-- **Attendre 20 millisecondes** espace les lectures. Si les deux joueurs appuient pendant la même pause, c'est A qui gagne, parce que le programme le teste en premier.
+- **La pause de 20 millisecondes** espace les lectures. Si les deux joueurs appuient pendant la même pause, c'est A qui gagne, parce que le programme le teste en premier.
 
 Le menu du bloc de bouton propose aussi **a été appuyé** : ce choix est vrai une seule fois par appui, même si le doigt reste dessus. C'est celui à prendre pour compter des appuis.
 
@@ -37,7 +37,7 @@ Le menu du bloc de bouton propose aussi **a été appuyé** : ce choix est vrai 
 
 1. Choisir le vert pour le joueur B, dans le bloc qui allume la LED et dans celui qui l'éteint.
 2. Tester B avant A, en échangeant les deux cas : l'avantage change de camp.
-3. Mettre 1000 au lieu de 20 dans le bloc **attendre** : un appui bref passe inaperçu entre deux lectures.
+3. Mettre 1000 au lieu de 20 dans la pause : un appui bref passe inaperçu entre deux lectures.
 
 **Défi** : compter les tours gagnés par chaque joueur et écrire le score dans la console.
 

@@ -35,7 +35,13 @@ lien: '/docs/software/blocs/explorer/batterie/journal',
 
 # Batterie
 
-La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans batterie, quand la carte vit sur l'USB seul, la jauge ne répond pas et ses blocs renvoient 0. Deux blocs de **Capteurs › STeaMi** ont un menu qui choisit la mesure.
+La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans batterie, quand la carte vit sur l'USB seul, la jauge ne répond pas et ses blocs renvoient 0.
+
+<ChoixEditeur />
+
+<Vittascience>
+
+Deux blocs de **Capteurs › STeaMi** ont un menu qui choisit la mesure.
 
 | Choix du bloc **[BQ27441] état de charge (%)** | Ce qu'il donne                         |
 | ---------------------------------------------- | -------------------------------------- |
@@ -51,17 +57,37 @@ La jauge de batterie de la carte mesure la batterie branchée sur la carte. Sans
 | état de santé (%)                       | la capacité de la batterie comparée à celle d'une batterie neuve                                    |
 | température                             | la température de la batterie, en °C                                                                |
 
-Le bloc **[BQ27441] en charge** vaut vrai pendant la charge par le câble USB.
+</Vittascience>
+
+<MakeCode>
+
+Le bloc **batterie : …**, dans **Capteurs**, a un menu qui choisit la mesure.
+
+| Choix du bloc **batterie : …**                          | Ce qu'il donne                                                                                      |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| charge (%)                                              | de 0 à 100 %                                                                                        |
+| tension (V)                                             | autour de 4,2 V batterie pleine                                                                     |
+| courant (mA)                                            | positif en charge, négatif en décharge                                                              |
+| capacité restante (mAh), capacité à pleine charge (mAh) | l'énergie disponible                                                                                |
+| autonomie restante (min)                                | le temps avant la décharge complète, au courant du moment ; -1 quand la batterie ne se décharge pas |
+| état de santé (%)                                       | la capacité de la batterie comparée à celle d'une batterie neuve                                    |
+| température (°C)                                        | la température de la batterie                                                                       |
+
+Sans batterie, la tension et la température ne valent pas 0 mais `NaN` : pas de mesure.
+
+</MakeCode>
+
+Le bloc <Selon vittascience="[BQ27441] en charge" makecode="batterie en charge" /> vaut vrai pendant la charge par le câble USB.
 
 <AccueilCartes cartes={cartes} />
 
 ## Capacité, santé et temps restant
 
-Les autres choix des deux blocs se lisent de la même façon. Le temps restant n'a de sens que câble USB débranché, quand la carte vit sur sa batterie : câble USB branché, il vaut -1.
+Les autres choix se lisent de la même façon. Le temps restant n'a de sens que câble USB débranché, quand la carte vit sur sa batterie : câble USB branché, il vaut -1.
 
 ## Avec le pilote BQ27441
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote BQ27441 donne accès à ce qu'elle ne propose pas, comme le suivi détaillé de la charge et de la décharge. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote BQ27441](/docs/software/micropython/explorer/batterie/pilote).
+Le pilote BQ27441 donne accès à ce que les blocs ne proposent pas, comme le suivi détaillé de la charge et de la décharge. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote BQ27441](/docs/software/micropython/explorer/batterie/pilote).
 
 ## Voir aussi
 

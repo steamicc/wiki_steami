@@ -10,11 +10,17 @@ description: "Corriger l'inclinaison avec l'accéléromètre."
 
 ![Un bateau penche sur les vagues ; à bord, un personnage garde les yeux sur sa boussole](/img/software/explorer/boussole-inclinee-banniere.webp)
 
-Le choix **cap** du bloc **[LIS2MDL] cap (°)** suppose la carte tenue à plat. Penchée, elle donne un cap faux : en France, une inclinaison de 20° suffit à le fausser d'une trentaine de degrés.
+Le cap simple, donné par <Selon vittascience="[LIS2MDL] cap (°), choix cap" makecode="cap de la boussole (°)" />, suppose la carte tenue à plat. Carte penchée, il est faux : en France, une inclinaison de 20° suffit à le fausser d'une trentaine de degrés.
 
-Le choix **cap corrigé de l'inclinaison** corrige le cap avec l'accéléromètre. Il suit la même convention : 0° quand le haut de l'écran pointe vers le nord. Carte à plat, les deux caps sont égaux. Penchée jusqu'à 60° environ, la carte garde un cap compensé à peu près stable. Le préférer dès que la carte est tenue à la main pour lire l'écran, ou fixée de biais sur un robot ou un objet.
+Le choix <Selon vittascience="cap corrigé de l'inclinaison" makecode="carte penchée : oui" /> corrige le cap avec l'accéléromètre. Il suit la même convention : 0° quand le haut de l'écran pointe vers le nord. Carte à plat, les deux caps sont égaux. Penchée jusqu'à 60° environ, la carte garde un cap compensé à peu près stable. Le préférer dès que la carte est tenue à la main pour lire l'écran, ou fixée de biais sur un robot ou un objet.
 
-Ce choix demande une boussole étalonnée (voir [Calibration](/docs/software/blocs/explorer/mouvement/boussole/a-plat#calibration)). Le bloc **[LIS2MDL] direction**, lui, donne toujours la direction du cap à plat.
+Ce choix demande une boussole étalonnée (voir [Calibration](/docs/software/blocs/explorer/mouvement/boussole/a-plat#calibration)). Le bloc <Selon vittascience="[LIS2MDL] direction" makecode="direction de la boussole" />, lui, donne toujours la direction du cap à plat.
+
+<MakeCode>
+
+**carte penchée** s'ajoute avec le **+** du bloc **cap de la boussole (°)**.
+
+</MakeCode>
 
 Ce programme écrit les deux caps dans la console deux fois par seconde, et lance un étalonnage de 12 secondes sur un appui sur MENU :
 

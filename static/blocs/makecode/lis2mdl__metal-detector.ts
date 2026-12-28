@@ -13,7 +13,7 @@ forever(function () {
     screen.gauge(Math.min(ecart, 60), 0, 60)
     screen.value(Math.roundDecimals(ecart, 1), "uT")
     if (ecart > 8) {
-        music.playTone(800 + 35 * Math.min(ecart, 60), 60)
+        music.tone(800 + 35 * Math.min(ecart, 60), 60)
     }
     pause(150)
 })

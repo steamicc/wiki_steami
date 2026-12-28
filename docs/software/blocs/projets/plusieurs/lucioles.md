@@ -12,7 +12,17 @@ Voir des cartes se mettre à briller ensemble, sans chef. Certaines lucioles fon
 
 **Matériel** : deux cartes ou plus, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
 
+<Vittascience>
+
 Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+
+</Vittascience>
+
+<MakeCode>
+
+Sans carte, le simulateur suffit : une ligne, sous la carte simulée, joue une deuxième carte. Y écrire 1, puis 2, puis 3, en validant avec **Entrée** : chaque nouveau nombre est un éclat de cette carte.
+
+</MakeCode>
 
 ## Essayer
 
@@ -31,14 +41,14 @@ Une luciole, dont le corps devient jaune quand elle brille ; la LED verte s'allu
 
 ## Le programme
 
-<Blocs sample="projets/lucioles" alt="Programme en blocs : au démarrage, démarrer l'écoute, mettre eclats et avant à 0 et avance au hasard entre 0 et 3000 ; répéter indéfiniment : faire la somme des valeurs annoncées par les voisines ; affecter à passe le temps écoulé plus avance ; si la somme a changé, ajouter à avance 0,3 fois l'écart avec la voisine ; si passe atteint 3000, ajouter 1 à eclats, l'annoncer et allumer la LED verte ; éteindre au bout de 400 millisecondes ; définir dessiner avec allumee et voisines" />
+<Blocs sample="projets/lucioles" alt="Programme en blocs : au démarrage, écouter la radio, mettre eclats et avant à 0 et avance au hasard entre 0 et 3000 ; répéter indéfiniment : faire la somme des valeurs annoncées par les voisines ; affecter à passe le temps écoulé plus avance ; si la somme a changé, ajouter à avance 0,3 fois l'écart avec la voisine ; si passe atteint 3000, ajouter 1 à eclats, l'annoncer et allumer la LED verte ; éteindre au bout de 400 millisecondes ; définir dessiner avec allumee et voisines" />
 
 ## Comprendre le programme
 
 - **Comment une carte sait-elle que sa voisine brille ?** Chacune annonce par radio le nombre de fois où elle a brillé. Quand la **somme** de ces nombres change, une voisine vient de briller.
 - **Comment se rapprochent-elles ?** À chaque éclat d'une voisine, la carte avance ou recule un peu le sien, de 30 % de l'écart. Comme l'autre fait pareil, l'écart fond vite.
 - **Pourquoi pas 100 % d'un coup ?** Avec plusieurs voisines, la carte sauterait de l'une à l'autre à chaque éclat. De petites corrections tiennent compte de toutes.
-- **Pourquoi l'accord n'est-il pas parfait ?** Une annonce met un court instant à arriver. Dans le simulateur, il reste environ deux dixièmes de seconde d'écart.
+- **Pourquoi l'accord n'est-il pas parfait ?** Une annonce met un court instant à arriver. Entre deux cartes simulées dans Vittascience, il reste environ deux dixièmes de seconde d'écart.
 
 **Défi** : faire briller la LED en bleu tant que la carte n'entend aucune voisine.
 

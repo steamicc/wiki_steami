@@ -76,7 +76,7 @@ Les autres lignes restent dans la console, sans être tracées :
 - un nom qui contient un nombre à part, comme `Tour 3 : 12 ms` : il y aurait un graphique par tour. Écrire plutôt `Tour : 12 ms` ;
 - un nombre à virgule décimale, comme `21,5 °C`. `print()` écrit toujours un point.
 
-Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/console.md#le-graphique) sont tracées aussi.
+Les lignes du bloc **tracer le graphe** de [Vittascience](../../../blocs/outils/vittascience/console.md#le-graphique) sont tracées aussi.
 
 ## Lire et exporter
 

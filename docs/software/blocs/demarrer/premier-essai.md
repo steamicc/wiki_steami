@@ -8,6 +8,8 @@ description: Assembler un premier programme en blocs, le téléverser sur la car
 
 Ce premier programme affiche la température sur l'écran de la carte et l'écrit dans la console, une fois par seconde. Le premier essai [en MicroPython](../../micropython/demarrer/premier-essai.md) et [en Arduino](../../arduino/demarrer/premier-essai.md) mesure lui aussi la température, avec le même capteur.
 
+Cette page se sert de Vittascience. L'autre éditeur de blocs a la sienne : [Premier essai avec MakeCode](./makecode.md).
+
 ## Ce qu'il faut
 
 - une carte STeaMi ;
@@ -63,7 +65,7 @@ La console, sous l'espace de travail, montre ce que le programme écrit :
 25.22
 ```
 
-Le programme envoyé à la carte est du MicroPython, visible dans l'onglet MicroPython ci-dessus. Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](../outils/modes.md).
+Le programme envoyé à la carte est du MicroPython, visible dans l'onglet MicroPython ci-dessus. Les boutons de mode, en haut à droite, affichent ce texte à côté des blocs : voir [Utiliser Vittascience](../outils/vittascience/modes.md).
 
 ## 5. Arrêter le programme
 
@@ -89,7 +91,7 @@ La ligne indiquée est celle du code MicroPython, visible en mode code.
 
 ## Sans Chrome ni Edge
 
-Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](../outils/modes.md)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../../micropython/outils/thonny/index.md) ou [mpremote](../../micropython/outils/mpremote/index.md).
+Firefox et Safari ne savent pas parler à la carte par USB : le site ne peut pas téléverser le programme. Le mode code (voir [Utiliser Vittascience](../outils/vittascience/modes.md)) montre le MicroPython produit par les blocs : le copier, puis l'envoyer à la carte avec [Thonny](../../micropython/outils/thonny/index.md) ou [mpremote](../../micropython/outils/mpremote/index.md).
 
 ## La suite
 

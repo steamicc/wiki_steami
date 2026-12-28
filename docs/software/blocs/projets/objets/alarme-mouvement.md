@@ -32,19 +32,24 @@ Le bouton Menu arme l'alarme, un second appui la désarme. Une fois armée, elle
 ## Comment ça marche
 
 - **Armer et désarmer** : la variable `alarme_armee` vaut vrai ou faux. Le bloc **non** donne le contraire : chaque appui sur Menu change l'état. La pause d'une seconde laisse le temps de retirer la main.
-- **La proximité** : **[VL53L1X] objet à moins de 200 mm** répond vrai si un objet est assez près. Si rien n'est devant la carte, la réponse est faux.
+- **La proximité** : <Selon vittascience="[VL53L1X] objet à moins de 200 mm" makecode="objet à moins de 200 mm" /> répond vrai si un objet est assez près. Si rien n'est devant la carte, la réponse est faux.
 - **Le mouvement** : les variables `x`, `y` et `z` reçoivent l'accélération dans trois directions, en **g**. Le programme les compare à celles du tour précédent, gardées dans `x_avant`, `y_avant` et `z_avant`, et additionne les trois écarts dans `variation`. Le bloc **valeur absolue** retire leur signe.
 - **La première mesure** après un appui sur Menu sert seulement de point de départ : `premiere_mesure` évite une fausse alerte.
 - **La fonction `sonner_alarme`** écrit la raison et joue un son aigu d'une demi-seconde.
+
+<Vittascience>
+
 - **Dans tous les cas** contient le bloc qui coupe le son quand le programme s'arrête.
+
+</Vittascience>
 
 Pourquoi comparer deux mesures ? Même posée sur une table, la carte sent la pesanteur, environ 1 g. Seul un **changement** montre qu'elle a bougé. Un déplacement très lent peut donc passer inaperçu.
 
 ## À essayer
 
 1. Rendre l'alarme plus sensible, en donnant 0,1 à `SEUIL_MOUVEMENT`, puis moins sensible, avec 1. Trop sensible, elle peut sonner pour une table qui tremble.
-2. Surveiller moins loin : mettre 100 dans le bloc **[VL53L1X] objet à moins de … mm**.
-3. Se donner cinq secondes pour s'éloigner : remplacer 1000 par 5000 dans le bloc **attendre** qui suit l'appui sur Menu.
+2. Surveiller moins loin : mettre 100 dans le bloc <Selon vittascience="[VL53L1X] objet à moins de … mm" makecode="objet à moins de … mm" />.
+3. Se donner cinq secondes pour s'éloigner : remplacer 1000 par 5000 dans la pause qui suit l'appui sur Menu.
 4. Tenter de voler la carte sans la faire sonner.
 
 **Défi** : allumer la LED rouge pendant l'alarme, pour les personnes qui n'entendent pas le son. Tout se passe dans la fonction `sonner_alarme` (voir [Faire clignoter la LED](/docs/software/blocs/apprendre/premiers-programmes/led)).

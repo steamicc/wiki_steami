@@ -40,7 +40,7 @@ La corde et son nœud, qui se rapproche du joueur en tête. À la fin, le nom du
 <details>
 <summary>Une solution</summary>
 
-Remplacer **affecter à noeud la valeur 0** par **la valeur -3**.
+Au début de la boucle, donner à `noeud` la valeur -3 au lieu de 0.
 
 </details>
 

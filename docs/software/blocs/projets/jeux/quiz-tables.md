@@ -17,7 +17,7 @@ Réviser les tables de multiplication en dix questions. Pour chacune, l'écran p
 1. Lire la multiplication en haut de l'écran.
 2. Choisir la réponse : **bouton A** pour celle de gauche, **bouton B** pour celle de droite. Le temps n'est pas limité.
 3. L'écran dit si la réponse est juste, puis passe à la question suivante.
-4. Après dix questions, lire son score. **Téléverser** ou **Reset** relance une partie.
+4. Après dix questions, lire son score. <Selon vittascience="Téléverser" makecode="Télécharger" /> ou **Reset** relance une partie.
 
 ## À l'écran
 
@@ -41,7 +41,7 @@ La multiplication et les deux réponses. À la fin, le score sur 10.
 <details>
 <summary>Une solution</summary>
 
-Remplacer **entier aléatoire entre 2 et 9** par le nombre 7 dans **affecter à a**. `b` reste tiré au sort.
+Remplacer <Selon vittascience="entier aléatoire entre 2 et 9" makecode="nombre au hasard de 2 à 9" /> par le nombre 7 dans <Selon vittascience="affecter à a" makecode="définir a" />. `b` reste tiré au sort.
 
 </details>
 

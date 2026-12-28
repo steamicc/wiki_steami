@@ -10,7 +10,9 @@ description: 'Faire varier une luminosité ou une vitesse.'
 
 ![Un personnage pousse un curseur ; cinq ampoules brillent de plus en plus fort](/img/software/explorer/broches-pwm-banniere.webp)
 
-Trois blocs produisent un signal carré sur les broches P7, P10 et P11 : de quoi faire varier la luminosité d'une LED ou piloter un servomoteur.
+Des blocs produisent un signal carré sur les broches P7, P10 et P11 : de quoi faire varier la luminosité d'une LED ou piloter un servomoteur.
+
+<Vittascience>
 
 | Bloc                                                              | Ce qu'il fait                                                  |
 | ----------------------------------------------------------------- | -------------------------------------------------------------- |
@@ -20,9 +22,22 @@ Trois blocs produisent un signal carré sur les broches P7, P10 et P11 : de quoi
 
 Le signal part à 100 Hz. Une valeur hors de la plage 0 à 100 est ramenée à 0 ou 100 %.
 
+</Vittascience>
+
+<MakeCode>
+
+| Bloc                                              | Ce qu'il fait                                                                                  |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **écrire la valeur analogique … sur la broche …** | règle la part du temps où la broche est à 1 : de 0, toujours éteinte, à 1023, toujours allumée |
+| **régler les impulsions de la broche … à … Hz**   | choisit la fréquence, pour la prochaine écriture                                               |
+
+Ces blocs sont dans **Broches**, groupe **Analogique**. Le signal part à 1000 Hz. Écrire **0** le coupe : la broche reste à 0. La part du temps à 1 s'appelle le rapport cyclique ; dans le programme, un calcul change le pourcentage en valeur de 0 à 1023.
+
+</MakeCode>
+
 Ce programme allume puis éteint peu à peu, 3 fois, une LED branchée sur P10, par pas de 6,25 %, puis l'éteint :
 
-<Blocs sample="io/pwm" alt="Programme en blocs : au démarrage, répéter 3 fois : compter avec niveau de 0 à 16 par pas de 1, écrire le rapport cyclique niveau × 6.25 % sur la broche PWM P10 et attendre 30 millisecondes, puis compter avec niveau de 16 à 0 par pas de -1, mêmes blocs ; enfin arrêter le signal PWM de la broche P10" />
+<Blocs sample="io/pwm" alt="Programme en blocs : au démarrage, répéter 3 fois : faire monter niveau de 0 à 16, écrire le rapport cyclique niveau × 6,25 % sur la broche P10 et attendre 30 millisecondes à chaque pas, puis faire redescendre niveau de la même façon ; enfin mettre P10 à 0" />
 
 ## Essayer
 
@@ -36,6 +51,16 @@ Ce programme allume puis éteint peu à peu, 3 fois, une LED branchée sur P10, 
 
 Le buzzer utilise le même timer que P7 et P11 : ne pas jouer de son pendant un signal sur ces broches. Le détail est dans [Sortie PWM](/docs/software/micropython/explorer/broches/connecteur/pwm).
 
+<Vittascience>
+
 **Entrées/Sorties › Entrées externes** et **Actionneurs** lisent des modules Grove (bouton, potentiomètre, joystick) et commandent un servomoteur ou un relais branchés sur ces broches.
+
+</Vittascience>
+
+<MakeCode>
+
+La catégorie **Broches** a aussi des blocs pour un servomoteur (**tourner le servo de … à … °**) et pour un buzzer (**jouer … Hz sur le buzzer de …**) branchés sur ces broches.
+
+</MakeCode>
 
 Le branchement et un programme complet sont dans [Animer un servomoteur](/docs/software/blocs/apprendre/montages/servomoteur).

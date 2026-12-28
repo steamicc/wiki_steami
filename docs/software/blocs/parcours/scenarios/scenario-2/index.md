@@ -55,6 +55,8 @@ Le code 0 veut dire « loin » dans le scénario 1 et « proche » dans le scén
 
 :::
 
+<ChoixEditeur />
+
 **Matériel** : quatre cartes, une par rôle, chacune avec la [pile radio](/docs/software/preparer/pile-radio) (voir [Réseaux de cartes](/docs/software/blocs/parcours/scenarios)).
 
 ## Le code échangé
@@ -66,6 +68,12 @@ Le code 0 veut dire « loin » dans le scénario 1 et « proche » dans le scén
 | `STeaMi-R2` | le même code, sur 1 octet       | comme `STeaMi-R1`                             |
 
 L'actionneur n'annonce rien.
+
+<MakeCode>
+
+Avec MakeCode, une valeur annoncée occupe toujours 2 octets. Cela ne change rien à l'échange : les autres cartes lisent le même nombre.
+
+</MakeCode>
 
 ## Mettre en route {#mise-en-route}
 

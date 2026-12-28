@@ -12,7 +12,7 @@ Un appui allume une couleur de la LED, le suivant l'éteint : A pour la rouge, B
 
 ![La carte STeaMi V1c avec sa LED allumée](/img/software/io/leds-v1c.webp)
 
-<Blocs sample="io/leds-boutons" alt="Programme en blocs : au démarrage, essayer de répéter tant que vrai : si le bouton A a été appuyé, écrire A_BUTTON pressed et inverser la LED rouge ; si le bouton B a été appuyé, écrire B_BUTTON pressed et inverser la LED verte ; si le bouton Menu a été appuyé, écrire MENU_BUTTON pressed et inverser la LED bleue ; attendre 10 millisecondes ; dans tous les cas éteindre toutes les LED" />
+<Blocs sample="io/leds-boutons" alt="Programme en blocs : répéter sans fin : si le bouton A a été appuyé, écrire A_BUTTON pressed et inverser la LED rouge ; si le bouton B a été appuyé, écrire B_BUTTON pressed et inverser la LED verte ; si le bouton Menu a été appuyé, écrire MENU_BUTTON pressed et inverser la LED bleue ; attendre 10 millisecondes" />
 
 ## Essayer
 
@@ -22,10 +22,16 @@ Un appui allume une couleur de la LED, le suivant l'éteint : A pour la rouge, B
 2. Appuyer sur le bouton B : la verte s'ajoute à la rouge, et la LED devient jaune.
 3. Appuyer sur Menu : les trois couleurs ensemble donnent du blanc.
 4. Appuyer sur le bouton A et le garder enfoncé : la rouge s'éteint, une seule fois. Il reste du cyan, le vert et le bleu.
-5. Arrêter le programme : la LED s'éteint.
+5. Appuyer encore sur B et sur Menu : la LED s'éteint.
+
+<Vittascience>
+
+À l'arrêt du programme, le bloc **dans tous les cas** éteint la LED, quelle que soit sa couleur.
+
+</Vittascience>
 
 ## Comment ça marche
 
-**[LED] inverser la LED** allume une couleur éteinte et éteint une couleur allumée.
+<Selon vittascience="[LED] inverser la LED" makecode="inverser l'état de la LED" /> allume une couleur éteinte et éteint une couleur allumée.
 
 **a été appuyé** ne répond vrai qu'une fois par appui, même si le bouton reste enfoncé. Avec **est appuyé**, la LED changerait à chaque tour de boucle, cent fois par seconde.

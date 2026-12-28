@@ -16,10 +16,10 @@ Combien de temps la batterie tient-elle ? Chaque minute, la carte ajoute une lig
 
 [![Câble USB débranché, la carte ajoute chaque minute une ligne au fichier. Débrancher ensuite la batterie, puis brancher l'USB seul : l'ordinateur lit le fichier et trace la charge qui baisse](/img/diagrams/batterie-journal-blocs.svg)](pathname:///img/diagrams/batterie-journal-blocs.svg)
 
-1. Batterie et câble USB branchés, téléverser le programme : la console écrit tout de suite une ligne, par exemple `0;3.987;82;120` : les secondes, la tension (V), la charge (%) et le courant (mA). La même ligne s'ajoute au fichier `BATTERIE.CSV`.
+1. Batterie et câble USB branchés, envoyer le programme à la carte : la console écrit tout de suite une ligne, par exemple `0;3.987;82;120` : les secondes, la tension (V), la charge (%) et le courant (mA). La même ligne s'ajoute au fichier `BATTERIE.CSV`.
 2. Attendre une minute : une deuxième ligne s'écrit, avec 60 secondes environ. Câble branché, la batterie se recharge : le courant est positif ou nul.
 3. Débrancher le câble USB et laisser la carte sur sa batterie, par exemple une heure ou deux : le programme continue, et le courant est négatif.
-4. Débrancher la batterie, puis brancher le câble USB seul : le fichier est à jour sur l'ordinateur (voir [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-usb)). L'ouvrir avec un tableur. À la fin, téléverser un autre programme : sinon chaque démarrage ajoute des lignes.
+4. Débrancher la batterie, puis brancher le câble USB seul : le fichier est à jour sur l'ordinateur (voir [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-usb)). L'ouvrir avec un tableur. À la fin, envoyer un autre programme : sinon chaque démarrage ajoute des lignes.
 
 ## Comment ça marche
 
@@ -40,6 +40,6 @@ La carte n'a qu'un seul fichier. Le programme le renomme et ajoute ses lignes à
 <details>
 <summary>Une solution</summary>
 
-Dans la condition de la boucle **tant que**, ajouter **et** : `pret` **et** charge de la batterie ≥ 20.
+Dans la condition de la boucle **tant que**, ajouter un bloc **et** : `pret` **et** charge de la batterie ≥ 20.
 
 </details>

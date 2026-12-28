@@ -129,4 +129,4 @@ Dans une fenêtre large, le simulateur est à droite du code, et le dernier bout
 - [Essayer et envoyer sur la carte](../carte.md) : passer du simulateur à la carte.
 - [Les courbes](../courbes.md) : tracer une mesure pendant que le curseur bouge.
 - [Dépannage](../depannage.md#le-simulateur-ne-démarre-pas) : quand le simulateur ne démarre pas.
-- [Le simulateur des blocs](../../../../blocs/outils/simulateur.md) : celui de Vittascience.
+- [Le simulateur des blocs](../../../../blocs/outils/vittascience/simulateur.md) : celui de Vittascience.

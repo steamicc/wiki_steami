@@ -172,6 +172,21 @@ Ce bloc :
 
 La balise `LienSample`, avec l'attribut `id` de la forme `<page>/<exemple>`, disponible dans toutes les pages sans import, fait un lien vers le dossier du programme, à la version du dépôt suivie par le wiki, pour montrer les fichiers annexes. Son texte par défaut est le chemin `examples/<page>/<exemple>` ; un texte entre les deux balises le remplace. `confirm="…"` s'ajoute aux marques du bloc quand le programme modifie la carte de façon durable, comme pour les exemples de la bibliothèque.
 
+## Écrire une page de blocs pour deux éditeurs
+
+Une page de `docs/software/blocs` convient à Vittascience et à MakeCode. Le choix fait au-dessus d'un programme (`<Blocs sample="…" />`) change aussi les explications, grâce à ces composants, disponibles sans import :
+
+| Composant                                                              | Usage                                                                                    |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `<Selon vittascience="attendre 1 seconde" makecode="pause 1000 ms" />` | Le nom d'un bloc dans une phrase, en gras. Texte simple, sans lien ni Markdown.          |
+| `<Vittascience>…</Vittascience>`, `<MakeCode>…</MakeCode>`             | Des paragraphes, une liste, un tableau ou une image, avec une ligne vide avant et après. |
+| `<ChoixEditeur />`                                                     | Les boutons du choix, pour une page qui a ces composants mais aucun programme.           |
+
+- Ne pas mettre de titre dans `<Vittascience>` ni `<MakeCode>` : le sommaire de la page le montrerait toujours.
+- Écrire une seule fois ce qui vaut pour les deux éditeurs.
+- Reprendre le nom exact des blocs. Ceux de MakeCode se lisent sur l'image du programme, dans `static/blocs/makecode/`.
+- Une page de `outils/vittascience` ou de `outils/makecode` ne parle que de son éditeur.
+
 ## Simuler un programme
 
 Le mot `simuler` et une consigne, sur un bloc qui a déjà le bouton **Essayer sur la carte**, ajoutent le bouton **Simuler** : le programme tourne dans une carte simulée, au-dessus du code.

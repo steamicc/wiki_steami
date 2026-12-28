@@ -27,7 +27,7 @@ La distance de l'obstacle, sur une jauge.
 
 ## Le programme
 
-<Blocs sample="vl53l1x/parking-sensor" alt="Programme en blocs : au démarrage, essayer de répéter tant que vrai : affecter à distance la distance du VL53L1X en mm ; si distance > 0 et distance < 200, l'écrire dans la console, jouer 1600 Hz pendant 20 ms, attendre 20 + 3 × distance millisecondes ; sinon arrêter le son et attendre 50 millisecondes ; dans tous les cas arrêter le son" />
+<Blocs sample="vl53l1x/parking-sensor" alt="Programme en blocs : répéter indéfiniment : affecter à distance la distance du VL53L1X en mm ; si distance > 0 et distance < 200, l'écrire dans la console, jouer 1600 Hz pendant 20 ms, attendre 20 + 3 × distance millisecondes ; sinon arrêter le son et attendre 50 millisecondes" />
 
 ## Comprendre le programme
 

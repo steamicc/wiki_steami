@@ -39,7 +39,7 @@ module.exports = [
   // Comment fonctionne Vittascience, rangé dans Utiliser Vittascience.
   {
     from: '/docs/software/blocs/fonctionnement',
-    to: '/docs/software/blocs/outils/fonctionnement',
+    to: '/docs/software/blocs/outils/vittascience/fonctionnement',
   },
   // Essayer le code sur la carte, fondu dans Premier essai pas à pas.
   {

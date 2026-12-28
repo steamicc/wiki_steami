@@ -12,7 +12,7 @@ description: "Mesurer le bruit en dB et l'afficher."
 
 Ce programme affiche le bruit autour de la carte sur l'écran, en décibels, et l'écrit dans la console deux fois par seconde :
 
-<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, actualiser l'écran, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
+<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
 
 ## Essayer
 
@@ -33,7 +33,7 @@ Le niveau est une estimation, pas la mesure d'un sonomètre. Il va d'environ 30 
 
 ## La fenêtre
 
-Le niveau est calculé sur une courte durée de son, la fenêtre : 100 ms par défaut. Le bloc **[IMP34DT05] mesurer le niveau sur … ms** la règle, de 1 à 4000 ms ; la raccourcir aide à attraper un claquement de mains. Voir [La fenêtre](/docs/software/micropython/explorer/son/microphone/reglages#la-fenêtre).
+Le niveau est calculé sur une courte durée de son, la fenêtre : 100 ms par défaut. Le bloc <Selon vittascience="[IMP34DT05] mesurer le niveau sur … ms" makecode="mesurer le niveau sonore sur … ms" /> la règle, de 1 à 4000 ms ; la raccourcir aide à attraper un claquement de mains. Voir [La fenêtre](/docs/software/micropython/explorer/son/microphone/reglages#la-fenêtre).
 
 ## Le volume
 
@@ -45,4 +45,4 @@ Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le n
 
 ## Afficher le niveau sur l'écran
 
-Le programme du haut de la page affiche le niveau en chiffres. Pour une jauge, remplacer **[Écran] afficher la valeur** par **[Écran] afficher la jauge**, avec min 30 et max 100, la plage de lecture : voir [Jauge](/docs/software/blocs/explorer/ecran/widgets/jauge).
+Le programme du haut de la page affiche le niveau en chiffres. Pour une jauge, remplacer <Selon vittascience="[Écran] afficher la valeur" makecode="afficher la valeur" /> par <Selon vittascience="[Écran] afficher la jauge, avec min 30 et max 100" makecode="afficher la jauge … de 30 à 100" />, la plage de lecture : voir [Jauge](/docs/software/blocs/explorer/ecran/widgets/jauge).

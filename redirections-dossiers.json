@@ -377,5 +377,14 @@
   "/docs/software/micropython/parcours/fiches-lab": "/docs/software/pour-la-classe",
   "/docs/software/arduino/parcours/fiches-lab": "/docs/software/pour-la-classe",
   "/docs/software/micropython/explorer/avance/carte/drivers": "/docs/software/micropython/explorer/avance/carte/pilotes",
-  "/docs/software/arduino/explorer/avance/carte/drivers": "/docs/software/arduino/explorer/avance/carte/pilotes"
+  "/docs/software/arduino/explorer/avance/carte/drivers": "/docs/software/arduino/explorer/avance/carte/pilotes",
+  "/docs/software/blocs/outils/console": "/docs/software/blocs/outils/vittascience/console",
+  "/docs/software/blocs/outils/editeur": "/docs/software/blocs/outils/vittascience/editeur",
+  "/docs/software/blocs/outils/fenetre": "/docs/software/blocs/outils/vittascience/fenetre",
+  "/docs/software/blocs/outils/fichiers": "/docs/software/blocs/outils/vittascience/fichiers",
+  "/docs/software/blocs/outils/fonctionnement": "/docs/software/blocs/outils/vittascience/fonctionnement",
+  "/docs/software/blocs/outils/modes": "/docs/software/blocs/outils/vittascience/modes",
+  "/docs/software/blocs/outils/projet": "/docs/software/blocs/outils/vittascience/projet",
+  "/docs/software/blocs/outils/simulateur": "/docs/software/blocs/outils/vittascience/simulateur",
+  "/docs/software/blocs/outils/televerser": "/docs/software/blocs/outils/vittascience/televerser"
 }

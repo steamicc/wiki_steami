@@ -34,7 +34,7 @@ Deux mesures fortes de suite sont nécessaires, et la LED attend 400 ms de calme
 <details>
 <summary>Une solution</summary>
 
-Affecter 0 à `nombre` au démarrage. Quand la LED s'allume, ajouter 1 à `nombre` et l'écrire dans la console.
+Donner à `nombre` la valeur 0 au démarrage. Quand la LED s'allume, ajouter 1 à `nombre` et l'écrire dans la console.
 
 </details>
 

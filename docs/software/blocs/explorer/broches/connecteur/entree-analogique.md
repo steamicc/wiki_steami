@@ -10,9 +10,19 @@ description: "Lire une tension, par exemple celle d'un potentiomètre."
 
 ![Un personnage tourne un gros bouton ; le niveau monte dans une éprouvette graduée](/img/software/explorer/broches-entree-analogique-banniere.webp)
 
+<Vittascience>
+
 Ce programme écrit chaque seconde dans la console la tension de la broche P0, en volts. Le bloc **lire la broche analogique …** donne une valeur de 0 à 4095, et **convertir … sur 12 bits en tension** la change en volts (le choix **16** bits sert aux valeurs de 0 à 65535) :
 
-<Blocs sample="io/entree-analogique" alt="Programme en blocs : répéter indéfiniment, écrire dans la console convertir lire la broche analogique P0 sur 12 bits en tension, attendre 1 seconde" />
+</Vittascience>
+
+<MakeCode>
+
+Ce programme écrit chaque seconde dans la console la tension de la broche P0, en volts. Le bloc **valeur analogique de la broche …** donne une valeur de 0 (0 V) à 1023 (3,3 V), et un calcul la change en volts. Six broches mesurent une tension : P0, P1, P2, P3, P4 et P10.
+
+</MakeCode>
+
+<Blocs sample="io/entree-analogique" alt="Programme en blocs : répéter indéfiniment, lire la broche analogique P0, convertir la valeur en volts et l'écrire dans la console, attendre 1 seconde" />
 
 ## Essayer
 

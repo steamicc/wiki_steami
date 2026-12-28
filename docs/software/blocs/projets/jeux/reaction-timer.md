@@ -29,21 +29,32 @@ Appuyer avant « GO ! » fait perdre la manche : « Trop tôt ! ».
 
 ## Le programme
 
-<Blocs sample="mcp23009e/reaction-timer" alt="Programme en blocs : au démarrage, affecter à temps une liste vide ; compter avec manche de 1 à 6 par pas de 1 : afficher Manche et Attendre..., attendre un nombre aléatoire de millisecondes entre 1000 et 5000 ; si le bouton A a été appuyé, afficher Trop tôt !, sinon afficher GO !, noter l'heure, répéter jusqu'à ce que A soit appuyé, affecter à reaction les millisecondes écoulées, l'ajouter à temps, l'écrire et l'afficher ; attendre 1500 millisecondes ; à la fin, afficher le minimum de la liste, ou Aucun temps si elle est vide ; définir afficher avec titre et texte" />
+<Blocs sample="mcp23009e/reaction-timer" alt="Programme en blocs : au démarrage, affecter à temps une liste vide ; pour chacune des cinq manches : afficher Manche et Attendre..., attendre un nombre aléatoire de millisecondes entre 1000 et 5000 ; si le bouton A a été appuyé, afficher Trop tôt !, sinon afficher GO !, noter l'heure, répéter jusqu'à ce que A soit appuyé, affecter à reaction les millisecondes écoulées, l'ajouter à temps, l'écrire et l'afficher ; attendre 1500 millisecondes ; à la fin, afficher le minimum de la liste, ou Aucun temps si elle est vide ; définir afficher avec titre et texte" />
 
 ## Comprendre le programme
 
 - **Pourquoi l'attente change-t-elle à chaque fois ?** Pour empêcher de deviner. Elle est tirée au hasard, entre une et cinq secondes.
 - **Comment repérer un appui trop tôt ?** Pendant l'attente, le programme ne regarde pas le bouton, mais la carte retient l'appui. **a été appuyé** le retrouve ensuite.
 - **À quoi sert la variable `oublier` ?** Lire le bouton à la fin d'une manche efface un appui en trop, qui compterait pour la suivante.
+
+<Vittascience>
+
 - **Pourquoi compter de 1 à 6 pour cinq manches ?** **compter avec manche de 1 à 6** s'arrête juste avant 6.
+
+</Vittascience>
+
+<MakeCode>
+
+- **Comment compter cinq manches ?** La variable `manche` part de 1 et augmente de 1 à la fin de chaque tour. La boucle **tant que** s'arrête quand elle dépasse 5.
+
+</MakeCode>
 
 **Défi** : afficher aussi la moyenne des temps, dans la console.
 
 <details>
 <summary>Une solution</summary>
 
-À la fin, sous **écrire dans la console** « Meilleur », ajouter un bloc qui écrit **somme de la liste temps ÷ longueur de temps**, arrondie.
+À la fin, sous <Selon vittascience="écrire dans la console" makecode="envoyer le texte" /> « Meilleur », ajouter un bloc qui écrit <Selon vittascience="somme de la liste temps ÷ longueur de temps" makecode="moyenne de temps" />, arrondie.
 
 </details>
 

@@ -48,7 +48,7 @@ lien: '/docs/software/blocs/projets/plusieurs/ble-steami-adv',
 
 # À plusieurs cartes
 
-Des cartes qui jouent, s'accordent, préviennent ou se contaminent, par Bluetooth. Chaque projet se fait à partir de deux cartes, avec le même programme sur chacune. Les annonces ont le même format dans les trois langages : une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+Des cartes qui jouent, s'accordent, préviennent ou se contaminent, par Bluetooth. Chaque projet se fait à partir de deux cartes, avec le même programme sur chacune. Les annonces ont le même format dans les trois langages : une carte programmée en blocs entend une carte programmée en MicroPython ou en Arduino. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Le programme envoyé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Téléverser avec Vittascience](/docs/software/blocs/outils/vittascience/fonctionnement#ce-que-fait-téléverser) ou [Télécharger avec MakeCode](/docs/software/blocs/outils/makecode/telecharger)).
 
 <AccueilCartes cartes={cartes} />
 

@@ -2,7 +2,7 @@ function dessiner(couleur: number, visage: boolean, image: number) {
     screen.clear()
     if (visage) {
         screen.title(nom, couleur)
-        screen.face(ScreenFace.Happy, ScreenSize.Big, couleur)
+        screen.face(ScreenFace.Happy, ScreenSize.Small, couleur)
     } else if (petit) {
         screen.text(nom, ScreenPlace.Center, 1, couleur)
     } else {

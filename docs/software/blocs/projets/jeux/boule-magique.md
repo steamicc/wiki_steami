@@ -19,7 +19,17 @@ Poser une question à la carte et recevoir une réponse au hasard, comme avec un
 3. La retourner, écran vers le haut : une réponse s'affiche.
 4. Pour une autre question, recommencer à l'étape 1.
 
+<Vittascience>
+
 Dans le simulateur de Vittascience, le curseur **Accéléromètre · Z** retourne la carte : 1 g la met écran vers le bas, -1 g la remet à l'endroit.
+
+</Vittascience>
+
+<MakeCode>
+
+Dans le simulateur, le curseur **pencher en avant ou en arrière**, sous la carte, la retourne : 180° la met écran vers le bas, 0° la remet à l'endroit.
+
+</MakeCode>
 
 ## À l'écran
 
@@ -29,11 +39,11 @@ Au démarrage, « Retourne-moi ». Ensuite, la réponse tirée au hasard, au cen
 
 ## Le programme
 
-<Blocs sample="projets/boule-magique" alt="Programme en blocs : au démarrage, affecter à reponses une liste de six réponses et à retournee la valeur faux, afficher Une question ? et Retourne-moi ; répéter indéfiniment : affecter à position l'orientation de la carte ; si position = SCREEN_DOWN alors affecter à retournee la valeur vrai ; sinon si position = SCREEN_UP et retournee alors affecter à retournee la valeur faux, tirer une réponse au hasard dans la liste, l'écrire dans la console et l'afficher ; attendre 50 millisecondes" />
+<Blocs sample="projets/boule-magique" alt="Programme en blocs : au démarrage, affecter à reponses une liste de six réponses et à retournee la valeur faux, afficher Une question ? et Retourne-moi ; répéter indéfiniment : affecter à position l'orientation de la carte ; si l'écran est vers le bas alors affecter à retournee la valeur vrai ; sinon si l'écran est vers le haut et retournee alors affecter à retournee la valeur faux, tirer une réponse au hasard dans la liste, l'écrire dans la console et l'afficher ; attendre 50 millisecondes" />
 
 ## Comprendre le programme
 
-- **Comment la carte sait-elle qu'elle est retournée ?** L'accéléromètre sent la pesanteur, donc où est le bas. Il donne un mot : `SCREEN_DOWN` quand l'écran est vers le bas, `SCREEN_UP` quand il est vers le haut.
+- **Comment la carte sait-elle qu'elle est retournée ?** L'accéléromètre sent la pesanteur, donc où est le bas. Il donne une position : <Selon vittascience="SCREEN_DOWN" makecode="écran vers le bas" /> ou <Selon vittascience="SCREEN_UP" makecode="écran vers le haut" />.
 - **À quoi sert la variable `retournee` ?** Elle se souvient que l'écran a été vers le bas. Sans elle, une carte simplement posée écran vers le haut donnerait des réponses sans arrêt.
 - **D'où vient la réponse ?** Le programme en tire une au hasard dans une liste. La carte ne connaît pas la question !
 
@@ -42,7 +52,7 @@ Au démarrage, « Retourne-moi ». Ensuite, la réponse tirée au hasard, au cen
 <details>
 <summary>Une solution</summary>
 
-Changer les textes de **liste avec les éléments**, puis cliquer deux fois sur son **+** et placer un texte dans chaque nouvel emplacement. Garder des réponses courtes, pour qu'elles tiennent sur l'écran rond.
+Changer les textes de <Selon vittascience="liste avec les éléments" makecode="tableau de" />, puis cliquer deux fois sur son **+** et placer un texte dans chaque nouvel emplacement. Garder des réponses courtes, pour qu'elles tiennent sur l'écran rond.
 
 </details>
 

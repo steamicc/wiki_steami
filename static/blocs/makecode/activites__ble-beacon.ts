@@ -10,7 +10,7 @@ forever(function () {
         temperature = valeur
     }
     centiemes = temperature * 100
-    radio.announceNamed(nom_appareil, Math.trunc(centiemes))
+    radio.announceNumber(Math.trunc(centiemes))
     screen.clear()
     screen.title("BALISE BLE")
     screen.value(Math.roundDecimals(temperature, 1), "C")

@@ -16,17 +16,28 @@ Le **code Morse** transmet un message avec deux signaux seulement, un court et u
 
 Le bouton A joue un point, le bouton B un trait. La console écrit `.` ou `-` à chaque signal.
 
-<Blocs sample="inovmicro/i06-code-morse" alt="Après l'affichage d'un message d'accueil, une boucle répétée indéfiniment teste les boutons : si A a été appuyé, afficher « . », jouer 440 Hz pendant 100 ms et attendre 100 ms ; si B a été appuyé, afficher « - », jouer 440 Hz pendant 300 ms et attendre 300 ms. À l'arrêt du programme, le son est coupé." />
+<Blocs sample="inovmicro/i06-code-morse" alt="Après l'affichage d'un message d'accueil, une boucle répétée indéfiniment teste les boutons : si A a été appuyé, afficher « . », jouer 440 Hz pendant 100 ms et attendre 100 ms ; si B a été appuyé, afficher « - », jouer 440 Hz pendant 300 ms et attendre 300 ms." />
 
 ![Tableau du code Morse international : les points et les traits de chaque lettre et de chaque chiffre](/img/software/fiches/morse-international.svg)
 
 ## Comment ça marche
 
 - **Le bouton A a été appuyé** répond vrai si A a été appuyé depuis la dernière question. Garder le doigt sur le bouton ne donne donc qu'un seul point. Un appui fait pendant un signal n'est pas perdu : il est joué juste après.
-- **[Buzzer STeaMi] jouer 440 Hz pendant 100 ms** lance le son et passe aussitôt au bloc suivant. Le bloc **attendre** de la même durée laisse le signal se terminer.
+- <Selon vittascience="[Buzzer STeaMi] jouer 440 Hz pendant 100 ms" makecode="jouer la note 440 pendant 100 ms" /> envoie un point. Avec Vittascience, le programme n'attend pas la fin du son : le bloc **attendre** qui suit, de la même durée, laisse le signal se terminer.
 - **Le trait** est fait de la même façon, avec 300 millisecondes.
+
+<Vittascience>
+
 - **La console** écrit les signaux à la suite, sur la même ligne, car la case **end =** du bloc **écrire dans la console** contient un texte vide.
 - **Dans tous les cas** contient le bloc qui coupe le son quand le programme s'arrête.
+
+</Vittascience>
+
+<MakeCode>
+
+- **La console** écrit les signaux à la suite, grâce au bloc **envoyer le texte … sans aller à la ligne**. Elle s'ouvre avec **Afficher données**, sous la carte simulée.
+
+</MakeCode>
 
 Pour être compris, un message respecte des durées, comptées en **unités** :
 
@@ -44,7 +55,7 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 
 1. Envoyer SOS : A A A, une pause, B B B, une pause, A A A. La console doit écrire `...---...`.
 2. Envoyer son prénom, à l'aide du tableau. Quelqu'un d'autre le retrouve à l'oreille.
-3. Aller deux fois plus vite : 50 millisecondes pour le point et 150 pour le trait. Changer chaque durée à deux endroits, dans le bloc du buzzer et dans le bloc **attendre**.
+3. Aller deux fois plus vite : 50 millisecondes pour le point et 150 pour le trait. Changer chaque durée à deux endroits, dans le bloc du buzzer et dans la pause qui le suit.
 
 **Défi** : faire envoyer SOS tout seul par le bouton Menu, avec les bons silences. Un bloc **répéter … fois**, réglé sur 3, évite de recopier les mêmes blocs.
 
@@ -53,6 +64,6 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 - [Code Morse international](https://fr.wikipedia.org/wiki/Code_Morse_international) : la table complète et l'histoire du code.
 - [SOS](https://fr.wikipedia.org/wiki/SOS) : pourquoi ce signal de détresse a été choisi.
 
-Le sens inverse, retrouver les lettres à partir des signaux, est fait par le décodeur Morse, [en MicroPython](/docs/software/micropython/projets/musique/morse-code) ou [en Arduino](/docs/software/arduino/projets/musique/morse-code).
+Le sens inverse, retrouver les lettres à partir des signaux, est fait par le décodeur Morse, [en blocs](/docs/software/blocs/projets/musique/morse-code), [en MicroPython](/docs/software/micropython/projets/musique/morse-code) ou [en Arduino](/docs/software/arduino/projets/musique/morse-code).
 
 _D'après la fiche [Envoyer des messages en code Morse](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i06-code-morse) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

@@ -15,7 +15,7 @@ Porter son nom sur soi, avec des points de couleur qui tournent autour.
 [![Douze points forment un cercle, numérotés de 0 à 11. À chaque image, trois sont allumés : 0, 4 et 8, puis 1, 5 et 9, puis 2, 6 et 10. Les points semblent tourner](/img/diagrams/projet-badge.svg)](pathname:///img/diagrams/projet-badge.svg)
 
 1. Dans le programme, remplacer « Camille » par son prénom, huit lettres au plus.
-2. Téléverser le programme : le nom s'affiche.
+2. Envoyer le programme à la carte : le nom s'affiche.
 3. Appuyer sur le **bouton A** pour changer de couleur, et sur le **bouton B** pour ajouter ou retirer un visage.
 4. Poser la carte écran vers le bas : le dessin s'efface. Il revient quand on la retourne.
 
@@ -40,7 +40,7 @@ Le nom au centre et douze points tout autour, dont trois en couleur.
 <details>
 <summary>Une solution</summary>
 
-Dans **dessiner**, sous le bloc qui écrit le nom en grand, ajouter **[Écran] afficher le sous-titre** avec le texte « 4e B ».
+Dans **dessiner**, sous le bloc qui écrit le nom en grand, ajouter <Selon vittascience="[Écran] afficher le sous-titre" makecode="afficher le sous-titre" /> avec le texte « 4e B ».
 
 </details>
 

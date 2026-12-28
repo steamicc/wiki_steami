@@ -63,14 +63,28 @@ ancres: ['battery-ble-scan-adv'],
 
 ![Une batterie géante remplie de liquide vert se vide par un robinet dans un verre mesureur ; un autre personnage surveille le niveau à la loupe](/img/software/parcours/parcours-consommation-banniere.webp)
 
-Ces activités mesurent le courant que la carte tire de sa batterie avec le bloc **batterie** (voir [Batterie](/docs/software/blocs/explorer/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, écran, capteur, radio. Chaque activité compare un témoin, la carte au repos, aux autres cas.
+Ces activités mesurent le courant que la carte tire de sa batterie avec le bloc <Selon vittascience="[BQ27441] état de charge (%), choix courant moyen (mA)" makecode="batterie : courant (mA)" /> (voir [Batterie](/docs/software/blocs/explorer/batterie)), pendant que la carte fait une chose précise : LED allumées, buzzer, écran, capteur, radio. Chaque activité compare un témoin, la carte au repos, aux autres cas.
+
+<ChoixEditeur />
 
 :::note Avant de commencer
 
 - Les mesures ne valent que sur batterie, câble USB débranché : avec l'USB, la jauge voit la charge et le courant est positif. En décharge, le courant est négatif ; les programmes changent son signe pour afficher une consommation positive.
-- Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)). Téléverser le programme, débrancher le câble USB, puis lire les résultats à l'écran.
+- Le programme envoyé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie. Envoyer le programme à la carte, débrancher le câble USB, puis lire les résultats à l'écran.
 - La jauge donne un entier en mA, moyenné sur environ une seconde : un petit écart, comme celui d'une LED, reste près du bruit de mesure.
 - Sans jauge de batterie, chaque programme le dit dans la console et à l'écran au lieu de mesurer 0 mA, puis attend sans rien faire. Le bouton RESET le relance.
+
+<Vittascience>
+
+Le détail de l'envoi est dans [Ce que fait Téléverser](/docs/software/blocs/outils/vittascience/fonctionnement#ce-que-fait-téléverser).
+
+</Vittascience>
+
+<MakeCode>
+
+Le détail de l'envoi est dans [Télécharger](/docs/software/blocs/outils/makecode/telecharger).
+
+</MakeCode>
 
 :::
 

@@ -14,7 +14,7 @@ La carte devient une balise : elle annonce son nom Bluetooth, `STeaMi-` suivi de
 
 **Matériel** : une carte et un téléphone avec une application de scan Bluetooth.
 
-<Blocs sample="activites/ble-beacon" alt="Programme en blocs : au démarrage, nom_appareil reçoit le nom par défaut de la carte, écrire dans la console Nom de la carte : et nom_appareil, diffuser toutes les 200 ms, temperature vaut 0 ; répéter indéfiniment, valeur reçoit la température, si valeur = valeur, temperature reçoit valeur ; centiemes reçoit temperature × 100 ; diffuser le nom nom_appareil et la valeur centiemes convertie en entier sur 2 octets ; effacer l'écran, afficher le titre BALISE BLE, afficher la valeur temperature arrondie à 1 décimale en C, afficher le sous-titre nom_appareil et Annonce en cours, actualiser l'écran, attendre 1000 millisecondes" />
+<Blocs sample="activites/ble-beacon" alt="Programme en blocs : au démarrage, nom_appareil reçoit le nom de la carte, écrire dans la console Nom de la carte : et nom_appareil, diffuser toutes les 200 ms, temperature vaut 0 ; répéter indéfiniment, valeur reçoit la température, si valeur = valeur, temperature reçoit valeur ; centiemes reçoit temperature × 100 ; diffuser le nom de la carte et la valeur centiemes convertie en entier ; effacer l'écran, afficher le titre BALISE BLE, afficher la valeur temperature arrondie à 1 décimale en C, afficher le sous-titre nom_appareil et Annonce en cours, attendre 1000 millisecondes" />
 
 ## Essayer
 

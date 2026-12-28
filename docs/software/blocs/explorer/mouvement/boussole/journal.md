@@ -39,6 +39,6 @@ La carte n'a qu'un seul fichier. Le programme le renomme et ajoute ses lignes à
 <details>
 <summary>Une solution</summary>
 
-Avant l'attente, ajouter un **si** : si **secondes ≥ 60**, affecter à `pret` la valeur **faux**.
+Avant l'attente, ajouter un **si** : si **secondes ≥ 60**, donner à `pret` la valeur **faux**.
 
 </details>

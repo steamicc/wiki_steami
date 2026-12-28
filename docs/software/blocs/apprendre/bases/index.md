@@ -119,15 +119,17 @@ lien: '/docs/software/blocs/apprendre/bases/mini-projet',
 },
 ];
 
-<!-- cspell:ignore reunir repeter -->
+<!-- cspell:ignore reunir repeter Editeur -->
 
 # Bases de la programmation
 
 Treize programmes courts, une notion chacun. Ils se servent de l'écran, des boutons, de la LED ou d'un capteur, sans aucun montage. Aucune connaissance n'est nécessaire.
 
+<ChoixEditeur />
+
 ## Comment s'en servir
 
-1. **Ouvrir** le programme avec le lien **Ouvrir dans Vittascience**, au-dessus du dessin des blocs. Le [simulateur](../../outils/simulateur.md) le lance sans carte ; avec une carte, cliquer sur **Téléverser**.
+1. **Choisir** son éditeur, **Vittascience** ou **MakeCode**, au-dessus du dessin des blocs, puis ouvrir le programme avec le lien <Selon vittascience="Ouvrir dans Vittascience" makecode="Ouvrir dans MakeCode" />. Le simulateur (celui [de Vittascience](../../outils/vittascience/simulateur.md) ou celui [de MakeCode](../../outils/makecode/simulateur.md)) le lance sans carte ; avec une carte, cliquer sur <Selon vittascience="Téléverser" makecode="Télécharger" />.
 2. **Changer** une valeur (un nombre, une couleur, un texte) et relancer, pour voir ce qu'elle fait.
 3. **Relever le défi**. Une solution est repliée juste en dessous : l'ouvrir seulement après avoir cherché.
 
@@ -158,4 +160,4 @@ Les pages se suivent, de la plus simple à la plus avancée.
 ## Voir aussi
 
 - [Bases de Python](/docs/software/micropython/apprendre/bases) : les mêmes notions en texte, et quelques autres
-- [Des blocs au code](../des-blocs-au-code.md) : lire le MicroPython produit par les blocs
+- [Des blocs au code](../des-blocs-au-code.md) : lire le MicroPython ou le JavaScript que donnent les blocs

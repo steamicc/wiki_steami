@@ -29,7 +29,7 @@ forever(function () {
     screen.textAt("Consommation:", 12, 60)
     texte = mesurer_moyenne()
     console.log("2. Moyenne consommation écran avec texte : " + Math.roundDecimals(texte, 2) + " mA")
-    screen.clear()
+    screen.fill(0xffffff)
     plein = mesurer_moyenne()
     console.log("3. Moyenne consommation plein écran : " + Math.roundDecimals(plein, 2) + " mA")
     screen.clear()

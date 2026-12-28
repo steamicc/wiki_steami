@@ -3,6 +3,9 @@
     "activites/battery-ble-mode": {
       "sample": "v1.80.0"
     },
+    "activites/battery-ble-scan-adv": {
+      "sample": "v1.80.0"
+    },
     "activites/battery-buzzer": {
       "sample": "v1.80.0"
     },
@@ -21,6 +24,9 @@
     "activites/ble-rssi-proximity": {
       "sample": "v1.80.0"
     },
+    "activites/ble-steami-adv": {
+      "sample": "v1.80.0"
+    },
     "activites/calibration-accelerometre": {
       "sample": "v1.80.0"
     },
@@ -33,16 +39,52 @@
     "activites/calibration-temperature": {
       "sample": "v1.80.0"
     },
+    "activites/calibration-verifier-cap": {
+      "sample": "v1.80.0"
+    },
+    "activites/clap-led": {
+      "sample": "v1.80.0"
+    },
+    "activites/dino-steam": {
+      "sample": "v1.80.0"
+    },
+    "activites/led-basic-toggle": {
+      "sample": "v1.80.0"
+    },
+    "activites/led-blink": {
+      "sample": "v1.80.0"
+    },
     "activites/pwm-servo-sweep": {
       "sample": "v1.80.0"
     },
     "activites/scenario-1-peripheral-1": {
       "sample": "v1.80.0"
     },
+    "activites/scenario-1-peripheral-2": {
+      "sample": "v1.80.0"
+    },
+    "activites/scenario-1-relay": {
+      "sample": "v1.80.0"
+    },
     "activites/scenario-2-peripheral-1": {
       "sample": "v1.80.0"
     },
+    "activites/scenario-2-peripheral-2": {
+      "sample": "v1.80.0"
+    },
+    "activites/scenario-2-relay-1": {
+      "sample": "v1.80.0"
+    },
+    "activites/scenario-2-relay-2": {
+      "sample": "v1.80.0"
+    },
     "activites/snake": {
+      "sample": "v1.80.0"
+    },
+    "activites/sound-meter": {
+      "sample": "v1.80.0"
+    },
+    "activites/tic-tac-toe": {
       "sample": "v1.80.0"
     },
     "activites/tuner": {
@@ -64,6 +106,9 @@
       "sample": "v1.80.0"
     },
     "bases/et-ou-non": {
+      "sample": "v1.80.0"
+    },
+    "bases/fonctions": {
       "sample": "v1.80.0"
     },
     "bases/fonctions-resultat": {
@@ -90,13 +135,22 @@
     "boussole/cap": {
       "sample": "v1.80.0"
     },
+    "boussole/inclinee": {
+      "sample": "v1.80.0"
+    },
     "bq27441/battery-logger": {
       "sample": "v1.80.0"
     },
     "bq27441/low-battery-alert": {
       "sample": "v1.80.0"
     },
+    "bq27441/tamagotchi": {
+      "sample": "v1.80.0"
+    },
     "carte/premier-programme": {
+      "sample": "v1.80.0"
+    },
+    "carte/version": {
       "sample": "v1.80.0"
     },
     "communication/console": {
@@ -130,6 +184,9 @@
       "sample": "v1.80.0"
     },
     "ecran/montre": {
+      "sample": "v1.80.0"
+    },
+    "ecran/premier-programme": {
       "sample": "v1.80.0"
     },
     "ecran/texte": {
@@ -168,7 +225,16 @@
     "inovmicro/i05-potentiometre": {
       "sample": "v1.80.0"
     },
+    "inovmicro/i06-code-morse": {
+      "sample": "v1.80.0"
+    },
     "inovmicro/i07-musique": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i08-theremine": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i09-inclinaison": {
       "sample": "v1.80.0"
     },
     "inovmicro/i10-texte-ecran": {
@@ -183,10 +249,22 @@
     "inovmicro/i13-servomoteur": {
       "sample": "v1.80.0"
     },
+    "inovmicro/i14-minuteur": {
+      "sample": "v1.80.0"
+    },
     "inovmicro/i15-collecte-donnees": {
       "sample": "v1.80.0"
     },
+    "inovmicro/t06-bases-micropython": {
+      "sample": "v1.80.0"
+    },
+    "io/appuis-boucle-lente": {
+      "sample": "v1.80.0"
+    },
     "io/attendre-un-appui": {
+      "sample": "v1.80.0"
+    },
+    "io/clignoter-led": {
       "sample": "v1.80.0"
     },
     "io/compteur-de-tapes": {
@@ -195,7 +273,13 @@
     "io/entree-analogique": {
       "sample": "v1.80.0"
     },
+    "io/entree-numerique": {
+      "sample": "v1.80.0"
+    },
     "io/jouer-son": {
+      "sample": "v1.80.0"
+    },
+    "io/led": {
       "sample": "v1.80.0"
     },
     "io/leds-boutons": {
@@ -207,13 +291,22 @@
     "io/melodie": {
       "sample": "v1.80.0"
     },
+    "io/pads": {
+      "sample": "v1.80.0"
+    },
     "io/pwm": {
       "sample": "v1.80.0"
     },
     "io/roi-de-la-montagne": {
       "sample": "v1.80.0"
     },
+    "io/sortie-numerique": {
+      "sample": "v1.80.0"
+    },
     "ism330dl/falling-blocks": {
+      "sample": "v1.80.0"
+    },
+    "ism330dl/maze-game": {
       "sample": "v1.80.0"
     },
     "ism330dl/spirit-level": {
@@ -228,6 +321,9 @@
     "lumiere/couleur": {
       "sample": "v1.80.0"
     },
+    "lumiere/gestes": {
+      "sample": "v1.80.0"
+    },
     "mcp23009e/combination-lock": {
       "sample": "v1.80.0"
     },
@@ -235,6 +331,9 @@
       "sample": "v1.80.0"
     },
     "mcp23009e/menu-navigation": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/morse-code": {
       "sample": "v1.80.0"
     },
     "mcp23009e/music-player": {
@@ -246,6 +345,9 @@
     "mcp23009e/simon": {
       "sample": "v1.80.0"
     },
+    "microphone/claquements": {
+      "sample": "v1.80.0"
+    },
     "microphone/frequence": {
       "sample": "v1.80.0"
     },
@@ -253,6 +355,9 @@
       "sample": "v1.80.0"
     },
     "mouvement/chute": {
+      "sample": "v1.80.0"
+    },
+    "mouvement/imu": {
       "sample": "v1.80.0"
     },
     "projets/alarme-porte": {
@@ -264,7 +369,13 @@
     "projets/bougie": {
       "sample": "v1.80.0"
     },
+    "projets/boule-magique": {
+      "sample": "v1.80.0"
+    },
     "projets/de": {
+      "sample": "v1.80.0"
+    },
+    "projets/epidemie": {
       "sample": "v1.80.0"
     },
     "projets/etages": {
@@ -285,7 +396,13 @@
     "projets/metronome": {
       "sample": "v1.80.0"
     },
+    "projets/mot-sur-le-front": {
+      "sample": "v1.80.0"
+    },
     "projets/oeuf-cuillere": {
+      "sample": "v1.80.0"
+    },
+    "projets/patate-chaude": {
       "sample": "v1.80.0"
     },
     "projets/pi-au-hasard": {
@@ -325,6 +442,9 @@
       "sample": "v1.80.0"
     },
     "steami-screen/station-env": {
+      "sample": "v1.80.0"
+    },
+    "stockage/lire-configuration": {
       "sample": "v1.80.0"
     },
     "stockage/usb": {

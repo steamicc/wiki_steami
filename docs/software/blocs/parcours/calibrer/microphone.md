@@ -22,9 +22,9 @@ Comparer le niveau du microphone à celui d'un sonomètre, corriger l'écart, pu
 
 ## Mesurer un son de référence {#microphone-mesurer}
 
-Jouer le son et lire le niveau du sonomètre, puis l'écrire dans le bloc **affecter à reference** (70 dB dans l'exemple) et téléverser le programme. Jouer de nouveau le même son, sans changer le volume, et appuyer sur **A** : le programme fait la moyenne de 25 mesures, en 5 secondes.
+Jouer le son et lire le niveau du sonomètre, puis l'écrire dans le bloc <Selon vittascience="affecter à reference" makecode="définir reference à" /> (70 dB dans l'exemple) et envoyer le programme à la carte. Jouer de nouveau le même son, sans changer le volume, et appuyer sur **A** : le programme fait la moyenne de 25 mesures, en 5 secondes.
 
-<Blocs sample="activites/calibration-microphone" alt="Programme en blocs : au démarrage, reference vaut 70 et ecart 0 ; répéter indéfiniment, mesure reçoit le niveau sonore ; si le bouton A a été appuyé, somme reçoit 0, répéter 25 fois ajouter à somme le niveau sonore et attendre 200 millisecondes, puis ecart reçoit somme divisée par 25 moins reference ; effacer l'écran, afficher le titre Son, afficher la valeur mesure moins ecart arrondie en dB, actualiser l'écran, attendre 200 millisecondes" />
+<Blocs sample="activites/calibration-microphone" alt="Programme en blocs : au démarrage, reference vaut 70 et ecart 0 ; répéter indéfiniment, mesure reçoit le niveau sonore ; si le bouton A a été appuyé, somme reçoit 0, répéter 25 fois ajouter à somme le niveau sonore et attendre 200 millisecondes, puis ecart reçoit somme divisée par 25 moins reference ; effacer l'écran, afficher le titre Son, afficher la valeur mesure moins ecart arrondie en dB, attendre 200 millisecondes" />
 
 ## Corriger le niveau {#microphone-corriger}
 
@@ -42,4 +42,4 @@ L'échelle des décibels est logarithmique : 20 dB de plus, c'est une pression a
 
 ## Enregistrer la calibration du microphone {#microphone-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outil MicroPython `calibrate_microphone.py` le fait, et le bloc **[IMP34DT05] niveau sonore (dB)** applique ensuite la correction de lui-même : voir [Enregistrer la calibration du microphone](/docs/software/micropython/parcours/calibrer/microphone#microphone-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la calibration du microphone. L'outil MicroPython `calibrate_microphone.py` le fait, et le bloc <Selon vittascience="[IMP34DT05] niveau sonore (dB)" makecode="niveau sonore (dB)" /> applique ensuite la correction de lui-même : voir [Enregistrer la calibration du microphone](/docs/software/micropython/parcours/calibrer/microphone#microphone-enseignant).

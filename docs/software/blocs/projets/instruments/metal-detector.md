@@ -44,7 +44,7 @@ Une jauge et l'écart avec le champ normal, en microteslas (µT), l'unité du ch
 <details>
 <summary>Une solution</summary>
 
-Ajouter **[LED] allumer la LED rouge** dans le bloc **si ecart > 8**, et **[LED] éteindre toutes les LED** dans une branche **sinon**.
+Ajouter <Selon vittascience="[LED] allumer la LED rouge" makecode="allumer la LED en rouge" /> dans le bloc **si ecart > 8**, et <Selon vittascience="[LED] éteindre toutes les LED" makecode="éteindre la LED" /> dans une branche **sinon**.
 
 </details>
 

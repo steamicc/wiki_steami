@@ -2,16 +2,16 @@ function montrer(direction: number, duree: number) {
     screen.clear()
     if (direction == buttons.button(BoardButton.Up)) {
         screen.text("Haut", ScreenPlace.Top)
-        music.playTone(523, 200)
+        music.tone(523, 200)
     } else if (direction == buttons.button(BoardButton.Down)) {
         screen.text("Bas", ScreenPlace.Bottom)
-        music.playTone(262, 200)
+        music.tone(262, 200)
     } else if (direction == buttons.button(BoardButton.Left)) {
         screen.text("Gauche", ScreenPlace.Left)
-        music.playTone(330, 200)
+        music.tone(330, 200)
     } else {
         screen.text("Droite", ScreenPlace.Right)
-        music.playTone(392, 200)
+        music.tone(392, 200)
     }
     pause(duree)
     screen.clear()
@@ -46,5 +46,5 @@ while (reussi) {
     pause(500)
 }
 console.log("Score : " + (sequence.length - 1))
-music.playTone(200, 600)
+music.tone(200, 600)
 dire("Perdu", "Score : " + (sequence.length - 1))

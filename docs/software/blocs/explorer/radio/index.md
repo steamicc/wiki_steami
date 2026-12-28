@@ -10,7 +10,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Messages radio',
-texte: 'Envoyer un texte, un nombre ou une valeur nommée aux cartes du même groupe (0 à 255) avec les blocs [Radio].',
+texte: 'Envoyer un texte, un nombre ou une valeur nommée aux cartes du même groupe (0 à 255).',
 image: '/img/software/micropython/activites/ble-steami-adv-v1c.webp',
 alt: "L'écran de la carte STeaMi V1c affiche son nom Bluetooth et une valeur radio",
 lien: '/docs/software/blocs/explorer/radio/messages-radio',
@@ -49,9 +49,13 @@ lien: '/docs/software/blocs/explorer/radio/ble-avance',
 
 # Radio et Bluetooth
 
-Les blocs de **Communication › Bluetooth** (et **Radio**) permettent aux cartes STeaMi d'échanger sans fil entre elles, ou de dialoguer avec un téléphone, sans connexion complexe ni câblage.
+Les blocs de radio permettent aux cartes STeaMi d'échanger sans fil entre elles, ou de dialoguer avec un téléphone, sans connexion complexe ni câblage. Ils sont dans <Selon vittascience="Communication › Bluetooth" makecode="Radio" />.
+
+<ChoixEditeur />
 
 ## Choisir les bons blocs
+
+<Vittascience>
 
 | Besoin                                                                            | Page à suivre                                   | Blocs utilisés                                                                |
 | --------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
@@ -61,15 +65,39 @@ Les blocs de **Communication › Bluetooth** (et **Radio**) permettent aux carte
 | Lire la température ou échanger du texte avec un téléphone                        | [Communiquer avec un téléphone](./telephone.md) | **[Bluetooth] publier la température** ou **[Bluetooth] envoyer des données** |
 | Aller vers des services GATT, des connexions ou l'écoute brute                    | [Bluetooth LE avancé](./ble-avance.md)          | Passage en MicroPython ou Arduino                                             |
 
+</Vittascience>
+
+<MakeCode>
+
+| Besoin                                                                            | Page à suivre                                                                           | Blocs utilisés                                                                   |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Envoyer un message ponctuel (texte, nombre, mesure) dans un groupe                | [Messages radio](./messages-radio.md)                                                   | **radio, choisir le groupe**, **envoyer par radio …**, **quand la radio reçoit** |
+| Voir en direct les messages qui circulent dans la salle                           | [Écouteur radio](./ecouteur-radio.md)                                                   | Composant interactif dans le navigateur + carte sonde                            |
+| Diffuser une valeur en continu, mesurer la proximité ou tester dans le simulateur | [Annonces et proximité](./annonces-radio.md)                                            | **annoncer …**, **nombre annoncé par …**, **signal de … (dBm)**                  |
+| Lire la température sur un téléphone                                              | [Une balise](./programmes/balise.md)                                                    | **annoncer le nombre …**                                                         |
+| Se connecter à un téléphone, utiliser des services GATT ou l'écoute brute         | [Communiquer avec un téléphone](./telephone.md), [Bluetooth LE avancé](./ble-avance.md) | Pas de bloc : passage à Vittascience, à MicroPython ou à Arduino                 |
+
+</MakeCode>
+
 ## La pile radio {#la-pile-radio}
 
 Le Bluetooth de la carte a besoin de sa pile radio, un programme installé à part dans le second cœur du microcontrôleur. Sans elle, les blocs Radio et Bluetooth échouent. Voir [Pile radio Bluetooth](/docs/software/preparer/pile-radio) pour la vérifier et l'installer.
 
+<Vittascience>
+
 Les blocs Radio demandent aussi le firmware MicroPython installé par l'éditeur (voir [Installation](/docs/software/blocs/demarrer/installation)).
+
+</Vittascience>
+
+<MakeCode>
+
+Le bloc **la radio est prête** vaut faux quand la pile radio manque.
+
+</MakeCode>
 
 ## Interopérabilité entre Blocs, MicroPython et Arduino {#radio-arduino-blocs}
 
-Les blocs Radio reposent sur `steami.Radio` : une carte programmée en **Blocs**, une carte en **MicroPython** et une carte en **Arduino** (`SteamiRadio`) s'entendent dans les deux sens, aussi bien pour les messages radio par groupe que pour les annonces continues.
+Une carte programmée en **Blocs**, avec Vittascience ou avec MakeCode, une carte en **MicroPython** (`steami.Radio`) et une carte en **Arduino** (`SteamiRadio`) s'entendent dans les deux sens, aussi bien pour les messages radio par groupe que pour les annonces continues.
 
 ## Les pages
 

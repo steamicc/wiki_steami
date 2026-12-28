@@ -39,7 +39,7 @@ D'abord les trois choix, placés comme les directions de la croix. Ensuite, le c
 <details>
 <summary>Une solution</summary>
 
-Après l'attente de 2 secondes, ajouter un **si** : si le plus grand des deux scores vaut 5, écrire « Partie finie » dans la console, puis affecter 0 à `mes_points` et à `ses_points`.
+Après l'attente de 2 secondes, ajouter un **si** : si le plus grand des deux scores vaut 5, écrire « Partie finie » dans la console, puis remettre `mes_points` et `ses_points` à 0.
 
 </details>
 

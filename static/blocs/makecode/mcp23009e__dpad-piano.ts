@@ -1,8 +1,8 @@
 function note_(frequence: number) {
     if (buttons.check(BoardButton.A, ButtonState.IsPressed)) {
-        music.playTone(2 * frequence, 60)
+        music.tone(2 * frequence, 60)
     } else {
-        music.playTone(frequence, 60)
+        music.tone(frequence, 60)
     }
 }
 forever(function () {

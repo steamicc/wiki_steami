@@ -31,9 +31,9 @@ forever(function () {
     if (actif && control.millis() - dernier >= 60000 / tempo) {
         dernier = control.millis()
         if (temps == 0) {
-            music.playTone(1760, 40)
+            music.tone(1760, 40)
         } else {
-            music.playTone(880, 40)
+            music.tone(880, 40)
         }
         temps = (temps + 1) % 4
     }

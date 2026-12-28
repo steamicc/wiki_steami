@@ -59,7 +59,7 @@ lien: '/docs/software/blocs/projets/plusieurs',
 
 # Réaliser un projet
 
-Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque page montre les blocs à assembler et, dessous, le MicroPython qu'ils produisent.
+Des projets complets en blocs, à lancer tels quels puis à transformer. Chaque page montre les blocs à assembler, dans Vittascience ou dans MakeCode, et le même programme en texte.
 
 <AccueilCartes cartes={cartes} />
 

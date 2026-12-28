@@ -38,14 +38,18 @@ Chaque carré vert est une case vivante. En bas, « Tour 12 » veut dire que dou
 - **Les règles en une condition** : une case vit à la génération suivante si ses voisines font 3, ou si ses voisines **et elle-même** font 3.
 - **Tout change d'un coup** : les nouvelles cases vont dans une autre liste, `suivantes`. Changer une case trop tôt fausserait le compte de ses voisines.
 
+<Vittascience>
+
 Le simulateur calcule une génération en trois secondes environ.
+
+</Vittascience>
 
 **Défi** : faire apparaître un **planeur**, cinq cellules qui se déplacent en diagonale, avec le bouton du haut.
 
 <details>
 <summary>Une solution</summary>
 
-Ajouter un **si** pour le bouton haut : affecter à `vivantes` une liste de 144 fois 0, puis pour chaque nombre de la liste 53, 66, 76, 77, 78, mettre cette case à 1. Remettre `numero` à 0.
+Ajouter un **si** pour le bouton haut : donner à `vivantes` une liste de 144 fois 0, puis pour chaque nombre de la liste 53, 66, 76, 77, 78, mettre cette case à 1. Remettre `numero` à 0.
 
 </details>
 

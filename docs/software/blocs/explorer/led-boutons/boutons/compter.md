@@ -14,7 +14,7 @@ Le bloc **nombre d'appuis sur le bouton …** compte chaque appui depuis la ques
 
 Ce programme change l'état de la LED verte à chaque appui sur A et écrit dans la console le nombre d'appuis faits depuis la ligne précédente :
 
-<Blocs sample="io/compteur-de-tapes" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre Appuyer sur A, actualiser l'écran ; répéter indéfiniment, si le bouton A a été appuyé, inverser la LED verte et écrire le nombre d'appuis sur le bouton A dans la console, attendre 50 millisecondes" />
+<Blocs sample="io/compteur-de-tapes" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre Appuyer sur A ; répéter indéfiniment, si le bouton A a été appuyé, inverser la LED verte et écrire le nombre d'appuis sur le bouton A dans la console, attendre 50 millisecondes" />
 
 ## Essayer
 

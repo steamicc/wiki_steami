@@ -41,7 +41,7 @@ Au centre, la température ; en dessous, l'humidité, la pression et l'avis : ID
 <details>
 <summary>Une solution</summary>
 
-Après le premier **si**, en ajouter un autre : si **pression < 1000**, affecter à `ideal` la valeur **faux**.
+Après le premier **si**, en ajouter un autre : si **pression < 1000**, donner à `ideal` la valeur **faux**.
 
 </details>
 

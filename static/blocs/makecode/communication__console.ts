@@ -1,6 +1,5 @@
 console.log("Bonjour !")
 forever(function () {
-    console.log("@Graph:Température:" + sensors.temperature() + "|")
-    pause(50)
+    console.logValue("Température", sensors.temperature())
     pause(1000)
 })

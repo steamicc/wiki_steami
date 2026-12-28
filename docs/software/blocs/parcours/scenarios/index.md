@@ -29,7 +29,21 @@ ancres: ['scenario-2'],
 
 # Réseaux de cartes
 
-Deux scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Téléverser chaque programme sur sa carte, puis débrancher les cartes. Sans deuxième carte, voir [Essayer sans deuxième carte](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+Deux scénarios Bluetooth où chaque carte tient un rôle : un capteur mesure une distance, des relais la transmettent, un actionneur allume une LED. Chaque rôle a son programme. Chaque carte a besoin de sa pile radio (voir [La pile radio](/docs/software/blocs/explorer/radio#la-pile-radio)). Envoyer chaque programme sur sa carte, puis débrancher les cartes.
+
+<ChoixEditeur />
+
+<Vittascience>
+
+Sans deuxième carte, voir [Essayer sans deuxième carte](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
+
+</Vittascience>
+
+<MakeCode>
+
+Il faut de vraies cartes : le simulateur de MakeCode ne joue qu'une seule autre carte, sous un autre nom que ceux des scénarios.
+
+</MakeCode>
 
 <AccueilCartes cartes={cartes} />
 

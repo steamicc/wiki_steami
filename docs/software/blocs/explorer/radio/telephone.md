@@ -10,7 +10,19 @@ import TOCInline from '@theme/TOCInline';
 
 ![Un personnage tient un thermomètre ; la même température s'affiche sur un grand téléphone](/img/software/explorer/radio-telephone-banniere.webp)
 
-Au-delà des échanges entre cartes, les blocs de **Communication › Bluetooth** proposent deux façons de dialoguer directement avec un téléphone ou une tablette. Toutes deux demandent la [pile radio](./index.md#la-pile-radio).
+Au-delà des échanges entre cartes, deux façons permettent de dialoguer directement avec un téléphone ou une tablette. Toutes deux demandent la [pile radio](./index.md#la-pile-radio).
+
+<Vittascience>
+
+Leurs blocs sont dans **Communication › Bluetooth**.
+
+</Vittascience>
+
+<MakeCode>
+
+MakeCode n'a pas de bloc pour se connecter à un téléphone : les programmes et les blocs de cette page sont ceux de Vittascience. Avec MakeCode, une [balise](./programmes/balise.md) annonce une mesure qu'un téléphone lit sans connexion.
+
+</MakeCode>
 
 <TOCInline toc={toc} />
 

@@ -4,7 +4,7 @@ sidebar_position: 1
 description: 'Un premier programme : allumer, attendre, éteindre, recommencer.'
 ---
 
-<!-- cspell:ignore Novmicro -->
+<!-- cspell:ignore Novmicro delai -->
 
 # Faire clignoter la LED
 
@@ -24,21 +24,34 @@ La LED s'allume en rouge, puis en vert, puis en bleu, une demi-seconde chaque fo
 
 ## Comment ça marche
 
-L'espace de travail contient toujours deux grands blocs, déjà vus au [premier essai](/docs/software/blocs/demarrer/premier-essai) :
+Un nouveau projet contient toujours deux grands blocs :
 
-- **Au démarrage** contient ce qui se fait une seule fois. Ici, il n'y a rien à préparer.
+- **Au démarrage** contient ce qui se fait une seule fois. Ici, il est vide ou absent : il n'y a rien à préparer.
 - **Répéter indéfiniment** contient ce qui recommence sans fin.
 
 Dans **Répéter indéfiniment**, chaque couleur demande quatre blocs :
+
+<Vittascience>
 
 - **[LED] allumer la LED** allume la couleur choisie dans son menu.
 - **écrire dans la console** affiche le nom de la couleur sous les blocs.
 - **attendre** laisse le temps de la voir : 500 millisecondes font une demi-seconde.
 - **[LED] éteindre la LED** l'éteint, avant de passer à la suivante. Sans ce bloc, les couleurs se mélangeraient.
 
+</Vittascience>
+
+<MakeCode>
+
+- **mettre la LED … à ON** (LED) allume la couleur choisie dans son menu.
+- **envoyer le texte** (Données) écrit le nom de la couleur dans la console. Pour la lire, cliquer sur **Afficher données**, sous la carte simulée.
+- **pause 500 ms** (Boucles) laisse le temps de voir la couleur : 500 millisecondes font une demi-seconde.
+- **mettre la LED … à OFF** l'éteint, avant de passer à la suivante. Sans ce bloc, les couleurs se mélangeraient.
+
+</MakeCode>
+
 ## À essayer
 
-1. Mettre 100 dans les trois blocs **attendre**, puis 2000.
+1. Mettre 100 dans les trois pauses, puis 2000.
 2. Enlever le bloc qui éteint la LED rouge : le rouge reste allumé et se mélange aux deux autres couleurs.
 
 **Défi** : programmer un feu de circulation, avec le vert et le rouge pendant quelques secondes et l'orange pour la transition. L'orange s'approche en allumant le rouge et le vert ensemble.
@@ -49,14 +62,26 @@ Pour changer la vitesse, il faut corriger trois nombres. Une **variable** évite
 
 <Blocs sample="inovmicro/i01-led" alt="La variable delai reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend delai millisecondes, la LED s'éteint et le programme attend encore delai millisecondes." />
 
+<Vittascience>
+
 Les mots changent un peu, l'idée reste la même :
 
 - **La variable `delai`** reçoit 500 au début. Les deux blocs **attendre** la lisent.
 - **Répéter tant que vrai** recommence sans fin, comme **Répéter indéfiniment** : « vrai » ne change jamais.
 - **Essayer** contient le programme. **Dans tous les cas** contient ce qu'il faut faire à la fin, même si le programme est arrêté au milieu : **[LED] éteindre toutes les LED**. La LED ne reste donc jamais allumée.
-- La seconde attente est aussi utile que la première : sans elle, la LED se rallume trop vite pour que l'œil la voie s'éteindre.
 
-À essayer : donner à `delai` la valeur 100, puis 2000, et changer la couleur dans les deux blocs **[LED]** de la boucle.
+</Vittascience>
+
+<MakeCode>
+
+- **La variable `delai`** reçoit 500 dans **au démarrage**, avec le bloc **définir delai à 500** (Variables). Les deux pauses la lisent.
+- **répéter indéfiniment** recommence sans fin, comme dans le premier programme.
+
+</MakeCode>
+
+La seconde attente est aussi utile que la première : sans elle, la LED se rallume trop vite pour que l'œil la voie s'éteindre.
+
+À essayer : donner à `delai` la valeur 100, puis 2000, et changer la couleur dans les deux blocs de la LED, dans la boucle.
 
 ## Pour comprendre
 

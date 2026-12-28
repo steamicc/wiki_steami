@@ -83,7 +83,7 @@ lien: '/docs/software/blocs/projets/musique/morse-code',
 
 # Musique et sons
 
-Jouer une mélodie ou du piano, battre la mesure, écrire en Morse, faire de la musique sans toucher la carte ou reconnaître une note. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+Jouer une mélodie ou du piano, battre la mesure, écrire en Morse, faire de la musique sans toucher la carte ou reconnaître une note. Le programme envoyé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Téléverser avec Vittascience](/docs/software/blocs/outils/vittascience/fonctionnement#ce-que-fait-téléverser) ou [Télécharger avec MakeCode](/docs/software/blocs/outils/makecode/telecharger)).
 
 <AccueilCartes cartes={cartes} />
 

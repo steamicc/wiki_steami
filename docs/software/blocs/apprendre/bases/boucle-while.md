@@ -6,7 +6,7 @@ description: 'Attendre une main devant la carte.'
 
 # Répéter tant que
 
-**répéter tant que** recommence aussi longtemps que sa condition est vraie. La carte attend qu'une main s'approche à moins de 20 cm, puis sourit. Personne ne sait d'avance combien de tours il faudra.
+<Selon vittascience="répéter tant que" makecode="tant que" /> recommence aussi longtemps que sa condition est vraie. La carte attend qu'une main s'approche à moins de 20 cm, puis sourit. Personne ne sait d'avance combien de tours il faudra.
 
 ![Écran rond de la carte : un visage souriant](/img/software/micropython/bases/boucle-while.webp)
 

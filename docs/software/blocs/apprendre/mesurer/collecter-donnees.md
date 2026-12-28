@@ -27,17 +27,29 @@ La carte n'a qu'un seul fichier de mesures. Le programme le nomme `MESURES.CSV` 
 
 :::
 
-<Blocs sample="inovmicro/i15-collecte-donnees" confirmation="Nomme le fichier du disque USB MESURES.CSV et y ajoute une ligne toutes les 10 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" alt="Blocs Vittascience : au démarrage, prépare le fichier MESURES.CSV sur le disque USB, le vide si le bouton B est maintenu et écrit l'en-tête s'il est vide ; dans la boucle, le bouton A lance ou met en pause l'enregistrement toutes les 10 secondes de la température, de la pression et de l'humidité dans le fichier et sur l'écran." />
+<Blocs sample="inovmicro/i15-collecte-donnees" confirmation="Nomme le fichier du disque USB MESURES.CSV et y ajoute une ligne toutes les 10 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu" alt="Programme en blocs : au démarrage, prépare le fichier MESURES.CSV sur le disque USB, le vide si le bouton B est maintenu et écrit l'en-tête s'il est vide ; dans la boucle, le bouton A lance ou met en pause l'enregistrement toutes les 10 secondes de la température, de la pression et de l'humidité dans le fichier et sur l'écran." />
 
 ![Écran rond de la STeaMi V1c : le titre Mesure 1, 25.6 °C au centre, puis 1002.8 hPa et 23.4 % en bas](/img/software/fiches/i15-mesure.webp)
 
 ## Comment ça marche
 
-- **Le fichier** : les blocs **[Fichier USB]** nomment le fichier, le vident ou y ajoutent une ligne. La variable `disque_pret` retient si le fichier a pu être nommé. Sinon, l'écran affiche « Pas de disque » et le programme se termine.
+- **Le fichier** : les blocs <Selon vittascience="[Fichier USB]" makecode="Fichier USB" /> nomment le fichier, le vident ou y ajoutent une ligne. La variable `disque_pret` retient si le fichier a pu être nommé. Sinon, l'écran affiche « Pas de disque » et le programme se termine.
 - **L'en-tête** : si le fichier est vide, la première ligne donne le nom des colonnes.
 - **Le bouton A** : **a été appuyé** compte chaque appui une seule fois. La variable `enregistrement` passe alors de vrai à faux, ou de faux à vrai.
-- **L'attente** : le programme ne dort pas 10 secondes, sinon le bouton ne répondrait plus. Il regarde l'heure à chaque tour, et mesure quand 10 000 millisecondes ont passé. Dans ces blocs, **remettre le chronomètre à 0** donne l'heure du moment. **Millisecondes entre le début … et la fin …** calcule le temps passé. Après un appui sur A, la première mesure est immédiate.
+- **L'attente** : le programme ne dort pas 10 secondes, sinon le bouton ne répondrait plus. Il regarde l'heure à chaque tour, et mesure quand 10 000 millisecondes ont passé. Après un appui sur A, la première mesure est immédiate.
 - **La ligne** : le temps et les trois mesures, séparés par des points-virgules. C'est le format **CSV**, un simple texte que tous les tableurs savent ouvrir.
+
+<Vittascience>
+
+Pour lire l'heure, **remettre le chronomètre à 0** donne celle du moment, et **Millisecondes entre le début … et la fin …** calcule le temps passé.
+
+</Vittascience>
+
+<MakeCode>
+
+Pour lire l'heure, **temps depuis le démarrage (ms)** (Boucles) donne celle du moment. Une soustraction calcule le temps passé.
+
+</MakeCode>
 
 ## Récupérer les mesures
 
@@ -67,11 +79,11 @@ La carte chauffe : sur la V1c, la température lue dépasse celle de l'air d'env
 
 1. Donner à `INTERVALLE_MS` la valeur 60000, soit une mesure par minute : 480 lignes pour une journée de 8 heures.
 2. Comparer deux pièces, une heure dans chacune.
-3. Suivre une chambre pendant une nuit. Pour une longue mesure, téléverser le programme sur la carte, afin qu'il démarre seul, et la brancher sur un chargeur USB. Appuyer sur **A** pour commencer.
+3. Suivre une chambre pendant une nuit. Pour une longue mesure, envoyer le programme à la carte avec <Selon vittascience="Téléverser" makecode="Télécharger" />, afin qu'il démarre seul, et la brancher sur un chargeur USB. Appuyer sur **A** pour commencer.
 
 **Défi** : tracer sur l'écran la courbe des 20 dernières températures.
 
-Le bloc **[Écran] afficher le graphique de la liste** trace la courbe d'une liste de valeurs (voir [Graphe](/docs/software/blocs/explorer/ecran/widgets/graphe)).
+Le bloc <Selon vittascience="[Écran] afficher le graphique de la liste" makecode="afficher le graphique de … de … à …" /> trace la courbe d'une liste de valeurs (voir [Graphe](/docs/software/blocs/explorer/ecran/widgets/graphe)).
 
 La page [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-usb) détaille le fonctionnement du fichier.
 

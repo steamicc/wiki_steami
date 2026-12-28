@@ -26,7 +26,7 @@ Un carré au centre et la bulle.
 
 ## Le programme
 
-<Blocs sample="ism330dl/spirit-level" alt="Programme en blocs : répéter indéfiniment : affecter à ax l'accélération X et à ay l'accélération Y ; si les valeurs absolues de ax et de ay sont inférieures à 0.05, allumer la LED verte, sinon l'éteindre ; effacer l'écran, dessiner un carré vide au centre et un cercle plein à la position 64 - 50 × ay, 64 + 50 × ax ; actualiser l'écran, attendre 20 millisecondes" />
+<Blocs sample="ism330dl/spirit-level" alt="Programme en blocs : répéter indéfiniment : affecter à ax l'accélération X et à ay l'accélération Y ; si les valeurs absolues de ax et de ay sont inférieures à 0.05, allumer la LED verte, sinon l'éteindre ; effacer l'écran, dessiner un carré vide au centre et un cercle plein à la position 64 - 50 × ay, 64 + 50 × ax ; attendre 20 millisecondes" />
 
 ## Comprendre le programme
 
@@ -39,7 +39,7 @@ Un carré au centre et la bulle.
 <details>
 <summary>Une solution</summary>
 
-Ajouter **[Buzzer STeaMi] jouer 880 Hz pendant 20 ms** sous **[LED] allumer la LED vert**. Le bip se répète tant que la carte reste à plat.
+Ajouter <Selon vittascience="[Buzzer STeaMi] jouer 880 Hz pendant 20 ms" makecode="jouer 880 Hz pendant 20 ms" /> sous le bloc qui allume la LED verte. Le bip se répète tant que la carte reste à plat.
 
 </details>
 

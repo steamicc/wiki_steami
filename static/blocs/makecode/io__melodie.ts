@@ -19,7 +19,7 @@ forever(function () {
     }
     for (let note_ of melodie) {
         if (note_[0] > 0) {
-            music.playTone(note_[0], note_[1])
+            music.tone(note_[0], note_[1])
         }
         pause(note_[1])
     }

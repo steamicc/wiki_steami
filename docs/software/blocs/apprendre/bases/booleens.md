@@ -12,9 +12,15 @@ Une variable peut ne garder qu'un oui ou un non : **vrai** ou **faux**. Ici, `al
 
 ![La LED de la carte allumée en vert, entre la croix et les boutons A, B et MENU](/img/software/micropython/bases/booleens.webp)
 
-<Blocs sample="bases/booleens" alt="Programme en blocs : au démarrage, affecter à allumee la valeur faux ; répéter indéfiniment : si le bouton A a été appuyé, affecter à allumee la valeur non allumee et l'écrire dans la console ; si allumee alors allumer la LED verte, sinon l'éteindre ; attendre 50 millisecondes" />
+<Blocs sample="bases/booleens" alt="Programme en blocs : allumee part de faux ; répéter indéfiniment : si le bouton A a été appuyé, affecter à allumee la valeur non allumee et l'écrire dans la console ; si allumee alors allumer la LED verte, sinon l'éteindre ; attendre 50 millisecondes" />
 
 **non allumee** donne le contraire de `allumee`. Le même bouton sert donc à allumer et à éteindre, comme un interrupteur.
+
+<MakeCode>
+
+Aucun bloc ne donne la première valeur : une variable de ce genre vaut faux au début du programme.
+
+</MakeCode>
 
 Le bloc **si** accepte directement `allumee` : la variable est déjà une réponse par vrai ou faux.
 
@@ -23,7 +29,7 @@ Le bloc **si** accepte directement `allumee` : la variable est déjà une répon
 <details>
 <summary>Une solution</summary>
 
-Avant le second **si**, ajouter un bloc **si le bouton B a été appuyé**, qui contient **affecter à allumee la valeur faux**.
+Avant le second **si**, ajouter un bloc **si le bouton B a été appuyé**, qui contient <Selon vittascience="affecter à allumee la valeur faux" makecode="définir allumee à faux" />.
 
 </details>
 

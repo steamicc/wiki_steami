@@ -43,16 +43,33 @@ lien: '/docs/software/blocs/explorer/distance/jauge',
 
 Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle met à revenir : il donne la distance de l'objet qui lui fait face, jusqu'à environ 4 m.
 
+<ChoixEditeur />
+
+<Vittascience>
+
 | Bloc (Capteurs › STeaMi)            | Ce qu'il donne                                                 |
 | ----------------------------------- | -------------------------------------------------------------- |
 | **[VL53L1X] distance (…)**          | la distance, dans l'unité choisie : mm, cm ou m                |
 | **[VL53L1X] objet à moins de … mm** | vrai quand un objet est plus près que le seuil, 255 mm au plus |
 
+</Vittascience>
+
+<MakeCode>
+
+| Bloc (Capteurs)           | Ce qu'il donne                                                                     |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| **distance (…)**          | la distance, dans l'unité choisie : mm, cm ou m ; -1 quand le capteur ne voit rien |
+| **objet à moins de … mm** | vrai quand un objet est plus près que le seuil                                     |
+
+Le bloc **quand … passe sous …**, choix **la distance (mm)**, lance ses blocs une fois quand un objet s'approche.
+
+</MakeCode>
+
 <AccueilCartes cartes={cartes} />
 
 ## Avec le pilote VL53L1X
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Le pilote VL53L1X donne accès à ce qu'elle ne propose pas, comme le statut de chaque mesure. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote VL53L1X](/docs/software/micropython/explorer/distance/pilote).
+Le pilote VL53L1X donne accès à ce que les blocs ne proposent pas, comme le statut de chaque mesure. Il n'a pas de bloc : il se programme en MicroPython, voir [Avec le pilote VL53L1X](/docs/software/micropython/explorer/distance/pilote).
 
 **En faire un projet** : [Un thérémine](/docs/software/blocs/projets/musique/theremine).
 

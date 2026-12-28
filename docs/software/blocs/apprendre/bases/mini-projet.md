@@ -14,24 +14,40 @@ A parie sur le rouge, B sur le bleu. La LED montre ce choix, puis la couleur tir
 
 ![Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue](/img/software/fiches/duel-rouge-bleu.webp)
 
-<Blocs sample="inovmicro/t06-bases-micropython" alt="Programme en blocs : au démarrage, essayer de répéter tant que vrai : écrire Rouge (A) ou bleu (B) ? dans la console, attendre un appui jusqu'à ce que ce soit A ou B, affecter à choix rouge ou bleu, montrer ce choix 500 millisecondes, attendre, tirer au sort tirage entre rouge et bleu, montrer ce tirage 1000 millisecondes, écrire Gagné ! si choix = tirage, sinon Perdu ! ; dans tous les cas, éteindre toutes les LED ; définir montrer avec couleur et duree_ms : allumer la LED rouge ou bleue, attendre, éteindre" />
+<Blocs sample="inovmicro/t06-bases-micropython" alt="Programme en blocs : répéter sans fin : écrire Rouge (A) ou bleu (B) ? dans la console, attendre un appui jusqu'à ce que ce soit A ou B, affecter à choix rouge ou bleu, montrer ce choix 500 millisecondes, attendre, tirer au sort tirage entre rouge et bleu, montrer ce tirage 1000 millisecondes, écrire Gagné ! si choix = tirage, sinon Perdu ! ; définir montrer avec couleur et duree_ms : allumer la LED rouge ou bleue, attendre, éteindre" />
 
-| Notion                                                                | Dans le programme                                                      |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [Les variables](/docs/software/blocs/apprendre/bases/variables)       | `choix` et `tirage` gardent les deux couleurs jusqu'à la comparaison   |
-| [Le hasard](/docs/software/blocs/apprendre/bases/hasard)              | **entier aléatoire entre 1 et 2** décide de la couleur                 |
-| [Si, sinon](/docs/software/blocs/apprendre/bases/conditions)          | **si choix = tirage** choisit entre « Gagné ! » et « Perdu ! »         |
-| [Répéter tant que](/docs/software/blocs/apprendre/bases/boucle-while) | **répéter tant que vrai** enchaîne les manches sans fin                |
-| [Les fonctions](/docs/software/blocs/apprendre/bases/fonctions)       | `montrer` allume la LED, avec deux paramètres : la couleur et la durée |
+| Notion                                                                | Dans le programme                                                                                                                                         |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Les variables](/docs/software/blocs/apprendre/bases/variables)       | `choix` et `tirage` gardent les deux couleurs jusqu'à la comparaison                                                                                      |
+| [Le hasard](/docs/software/blocs/apprendre/bases/hasard)              | <Selon vittascience="entier aléatoire entre 1 et 2" makecode="nombre au hasard de 1 à 2" /> décide de la couleur                                          |
+| [Si, sinon](/docs/software/blocs/apprendre/bases/conditions)          | **si choix = tirage** choisit entre « Gagné ! » et « Perdu ! »                                                                                            |
+| [Répéter tant que](/docs/software/blocs/apprendre/bases/boucle-while) | <Selon vittascience="répéter tant que vrai" makecode="répéter indéfiniment" /> enchaîne les manches sans fin ; une autre boucle attend l'appui sur A ou B |
+| [Les fonctions](/docs/software/blocs/apprendre/bases/fonctions)       | `montrer` allume la LED, avec deux paramètres : la couleur et la durée                                                                                    |
+
+<Vittascience>
 
 **dans tous les cas** éteint la LED quand le programme s'arrête, même au milieu d'une manche.
+
+</Vittascience>
 
 **Défi** : compter les victoires et écrire le score après chaque manche.
 
 <details>
 <summary>Une solution</summary>
 
-Affecter 0 à deux variables, `victoires` et `manches`, tout en haut de **Au démarrage**, avant **essayer**. Dans la boucle, ajouter 1 à `manches` à chaque tour, et 1 à `victoires` sous « Gagné ! ». Écrire ensuite les deux nombres avec **créer le texte**.
+<Vittascience>
+
+Affecter 0 à deux variables, `victoires` et `manches`, tout en haut de **Au démarrage**, avant **essayer**.
+
+</Vittascience>
+
+<MakeCode>
+
+Créer deux variables, `victoires` et `manches`, dans **Variables**. Elles valent 0 au début du programme.
+
+</MakeCode>
+
+Dans la boucle, ajouter 1 à `manches` à chaque tour, et 1 à `victoires` sous « Gagné ! ». Écrire ensuite les deux nombres avec <Selon vittascience="créer le texte" makecode="concaténation" />.
 
 </details>
 
