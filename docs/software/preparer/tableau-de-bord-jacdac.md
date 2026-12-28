@@ -16,7 +16,8 @@ Un module branché ne répond pas ? Un capteur donne une valeur étrange ? Ce ta
 
 1. Brancher la carte à l'ordinateur, avec ses [modules Jacdac](/docs/hardware/main-components/connectors/jacdac).
 2. Dans Chrome ou Edge, cliquer sur **Connecter la carte**, puis la choisir dans la fenêtre du navigateur.
-3. Bouger un curseur, couvrir un capteur de lumière : la valeur change dans le tableau.
+3. Bouger un curseur, couvrir un capteur de lumière : le dessin du module bouge et sa valeur change.
+4. Choisir **Courbes** pour voir les trente dernières secondes de chaque mesure.
 
 Chaque module a sa fiche. En bas, « module 1a2b » donne le début de son identifiant : il distingue deux modules du même type.
 
@@ -49,12 +50,26 @@ Le programme universel prend la place de MicroPython et efface les fichiers enre
 
 ## Lire le tableau
 
-![Six modules et leurs valeurs : un anneau de LED de huit couleurs, un potentiomètre à 50 %, un capteur à 21,5 °C et 43 % d'humidité, un bouton dont le dernier événement est un appui, un capteur de lumière à 60,3 %, un module à deux servomoteurs dont un seul est utilisé](/img/software/tableau-jacdac.webp)
+### Les dessins {#dessins}
+
+Chaque type de module a son dessin, qui suit la valeur : le bras du servomoteur tourne, la touche s'enfonce, la goutte se remplit.
+
+![Six modules en dessins : un anneau de LED de huit couleurs, un potentiomètre, un bouton dont le dernier événement est un appui, un thermomètre et une goutte pour la température et l'humidité, un soleil pour la lumière, deux servomoteurs dont un seul est utilisé, l'autre est gris](/img/software/tableau-jacdac.webp)
+
+### Les courbes {#courbes}
+
+Le sélecteur **Dessins / Courbes** apparaît dès qu'un module est branché. Une courbe avance de droite à gauche : à droite, l'instant présent ; à gauche, il y a trente secondes. Son échelle est écrite sous la valeur.
+
+![Les mêmes modules en courbes : le potentiomètre monte et descend, le bouton fait un créneau à chaque appui, la lumière chute quand le capteur est couvert ; l'anneau de LED montre ses huit couleurs](/img/software/tableau-jacdac-courbes.webp)
+
+Les courbes se remplissent aussi pendant que les dessins sont affichés. Un module sans mesure, comme un vibreur ou un module d'alimentation, garde seulement son texte.
+
+### Ce que disent les fiches {#fiches}
 
 | Ce qui s'affiche                                   | Ce que cela veut dire                                                                       |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | une valeur                                         | la dernière que le programme a lue, ou demandée au module                                   |
-| non utilisé par le programme                       | le module répond, mais le programme ne lui demande rien                                     |
+| un dessin gris, non utilisé par le programme       | le module répond, mais le programme ne lui demande rien                                     |
 | Dernier événement                                  | ce que le module a signalé de lui-même : un appui, une secousse                             |
 | un module qui disparaît                            | il ne répond plus : vérifier son câble, ou débrancher d'autres modules si le courant manque |
 | Le programme de la carte ne parle plus aux modules | le programme est arrêté ou en attente ; les valeurs sont les dernières reçues               |
