@@ -39,7 +39,7 @@ forever(function () {
     }
     record = Math.max(record, temps)
     console.log("Tenu " + temps + " s, record " + record + " s")
-    music.playTone(150, 400)
+    music.tone(150, 400)
     screen.clear()
     screen.title("Splash !", 0xff5555)
     screen.value(temps, "s")

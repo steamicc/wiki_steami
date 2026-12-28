@@ -14,7 +14,7 @@ forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
         de = randint(1, 6)
         console.log(de)
-        radio.sendValue("", de)
+        radio.sendNumber(de)
     }
     pause(50)
 })

@@ -64,7 +64,7 @@ function recevoir() {
                 silence = true
             }
             if (!silence) {
-                music.playTone(1200, 120)
+                music.tone(1200, 120)
             }
         } else if (radio.isHeard("Porte") && etat == 0) {
             afficher("Alarme", "Fermée", screen.color(0x77ff77))

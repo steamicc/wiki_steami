@@ -26,4 +26,5 @@ while (points < 20000) {
     if (points % 1000 == 0) {
         console.log("pi = " + Math.roundDecimals(valeur, 4))
     }
+    pause(20)
 }

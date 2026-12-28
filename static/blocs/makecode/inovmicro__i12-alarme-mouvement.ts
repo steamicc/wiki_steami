@@ -1,7 +1,6 @@
 function sonner_alarme(raison: string) {
     console.log(raison)
     music.playTone(2000, 500)
-    pause(500)
 }
 let x = 0
 let y = 0

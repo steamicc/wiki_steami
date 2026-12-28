@@ -13,17 +13,17 @@ forever(function () {
     attendu = secret[Math.trunc(rang)]
     if (bouton == attendu) {
         rang = rang + 1
-        music.playTone(880, 60)
+        music.tone(880, 60)
         afficher("Serrure", rang + " sur " + secret.length)
     } else {
         rang = 0
-        music.playTone(200, 300)
+        music.tone(200, 300)
         afficher("FAUX", "Recommencer")
     }
     if (rang == secret.length) {
         console.log("OUVERT")
         leds.setLed(LedColor.Green, true)
-        music.playTone(1320, 400)
+        music.tone(1320, 400)
         afficher("OUVERT", "Bravo !")
         pause(2000)
         leds.setLed(LedColor.Green, false)

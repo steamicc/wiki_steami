@@ -9,7 +9,7 @@ forever(function () {
     }
     if (charge <= 5) {
         for (let count = 0; count < 2; count++) {
-            music.playTone(1500, 200)
+            music.tone(1500, 200)
             pause(300)
         }
     }

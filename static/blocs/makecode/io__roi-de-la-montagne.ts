@@ -21,7 +21,7 @@ for (let tour = 0; tour <= 2; tour++) {
     for (let phrase of [PHRASE_1, PHRASE_2, PHRASE_1]) {
         for (let note_ of phrase) {
             temps = Math.trunc(note_[1] * croche)
-            music.playTone(note_[0] * octave, temps * 0.75)
+            music.tone(note_[0] * octave, temps * 0.75)
             pause(temps)
         }
         croche = croche * 0.87
@@ -30,8 +30,8 @@ for (let tour = 0; tour <= 2; tour++) {
 }
 console.log("Les accords de la fin")
 for (let i = 0; i < 3; i++) {
-    music.playTone(SI_3 * 2, 90)
+    music.tone(SI_3 * 2, 90)
     pause(600)
 }
-music.playTone(SI_2 * 2, 700)
+music.tone(SI_2 * 2, 700)
 pause(800)

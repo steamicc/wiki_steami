@@ -21,14 +21,14 @@ forever(function () {
         }
         pause(5)
     }
-    music.playTone(1320, 500)
+    music.tone(1320, 500)
     screen.clear()
     if (noeud < 0) {
         screen.title("A gagne !")
     } else {
         screen.title("B gagne !")
     }
-    screen.face(ScreenFace.Happy)
+    screen.face(ScreenFace.Happy, ScreenSize.Small)
     screen.subtitle("Menu : rejouer")
     while (!buttons.check(BoardButton.Menu, ButtonState.WasPressed)) {
         pause(50)

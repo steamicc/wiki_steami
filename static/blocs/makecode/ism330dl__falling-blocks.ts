@@ -67,7 +67,7 @@ function poser() {
     }
     if (pleines > 0) {
         score = score + pleines
-        music.playTone(880, 200)
+        music.tone(880, 200)
         dessiner_grille()
     }
 }
@@ -137,7 +137,7 @@ forever(function () {
         }
     }
     console.log("Lignes : " + score)
-    music.playTone(150, 600)
+    music.tone(150, 600)
     screen.clear()
     screen.title("Perdu", 0xff5555)
     screen.value(score, "lignes")

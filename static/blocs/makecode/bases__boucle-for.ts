@@ -10,4 +10,4 @@ while (nombre > 0) {
 screen.clear()
 screen.text("Partez !", ScreenPlace.Center)
 console.log("Partez !")
-music.playTone(880, 500)
+music.tone(880, 500)

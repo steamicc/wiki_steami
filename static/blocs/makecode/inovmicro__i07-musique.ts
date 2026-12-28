@@ -12,7 +12,6 @@ let partition = [[MI_4, NOIRE], [SI_3, CROCHE], [DO_4, CROCHE], [RE_4, NOIRE], [
 forever(function () {
     for (let note_ of partition) {
         music.playTone(note_[0], note_[1])
-        pause(note_[1])
         pause(30)
     }
 })

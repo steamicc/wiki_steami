@@ -6,7 +6,7 @@ while (true) {
         console.log("Aucun appui depuis 10 s : fin")
         break
     }
-    console.log("Bouton" + " " + convertToText(nom))
+    console.log("Bouton" + " " + buttons.buttonName(nom))
     if (nom == buttons.button(BoardButton.Menu)) {
         break
     }
