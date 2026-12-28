@@ -10,3 +10,4 @@ static/vendor/
 static/demo/
 test-results/
 src/data/brochage-edge.json
+static/blocs/makecode/

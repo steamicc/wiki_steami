@@ -23,7 +23,7 @@ lien: '/docs/software/arduino/',
 },
 {
 titre: 'Blocs',
-texte: "Assembler des blocs dans le navigateur, sur vittascience.steami.cc, sans rien installer. Pour débuter dès le collège, avec le code MicroPython produit à côté des blocs.",
+texte: "Assembler des blocs dans le navigateur, avec Vittascience ou MakeCode, sans rien installer. Pour débuter dès le collège, avec le code MicroPython ou JavaScript à côté des blocs.",
 image: '/blocs/carte__premier-programme.svg',
 alt: "Un programme en blocs : répéter indéfiniment, effacer l'écran, dessiner le titre Bonjour et la température, attendre 1 seconde",
 lien: '/docs/software/blocs/',
@@ -106,7 +106,7 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 
 - [Compatibilité par composant](./reference/compatibility.md) : le support de chaque composant de la carte en blocs, en MicroPython et en Arduino.
 - [Interface USB (DAPLink)](./reference/daplink/index.md) : le firmware qui relie l'ordinateur à la carte, son protocole I2C et son API.
-- [CODAL et MakeCode](./reference/codal.md) : la programmation en C++ avec CODAL, dont le support est en cours de reprise.
+- [CODAL et MakeCode](./reference/codal.md) : la programmation en C++ avec CODAL, sur lequel repose MakeCode.
 
 ## Ressources
 

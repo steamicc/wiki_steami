@@ -1,0 +1,10 @@
+forever(function () {
+    screen.clear()
+    screen.title("Météo")
+    screen.value(Math.roundDecimals(sensors.temperature(), 1), "°C")
+    screen.bar(sensors.humidity(), 100)
+    console.log(sensors.temperature())
+    console.log(sensors.humidity())
+    console.log(sensors.pressure())
+    pause(2000)
+})

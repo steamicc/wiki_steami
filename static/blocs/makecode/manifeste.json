@@ -1,0 +1,349 @@
+{
+  "programmes": {
+    "activites/battery-ble-mode": {
+      "sample": "v1.80.0"
+    },
+    "activites/battery-buzzer": {
+      "sample": "v1.80.0"
+    },
+    "activites/battery-led": {
+      "sample": "v1.80.0"
+    },
+    "activites/battery-screen": {
+      "sample": "v1.80.0"
+    },
+    "activites/battery-temp-humidity": {
+      "sample": "v1.80.0"
+    },
+    "activites/ble-beacon": {
+      "sample": "v1.80.0"
+    },
+    "activites/ble-rssi-proximity": {
+      "sample": "v1.80.0"
+    },
+    "activites/calibration-accelerometre": {
+      "sample": "v1.80.0"
+    },
+    "activites/calibration-boussole": {
+      "sample": "v1.80.0"
+    },
+    "activites/calibration-microphone": {
+      "sample": "v1.80.0"
+    },
+    "activites/calibration-temperature": {
+      "sample": "v1.80.0"
+    },
+    "activites/pwm-servo-sweep": {
+      "sample": "v1.80.0"
+    },
+    "activites/scenario-1-peripheral-1": {
+      "sample": "v1.80.0"
+    },
+    "activites/scenario-2-peripheral-1": {
+      "sample": "v1.80.0"
+    },
+    "activites/snake": {
+      "sample": "v1.80.0"
+    },
+    "activites/tuner": {
+      "sample": "v1.80.0"
+    },
+    "bases/booleens": {
+      "sample": "v1.80.0"
+    },
+    "bases/boucle-for": {
+      "sample": "v1.80.0"
+    },
+    "bases/boucle-while": {
+      "sample": "v1.80.0"
+    },
+    "bases/boucles-imbriquees": {
+      "sample": "v1.80.0"
+    },
+    "bases/conditions": {
+      "sample": "v1.80.0"
+    },
+    "bases/et-ou-non": {
+      "sample": "v1.80.0"
+    },
+    "bases/fonctions-resultat": {
+      "sample": "v1.80.0"
+    },
+    "bases/hasard": {
+      "sample": "v1.80.0"
+    },
+    "bases/listes": {
+      "sample": "v1.80.0"
+    },
+    "bases/listes-calculs": {
+      "sample": "v1.80.0"
+    },
+    "bases/texte-formate": {
+      "sample": "v1.80.0"
+    },
+    "bases/variables": {
+      "sample": "v1.80.0"
+    },
+    "batterie/niveau": {
+      "sample": "v1.80.0"
+    },
+    "boussole/cap": {
+      "sample": "v1.80.0"
+    },
+    "bq27441/battery-logger": {
+      "sample": "v1.80.0"
+    },
+    "bq27441/low-battery-alert": {
+      "sample": "v1.80.0"
+    },
+    "carte/premier-programme": {
+      "sample": "v1.80.0"
+    },
+    "communication/console": {
+      "sample": "v1.80.0"
+    },
+    "communication/radio-mesures": {
+      "sample": "v1.80.0"
+    },
+    "communication/radio-nombre": {
+      "sample": "v1.80.0"
+    },
+    "communication/radio-texte": {
+      "sample": "v1.80.0"
+    },
+    "distance/mesure": {
+      "sample": "v1.80.0"
+    },
+    "distance/proximite": {
+      "sample": "v1.80.0"
+    },
+    "ecran/formes": {
+      "sample": "v1.80.0"
+    },
+    "ecran/graphe": {
+      "sample": "v1.80.0"
+    },
+    "ecran/jauge": {
+      "sample": "v1.80.0"
+    },
+    "ecran/menu": {
+      "sample": "v1.80.0"
+    },
+    "ecran/montre": {
+      "sample": "v1.80.0"
+    },
+    "ecran/texte": {
+      "sample": "v1.80.0"
+    },
+    "ecran/titre-valeur-barre": {
+      "sample": "v1.80.0"
+    },
+    "ecran/visages": {
+      "sample": "v1.80.0"
+    },
+    "environnement/meteo": {
+      "sample": "v1.80.0"
+    },
+    "environnement/rosee": {
+      "sample": "v1.80.0"
+    },
+    "imp34dt05/sound-logger": {
+      "sample": "v1.80.0"
+    },
+    "imp34dt05/voice-activity-detector": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i01-led": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i02-premier-circuit-breadboard": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i03-boutons": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i04-capteur-lumiere": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i05-potentiometre": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i07-musique": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i10-texte-ecran": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i11-thermometre": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i12-alarme-mouvement": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i13-servomoteur": {
+      "sample": "v1.80.0"
+    },
+    "inovmicro/i15-collecte-donnees": {
+      "sample": "v1.80.0"
+    },
+    "io/attendre-un-appui": {
+      "sample": "v1.80.0"
+    },
+    "io/compteur-de-tapes": {
+      "sample": "v1.80.0"
+    },
+    "io/entree-analogique": {
+      "sample": "v1.80.0"
+    },
+    "io/jouer-son": {
+      "sample": "v1.80.0"
+    },
+    "io/leds-boutons": {
+      "sample": "v1.80.0"
+    },
+    "io/lire-boutons": {
+      "sample": "v1.80.0"
+    },
+    "io/melodie": {
+      "sample": "v1.80.0"
+    },
+    "io/pwm": {
+      "sample": "v1.80.0"
+    },
+    "io/roi-de-la-montagne": {
+      "sample": "v1.80.0"
+    },
+    "ism330dl/falling-blocks": {
+      "sample": "v1.80.0"
+    },
+    "ism330dl/spirit-level": {
+      "sample": "v1.80.0"
+    },
+    "lis2mdl/field-logger": {
+      "sample": "v1.80.0"
+    },
+    "lis2mdl/metal-detector": {
+      "sample": "v1.80.0"
+    },
+    "lumiere/couleur": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/combination-lock": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/dpad-piano": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/menu-navigation": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/music-player": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/reaction-timer": {
+      "sample": "v1.80.0"
+    },
+    "mcp23009e/simon": {
+      "sample": "v1.80.0"
+    },
+    "microphone/frequence": {
+      "sample": "v1.80.0"
+    },
+    "microphone/niveau": {
+      "sample": "v1.80.0"
+    },
+    "mouvement/chute": {
+      "sample": "v1.80.0"
+    },
+    "projets/alarme-porte": {
+      "sample": "v1.80.0"
+    },
+    "projets/badge": {
+      "sample": "v1.80.0"
+    },
+    "projets/bougie": {
+      "sample": "v1.80.0"
+    },
+    "projets/de": {
+      "sample": "v1.80.0"
+    },
+    "projets/etages": {
+      "sample": "v1.80.0"
+    },
+    "projets/etats-matiere": {
+      "sample": "v1.80.0"
+    },
+    "projets/isolant-phonique": {
+      "sample": "v1.80.0"
+    },
+    "projets/jeu-de-la-vie": {
+      "sample": "v1.80.0"
+    },
+    "projets/lucioles": {
+      "sample": "v1.80.0"
+    },
+    "projets/metronome": {
+      "sample": "v1.80.0"
+    },
+    "projets/oeuf-cuillere": {
+      "sample": "v1.80.0"
+    },
+    "projets/pi-au-hasard": {
+      "sample": "v1.80.0"
+    },
+    "projets/pierre-feuille-ciseaux": {
+      "sample": "v1.80.0"
+    },
+    "projets/podometre": {
+      "sample": "v1.80.0"
+    },
+    "projets/quiz-tables": {
+      "sample": "v1.80.0"
+    },
+    "projets/respiration": {
+      "sample": "v1.80.0"
+    },
+    "projets/sept-secondes": {
+      "sample": "v1.80.0"
+    },
+    "projets/thermometre-mini-maxi": {
+      "sample": "v1.80.0"
+    },
+    "projets/tir-a-la-corde": {
+      "sample": "v1.80.0"
+    },
+    "projets/tortue": {
+      "sample": "v1.80.0"
+    },
+    "projets/tour-de-magie": {
+      "sample": "v1.80.0"
+    },
+    "projets/vitesse": {
+      "sample": "v1.80.0"
+    },
+    "steami-board/weather-station": {
+      "sample": "v1.80.0"
+    },
+    "steami-screen/station-env": {
+      "sample": "v1.80.0"
+    },
+    "stockage/usb": {
+      "sample": "v1.80.0"
+    },
+    "vl53l1x/parking-sensor": {
+      "sample": "v1.80.0"
+    },
+    "vl53l1x/proximity-alert": {
+      "sample": "v1.80.0"
+    },
+    "vl53l1x/radar-screen": {
+      "sample": "v1.80.0"
+    },
+    "wsen-hids/data-logger": {
+      "sample": "v1.80.0"
+    },
+    "wsen-hids/humidity-alert": {
+      "sample": "v1.80.0"
+    }
+  }
+}

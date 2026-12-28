@@ -38,7 +38,7 @@ export function presenter(donnees, nbSections = 2) {
   const { url, meta, excerpt, filters, sub_results: sections = [] } = donnees;
   const id = filters?.langage?.[0];
   const langage = LANGAGES.find((l) => l.id === id)?.libelle ?? null;
-  // « Blocs (Vittascience) › Explorer la carte » : dans un des trois langages, la première
+  // « Blocs › Explorer la carte » : dans un des trois langages, la première
   // rubrique le nomme, et il est déjà affiché à côté du titre.
   const rubriques = (meta.fil || '').split(SEPARATEUR).slice(langage ? 1 : 0);
   return {
