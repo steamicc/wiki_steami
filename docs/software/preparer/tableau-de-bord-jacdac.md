@@ -35,6 +35,10 @@ En MicroPython, le firmware v0.93.0 ou plus récent est nécessaire. La page [In
 
 Sans programme qui parle aux modules, le tableau propose d'installer le programme universel.
 
+![Huit modules avec le programme universel : l'accéléromètre donne x 0,01 g, y -0,15 g et z -0,96 g, un capteur donne 18,3 °C et 42 % d'humidité ; le vibreur, le ruban de LED, les deux servomoteurs, le relais et les deux modules d'alimentation portent « non utilisé par le programme »](/img/software/tableau-jacdac-universel.webp)
+
+Avec ce programme, les capteurs donnent leurs valeurs. Un moteur, des LED ou un relais restent « non utilisés » jusqu'au premier appui sur le **bouton A** de la carte, quand leur page est à l'écran.
+
 :::warning[MicroPython est remplacé]
 
 Le programme universel prend la place de MicroPython et efface les fichiers enregistrés sur la carte. Les copier d'abord sur l'ordinateur s'ils doivent servir. MicroPython se réinstalle ensuite : voir [Revenir à MicroPython](../blocs/demarrer/makecode.md#revenir-micropython).
