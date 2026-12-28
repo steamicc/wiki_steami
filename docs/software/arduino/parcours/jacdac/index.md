@@ -237,6 +237,7 @@ _Photos des modules : [catalogue Jacdac](https://github.com/microsoft/jacdac/tre
 
 ## Voir aussi
 
+- [Tableau de bord Jacdac](/docs/software/preparer/tableau-de-bord-jacdac) : les modules branchés et leurs valeurs en direct, sur l'ordinateur.
 - [Voir ses modules sur l'écran](../../../blocs/parcours/jacdac/index.md) : un programme tout prêt, sans rien écrire, pour découvrir ou vérifier un module.
 - [Connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac) : position sur la carte et brochage.
 - [Liaisons série (UART)](../../explorer/broches/uart.md) : la ligne Jacdac sans le protocole, avec un croquis d'écho.

@@ -29,9 +29,11 @@ Le tableau lit ce que la carte et les modules se disent. Il faut donc un program
 | [Le programme universel](../blocs/parcours/jacdac/index.md)                                      | tous les modules ; les valeurs des capteurs, sans rien écrire   |
 | Un programme [MicroPython](../micropython/parcours/jacdac/index.md) qui importe `jacdac`         | tous les modules ; les valeurs de ceux que le programme utilise |
 | Un programme [MakeCode](../blocs/outils/makecode/extensions.md) qui utilise une extension Jacdac | tous les modules ; les valeurs de ceux que le programme utilise |
-| Un croquis [Arduino](../arduino/parcours/jacdac/index.md)                                        | rien pour l'instant                                             |
+| Un croquis [Arduino](../arduino/parcours/jacdac/index.md) qui utilise un module Jacdac           | tous les modules ; les valeurs de ceux que le programme utilise |
 
-En MicroPython, le firmware v0.93.0 ou plus récent est nécessaire. La page [Installation du firmware](../micropython/demarrer/installation.md) dit comment le mettre à jour.
+En MicroPython, le firmware v0.93.0 ou plus récent est nécessaire. La page [Installation du firmware](../micropython/demarrer/installation.md) dit comment le mettre à jour. En Arduino, il faut la bibliothèque STeaMi v0.107.0 ou plus récente. Le gestionnaire de bibliothèques, où elle [s'installe](../arduino/demarrer/installation.md#installer-la-bibliothèque-steami), propose aussi sa mise à jour ; téléverser ensuite de nouveau le croquis.
+
+Une valeur change quand le programme la lit : pendant une longue pause (`delay()` ou `sleep()`), elle attend la lecture suivante.
 
 Sans programme qui parle aux modules, le tableau propose d'installer le programme universel.
 
