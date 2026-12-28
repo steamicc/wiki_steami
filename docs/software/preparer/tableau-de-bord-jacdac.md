@@ -66,13 +66,14 @@ Les courbes se remplissent aussi pendant que les dessins sont affichés. Un modu
 
 ### Ce que disent les fiches {#fiches}
 
-| Ce qui s'affiche                                   | Ce que cela veut dire                                                                       |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| une valeur                                         | la dernière que le programme a lue, ou demandée au module                                   |
-| un dessin gris, non utilisé par le programme       | le module répond, mais le programme ne lui demande rien                                     |
-| Dernier événement                                  | ce que le module a signalé de lui-même : un appui, une secousse                             |
-| un module qui disparaît                            | il ne répond plus : vérifier son câble, ou débrancher d'autres modules si le courant manque |
-| Le programme de la carte ne parle plus aux modules | le programme est arrêté ou en attente ; les valeurs sont les dernières reçues               |
+| Ce qui s'affiche                                        | Ce que cela veut dire                                                                                                                  |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| une valeur                                              | la dernière que le programme a lue, ou demandée au module                                                                              |
+| un dessin gris, non utilisé par le programme            | le module répond, mais le programme ne lui demande rien                                                                                |
+| Dernier événement                                       | ce que le module a signalé de lui-même : un appui, une secousse                                                                        |
+| un module qui disparaît                                 | il ne répond plus : vérifier son câble, ou débrancher d'autres modules si le courant manque                                            |
+| Le programme ne lit plus les modules depuis 10 secondes | le programme a été arrêté, par exemple avec Ctrl-C, ou il attend longtemps entre deux lectures ; les valeurs sont les dernières reçues |
+| Le programme de la carte ne parle plus aux modules      | le programme est arrêté ou en attente ; les valeurs sont les dernières reçues                                                          |
 
 Le tableau ne commande rien : pour allumer une LED ou tourner un servomoteur, c'est le programme qui décide.
 
