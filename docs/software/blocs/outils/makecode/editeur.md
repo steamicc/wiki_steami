@@ -66,9 +66,9 @@ Le **+** au bout d'un bloc ouvre des réglages facultatifs, comme la couleur d'u
 - **Supprimer** : glisser le bloc sur les catégories, ou le sélectionner et appuyer sur la touche Supprimer du clavier.
 - **Annuler** : la flèche en bas à droite, ou Ctrl+Z.
 
-Un clic droit sur un bloc ouvre son menu, pour le reproduire, le copier, y attacher un commentaire ou le supprimer :
+Un clic droit sur un bloc ouvre son menu, pour le dupliquer, le copier, y attacher un commentaire ou le supprimer :
 
-![Le menu d'un bloc : Reproduire, Copier, Ajouter un commentaire, Supprimer les blocs, Aide](/img/software/makecode/menu-bloc.webp)
+![Le menu d'un bloc : Dupliquer, Copier, Ajouter un commentaire, Supprimer les blocs, Aide](/img/software/makecode/menu-bloc.webp)
 
 **Aide** ouvre à droite une page avec des exemples du bloc, à glisser dans le programme. Ces pages sont en anglais, mais leurs blocs sont en français.
 
