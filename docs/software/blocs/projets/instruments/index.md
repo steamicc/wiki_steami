@@ -90,7 +90,7 @@ lien: '/docs/software/blocs/projets/instruments/station-env',
 
 # Instruments de mesure
 
-La carte devient un instrument de mesure, avec son affichage sur l'écran rond. Le programme téléversé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+La carte devient un instrument de mesure, avec son affichage sur l'écran rond. Le programme envoyé reste sur la carte et repart à chaque démarrage, sur batterie aussi (voir [Téléverser avec Vittascience](/docs/software/blocs/outils/vittascience/fonctionnement#ce-que-fait-téléverser) ou [Télécharger avec MakeCode](/docs/software/blocs/outils/makecode/telecharger)).
 
 <AccueilCartes cartes={cartes} />
 

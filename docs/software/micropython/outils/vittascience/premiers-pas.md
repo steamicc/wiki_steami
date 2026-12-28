@@ -125,6 +125,6 @@ Le programme n'est gardé que dans la page et sur la carte. **Recharger ou ferme
 ## Étapes suivantes
 
 - [Fichiers et bibliothèques](./fichiers/index.md) : rouvrir un projet, copier des modules et des données sur la carte ;
-- [Blocs, mixte et code](../../../blocs/outils/modes.md) : passer d'une forme à l'autre ;
+- [Blocs, mixte et code](../../../blocs/outils/vittascience/modes.md) : passer d'une forme à l'autre ;
 - [Exemples MicroPython](../../reference/exemples/index.md) : un programme par composant, à ouvrir dans Vittascience ;
 - [Dépannage](./depannage.md) si la carte ou le simulateur ne répond pas.

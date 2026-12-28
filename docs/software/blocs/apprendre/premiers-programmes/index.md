@@ -51,7 +51,9 @@ lien: '/docs/software/blocs/apprendre/premiers-programmes/ecran',
 
 Cinq programmes, à suivre dans l'ordre. Le premier fait clignoter une LED, le dernier affiche une mesure à l'écran.
 
-Ces programmes fonctionnent de la même façon sur les V1a, V1b et V1c. Ils supposent le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/) ouvert et la carte branchée, comme dans le [Premier essai pas à pas](/docs/software/blocs/demarrer/premier-essai). Sous chaque programme, le MicroPython que le site produit : le bouton **Essayer sur la carte** le lance sans passer par le site.
+Ces programmes fonctionnent de la même façon sur les V1a, V1b et V1c. Ils supposent l'éditeur ouvert et la carte branchée, comme dans le premier essai avec [Vittascience](/docs/software/blocs/demarrer/premier-essai) ou avec [MakeCode](/docs/software/blocs/demarrer/makecode).
+
+Au-dessus de chaque programme, choisir **Vittascience** ou **MakeCode** : la page montre ses blocs et les explique dans cet éditeur. Le bouton **Essayer sur la carte** lance le programme sans ouvrir l'éditeur.
 
 <AccueilCartes cartes={cartes} />
 

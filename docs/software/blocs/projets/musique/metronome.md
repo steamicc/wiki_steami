@@ -32,7 +32,7 @@ Le grand nombre est le **tempo**, en battements par minute (bpm).
 ## Comprendre le programme
 
 - **Combien de temps entre deux battements ?** Une minute compte 60 000 millisecondes. À 100 battements par minute, il faut attendre 60 000 ÷ 100 = 600 ms.
-- **Pourquoi ne pas utiliser « attendre 600 ms » ?** Le programme regarde plutôt l'heure à chaque tour de boucle, et joue un son quand le moment est venu. Les boutons répondent donc même pendant que le métronome bat.
+- **Pourquoi ne pas faire une simple pause de 600 ms ?** Le programme regarde plutôt l'heure à chaque tour de boucle, et joue un son quand le moment est venu. Les boutons répondent donc même pendant que le métronome bat.
 
 **Défi** : battre une valse, à trois temps.
 

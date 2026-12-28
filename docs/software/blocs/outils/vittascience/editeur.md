@@ -32,13 +32,13 @@ Les blocs propres à la carte sont dans les sous-catégories **STeaMi** (1 et 2 
 
 Les palettes propres à la carte et la page qui décrit leurs blocs :
 
-| Palette         | Ce qu'on y trouve                                                | Page                                                                                                                |
-| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../explorer/ecran/index.md), [Entrées et sorties](../explorer/led-boutons/leds.md)                          |
-| Entrées/Sorties | boutons, pads, version de la carte, temps, broches               | [LED, boutons et pads](../explorer/led-boutons/index.md), [Reconnaître la carte](../explorer/avance/carte/index.md) |
-| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Broches et bus](../explorer/broches/index.md), [Fichiers et réglages](../explorer/fichiers/index.md)               |
-| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Explorer la carte](../explorer/index.md)                                                                           |
-| Actionneurs     | buzzer de la carte (Musique), servomoteurs et relais à brancher  | [Buzzer](../explorer/son/buzzer.md), [Entrées et sorties](../explorer/broches/connecteur/index.md)                  |
+| Palette         | Ce qu'on y trouve                                                | Page                                                                                                                      |
+| --------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Affichage       | écran rond (formes, texte, widgets) et LED de la carte           | [Écran](../../explorer/ecran/index.md), [Entrées et sorties](../../explorer/led-boutons/leds.md)                          |
+| Entrées/Sorties | boutons, pads, version de la carte, temps, broches               | [LED, boutons et pads](../../explorer/led-boutons/index.md), [Reconnaître la carte](../../explorer/avance/carte/index.md) |
+| Communication   | console, graphique, son sur l'ordinateur, Bluetooth, fichier USB | [Broches et bus](../../explorer/broches/index.md), [Fichiers et réglages](../../explorer/fichiers/index.md)               |
+| Capteurs        | les capteurs de la carte, puis des modules Grove à brancher      | [Explorer la carte](../../explorer/index.md)                                                                              |
+| Actionneurs     | buzzer de la carte (Musique), servomoteurs et relais à brancher  | [Buzzer](../../explorer/son/buzzer.md), [Entrées et sorties](../../explorer/broches/connecteur/index.md)                  |
 
 ## Rechercher un bloc
 
@@ -48,7 +48,7 @@ Le champ **Rechercher**, en haut de la boîte à outils, filtre les palettes : i
 
 ## Assembler un programme pas à pas
 
-Le programme du [premier essai](../demarrer/premier-essai.md) s'assemble en trois étapes, dans **Répéter indéfiniment**.
+Le programme du [premier essai](../../demarrer/premier-essai.md) s'assemble en trois étapes, dans **Répéter indéfiniment**.
 
 **1. Effacer et écrire un titre.** Glisser **[Écran] effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **[Écran] afficher le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
 
@@ -86,5 +86,5 @@ Un clic droit sur un bloc ouvre son menu :
 
 ## Voir aussi
 
-- [Les blocs STeaMi par page](../index.md) : écran, capteurs, entrées et sorties, communication, stockage.
+- [Les blocs STeaMi par page](../../index.md) : écran, capteurs, entrées et sorties, communication, stockage.
 - [Blocs, mixte et code](./modes.md) : le MicroPython que produisent les blocs.

@@ -67,7 +67,7 @@ répéter indéfiniment :
   terminer la note sur l'ordinateur, attendre 1 s
 ```
 
-Pour le buzzer de la carte, voir [Buzzer](../explorer/son/buzzer.md).
+Pour le buzzer de la carte, voir [Buzzer](../../explorer/son/buzzer.md).
 
 ## Le panneau des variables
 
@@ -79,9 +79,9 @@ Un second clic sur **Variables** ferme le panneau, et la mise à jour s'arrête.
 
 ## Le REPL
 
-Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../micropython/outils/mpremote/index.md) et [Thonny](../../micropython/outils/thonny/index.md) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
+Le bouton **REPL** arrête le programme de la carte et ouvre la console interactive de MicroPython, celle qu'utilisent aussi [mpremote](../../../micropython/outils/mpremote/index.md) et [Thonny](../../../micropython/outils/thonny/index.md) : la console affiche la version de MicroPython et l'invite `>>>`. Une ligne de MicroPython tapée dans la zone de message s'y exécute aussitôt, par exemple `print(1 + 1)`.
 
 ## Voir aussi
 
-- [Broches et bus](../explorer/broches/index.md) : les blocs de la console et du graphique.
+- [Broches et bus](../../explorer/broches/index.md) : les blocs de la console et du graphique.
 - [Le simulateur](./simulateur.md).

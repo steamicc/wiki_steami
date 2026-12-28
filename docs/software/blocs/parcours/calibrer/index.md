@@ -51,17 +51,17 @@ Un capteur ne mesure jamais exactement la grandeur qu'il vise. Son composant a s
 
 Cette activité suit cette démarche pour les quatre capteurs dont la carte sait garder une calibration : l'accéléromètre, le capteur de température, la boussole et le microphone. Chaque page donne un programme en blocs pour les élèves, puis un encart pour le lycée et une partie pour l'enseignant, qui enregistre la calibration sur la carte.
 
-Les programmes en blocs restent courts. Pour l'accéléromètre, la température et le microphone, la valeur de référence s'écrit dans le bloc **affecter à reference** avant de téléverser, et le bouton **A** mesure l'écart. Les programmes de la même activité [en MicroPython](/docs/software/micropython/parcours/calibrer) font davantage : réglage de la référence aux boutons, correction à deux points pour le lycée, enregistrement sur la carte.
+Les programmes en blocs restent courts. Pour l'accéléromètre, la température et le microphone, la valeur de référence s'écrit dans le bloc <Selon vittascience="affecter à reference" makecode="définir reference à" /> avant d'envoyer le programme, et le bouton **A** mesure l'écart. Les programmes de la même activité [en MicroPython](/docs/software/micropython/parcours/calibrer) font davantage : réglage de la référence aux boutons, correction à deux points pour le lycée, enregistrement sur la carte.
 
 :::note Ce que les programmes modifient
 
-Les programmes en blocs de cette activité n'écrivent rien sur la carte, sauf le programme qui calibre la [boussole](/docs/software/blocs/parcours/calibrer/boussole#boussole-enseignant) quand le choix **enregistrer dans la carte** y est fait.
+Les programmes en blocs de cette activité n'écrivent rien sur la carte, sauf le programme qui calibre la [boussole](/docs/software/blocs/parcours/calibrer/boussole#boussole-enseignant) quand l'enregistrement y est demandé.
 
 Les blocs des capteurs appliquent la calibration déjà enregistrée sur la carte (voir [Calibrations des capteurs](/docs/software/blocs/explorer/fichiers/calibrations)). Une carte neuve n'en a aucune : les blocs donnent alors la mesure du capteur seul. Sur une carte déjà calibrée, la mesure est déjà corrigée, et l'écart trouvé est proche de zéro. Faire l'activité avec les élèves d'abord, enregistrer ensuite.
 
 :::
 
-Les textes de l'écran sont sans accents, pour l'écran de la V1a et de la V1b.
+<ChoixEditeur />
 
 <AccueilCartes cartes={cartes} />
 
@@ -81,7 +81,7 @@ Les programmes de l'accéléromètre, de la température et du microphone suiven
 
 - **Au démarrage**, la variable `reference` reçoit la valeur de référence et la variable `ecart` vaut 0.
 - **Répéter indéfiniment**, la mesure du capteur va dans la variable `mesure`, et l'écran affiche `mesure − ecart`. Tant que **A** n'a pas été appuyé, c'est la mesure elle-même.
-- **Si le bouton A a été appuyé**, un bloc **répéter** additionne plusieurs mesures dans la variable `somme`. Leur moyenne, `somme` divisée par le nombre de mesures, moins `reference`, donne l'écart. L'écran affiche ensuite la mesure corrigée.
+- **Si le bouton A a été appuyé**, un bloc <Selon vittascience="répéter" makecode="répéter … fois" /> additionne plusieurs mesures dans la variable `somme`. Leur moyenne, `somme` divisée par le nombre de mesures, moins `reference`, donne l'écart. L'écran affiche ensuite la mesure corrigée.
 
 :::tip Au lycée
 

@@ -40,7 +40,7 @@ Selon la page : la température, l'humidité avec une jauge, une courbe pour la 
 <details>
 <summary>Une solution</summary>
 
-Dans `dessiner`, ajouter une branche **sinon si page = 4**, qui affiche **[BQ27441] état de charge (%)**. Dans la boucle, les pages vont maintenant de 0 à 4 : remplacer 4 par 5 dans les deux divisions, et 3 par 4 pour reculer.
+Dans `dessiner`, ajouter une branche **sinon si page = 4**, qui affiche <Selon vittascience="[BQ27441] état de charge (%)" makecode="batterie : charge (%)" />. Dans la boucle, les pages vont maintenant de 0 à 4 : remplacer 4 par 5 dans les deux divisions, et 3 par 4 pour reculer.
 
 </details>
 

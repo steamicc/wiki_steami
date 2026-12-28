@@ -22,9 +22,9 @@ Comparer l'accéléromètre à la pesanteur, corriger son décalage, puis vérif
 
 ## Mesurer à plat {#accelerometre-mesurer}
 
-Assembler le programme, le téléverser, poser la carte à plat, écran vers le haut, puis appuyer sur **A** sans toucher la carte. Le programme fait la moyenne de 50 mesures de l'axe z, en une seconde environ.
+Assembler le programme, l'envoyer à la carte, poser la carte à plat, écran vers le haut, puis appuyer sur **A** sans toucher la carte. Le programme fait la moyenne de 50 mesures de l'axe z, en une seconde environ.
 
-<Blocs sample="activites/calibration-accelerometre" alt="Programme en blocs : au démarrage, reference vaut -1 et ecart 0 ; répéter indéfiniment, mesure reçoit l'accélération z ; si le bouton A a été appuyé, somme reçoit 0, répéter 50 fois ajouter à somme l'accélération z et attendre 20 millisecondes, puis ecart reçoit somme divisée par 50 moins reference ; effacer l'écran, afficher le titre Axe z, afficher la valeur mesure moins ecart arrondie à 2 décimales en g, actualiser l'écran, attendre 200 millisecondes" />
+<Blocs sample="activites/calibration-accelerometre" alt="Programme en blocs : au démarrage, reference vaut -1 et ecart 0 ; répéter indéfiniment, mesure reçoit l'accélération z ; si le bouton A a été appuyé, somme reçoit 0, répéter 50 fois ajouter à somme l'accélération z et attendre 20 millisecondes, puis ecart reçoit somme divisée par 50 moins reference ; effacer l'écran, afficher le titre Axe z, afficher la valeur mesure moins ecart arrondie à 2 décimales en g, attendre 200 millisecondes" />
 
 ## Corriger la mesure {#accelerometre-corriger}
 
@@ -42,4 +42,4 @@ Avec la mesure de z écran vers le haut et celle écran vers le bas, deux points
 
 ## Enregistrer la calibration de l'accéléromètre {#accelerometre-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre. L'outil MicroPython `calibrate_accelerometer.py` le fait, carte à plat écran vers le haut, et le bloc **[ISM330DL] accélération X / Y / Z** applique ensuite la correction de lui-même : voir [Enregistrer la calibration de l'accéléromètre](/docs/software/micropython/parcours/calibrer/accelerometre#accelerometre-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la calibration de l'accéléromètre. L'outil MicroPython `calibrate_accelerometer.py` le fait, carte à plat écran vers le haut, et le bloc <Selon vittascience="[ISM330DL] accélération X / Y / Z" makecode="accélération … (g)" /> applique ensuite la correction de lui-même : voir [Enregistrer la calibration de l'accéléromètre](/docs/software/micropython/parcours/calibrer/accelerometre#accelerometre-enseignant).

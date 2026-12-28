@@ -26,7 +26,7 @@ L'ordre des questions compte. **a ou b** est vrai aussi quand les deux boutons s
 <details>
 <summary>Une solution</summary>
 
-Ajouter une branche **sinon** à la fin, avec **[LED] allumer la LED rouge**. Quand les deux premières conditions sont fausses, aucun bouton n'est appuyé.
+Ajouter une branche **sinon** à la fin, avec le bouton **+**, et y placer <Selon vittascience="[LED] allumer la LED rouge" makecode="mettre la LED rouge à ON" />. Quand les deux premières conditions sont fausses, aucun bouton n'est appuyé.
 
 </details>
 

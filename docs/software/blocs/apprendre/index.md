@@ -39,7 +39,7 @@ lien: '/docs/software/blocs/apprendre/montages',
 },
 {
 titre: 'Des blocs au code',
-texte: 'Lire le MicroPython produit par les blocs, pour passer au texte.',
+texte: 'Lire le MicroPython ou le JavaScript que donnent les blocs, pour passer au texte.',
 image: '/blocs/carte__premier-programme.svg',
 alt: 'Un programme en blocs qui affiche un titre et la température',
 lien: '/docs/software/blocs/apprendre/des-blocs-au-code',

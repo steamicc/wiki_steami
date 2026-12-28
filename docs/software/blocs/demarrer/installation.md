@@ -8,6 +8,8 @@ description: Le site vittascience.steami.cc installe et met à jour MicroPython 
 
 Rien n'est à installer sur l'ordinateur : le site fonctionne dans le navigateur. La carte, elle, doit avoir MicroPython, le programme qui exécute le code produit par les blocs. Le site s'en charge lui-même au premier téléversement.
 
+Cette page concerne Vittascience. MakeCode n'a pas besoin de MicroPython : voir [Premier essai avec MakeCode](./makecode.md).
+
 ## Prérequis
 
 - Chrome ou Edge sur ordinateur (Windows, macOS, Linux ou ChromeOS).

@@ -12,7 +12,7 @@ description: 'Une main qui passe à gauche, à droite, en haut ou en bas.'
 
 Ce programme affiche en haut de l'écran le geste de la main au-dessus du capteur, et `NONE` quand il n'y en a pas. Il demande une V1a ou une V1b. Le sens des gestes n'a pas encore été vérifié sur une carte.
 
-<Blocs sample="lumiere/gestes" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher en titre le geste, actualiser l'écran" />
+<Blocs sample="lumiere/gestes" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher en titre le geste" />
 
 ## Essayer
 

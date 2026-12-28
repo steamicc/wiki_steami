@@ -23,7 +23,13 @@ Le programme éteint toutes les LED avant de choisir : sans cela, la couleur du 
 <details>
 <summary>Une solution</summary>
 
-Ajouter une branche **sinon si temperature > 30**, avec deux blocs **[LED] allumer la LED**, rouge et bleu. Elle se place **avant** celle des 25 °C : à 32 °C, `temperature > 25` est déjà vrai, et la nouvelle branche ne servirait jamais.
+Il faut une branche **sinon si temperature > 30**, avec deux blocs qui allument la LED, en rouge et en bleu. Elle se place **avant** celle des 25 °C : à 32 °C, `temperature > 25` est déjà vrai, et la nouvelle branche ne servirait jamais.
+
+<MakeCode>
+
+Le bouton **+** ajoute la branche en bas, juste avant **sinon**. Y mettre la condition des 25 °C et ses blocs, puis se servir de la branche libérée pour les 30 °C. Un seul bloc suffit aussi pour la couleur : **allumer la LED en magenta**.
+
+</MakeCode>
 
 </details>
 

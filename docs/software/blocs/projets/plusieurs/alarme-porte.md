@@ -12,7 +12,19 @@ description: 'Une carte sur la porte, une autre qui prévient.'
 
 **Matériel** : un aimant et deux cartes, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
 
+<Vittascience>
+
 Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte). Les curseurs du champ magnétique remplacent l'aimant, en bien plus faible : affecter 30 à `limite`, puis en monter deux à 100 pour fermer la porte, et les remettre à 0 pour l'ouvrir.
+
+</Vittascience>
+
+<MakeCode>
+
+Sans carte, le simulateur suffit : une ligne, sous la carte simulée, joue une deuxième carte. Pour essayer l'alarme, appuyer sur **B**, puis écrire `Porte=1` sur cette ligne et valider avec **Entrée** : la porte est ouverte. `Porte=0` la ferme.
+
+Pour essayer le capteur, le curseur de la boussole remplace l'aimant, en bien plus faible : donner la valeur 15 à `limite`, puis mettre le curseur à 180° pour fermer la porte, et à 0° pour l'ouvrir.
+
+</MakeCode>
 
 ## Installer et essayer
 
@@ -49,7 +61,7 @@ Les deux cartes affichent « Fermée » en vert ou « Ouverte » en rouge. L'ala
 - **Pourquoi deux limites ?** La porte est jugée fermée au-dessus de 700 microteslas de changement (deux fois `limite`), et ouverte en dessous de 350 (`limite`). Entre les deux, l'état ne change pas. Avec une seule limite, l'alarme hésiterait quand la mesure tremble autour.
 - **Pourquoi mesurer sur trois axes ?** Selon sa place, un aimant peut augmenter ou diminuer la force totale du champ. Comparer chaque direction montre le changement dans tous les cas.
 - **Pourquoi l'état « Muet » ?** Le capteur répète sans arrêt 1 (ouverte) ou 0 (fermée). S'il se tait, l'alarme le dit : une panne ne doit pas passer pour une porte fermée.
-- **Un autre groupe fait le même projet à côté ?** Changer le nom « Porte » aux trois endroits du programme, sur ses deux cartes.
+- **Un autre groupe fait le même projet à côté ?** Changer le nom « Porte » partout où il apparaît dans le programme, sur ses deux cartes.
 
 **Défi** : allumer aussi la LED rouge quand la porte est ouverte.
 

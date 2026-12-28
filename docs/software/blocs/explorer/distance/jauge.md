@@ -12,7 +12,7 @@ Une jauge ronde montre la proximité d'un objet : presque vide à 1 m, pleine qu
 
 ![Écran rond de la carte : RADAR, une jauge jaune et 450 mm au centre](/img/software/blocs/ecrans/radar.webp)
 
-<Blocs sample="vl53l1x/radar-screen" alt="Programme en blocs : définir dessiner avec distance : effacer l'écran ; si distance < 0 ou distance > 1000 afficher le titre RADAR, la valeur ---- mm et le sous-titre Hors de portée ; sinon afficher la jauge 1000 - distance de 0 à 1000, rouge si distance < 300, jaune si distance < 600, verte autrement, puis le titre et la distance en mm ; actualiser l'écran ; répéter indéfiniment : dessiner la distance du VL53L1X, attendre 50 millisecondes" />
+<Blocs sample="vl53l1x/radar-screen" alt="Programme en blocs : définir dessiner avec distance : effacer l'écran ; si distance < 0 ou distance > 1000 afficher le titre RADAR, la valeur ---- mm et le sous-titre Hors de portée ; sinon afficher la jauge 1000 - distance de 0 à 1000, rouge si distance < 300, jaune si distance < 600, verte autrement, puis le titre et la distance en mm ; répéter indéfiniment : dessiner la distance, attendre 50 millisecondes" />
 
 ## Essayer
 

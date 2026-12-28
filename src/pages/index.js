@@ -145,7 +145,10 @@ function Presentation() {
             <span>Démarrer en 5 min</span>
             <span aria-hidden="true">→</span>
           </Link>
-          <Link to="/docs/software/blocs/outils/simulateur" className={styles.boutonSecondaire}>
+          <Link
+            to="/docs/software/blocs/outils/vittascience/simulateur"
+            className={styles.boutonSecondaire}
+          >
             <IconePlay />
             <span>Essayer sans carte</span>
           </Link>

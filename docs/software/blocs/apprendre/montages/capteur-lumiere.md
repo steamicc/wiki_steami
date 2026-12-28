@@ -38,16 +38,27 @@ Les deux composants se partagent les 3,3 V : c'est un **diviseur de tension**. P
 
 Deux fois par seconde, la carte mesure la lumière et écrit la valeur dans la console. Sa LED s'allume en vert s'il fait clair, en rouge s'il fait sombre.
 
-<Blocs sample="inovmicro/i04-capteur-lumiere" alt="Programme en blocs Vittascience qui fixe SEUIL_CLAIR à 30000, lit la valeur analogique sur la broche P3 convertie entre 0 et 65535 et l'affiche dans la console toutes les 500 ms. La LED de la STeaMi s'allume en vert au-dessus du seuil et en rouge en dessous, puis s'éteint à l'arrêt." />
+<Blocs sample="inovmicro/i04-capteur-lumiere" alt="Programme en blocs qui fixe SEUIL_CLAIR à 30000, lit la valeur analogique sur la broche P3 convertie entre 0 et 65535 et l'affiche dans la console toutes les 500 ms. La LED de la STeaMi s'allume en vert au-dessus du seuil et en rouge en dessous." />
 
 Passer la main au-dessus de la photorésistance : la valeur baisse. L'éclairer avec un téléphone : elle monte.
 
 ## Comment ça marche
 
 - **Le seuil** : la variable `SEUIL_CLAIR` sépare le clair du sombre.
-- **La mesure** : **lire la broche analogique** mesure la tension de P3 et donne un nombre de 0 à 4095. Le programme le divise par 4095 pour obtenir la variable `part`, de 0 à 1. Multipliée par 65535, elle devient `lumiere`, un nombre entier de 0 à 65535.
+- **La mesure** : <Selon vittascience="lire la broche analogique" makecode="valeur analogique de la broche P3" /> mesure la tension de P3 et donne un nombre de 0 à <Selon vittascience="4095" makecode="1023" />. Un calcul en tire la variable `part`, de 0 à 1. Multipliée par 65535, elle devient `lumiere`, un nombre entier de 0 à 65535.
 - **La décision** : le bloc **si / sinon** compare la mesure au seuil. Le programme éteint d'abord la LED, puis allume la bonne couleur, pour ne pas mélanger le rouge et le vert.
-- **À l'arrêt**, le programme éteint la LED.
+
+<Vittascience>
+
+Le calcul de `part` est une division par 4095. À l'arrêt, le programme éteint la LED.
+
+</Vittascience>
+
+<MakeCode>
+
+Le calcul de `part` multiplie la mesure par 4, puis la divise par 4095. Les seuils ont ainsi la même valeur dans tous les langages du wiki.
+
+</MakeCode>
 
 ## À essayer
 

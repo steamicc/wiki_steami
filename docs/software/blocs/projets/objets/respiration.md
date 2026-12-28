@@ -30,12 +30,12 @@ Un cercle bleu et, au centre, ce qu'il faut faire : « Inspire », « Bloque » 
 
 ## Le programme
 
-<Blocs sample="projets/respiration" alt="Programme en blocs : définir dessiner avec texte et rayon : effacer l'écran, dessiner un cercle plein bleu au centre et le texte par-dessus ; répéter indéfiniment : compter avec rayon de 20 à 58 par pas de 1, dessiner Inspire et attendre 60 millisecondes ; dessiner Bloque, attendre 2 secondes ; compter avec rayon de 57 à 19 par pas de -1, dessiner Souffle et attendre 110 millisecondes" />
+<Blocs sample="projets/respiration" alt="Programme en blocs : définir dessiner avec texte et rayon : effacer l'écran, dessiner un cercle plein bleu au centre et le texte par-dessus ; répéter indéfiniment : faire passer rayon de 20 à 57, de 1 en 1, dessiner Inspire et attendre 60 millisecondes ; dessiner Bloque, attendre 2 secondes ; faire descendre rayon de 57 à 20, de 1 en 1, dessiner Souffle et attendre 110 millisecondes" />
 
 ## Comprendre le programme
 
 - **Comment le cercle grandit-il ?** Une boucle augmente le rayon de 1, dessine, attend un peu, et recommence.
-- **Comment rétrécit-il ?** Avec la même boucle, mais un pas de -1 : le rayon diminue.
+- **Comment rétrécit-il ?** Avec la même boucle, mais elle retire 1 au rayon à chaque tour.
 - **Pourquoi souffler dure-t-il plus longtemps ?** L'attente entre deux dessins est plus longue : 110 millisecondes en soufflant, 60 en inspirant.
 
 **Défi** : ralentir l'inspiration.

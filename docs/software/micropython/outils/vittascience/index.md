@@ -44,7 +44,7 @@ titre: 'Des blocs au texte',
 texte: 'Voir le MicroPython à côté des blocs, et passer de l’un à l’autre.',
 image: '/img/software/vittascience/vignette-blocs.webp',
 alt: 'Des blocs et, à côté, leur code MicroPython',
-lien: '/docs/software/blocs/outils/modes',
+lien: '/docs/software/blocs/outils/vittascience/modes',
 ancres: ['des-blocs-au-texte-du-texte-aux-blocs'],
 },
 {

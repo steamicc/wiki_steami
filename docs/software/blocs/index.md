@@ -40,12 +40,12 @@ lien: '/docs/software/blocs/parcours',
 export const etapes = [
 {
 titre: 'Installation',
-texte: 'Chrome ou Edge sur ordinateur, un câble USB de données. Le site installe MicroPython tout seul.',
+texte: "Chrome ou Edge sur ordinateur, un câble USB de données. Rien d'autre à installer.",
 lien: '/docs/software/blocs/demarrer/installation',
 },
 {
 titre: 'Premier essai',
-texte: 'Assembler un programme, le téléverser, lire la console.',
+texte: "Assembler un programme, l'envoyer à la carte, lire la console.",
 lien: '/docs/software/blocs/demarrer/premier-essai',
 },
 {

@@ -22,9 +22,9 @@ Comparer la température de la carte à celle d'un thermomètre, corriger l'éca
 
 ## Mesurer à côté d'un thermomètre {#temperature-mesurer}
 
-Téléverser le programme : l'écran affiche la température mesurée. Attendre qu'elle ne bouge plus, puis lire le thermomètre, écrire sa valeur dans le bloc **affecter à reference** (23,1 °C dans l'exemple) et téléverser de nouveau. Attendre que la mesure se stabilise encore, puis appuyer sur **A** : le programme fait la moyenne de 10 mesures, en 5 secondes.
+Envoyer le programme à la carte : l'écran affiche la température mesurée. Attendre qu'elle ne bouge plus, puis lire le thermomètre, écrire sa valeur dans le bloc <Selon vittascience="affecter à reference" makecode="définir reference à" /> (23,1 °C dans l'exemple) et envoyer de nouveau le programme. Attendre que la mesure se stabilise encore, puis appuyer sur **A** : le programme fait la moyenne de 10 mesures, en 5 secondes.
 
-<Blocs sample="activites/calibration-temperature" alt="Programme en blocs : au démarrage, reference vaut 23.1 et ecart 0 ; répéter indéfiniment, mesure reçoit la température ; si le bouton A a été appuyé, somme reçoit 0, répéter 10 fois ajouter à somme la température et attendre 500 millisecondes, puis ecart reçoit somme divisée par 10 moins reference ; effacer l'écran, afficher le titre Temperature, afficher la valeur mesure moins ecart arrondie à 1 décimale en C, actualiser l'écran, attendre 1 seconde" />
+<Blocs sample="activites/calibration-temperature" alt="Programme en blocs : au démarrage, reference vaut 23.1 et ecart 0 ; répéter indéfiniment, mesure reçoit la température ; si le bouton A a été appuyé, somme reçoit 0, répéter 10 fois ajouter à somme la température et attendre 500 millisecondes, puis ecart reçoit somme divisée par 10 moins reference ; effacer l'écran, afficher le titre Température, afficher la valeur mesure moins ecart arrondie à 1 décimale en C, attendre 1 seconde" />
 
 ## Corriger la température {#temperature-corriger}
 
@@ -44,4 +44,4 @@ Placer ensuite la carte et le thermomètre dans un lieu nettement plus chaud ou 
 
 ## Enregistrer la correction de la température {#temperature-enseignant}
 
-Pour l'enseignant : aucun bloc n'enregistre la correction de la température. Le programme MicroPython de l'enseignant le fait, après confirmation, et le bloc **[BME280] température** applique ensuite la correction de lui-même : voir [Enregistrer la correction de la température](/docs/software/micropython/parcours/calibrer/temperature#temperature-enseignant).
+Pour l'enseignant : aucun bloc n'enregistre la correction de la température. Le programme MicroPython de l'enseignant le fait, après confirmation, et le bloc <Selon vittascience="[BME280] température" makecode="température (°C)" /> applique ensuite la correction de lui-même : voir [Enregistrer la correction de la température](/docs/software/micropython/parcours/calibrer/temperature#temperature-enseignant).

@@ -37,15 +37,46 @@ Débrancher la carte et retirer une pile, puis :
 
 Le bras va d'un bout à l'autre de sa course : −90°, une seconde de pause, +90°, une seconde de pause, et ainsi de suite. La console écrit chaque angle.
 
-<Blocs sample="inovmicro/i13-servomoteur" alt="Dans une boucle répétée indéfiniment, le servomoteur branché sur P10 est placé à -90°, l'angle s'affiche et le programme attend une seconde, puis il fait de même à +90°. À l'arrêt, le servomoteur revient à 0°." />
+<Blocs sample="inovmicro/i13-servomoteur" alt="Dans une boucle répétée indéfiniment, le servomoteur branché sur P10 est placé à -90°, l'angle s'affiche et le programme attend une seconde, puis il fait de même à +90°." />
 
 ## Comment ça marche
 
-La carte parle au servomoteur par des **impulsions** : 50 fois par seconde, le fil de signal passe un court instant à 3,3 V. La durée de l'impulsion donne l'angle : 0,6 milliseconde pour −90°, 1,55 pour 0° et 2,5 pour +90°.
+La carte parle au servomoteur par des **impulsions** : 50 fois par seconde, le fil de signal passe un court instant à 3,3 V. La durée de l'impulsion donne l'angle.
 
-- **[Servomoteur] contrôler l'angle à** calcule la durée de l'impulsion et l'envoie. Un angle hors de −90° à +90° est ramené à la borne la plus proche.
+<Vittascience>
+
+Elle est de 0,6 milliseconde pour −90°, 1,55 pour 0° et 2,5 pour +90°.
+
+</Vittascience>
+
+<MakeCode>
+
+Elle est de 0,5 milliseconde pour −90°, 1,5 pour 0° et 2,5 pour +90°.
+
+Le bloc du servomoteur compte les angles **de 0 à 180°**, et non de −90° à +90° : il suffit d'ajouter 90.
+
+| Position du bras   | Angle dans le bloc |
+| ------------------ | ------------------ |
+| −90°, un bout      | 0                  |
+| 0°, le centre      | 90                 |
+| +90°, l'autre bout | 180                |
+
+</MakeCode>
+
+- <Selon vittascience="[Servomoteur] contrôler l'angle à" makecode="tourner le servo de P10 à … °" /> calcule la durée de l'impulsion et l'envoie. Un angle trop petit ou trop grand est ramené à la borne la plus proche.
 - **La pause** laisse au bras le temps d'arriver.
-- **À l'arrêt**, le programme ramène le bras au centre. Le servomoteur continue à tenir cette position.
+
+<Vittascience>
+
+À l'arrêt, le programme ramène le bras au centre. Le servomoteur continue à tenir cette position.
+
+</Vittascience>
+
+<MakeCode>
+
+Le servomoteur tient sa position entre deux ordres. Le bloc **relâcher le servo de P10** le laisse libre.
+
+</MakeCode>
 
 Le menu du bloc propose P7, P10 et P11. P7 et P11 partagent leur compteur avec le buzzer : P10 est le choix le plus sûr.
 
@@ -56,11 +87,23 @@ Le menu du bloc propose P7, P10 et P11. P7 et P11 partagent leur compteur avec l
 - Vérifier que le signal est bien sur P10.
 - Si le bras force et bourdonne aux deux bouts, ce modèle a une course plus courte. Réduire la course, par exemple de −60° à +60°.
 
+<MakeCode>
+
+Dans le bloc, −60° et +60° s'écrivent 30 et 150.
+
+</MakeCode>
+
 ## À essayer
 
-1. Changer les deux angles, par exemple −45° et +45°. Changer aussi les nombres dans les blocs **écrire dans la console** : ils ne se mettent pas à jour tout seuls.
-2. Ajouter une courte pause au centre, avec un bloc **[Servomoteur] contrôler l'angle à** 0 suivi d'un bloc **attendre**.
+1. Changer les deux angles, par exemple −45° et +45°. Changer aussi les nombres dans les blocs <Selon vittascience="écrire dans la console" makecode="envoyer le texte" /> : ils ne se mettent pas à jour tout seuls.
+2. Ajouter une courte pause au centre, avec un bloc <Selon vittascience="[Servomoteur] contrôler l'angle à 0" makecode="tourner le servo de P10 à 90 °" /> suivi d'une pause.
 3. Raccourcir les pauses : à partir de quelle durée le bras n'a-t-il plus le temps d'arriver ?
+
+<MakeCode>
+
+Dans le bloc, −45° et +45° s'écrivent 45 et 135.
+
+</MakeCode>
 
 **Défi** : obtenir un mouvement lent et régulier, comme un essuie-glace. Le bras doit passer par tous les angles, par petits pas.
 
@@ -68,9 +111,19 @@ Le menu du bloc propose P7, P10 et P11. P7 et P11 partagent leur compteur avec l
 
 Ce second programme va de −90° à +90° par pas de 10°, avec 0,3 seconde entre deux angles, revient à −90°, puis se place au centre. Il ne tourne qu'une fois et garde le même montage. Chaque angle s'écrit dans la console, et le servomoteur reste maintenu au centre à la fin.
 
+<Vittascience>
+
 Les blocs **compter avec** vont jusqu'à 91 et −91, et non 90 et −90 : le compte s'arrête avant la valeur de fin.
 
-<Blocs sample="activites/pwm-servo-sweep" alt="Programme en blocs : au démarrage, compter avec angle de -90 à 90 par pas de 10 : [Servomoteur] contrôler l'angle à angle sur la broche P10, écrire dans la console angle, attendre 0.3 seconde ; puis compter avec angle de 90 à -90 par pas de -10, avec les mêmes trois blocs ; enfin [Servomoteur] contrôler l'angle à 0 sur la broche P10" />
+</Vittascience>
+
+<MakeCode>
+
+La variable `angle` va de −90 à +90, et le bloc du servomoteur reçoit `angle + 90`. Chaque boucle **tant que** change `angle` de 10 à la fin de chaque tour. Les conditions, **angle < 91** et **angle > -91**, laissent passer 90 et −90.
+
+</MakeCode>
+
+<Blocs sample="activites/pwm-servo-sweep" alt="Programme en blocs : au démarrage, une boucle où angle va de -90 à 90 par pas de 10 : tourner le servomoteur de la broche P10 à cet angle, écrire angle dans la console, attendre 0.3 seconde ; puis une boucle où angle va de 90 à -90 par pas de -10, avec les mêmes trois étapes ; enfin remettre le servomoteur de la broche P10 au centre" />
 
 La page [Sortie PWM](/docs/software/blocs/explorer/broches/connecteur/pwm) donne les autres usages de ce type de signal.
 

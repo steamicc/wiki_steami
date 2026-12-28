@@ -16,7 +16,17 @@ Remplacer un dé par la carte : une secousse le lance.
 2. Attendre la dernière : c'est le résultat.
 3. Secouer de nouveau pour relancer.
 
+<Vittascience>
+
 Dans le simulateur de Vittascience, monter le curseur **Accéléromètre · X** au maximum, puis le ramener à 0 : c'est une secousse.
+
+</Vittascience>
+
+<MakeCode>
+
+Dans le simulateur, cliquer sur **secouer**, sous la carte.
+
+</MakeCode>
 
 ## À l'écran
 
@@ -26,7 +36,7 @@ La face du dé, avec ses points. Le nombre est aussi écrit dans la console.
 
 ## Le programme
 
-<Blocs sample="projets/de" alt="Programme en blocs : au démarrage, dessiner la face 1 et écrire Secouer la carte ; définir dessiner avec face : effacer l'écran, afficher le titre Dé, si face est impair dessiner un cercle plein au centre, si face > 1 deux cercles dans deux coins opposés, si face > 3 deux cercles dans les deux autres coins, si face = 6 deux cercles sur les côtés, actualiser l'écran ; répéter indéfiniment : si la carte est secouée, compter avec i de 0 à 8, affecter à face un entier aléatoire entre 1 et 6, dessiner la face, attendre 30 fois i millisecondes, puis écrire la face dans la console ; attendre 20 millisecondes" />
+<Blocs sample="projets/de" alt="Programme en blocs : au démarrage, dessiner la face 1 et écrire Secouer la carte ; définir dessiner avec face : effacer l'écran, afficher le titre Dé, si face est impair dessiner un cercle plein au centre, si face > 1 deux cercles dans deux coins opposés, si face > 3 deux cercles dans les deux autres coins, si face = 6 deux cercles sur les côtés ; répéter indéfiniment : si la carte est secouée, répéter 8 fois avec i de 0 à 7 : affecter à face un entier aléatoire entre 1 et 6, dessiner la face, attendre 30 fois i millisecondes, puis écrire la face dans la console ; attendre 20 millisecondes" />
 
 ## Comprendre le programme
 
@@ -38,7 +48,7 @@ La face du dé, avec ses points. Le nombre est aussi écrit dans la console.
 <details>
 <summary>Une solution</summary>
 
-Remplacer **entier aléatoire entre 1 et 6** par **élément aléatoire de la liste**, avec une liste où le 6 est écrit trois fois : 1, 2, 3, 4, 5, 6, 6, 6.
+Remplacer <Selon vittascience="entier aléatoire entre 1 et 6" makecode="nombre au hasard de 1 à 6" /> par <Selon vittascience="élément aléatoire de la liste" makecode="valeur au hasard de" />, avec une liste où le 6 est écrit trois fois : 1, 2, 3, 4, 5, 6, 6, 6.
 
 </details>
 

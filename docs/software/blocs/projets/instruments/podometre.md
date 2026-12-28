@@ -20,7 +20,17 @@ Compter ses pas en marchant. La carte sent la petite secousse que donne chaque p
 2. Marcher : le nombre augmente à chaque pas, et l'arc avance vers 100.
 3. Appuyer sur le **bouton MENU** pour remettre le compteur à zéro.
 
+<Vittascience>
+
 Dans le simulateur de Vittascience, monter le curseur **Accéléromètre · X** au maximum, puis le ramener à 0 : c'est un pas.
+
+</Vittascience>
+
+<MakeCode>
+
+Dans le simulateur, cliquer sur **secouer**, sous la carte : c'est un pas.
+
+</MakeCode>
 
 ## À l'écran
 
@@ -30,7 +40,7 @@ Le grand nombre est celui des pas. L'arc autour de l'écran montre le chemin par
 
 ## Le programme
 
-<Blocs sample="projets/podometre" alt="Programme en blocs : au démarrage, affecter à pas la valeur 0 et à pied_leve la valeur faux, puis afficher pas ; définir afficher avec pas : effacer l'écran, afficher la jauge de 0 à 100 et la valeur avec l'unité pas, actualiser l'écran ; répéter indéfiniment : affecter à force la force totale de l'accéléromètre ; si force > 1.25 et non pied_leve alors affecter à pied_leve la valeur vrai, ajouter 1 à pas, l'écrire dans la console, l'afficher et attendre 300 millisecondes ; si force < 1.1 alors affecter à pied_leve la valeur faux ; si le bouton Menu a été appuyé remettre pas à 0 et l'afficher ; attendre 20 millisecondes" />
+<Blocs sample="projets/podometre" alt="Programme en blocs : au démarrage, affecter à pas la valeur 0 et à pied_leve la valeur faux, puis afficher pas ; définir afficher avec pas : effacer l'écran, afficher la jauge de 0 à 100 et la valeur avec l'unité pas ; répéter indéfiniment : affecter à force la force totale de l'accéléromètre ; si force > 1.25 et non pied_leve alors affecter à pied_leve la valeur vrai, ajouter 1 à pas, l'écrire dans la console, l'afficher et attendre 300 millisecondes ; si force < 1.1 alors affecter à pied_leve la valeur faux ; si le bouton Menu a été appuyé remettre pas à 0 et l'afficher ; attendre 20 millisecondes" />
 
 ## Comprendre le programme
 
@@ -44,7 +54,7 @@ Le grand nombre est celui des pas. L'arc autour de l'écran montre le chemin par
 <details>
 <summary>Une solution</summary>
 
-Dans la fonction `afficher`, avant **[Écran] actualiser l'écran**, ajouter **[Écran] afficher le sous-titre** avec un bloc **créer le texte** : **pas × 0.65**, arrondi, puis « m » avec un espace devant.
+Dans la fonction `afficher`, sous le bloc qui affiche la valeur, ajouter <Selon vittascience="[Écran] afficher le sous-titre" makecode="afficher le sous-titre" /> avec un bloc <Selon vittascience="créer le texte" makecode="concaténation" /> : **pas × 0.65**, arrondi, puis « m » avec un espace devant.
 
 </details>
 

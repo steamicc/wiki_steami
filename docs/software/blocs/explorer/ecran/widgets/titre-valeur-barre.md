@@ -8,7 +8,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Titre, valeur et barre
 
-<Blocs sample="ecran/titre-valeur-barre" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, afficher la barre distance sur 500, actualiser l'écran, attendre 200 millisecondes" />
+<Blocs sample="ecran/titre-valeur-barre" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, afficher la barre distance sur 500, montrer l'image, attendre 200 millisecondes" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -23,11 +23,23 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-**[Écran] afficher le sous-titre …** écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
+<Selon vittascience="[Écran] afficher le sous-titre …" makecode="afficher le sous-titre …" /> écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
 
-**[Écran] afficher la valeur …** a une entrée facultative, **nom** : un court texte écrit en gris au-dessus de la valeur, pour dire ce qu'elle mesure. Laissée vide, rien ne s'écrit au-dessus. Son choix **position** place la valeur au centre, en haut, en bas, à droite ou à gauche. Ce programme écrit TEMP au-dessus d'une température :
+<Vittascience>
 
-<Blocs sample="ecran/premier-programme" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre STeaMi, afficher la valeur 21.5 en °C avec le nom TEMP, afficher le sous-titre Bonjour !, actualiser l'écran" />
+**[Écran] afficher la valeur …** a une entrée facultative, **nom** : un court texte écrit en gris au-dessus de la valeur, pour dire ce qu'elle mesure. Laissée vide, rien ne s'écrit au-dessus. Son choix **position** place la valeur au centre, en haut, en bas, à droite ou à gauche.
+
+</Vittascience>
+
+<MakeCode>
+
+Le **+** du bloc **afficher la valeur …** ajoute des entrées facultatives : l'**unité** ; le **nom**, un court texte écrit en gris au-dessus de la valeur, pour dire ce qu'elle mesure ; la place, au centre, en haut, en bas, sur un côté ou dans un angle ; la couleur. **afficher les valeurs avec … décimales** règle le nombre de chiffres après la virgule.
+
+</MakeCode>
+
+Ce programme écrit TEMP au-dessus d'une température :
+
+<Blocs sample="ecran/premier-programme" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre STeaMi, afficher la valeur 21.5 en °C avec le nom TEMP, afficher le sous-titre Bonjour !, montrer l'image" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

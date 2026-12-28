@@ -60,7 +60,7 @@ Tracer ensuite le graphique : le nombre de couches sur l'axe horizontal, l'atté
 
 ## Comprendre le programme
 
-- **Pourquoi trois secondes ?** Le niveau d'un bruit change sans cesse. La définition **mesurer** fait beaucoup de mesures pendant ce temps et garde leur moyenne.
+- **Pourquoi trois secondes ?** Le niveau d'un bruit change sans cesse. La fonction **mesurer** fait beaucoup de mesures pendant ce temps et garde leur moyenne.
 - **Pourquoi une référence ?** La carte n'est pas un sonomètre étalonné : son « 80 dB » est une estimation. L'écart entre deux mesures faites avec la même carte est plus fiable, et c'est lui que montrent les barres.
 - **Pourquoi ne rien déplacer ?** Une source plus éloignée s'entend moins, même sans isolant. Pour que seul le matériau explique l'écart, il doit être la seule chose qui change.
 
@@ -69,7 +69,7 @@ Tracer ensuite le graphique : le nombre de couches sur l'axe horizontal, l'atté
 <details>
 <summary>Une solution</summary>
 
-Dans la boucle de **afficher**, ajouter un **si … sinon** : si **ecart = maximum de la liste ecarts**, dessiner la barre en vert, sinon la même en jaune.
+Dans la boucle de **afficher**, ajouter un **si … sinon** : si <Selon vittascience="ecart = maximum de la liste ecarts" makecode="ecart = le plus grand de ecarts" />, dessiner la barre en vert, sinon la même en jaune.
 
 </details>
 

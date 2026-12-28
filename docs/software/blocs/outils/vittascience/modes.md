@@ -20,7 +20,7 @@ Un petit cadenas, au-dessus du bouton **Mode code**, le **verrouille** : l'édit
 
 ## Lire le MicroPython
 
-Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **[Écran] afficher le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../apprendre/des-blocs-au-code.md) explique ce texte ligne par ligne.
+Le mode mixte est le plus simple pour apprendre : chaque bloc posé ou modifié change aussitôt le texte à droite. Le bloc **[Écran] afficher le titre** devient `steami_screen.title(...)`, **Répéter indéfiniment** devient `while True:`. La page [Des blocs au code](../../apprendre/des-blocs-au-code.md) explique ce texte ligne par ligne.
 
 ## Du code aux blocs
 
@@ -42,9 +42,9 @@ Revenu en mode mixte, `import gc` devient un bloc **Code non traduit**. Les deux
 
 ## Télécharger le programme
 
-Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle demande un nom, puis enregistre le programme sur l'ordinateur, comme **Enregistrer le projet** (voir [Ouvrir et enregistrer un projet](./projet.md)). Le fichier contient les blocs, dans un commentaire, et le MicroPython : il s'ouvre de nouveau sur le site. C'est aussi un programme Python ordinaire, à ouvrir avec [Thonny](../../micropython/outils/thonny/index.md) ou à lancer avec [mpremote](../../micropython/outils/mpremote/index.md).
+Le menu de **Téléverser** (la petite flèche à sa droite) a l'entrée **Télécharger .py** : elle demande un nom, puis enregistre le programme sur l'ordinateur, comme **Enregistrer le projet** (voir [Ouvrir et enregistrer un projet](./projet.md)). Le fichier contient les blocs, dans un commentaire, et le MicroPython : il s'ouvre de nouveau sur le site. C'est aussi un programme Python ordinaire, à ouvrir avec [Thonny](../../../micropython/outils/thonny/index.md) ou à lancer avec [mpremote](../../../micropython/outils/mpremote/index.md).
 
 ## Voir aussi
 
-- [Des blocs au code](../apprendre/des-blocs-au-code.md) : lire le MicroPython produit par les blocs.
+- [Des blocs au code](../../apprendre/des-blocs-au-code.md) : lire le MicroPython produit par les blocs.
 - [L'éditeur de blocs](./editeur.md).

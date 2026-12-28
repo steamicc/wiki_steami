@@ -33,7 +33,7 @@ Jouer du piano sur la croix, avec quatre notes et deux octaves.
 <details>
 <summary>Une solution</summary>
 
-Cliquer sur le **+** du bloc **si** pour ajouter une branche, avec la condition **le bouton B est appuyé** et l'appel **note avec 392**.
+Cliquer sur le **+** du bloc **si** pour ajouter une branche, avec la condition **le bouton B est appuyé** et, dedans, <Selon vittascience="note avec 392" makecode="appel note_ 392" />.
 
 </details>
 

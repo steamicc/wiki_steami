@@ -94,7 +94,7 @@ Le bouton **Fichiers**, sous la console, montre les fichiers de la carte connect
 
 ![Le fichier main.py ouvert dans le panneau : le programme MicroPython, avec les boutons Enregistrer le fichier et Exécuter en bas](/img/software/blocs/outils-fichier-ouvert.webp)
 
-La page [Les fichiers de la carte](/docs/software/blocs/outils/fichiers) détaille chaque bouton.
+La page [Les fichiers de la carte](/docs/software/blocs/outils/vittascience/fichiers) détaille chaque bouton.
 
 ## Voir aussi
 

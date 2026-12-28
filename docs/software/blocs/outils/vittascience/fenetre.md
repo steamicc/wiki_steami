@@ -47,4 +47,4 @@ En haut, les boutons du projet et de la carte. Dessous, les palettes de blocs à
 ## Voir aussi
 
 - [L'éditeur de blocs](./editeur.md) : assembler un programme pas à pas
-- [Premier essai pas à pas](../demarrer/premier-essai.md) : se servir de la fenêtre sur un premier programme
+- [Premier essai pas à pas](../../demarrer/premier-essai.md) : se servir de la fenêtre sur un premier programme

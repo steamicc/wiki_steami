@@ -1,93 +1,36 @@
 ---
 title: Éditeurs de blocs
 sidebar_position: 6
-description: Choisir entre Vittascience et MakeCode pour programmer la carte STeaMi en blocs, et une page par usage de Vittascience, de l'éditeur à la console.
+description: Choisir entre Vittascience et MakeCode pour programmer la carte STeaMi en blocs.
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
 
-export const ecrire = [
+export const editeurs = [
 {
-titre: 'La fenêtre',
-texte: 'Les boutons, les palettes et la console, repérés sur une capture.',
-image: '/img/software/blocs/vignette-fenetre.webp',
-alt: 'Le coin haut gauche du site, avec ses repères numérotés',
-lien: '/docs/software/blocs/outils/fenetre',
-ancres: ['vue-densemble'],
-},
-{
-titre: "L'éditeur de blocs",
-texte: 'Trouver un bloc et assembler un programme pas à pas.',
+titre: 'Vittascience',
+texte: 'Des blocs traduits en MicroPython, le langage déjà installé sur la carte.',
 image: '/img/software/blocs/vignette-editeur.webp',
-alt: 'La palette Capteurs et ses blocs',
-lien: '/docs/software/blocs/outils/editeur',
+alt: 'La palette Capteurs de Vittascience et ses blocs',
+lien: '/docs/software/blocs/outils/vittascience',
+ancres: ['vue-densemble', 'ouvrir-et-enregistrer-un-projet', 'la-console', 'le-graphique', 'le-panneau-des-variables', 'le-repl', 'les-modes-blocs-mixte-et-code', 'les-fichiers-de-la-carte'],
 },
 {
-titre: 'Enregistrer un projet',
-texte: "Garder le programme sur l'ordinateur et le rouvrir.",
-image: '/img/software/blocs/vignette-projet.webp',
-alt: 'Les boutons Ouvrir un projet et Enregistrer le projet',
-lien: '/docs/software/blocs/outils/projet',
-ancres: ['ouvrir-et-enregistrer-un-projet'],
+titre: 'MakeCode',
+texte: 'Des blocs traduits en JavaScript, dans l’éditeur que beaucoup connaissent avec micro:bit.',
+image: '/img/software/makecode/vignette-editeur.webp',
+alt: 'La carte simulée de MakeCode, ses catégories et un programme',
+lien: '/docs/software/blocs/outils/makecode',
 },
 ];
 
-export const essayer = [
-{
-titre: 'Le simulateur',
-texte: 'Essayer un programme sans carte et régler les capteurs.',
-image: '/img/software/blocs/vignette-simulateur.webp',
-alt: 'La carte simulée affiche Bonjour et 20 °C',
-lien: '/docs/software/blocs/outils/simulateur',
-},
-{
-titre: 'Téléverser',
-texte: 'Envoyer le programme à la carte et installer MicroPython.',
-image: '/img/software/blocs/outils-menu-televerser.webp',
-alt: 'Le menu de Téléverser',
-lien: '/docs/software/blocs/outils/televerser',
-},
-{
-titre: 'Console, graphique et son',
-texte: 'Lire ce que la carte écrit, tracer une courbe, suivre les variables.',
-image: '/img/software/blocs/outils-graphique.webp',
-alt: 'Une courbe dans la console',
-lien: '/docs/software/blocs/outils/console',
-ancres: ['la-console', 'le-graphique', 'le-panneau-des-variables', 'le-repl'],
-},
-];
-
-export const approfondir = [
-{
-titre: 'Blocs, mixte et code',
-texte: 'Voir le MicroPython à côté des blocs, et passer de l’un à l’autre.',
-image: '/img/software/blocs/vignette-modes.webp',
-alt: 'Des blocs et le MicroPython correspondant',
-lien: '/docs/software/blocs/outils/modes',
-ancres: ['les-modes-blocs-mixte-et-code'],
-},
-{
-titre: 'Les fichiers de la carte',
-texte: 'Ouvrir, modifier et importer des fichiers.',
-image: '/img/software/blocs/vignette-fichiers.webp',
-alt: 'Le panneau Fichiers et la liste des fichiers',
-lien: '/docs/software/blocs/outils/fichiers',
-ancres: ['les-fichiers-de-la-carte'],
-},
-{
-titre: 'Comment ça fonctionne',
-texte: 'Ce qui se passe entre un clic et la carte.',
-image: '/img/software/blocs/fonctionnement.svg',
-alt: 'Le navigateur, le DAPLink et le microcontrôleur principal',
-lien: '/docs/software/blocs/outils/fonctionnement',
-},
-];
-
-<!-- cspell:ignore densemble -->
+<!-- cspell:ignore densemble editeurs -->
 
 # Éditeurs de blocs
 
 Deux éditeurs assemblent des blocs pour la carte STeaMi. Tous deux s'ouvrent dans le navigateur, sans installation ni compte, et ont une carte simulée.
+
+<AccueilCartes cartes={editeurs} />
 
 ## Choisir {#choisir}
 
@@ -95,30 +38,20 @@ Deux éditeurs assemblent des blocs pour la carte STeaMi. Tous deux s'ouvrent da
 | ------------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
 | Le programme en texte           | MicroPython                                            | JavaScript                                                |
 | Sur la carte                    | s'ajoute à MicroPython                                 | remplace MicroPython et efface les fichiers de la carte   |
+| Sans Chrome ni Edge             | le simulateur seulement                                | le simulateur, et le programme copié comme un fichier     |
+| Réagir à un bouton, à un seuil  | regarder dans la boucle                                | un bloc **quand …** pour chaque événement                 |
 | Les programmes en blocs du wiki | tous                                                   | la plupart                                                |
 | À choisir pour                  | passer ensuite à MicroPython                           | retrouver l'éditeur déjà utilisé avec une carte micro:bit |
 
-Pour MakeCode, voir [Utiliser MakeCode](./makecode.md). Le reste de cette page présente Vittascience.
+Ce choix n'engage à rien : la plupart des pages de cette section montrent les deux, et le même projet se refait d'un éditeur à l'autre.
 
-## Commencer avec Vittascience
+## Changer d'éditeur dans le wiki
 
-1. Ouvrir [vittascience.steami.cc](https://vittascience.steami.cc/steami/) avec **Chrome** ou **Edge** sur un ordinateur ([avec un autre navigateur](../demarrer/premier-essai.md#sans-chrome-ni-edge), le simulateur marche, mais la page ne parle pas à la carte).
-2. Suivre le [Premier essai pas à pas](../demarrer/premier-essai.md).
-3. Ouvrir un programme du wiki avec son lien **Ouvrir dans Vittascience**, et le modifier.
+Au-dessus des blocs d'une page, choisir **Vittascience** ou **MakeCode**. L'image, les boutons et les explications suivent, et le choix est retenu d'une page à l'autre.
 
-## Écrire le programme
-
-<AccueilCartes cartes={ecrire} />
-
-## L'essayer
-
-<AccueilCartes cartes={essayer} />
-
-## Aller plus loin
-
-<AccueilCartes cartes={approfondir} />
+Quand un programme n'existe pas dans MakeCode, la page le dit et montre celui de Vittascience.
 
 ## Voir aussi
 
-- [Dépannage](../../preparer/depannage.md) : carte introuvable ou occupée
+- [Démarrer](../demarrer/index.md) : un premier programme avec l'un ou l'autre
 - [Éditeurs et outils en MicroPython](../../micropython/outils/index.md) : programmer en texte

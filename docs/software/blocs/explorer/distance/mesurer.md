@@ -12,7 +12,7 @@ description: "La distance de l'objet le plus proche, en millimètres ou en centi
 
 Ce programme affiche la distance de l'objet le plus proche sur l'écran et l'écrit dans la console, plusieurs fois par seconde :
 
-<Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, actualiser l'écran, écrire la distance dans la console, attendre 200 millisecondes" />
+<Blocs sample="distance/mesure" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, écrire la distance dans la console, attendre 200 millisecondes" />
 
 ## Essayer
 
@@ -21,7 +21,7 @@ Ce programme affiche la distance de l'objet le plus proche sur l'écran et l'éc
 1. Poser la carte à plat, écran vers le haut. Le capteur est juste à droite de l'écran. Placer une main à environ 25 cm au-dessus : l'écran affiche environ 250 mm.
 2. Descendre la main à environ 10 cm : la valeur baisse, vers 100 mm.
 3. Garder la main immobile et regarder la console : les mesures varient de quelques millimètres d'une ligne à l'autre.
-4. Retirer la main : le capteur mesure alors l'objet suivant, par exemple le plafond. Si rien n'est à portée, la mesure n'est pas valable : le bloc **[VL53L1X] distance** renvoie -1.
+4. Retirer la main : le capteur mesure alors l'objet suivant, par exemple le plafond. Si rien n'est à portée, la mesure n'est pas valable : le bloc <Selon vittascience="[VL53L1X] distance" makecode="distance (mm)" /> renvoie -1.
 
 Avec un objet à 128 mm du capteur, l'écran affiche :
 

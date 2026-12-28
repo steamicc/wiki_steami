@@ -39,7 +39,11 @@ ancres: ['pads-de-lexpandeur', 'les-pads-avec-le-driver-mcp23009e'],
 
 Les boutons servent à commander un programme, la LED à montrer son état, et les pads à brancher un montage avec des pinces crocodile. Le [buzzer](/docs/software/blocs/explorer/son/buzzer) et les [broches du connecteur edge](/docs/software/blocs/explorer/broches/connecteur) ont leur page.
 
+<ChoixEditeur />
+
 ## Ce qui est sur la carte
+
+<Vittascience>
 
 | Élément                                         | Bloc                                                             | Catégorie                       |
 | ----------------------------------------------- | ---------------------------------------------------------------- | ------------------------------- |
@@ -51,6 +55,23 @@ Les boutons servent à commander un programme, la LED à montrer son état, et l
 | Console                                         | **écrire dans la console**                                       | Communication › Connexion série |
 
 Les blocs **si … alors** viennent de la catégorie Logique, **attendre** de Entrées/Sorties › Temps. Les quatre flèches du D-PAD se choisissent dans le même menu que A, B et MENU.
+
+</Vittascience>
+
+<MakeCode>
+
+| Élément                                         | Bloc                                                             | Catégorie |
+| ----------------------------------------------- | ---------------------------------------------------------------- | --------- |
+| 7 boutons : A, B, MENU et les quatre directions | **le bouton … est appuyé**                                       | Boutons   |
+| LED rouge, verte et bleue                       | **mettre la LED … à …**, **allumer la LED en …**                 | LED       |
+| Buzzer                                          | **jouer … Hz pendant … ms**                                      | Son       |
+| 4 pads : P24, P25, P28 et P29                   | voir [Pads](/docs/software/blocs/explorer/led-boutons/pads)      | Pastilles |
+| Broches du connecteur edge : P0 à P16           | voir [Broches](/docs/software/blocs/explorer/broches/connecteur) | Broches   |
+| Console                                         | **envoyer le texte …**                                           | Données   |
+
+Les blocs **si … alors** viennent de la catégorie Logique, **pause … ms** de Boucles. Les quatre flèches du D-PAD se choisissent dans le même menu que A, B et MENU.
+
+</MakeCode>
 
 ## Les pages
 

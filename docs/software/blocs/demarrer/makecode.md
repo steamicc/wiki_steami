@@ -64,4 +64,4 @@ Rien à faire à l'avance : au prochain téléversement, [Vittascience](./instal
 ## La suite
 
 - [Premiers programmes](../apprendre/premiers-programmes/index.md) : choisir **MakeCode** au-dessus d'un programme pour voir ses blocs dans cet éditeur.
-- [Utiliser MakeCode](../outils/makecode.md) : le JavaScript, l'enregistrement et les exemples du wiki.
+- [Utiliser MakeCode](../outils/makecode/index.md) : le JavaScript, l'enregistrement et les exemples du wiki.

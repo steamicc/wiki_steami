@@ -41,7 +41,7 @@ Les points **jaunes** sont tombés dans le disque, les **bleus** dans les coins 
 <details>
 <summary>Une solution</summary>
 
-Affecter 0 à `valeur` avant la boucle, et changer sa condition : tant que **valeur arrondie avec 2 décimales ≠ 3.14**. Relancer plusieurs fois : le nombre de points change beaucoup. Le programme peut tomber sur 3,14 par chance. S'arrêter au moment qui arrange n'est pas une preuve de précision.
+Donner 0 à `valeur` avant la boucle, et changer sa condition : tant que **valeur arrondie avec 2 décimales ≠ 3.14**. Relancer plusieurs fois : le nombre de points change beaucoup. Le programme peut tomber sur 3,14 par chance. S'arrêter au moment qui arrange n'est pas une preuve de précision.
 
 </details>
 

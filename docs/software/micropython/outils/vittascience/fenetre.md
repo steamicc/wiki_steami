@@ -19,9 +19,9 @@ description: 'Les zones de la fenêtre de Vittascience en mode code : éditeur, 
 | sous la console       | un message à envoyer à la carte, **Variables**, **Fichiers** de la carte et **REPL**, la console interactive de MicroPython     |
 | simulateur (à droite) | la carte dessinée, ses commandes et un curseur par capteur utilisé                                                              |
 
-Les pages des blocs détaillent les outils communs aux deux façons de programmer : [console et graphique](../../../blocs/outils/console.md), [simulateur](../../../blocs/outils/simulateur.md), [fichiers de la carte](../../../blocs/outils/fichiers.md).
+Les pages des blocs détaillent les outils communs aux deux façons de programmer : [console et graphique](../../../blocs/outils/vittascience/console.md), [simulateur](../../../blocs/outils/vittascience/simulateur.md), [fichiers de la carte](../../../blocs/outils/vittascience/fichiers.md).
 
 ## Voir aussi
 
 - [Premiers pas](./premiers-pas.md) : se servir de la fenêtre sur un premier programme
-- [Blocs, mixte et code](../../../blocs/outils/modes.md) : passer d'un mode à l'autre
+- [Blocs, mixte et code](../../../blocs/outils/vittascience/modes.md) : passer d'un mode à l'autre

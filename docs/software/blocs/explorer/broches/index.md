@@ -18,7 +18,7 @@ lien: '/docs/software/blocs/explorer/broches/connecteur',
 },
 {
 titre: 'Liaisons série (UART)',
-texte: "Le connecteur Jacdac, la console, le graphique et le son sur l'ordinateur.",
+texte: 'Le connecteur Jacdac, la console et le graphique.',
 image: '/img/software/communication/jacdac-v1c.webp',
 alt: "Le connecteur Jacdac de la carte STeaMi V1c : trois pistes dorées sur le bord gauche de la carte, à côté de l'écran",
 lien: '/docs/software/blocs/explorer/broches/uart',
@@ -30,7 +30,11 @@ ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpu
 
 # Broches et bus
 
+<ChoixEditeur />
+
 ## Les liaisons de la carte
+
+<Vittascience>
 
 | Liaison                     | Blocs (Communication)           | Page MicroPython                                                                        |
 | --------------------------- | ------------------------------- | --------------------------------------------------------------------------------------- |
@@ -40,13 +44,27 @@ ancres: ['liaisons-série-uart', 'connecteur-jacdac-usart1', 'console-série-lpu
 
 Les blocs des broches du connecteur edge sont dans **Entrées/Sorties › Broches**. Les bus I2C et SPI et la liaison Jacdac n'ont pas de bloc : ils se programment en MicroPython.
 
+</Vittascience>
+
+<MakeCode>
+
+| Liaison                          | Catégorie de blocs              | Page MicroPython                                                                               |
+| -------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Câble USB : console et graphique | Données                         | [Console série](/docs/software/micropython/explorer/broches/uart#console-série-lpuart1)        |
+| Radio entre cartes               | Radio                           | [Radio et Bluetooth](/docs/software/micropython/explorer/radio)                                |
+| Modules Jacdac                   | Extensions, à ajouter au projet | [Connecteur Jacdac](/docs/software/micropython/explorer/broches/uart#connecteur-jacdac-usart1) |
+
+Les blocs des broches du connecteur edge sont dans **Broches**. Les bus I2C et SPI, et le Bluetooth avec un téléphone, n'ont pas de bloc : ils se programment en MicroPython.
+
+</MakeCode>
+
 ## Les pages
 
 <AccueilCartes cartes={cartes} />
 
 ## Bus I2C {#bus-i2c}
 
-La carte a deux bus I2C : le bus interne, qui relie les capteurs, et le bus externe, pour les modules branchés sur la carte. Les blocs des capteurs passent par le bus interne sans qu'il y ait rien à régler. Le bus lui-même n'a pas de bloc : voir [Bus I2C](/docs/software/micropython/explorer/broches/i2c) en MicroPython.
+La carte a deux bus I2C : le bus interne, qui relie les capteurs, et le bus externe, pour les modules branchés sur la carte. Les blocs des capteurs passent par le bus interne sans qu'il y ait rien à régler. Aucun bloc n'échange de données sur le bus lui-même : voir [Bus I2C](/docs/software/micropython/explorer/broches/i2c) en MicroPython.
 
 ## Bus SPI {#bus-spi}
 

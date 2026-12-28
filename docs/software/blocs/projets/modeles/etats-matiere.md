@@ -49,7 +49,7 @@ Compter les particules dans chaque état : leur **nombre** ne change jamais.
 <details>
 <summary>Une solution</summary>
 
-Au début du cas Solide de **deplacer**, affecter à `force` la valeur 1, puis 3 si **temperature > 20**. Dans les deux tirages au hasard, remplacer −1 par **0 − force** et 1 par **force**.
+Au début du cas Solide de **deplacer**, donner à `force` la valeur 1, puis 3 si **temperature > 20**. Dans les deux tirages au hasard, remplacer −1 par **0 − force** et 1 par **force**.
 
 </details>
 

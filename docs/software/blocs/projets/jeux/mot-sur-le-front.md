@@ -42,7 +42,7 @@ Faire deviner un mot à la personne qui porte la carte sur le front. Elle ne voi
 <details>
 <summary>Une solution</summary>
 
-Changer les textes de **liste avec les éléments**. Le **+** de ce bloc ajoute un emplacement : la liste peut être plus longue.
+Changer les textes de <Selon vittascience="liste avec les éléments" makecode="tableau de" />. Le **+** de ce bloc ajoute un emplacement : la liste peut être plus longue.
 
 </details>
 

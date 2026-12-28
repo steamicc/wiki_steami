@@ -12,9 +12,19 @@ Se passer une patate brûlante de carte en carte, et ne surtout pas la garder qu
 
 **Matériel** : deux cartes ou plus, une par joueur, avec ce même programme et la [pile radio](/docs/software/preparer/pile-radio) sur chacune.
 
+<Vittascience>
+
 Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte).
 
 Dans cette page, les deux cartes simulées portent le même nom : remplacer, au démarrage, **nom par défaut de la carte** par `STeaMi-AAAA` dans un éditeur et par `STeaMi-BBBB` dans l'autre.
+
+</Vittascience>
+
+<MakeCode>
+
+Sans carte, le simulateur suffit : une ligne, sous la carte simulée, joue une deuxième carte. Appuyer sur **A** : la patate part chez elle. Pour la renvoyer, écrire `2:0000:12` sur cette ligne et valider avec **Entrée** : deuxième passe, la patate est chez 0000, la carte simulée, et il reste 12 secondes. À chaque renvoi, augmenter le premier nombre de 2 : 4, puis 6.
+
+</MakeCode>
 
 ## Jouer
 
@@ -34,7 +44,7 @@ En haut, le nom de sa carte : quatre lettres ou chiffres. Un disque jaune : la p
 
 ## Le programme
 
-<Blocs sample="projets/patate-chaude" alt="Programme en blocs : au démarrage, affecter à moi les 4 derniers caractères du nom de la carte, à passe et reste la valeur 0, démarrer l'écoute et annoncer ; répéter indéfiniment : écouter ; si A est appuyé, donner la patate avec 15 à 30 secondes si la partie n'est pas en cours, ou avec le temps qui reste si je la tiens ; si je la tiens, biper, retirer 1 à reste chaque seconde et annoncer la perte à 0 ; afficher ; définir annoncer, donner avec secondes, ecouter et afficher" />
+<Blocs sample="projets/patate-chaude" alt="Programme en blocs : au démarrage, affecter à moi les 4 derniers caractères du nom de la carte, à passe et reste la valeur 0, écouter la radio et annoncer ; répéter indéfiniment : écouter ; si A est appuyé, donner la patate avec 15 à 30 secondes si la partie n'est pas en cours, ou avec le temps qui reste si je la tiens ; si je la tiens, biper, retirer 1 à reste chaque seconde et annoncer la perte à 0 ; afficher ; définir annoncer, donner avec secondes, ecouter et afficher" />
 
 ## Comprendre le programme
 
@@ -47,7 +57,7 @@ En haut, le nom de sa carte : quatre lettres ou chiffres. Un disque jaune : la p
 <details>
 <summary>Une solution</summary>
 
-Dans la boucle, remplacer 15 et 30 par 8 et 15 dans **entier aléatoire entre … et …**.
+Dans la boucle, remplacer 15 et 30 par 8 et 15 dans <Selon vittascience="entier aléatoire entre … et …" makecode="nombre au hasard de … à …" />.
 
 </details>
 

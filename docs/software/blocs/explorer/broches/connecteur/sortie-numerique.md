@@ -12,7 +12,7 @@ Une sortie numérique met une broche à 3,3 V ou à 0 V : de quoi allumer une LE
 
 ![Le connecteur de la carte STeaMi V1c et ses broches](/img/software/io/broches-v1c.webp)
 
-<Blocs sample="io/sortie-numerique" alt="Programme en blocs : au démarrage, essayer de répéter 10 fois : écrire l'état HAUT sur la broche numérique P0, attendre 250 millisecondes, écrire l'état BAS, attendre 250 millisecondes ; dans tous les cas écrire l'état BAS sur P0" />
+<Blocs sample="io/sortie-numerique" alt="Programme en blocs : au démarrage, répéter 10 fois : mettre la broche P0 à 1, attendre 250 millisecondes, la mettre à 0, attendre 250 millisecondes ; à la fin, P0 est à 0" />
 
 ## Essayer
 
@@ -25,7 +25,17 @@ Une sortie numérique met une broche à 3,3 V ou à 0 V : de quoi allumer une LE
 
 ## Comment ça marche
 
+<Vittascience>
+
 **écrire l'état HAUT (1)** met la broche à 3,3 V, **BAS (0)** à 0 V. **dans tous les cas** éteint la LED à la fin, même si le programme est interrompu.
+
+</Vittascience>
+
+<MakeCode>
+
+**écrire 1 sur la broche P0** met la broche à 3,3 V, **écrire 0** à 0 V. La boucle finit par un 0 : la LED reste éteinte à la fin.
+
+</MakeCode>
 
 Une broche ne fournit que quelques milliampères. Une LED avec sa résistance, oui ; un moteur ou un relais, non : passer par un transistor ou une carte de puissance.
 

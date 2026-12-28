@@ -16,7 +16,7 @@ Le **thérémine** se joue sans le toucher : la position des mains dans l'air ch
 
 La main devant la carte, entre 5 et 50 cm, fait sonner le buzzer. Plus elle s'éloigne, plus la note est aiguë.
 
-<Blocs sample="inovmicro/i08-theremine" alt="Programme en blocs Vittascience qui définit les bornes de distance (50 à 500 mm) et de fréquence (440 à 880 Hz) ainsi que la fonction map_val. Dans une boucle infinie avec arrêt propre du son, il lit la distance de la main, joue la fréquence correspondante sur le buzzer dans la plage de jeu ou coupe le son en dehors." />
+<Blocs sample="inovmicro/i08-theremine" alt="Programme en blocs qui définit les bornes de distance (50 à 500 mm) et de fréquence (440 à 880 Hz) ainsi que la fonction map_val. Dans une boucle infinie, il lit la distance de la main, joue la fréquence correspondante sur le buzzer dans la plage de jeu ou coupe le son en dehors." />
 
 ![La face avant de la carte STeaMi : un trait part du capteur de distance, à droite de l'écran, vers l'étiquette Capteur de distance](/img/software/fiches/mouvement.webp)
 
@@ -25,11 +25,16 @@ La main devant la carte, entre 5 et 50 cm, fait sonner le buzzer. Plus elle s'é
 Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle met à revenir de la main. Il en déduit la distance.
 
 - **Les réglages** : `DIST_MIN` et `DIST_MAX` limitent la zone de jeu, en millimètres. `FREQ_MIN` et `FREQ_MAX` donnent la note la plus grave et la plus aiguë. De 440 à 880 Hz, la fréquence double : c'est une octave.
-- **[VL53L1X] distance** donne la distance en millimètres, ou -1 si rien n'est devant la carte.
+- <Selon vittascience="[VL53L1X] distance" makecode="distance (mm)" /> donne la distance en millimètres, ou -1 si rien n'est devant la carte.
 - **La fonction `map_val`** change une distance en fréquence, en gardant les proportions. À 50 mm, elle donne 440 Hz ; à 500 mm, 880 Hz ; au milieu, à 275 mm, 660 Hz.
-- **[Buzzer STeaMi] jouer … Hz pendant 0 ms** joue une note continue : avec une durée de 0, le son ne s'arrête pas seul. Le bloc suivant change sa hauteur sans couper le son : la note glisse avec la main.
-- **Hors de la zone**, **[Buzzer STeaMi] arrêter le son** coupe la note.
+- <Selon vittascience="[Buzzer STeaMi] jouer … Hz pendant 0 ms" makecode="jouer la note … sans fin" /> joue une note continue, qui ne s'arrête pas seule. Au tour suivant, le même bloc change sa hauteur sans couper le son : la note glisse avec la main.
+- **Hors de la zone**, <Selon vittascience="[Buzzer STeaMi] arrêter le son" makecode="arrêter le son" /> coupe la note.
+
+<Vittascience>
+
 - **Dans tous les cas** coupe aussi le son quand le programme s'arrête.
+
+</Vittascience>
 
 ## À essayer
 

@@ -45,6 +45,10 @@ lien: '/docs/software/blocs/explorer/environnement/journal',
 
 La carte mesure la température, l'humidité et la pression de l'air. Ses blocs donnent aussi deux valeurs calculées : l'altitude et le point de rosée.
 
+<ChoixEditeur />
+
+<Vittascience>
+
 | Bloc (Capteurs › STeaMi)                                                 | Ce qu'il donne                                                                        |
 | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
 | **[BME280] humidité**, choix **humidité** ou **température**             | l'humidité relative, de 0 à 100 %, ou la température de l'air près de la carte, en °C |
@@ -54,11 +58,27 @@ La carte mesure la température, l'humidité et la pression de l'air. Ses blocs 
 
 Sur une V1a ou une V1b, les mêmes blocs s'appellent **[WSEN_HIDS] humidité** et **[WSEN_PADS] pression** : voir [Quel composant pour quelle fonction](/docs/software/blocs/explorer/avance/carte/toutes-les-cartes#quel-composant-pour-quelle-fonction).
 
+</Vittascience>
+
+<MakeCode>
+
+| Bloc (Capteurs)           | Ce qu'il donne                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| **température (°C)**      | la température de l'air près de la carte                                                         |
+| **humidité relative (%)** | l'humidité de l'air, de 0 à 100 %                                                                |
+| **pression (hPa)**        | la pression de l'air                                                                             |
+| **altitude (m)**          | l'altitude qu'on déduit de la pression ; le **+** du bloc ajoute la pression au niveau de la mer |
+| **point de rosée (°C)**   | la température à laquelle l'humidité de l'air se condenserait                                    |
+
+Ces blocs portent les mêmes noms sur les trois révisions de la carte.
+
+</MakeCode>
+
 <AccueilCartes cartes={cartes} />
 
 ## Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS
 
-Les blocs passent par la couche `steami`, qui choisit le composant de la carte. Les pilotes BME280, WSEN-HIDS et WSEN-PADS donnent accès à ce qu'elle ne propose pas, comme les modes de mesure et la fréquence des mesures. Ils n'ont pas de bloc : ils se programment en MicroPython, voir [Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS](/docs/software/micropython/explorer/environnement/pilote).
+Les pilotes BME280, WSEN-HIDS et WSEN-PADS donnent accès à ce que les blocs ne proposent pas, comme les modes de mesure et la fréquence des mesures. Ils n'ont pas de bloc : ils se programment en MicroPython, voir [Avec les pilotes BME280, WSEN-HIDS et WSEN-PADS](/docs/software/micropython/explorer/environnement/pilote).
 
 ## Voir aussi
 

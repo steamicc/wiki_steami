@@ -7,7 +7,7 @@ sidebar_position: 3
 # CODAL et MakeCode
 
 :::caution Support en cours de reprise
-Pour programmer la carte en classe, choisir [MicroPython](../micropython/index.md), [Arduino](../arduino/index.md) ou les [blocs](../blocs/index.md), avec Vittascience ou [MakeCode](../blocs/outils/makecode.md). CODAL s'adresse aujourd'hui aux personnes qui développent en C++ et acceptent des changements fréquents.
+Pour programmer la carte en classe, choisir [MicroPython](../micropython/index.md), [Arduino](../arduino/index.md) ou les [blocs](../blocs/index.md), avec Vittascience ou [MakeCode](../blocs/outils/makecode/index.md). CODAL s'adresse aujourd'hui aux personnes qui développent en C++ et acceptent des changements fréquents.
 :::
 
 CODAL (Component Oriented Device Abstraction Layer) est un environnement d'exécution en C++, créé par l'université de Lancaster pour la carte micro:bit. MakeCode, l'éditeur de blocs de Microsoft, compile ses programmes avec CODAL. L'éditeur de la carte est en ligne sur [makecode.steami.cc](https://makecode.steami.cc/).

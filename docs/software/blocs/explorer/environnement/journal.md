@@ -18,7 +18,7 @@ La carte mesure l'air toutes les cinq secondes et garde chaque mesure dans le fi
 
 1. Lancer le programme : la console écrit une ligne toutes les 5 secondes, par exemple `0;45.1;23.5` : les secondes, l'humidité en % et la température en °C. La même ligne s'ajoute au fichier `MESURES.CSV`.
 2. Souffler de près sur la carte : l'humidité monte dans les lignes suivantes.
-3. Arrêter le programme, puis le relancer : les secondes repartent de 0. Les anciennes lignes restent dans le fichier.
+3. Relancer le programme, par exemple avec le bouton RESET de la carte : les secondes repartent de 0. Les anciennes lignes restent dans le fichier.
 4. Débrancher la carte, et aussi la batterie si elle est branchée, puis rebrancher : le fichier est à jour sur l'ordinateur (voir [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-usb)). L'ouvrir avec un tableur.
 
 ## Comment ça marche

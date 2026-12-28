@@ -124,7 +124,7 @@ Snake, Dino Steam et Puissance 4 calculent en unités de l'écran de 128 pixels 
 
 :::note Avant de commencer
 
-- Le programme téléversé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Ce que fait Téléverser](/docs/software/blocs/outils/fonctionnement#ce-que-fait-téléverser)).
+- Le programme envoyé reste sur la carte et repart à chaque démarrage, même loin de l'ordinateur, sur batterie (voir [Téléverser avec Vittascience](/docs/software/blocs/outils/vittascience/fonctionnement#ce-que-fait-téléverser) ou [Télécharger avec MakeCode](/docs/software/blocs/outils/makecode/telecharger)).
 - Snake, Dino Steam et Puissance 4 démarrent sur un écran d'accueil et attendent un appui sur MENU.
 
 :::

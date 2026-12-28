@@ -94,7 +94,7 @@ En cinq minutes, la carte STeaMi s'allume et exécute un premier programme qui m
 
 :::tip Pas de carte sous la main ?
 
-Le [simulateur de Vittascience](./software/blocs/outils/simulateur.md) permet d'assembler et d'exécuter un programme en blocs sur une carte STeaMi virtuelle, dans n'importe quel navigateur.
+Le [simulateur de Vittascience](./software/blocs/outils/vittascience/simulateur.md) permet d'assembler et d'exécuter un programme en blocs sur une carte STeaMi virtuelle, dans n'importe quel navigateur.
 
 :::
 
@@ -131,7 +131,7 @@ largeur={265}
 
 >
 
-    <p>Le <Link to="/docs/software/blocs/outils/simulateur">simulateur de Vittascience</Link> exécute le programme directement dans le navigateur sur une carte dessinée à l'écran. Il fonctionne dans tous les navigateurs et permet de préparer une séance en classe ou de vérifier un programme avant de brancher la carte.</p>
+    <p>Le <Link to="/docs/software/blocs/outils/vittascience/simulateur">simulateur de Vittascience</Link> exécute le programme directement dans le navigateur sur une carte dessinée à l'écran. Il fonctionne dans tous les navigateurs et permet de préparer une séance en classe ou de vérifier un programme avant de brancher la carte.</p>
 
     <ul>
       <li><strong>Tester immédiatement</strong> : choisir sa révision de carte (V1c par défaut) et lancer le programme en un clic.</li>

@@ -26,7 +26,7 @@ Le nombre de directions justes, par exemple « 4 sur 5 ».
 
 ## Le programme
 
-<Blocs sample="mcp23009e/combination-lock" alt="Programme en blocs : au démarrage, affecter à secret la liste UP, UP, DOWN, LEFT, RIGHT et à rang la valeur 0, afficher Serrure et Fermée ; définir afficher avec titre et texte ; répéter indéfiniment : affecter à bouton l'appui attendu et à attendu l'élément de rang rang dans secret ; s'ils sont égaux, ajouter 1 à rang, jouer une note et afficher l'avancée, sinon remettre rang à 0, jouer un son grave et afficher FAUX ; si rang = longueur de secret, écrire OUVERT, allumer la LED verte, attendre 2 secondes, l'éteindre et refermer" />
+<Blocs sample="mcp23009e/combination-lock" alt="Programme en blocs : au démarrage, affecter à secret la liste haut, haut, bas, gauche, droite et à rang la valeur 0, afficher Serrure et Fermée ; définir afficher avec titre et texte ; répéter indéfiniment : affecter à bouton l'appui attendu et à attendu l'élément de rang rang dans secret ; s'ils sont égaux, ajouter 1 à rang, jouer une note et afficher l'avancée, sinon remettre rang à 0, jouer un son grave et afficher FAUX ; si rang = longueur de secret, écrire OUVERT, allumer la LED verte, attendre 2 secondes, l'éteindre et refermer" />
 
 ## Comprendre le programme
 
@@ -39,7 +39,17 @@ Le nombre de directions justes, par exemple « 4 sur 5 ».
 <details>
 <summary>Une solution</summary>
 
+<Vittascience>
+
 Cliquer sur le **+** de **liste avec les éléments** et écrire dans chaque emplacement UP, DOWN, LEFT ou RIGHT. A, B et MENU marchent aussi.
+
+</Vittascience>
+
+<MakeCode>
+
+Cliquer sur le **+** de **tableau de** et placer dans chaque emplacement un bloc **bouton haut**, dont le menu donne les autres directions. A, B et MENU marchent aussi.
+
+</MakeCode>
 
 </details>
 

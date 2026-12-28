@@ -30,19 +30,19 @@ Au centre, la température en ce moment. En bas, le minimum et le maximum : `15 
 
 ## Le programme
 
-<Blocs sample="projets/thermometre-mini-maxi" alt="Programme en blocs : au démarrage, affecter à mini la température et à maxi la valeur mini ; répéter indéfiniment : affecter à temperature la mesure ; si temperature < mini l'affecter à mini ; si temperature > maxi l'affecter à maxi ; si le bouton A a été appuyé, affecter temperature aux deux ; écrire les deux dans la console, afficher le titre Mini-maxi, la température en C et le sous-titre mini / maxi ; attendre 500 millisecondes" />
+<Blocs sample="projets/thermometre-mini-maxi" alt="Programme en blocs : au démarrage, affecter à mini 100 et à maxi -100 ; répéter indéfiniment : affecter à temperature la mesure ; si temperature < mini l'affecter à mini ; si temperature > maxi l'affecter à maxi ; si le bouton A a été appuyé, affecter temperature aux deux ; écrire les deux dans la console, afficher le titre Mini-maxi, la température en C et le sous-titre mini / maxi ; attendre 500 millisecondes" />
 
 ## Comprendre le programme
 
 - **Comment garder le minimum ?** Le programme compare chaque mesure à `mini`. Si elle est plus basse, elle prend sa place ; sinon, rien ne change. Il fait l'inverse avec `maxi`.
-- **Pourquoi partir de la première mesure ?** En partant de 0, le minimum resterait bloqué à 0 dans une pièce chauffée : aucune mesure ne descendrait plus bas.
+- **Pourquoi partir de 100 et de −100 ?** Toute température mesurée est plus basse que 100 et plus haute que −100 : la première mesure prend donc les deux places. En partant de 0, le minimum resterait bloqué à 0 dans une pièce chauffée : aucune mesure ne descendrait plus bas.
 
 **Défi** : allumer la LED rouge quand un nouveau maximum est atteint.
 
 <details>
 <summary>Une solution</summary>
 
-Ajouter **[LED] éteindre toutes les LED** au début de la boucle, puis **[LED] allumer la LED rouge** dans le bloc **si temperature > maxi**.
+Ajouter <Selon vittascience="[LED] éteindre toutes les LED" makecode="éteindre la LED" /> au début de la boucle, puis <Selon vittascience="[LED] allumer la LED rouge" makecode="allumer la LED en rouge" /> dans le bloc **si temperature > maxi**.
 
 </details>
 

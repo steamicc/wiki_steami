@@ -44,15 +44,20 @@ La résistance limite le courant. Sans elle, la LED ou la carte risque d'être a
 
 Chaque LED s'allume une seconde : rouge, orange, verte, puis de nouveau rouge.
 
-<Blocs sample="inovmicro/i02-premier-circuit-breadboard" alt="Dans une boucle répétée sans fin, les blocs mettent tour à tour les broches P6, P7 et P8 à l'état haut pendant 1000 ms, puis à l'état bas. À l'arrêt, les trois broches repassent à l'état bas." />
+<Blocs sample="inovmicro/i02-premier-circuit-breadboard" alt="Dans une boucle répétée sans fin, les blocs mettent tour à tour les broches P6, P7 et P8 à l'état haut pendant 1000 ms, puis à l'état bas." />
 
 ## Comment ça marche
 
-- **Écrire l'état HAUT (1) sur la broche numérique P6** lui donne 3,3 V : le courant passe et la LED s'allume.
-- **Attendre 1000 millisecondes** la laisse allumée une seconde.
-- **Écrire l'état BAS (0)** ramène la broche à 0 V : la LED s'éteint.
-- **Répéter tant que vrai** recommence sans fin la même suite pour P6, P7 et P8.
-- **Dans tous les cas** contient les blocs qui éteignent les trois LED quand le programme s'arrête.
+- <Selon vittascience="Écrire l'état HAUT (1) sur la broche numérique P6" makecode="écrire 1 sur la broche P6" /> lui donne 3,3 V : le courant passe et la LED s'allume.
+- **La pause de 1000 millisecondes** la laisse allumée une seconde.
+- <Selon vittascience="Écrire l'état BAS (0)" makecode="écrire 0 sur la broche P6" /> ramène la broche à 0 V : la LED s'éteint.
+- <Selon vittascience="Répéter tant que vrai" makecode="répéter indéfiniment" /> recommence sans fin la même suite pour P6, P7 et P8.
+
+<Vittascience>
+
+**Dans tous les cas** contient les blocs qui éteignent les trois LED quand le programme s'arrête.
+
+</Vittascience>
 
 ### Si une LED reste éteinte
 
