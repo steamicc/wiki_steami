@@ -15,7 +15,7 @@ Une extension ajoute des blocs à un projet. Celles de la carte STeaMi servent a
 1. Cliquer sur **Extensions**, en bas des catégories (ou la roue dentée, puis **Extensions**).
 2. Choisir l'extension du module, par exemple **jacdac-button** pour un bouton.
 
-![La page Extensions : jacdac, jacdac-accelerometer, jacdac-button, jacdac-distance, jacdac-humidity, jacdac-led…](/img/software/makecode/extensions.webp)
+![La page Extensions : jacdac, jacdac-accelerometer, jacdac-button, jacdac-distance, jacdac-explorer, jacdac-humidity…](/img/software/makecode/extensions.webp)
 
 La catégorie **Modules** apparaît, avec les blocs du module, en anglais :
 
