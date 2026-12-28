@@ -1,7 +1,7 @@
 ---
-title: Blocs (Vittascience)
+title: Blocs
 sidebar_position: 4
-description: Programmer la carte STeaMi en assemblant des blocs dans le navigateur, avec vittascience.steami.cc.
+description: Programmer la carte STeaMi en assemblant des blocs dans le navigateur, avec Vittascience ou MakeCode.
 ---
 
 import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
@@ -114,9 +114,11 @@ lien: '/docs/software/blocs/explorer/ecran/widgets/menu',
 },
 ];
 
-# Blocs (Vittascience)
+# Blocs
 
-Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une version de Vittascience préparée pour la carte STeaMi, permet de programmer la carte en assemblant des blocs dans le navigateur, sans rien installer. Le programme part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
+La carte se programme en assemblant des blocs dans le navigateur, sans rien installer. Le programme part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
+
+Deux éditeurs sont préparés pour la carte STeaMi : [Vittascience](https://vittascience.steami.cc/steami/) et [MakeCode](https://makecode.steami.cc/). Dans les pages de cette section, un bouton au-dessus de chaque programme fait passer de l'un à l'autre. Pour choisir, voir [Éditeurs de blocs](./outils/index.md#choisir).
 
 ## Choisir par où commencer
 
@@ -132,7 +134,7 @@ Le site [vittascience.steami.cc](https://vittascience.steami.cc/steami/), une ve
 
 ## Les outils et la référence
 
-- [Utiliser Vittascience](./outils/index.md) : l'éditeur, le simulateur, la console et les fichiers.
+- [Éditeurs de blocs](./outils/index.md) : choisir entre Vittascience et MakeCode, et se servir de chacun.
 - [Référence](./reference/index.md) : les composants des capteurs et leur calibration.
 - [Reconnaître la carte](./explorer/avance/carte/index.md) : écrire un seul programme pour les V1a, V1b et V1c.
 

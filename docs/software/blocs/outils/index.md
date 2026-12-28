@@ -1,7 +1,7 @@
 ---
-title: Utiliser Vittascience
+title: Éditeurs de blocs
 sidebar_position: 6
-description: Programmer la carte STeaMi en blocs avec vittascience.steami.cc. Par où commencer, et une page par usage, de l'éditeur de blocs à la console.
+description: Choisir entre Vittascience et MakeCode pour programmer la carte STeaMi en blocs, et une page par usage de Vittascience, de l'éditeur à la console.
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -85,11 +85,22 @@ lien: '/docs/software/blocs/outils/fonctionnement',
 
 <!-- cspell:ignore densemble -->
 
-# Utiliser Vittascience
+# Éditeurs de blocs
 
-[vittascience.steami.cc](https://vittascience.steami.cc/steami/) est l'éditeur de blocs de la carte STeaMi. Il s'ouvre dans le navigateur, sans installation ni compte.
+Deux éditeurs assemblent des blocs pour la carte STeaMi. Tous deux s'ouvrent dans le navigateur, sans installation ni compte, et ont une carte simulée.
 
-## Commencer
+## Choisir {#choisir}
+
+|                                 | [Vittascience](https://vittascience.steami.cc/steami/) | [MakeCode](https://makecode.steami.cc/)                   |
+| ------------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| Le programme en texte           | MicroPython                                            | JavaScript                                                |
+| Sur la carte                    | s'ajoute à MicroPython                                 | remplace MicroPython et efface les fichiers de la carte   |
+| Les programmes en blocs du wiki | tous                                                   | la plupart                                                |
+| À choisir pour                  | passer ensuite à MicroPython                           | retrouver l'éditeur déjà utilisé avec une carte micro:bit |
+
+Pour MakeCode, voir [Utiliser MakeCode](./makecode.md). Le reste de cette page présente Vittascience.
+
+## Commencer avec Vittascience
 
 1. Ouvrir [vittascience.steami.cc](https://vittascience.steami.cc/steami/) avec **Chrome** ou **Edge** sur un ordinateur ([avec un autre navigateur](../demarrer/premier-essai.md#sans-chrome-ni-edge), le simulateur marche, mais la page ne parle pas à la carte).
 2. Suivre le [Premier essai pas à pas](../demarrer/premier-essai.md).

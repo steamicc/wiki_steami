@@ -17,7 +17,7 @@ lien: '/docs/premiers-pas#ce-quil-faut',
 },
 {
 titre: 'Choisir son langage',
-texte: 'Blocs avec Vittascience, MicroPython ou Arduino (C++) selon le niveau et le projet.',
+texte: 'Blocs avec Vittascience ou MakeCode, MicroPython ou Arduino (C++) selon le niveau et le projet.',
 lien: '/docs/premiers-pas#choisir-un-premier-essai',
 },
 {
@@ -118,7 +118,7 @@ Les trois parcours ci-dessous réalisent la même première expérience : lire l
 
 <ParcoursLangages parcours={parcoursEssai} />
 
-- [**Blocs**](./software/blocs/demarrer/premier-essai.md) : navigateur (`vittascience.steami.cc`), aucune installation. Idéal pour le collège, la découverte et les ateliers.
+- [**Blocs**](./software/blocs/demarrer/premier-essai.md) : navigateur (`vittascience.steami.cc` ou `makecode.steami.cc`), aucune installation. Idéal pour le collège, la découverte et les ateliers.
 - [**MicroPython**](./software/micropython/demarrer/premier-essai.md) : navigateur (bouton **Essayer sur la carte**), aucune installation. Idéal pour le lycée, l'initiation à Python et l'ExAO.
 - [**Arduino (C++)**](./software/arduino/demarrer/premier-essai.md) : navigateur, Arduino IDE ou PlatformIO, aucune installation pour le premier essai. Idéal pour les projets avancés, les makers et le C++.
 

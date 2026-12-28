@@ -1,0 +1,5 @@
+screen.clear()
+screen.circle(ScreenShape.Outline, 64, 64, 40, 0xffffff)
+screen.rectangle(ScreenShape.Outline, 34, 34, 60, 60, 0xffffff)
+screen.line(24, 64, 104, 64, 0xffffff)
+screen.triangle(ScreenShape.Outline, 64, 24, 29, 84, 99, 84, 0xffffff)

@@ -7,10 +7,10 @@ sidebar_position: 3
 # CODAL et MakeCode
 
 :::caution Support en cours de reprise
-Pour programmer la carte en classe, choisir [MicroPython](../micropython/index.md), [Arduino](../arduino/index.md) ou les [blocs](../blocs/index.md). CODAL s'adresse aujourd'hui aux personnes qui développent en C++ et acceptent des changements fréquents.
+Pour programmer la carte en classe, choisir [MicroPython](../micropython/index.md), [Arduino](../arduino/index.md) ou les [blocs](../blocs/index.md), avec Vittascience ou [MakeCode](../blocs/outils/makecode.md). CODAL s'adresse aujourd'hui aux personnes qui développent en C++ et acceptent des changements fréquents.
 :::
 
-CODAL (Component Oriented Device Abstraction Layer) est un environnement d'exécution en C++, créé par l'université de Lancaster pour la carte micro:bit. MakeCode, l'éditeur de blocs de Microsoft, compile ses programmes avec CODAL. La reprise du support de la STeaMi porte sur les deux.
+CODAL (Component Oriented Device Abstraction Layer) est un environnement d'exécution en C++, créé par l'université de Lancaster pour la carte micro:bit. MakeCode, l'éditeur de blocs de Microsoft, compile ses programmes avec CODAL. L'éditeur de la carte est en ligne sur [makecode.steami.cc](https://makecode.steami.cc/).
 
 ## Ce qui fonctionne
 
@@ -51,7 +51,7 @@ L'exemple à lire en premier est [`meteo`](https://github.com/steamicc/codal-ste
 | [codal-stm32-STEAM32_WB55RG](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG)           | Description de la carte : broches, bus, compilation |
 | [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/codal/README.md) | Pilotes et objet `Steami`, partagés avec Arduino    |
 | [codal-stm32](https://github.com/letssteam/codal-stm32)                                        | Support des microcontrôleurs STM32                  |
-| [makecode-steami](https://github.com/steamicc/makecode-steami)                                 | Éditeur MakeCode de la carte, en développement      |
+| [makecode-steami](https://github.com/steamicc/makecode-steami)                                 | Éditeur MakeCode de la carte                        |
 
 ## Voir aussi
 

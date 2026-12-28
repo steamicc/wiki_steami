@@ -1,0 +1,11 @@
+forever(function () {
+    edge.write(EdgePin.P6, 1)
+    pause(1000)
+    edge.write(EdgePin.P6, 0)
+    edge.write(EdgePin.P7, 1)
+    pause(1000)
+    edge.write(EdgePin.P7, 0)
+    edge.write(EdgePin.P8, 1)
+    pause(1000)
+    edge.write(EdgePin.P8, 0)
+})

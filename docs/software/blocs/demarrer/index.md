@@ -23,11 +23,18 @@ image: '/img/software/blocs/premier-programme-v1c.webp',
 alt: "L'écran rond affiche le résultat du premier programme en blocs",
 lien: '/docs/software/blocs/demarrer/premier-essai',
 },
+{
+titre: 'Premier essai avec MakeCode',
+texte: "Le même programme avec l'autre éditeur de blocs, sans carte pour commencer.",
+image: '/img/software/makecode/vignette.webp',
+alt: 'Les catégories et les blocs de MakeCode',
+lien: '/docs/software/blocs/demarrer/makecode',
+},
 ];
 
 # Démarrer
 
-Deux pages pour passer de la carte sortie de sa boîte à un premier programme en blocs. Ensuite, [Apprendre](../apprendre/index.md) explique comment écrire ses propres programmes.
+Deux pages pour passer de la carte sortie de sa boîte à un premier programme en blocs avec Vittascience, et une pour le faire avec MakeCode. Ensuite, [Apprendre](../apprendre/index.md) explique comment écrire ses propres programmes.
 
 <AccueilCartes cartes={cartes} />
 
