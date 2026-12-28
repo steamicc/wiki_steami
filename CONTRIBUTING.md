@@ -119,7 +119,7 @@ chore: remove old requirements section
 
 ## Rendre un programme MicroPython exécutable
 
-<!-- cspell:ignore activites bibliotheques jacdac -->
+<!-- cspell:ignore activites bibliotheques generer jacdac -->
 
 Le bouton **Essayer sur la carte** lance un programme MicroPython d'une page sur la carte branchée (voir [Premier essai pas à pas](https://wiki.steami.cc/docs/software/micropython/demarrer/premier-essai)). Un bloc de code Python d'une page reçoit le bouton s'il est marqué `run` après le nom du langage :
 
@@ -185,6 +185,7 @@ Une page de `docs/software/blocs` convient à Vittascience et à MakeCode. Le ch
 - Ne pas mettre de titre dans `<Vittascience>` ni `<MakeCode>` : le sommaire de la page le montrerait toujours.
 - Écrire une seule fois ce qui vaut pour les deux éditeurs.
 - Reprendre le nom exact des blocs. Ceux de MakeCode se lisent sur l'image du programme, dans `static/blocs/makecode/`.
+- Ne pas retoucher `static/blocs/makecode/` à la main : le robot `suivre-makecode.yml` le refait depuis l'éditeur en ligne et ouvre une PR quand un programme change. Pour un programme cité pour la première fois, lancer `node node_modules/@steamicc/docusaurus-steami/src/outils/makecode/generer.mjs <page>/<exemple>`.
 - Une page de `outils/vittascience` ou de `outils/makecode` ne parle que de son éditeur.
 
 ## Simuler un programme

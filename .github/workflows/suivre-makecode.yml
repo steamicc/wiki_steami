@@ -1,0 +1,360 @@
+# =====================================================================
+# suivre-makecode.yml : suit l'éditeur MakeCode de la carte
+# (https://makecode.steami.cc, steamicc/makecode-steami), d'où viennent les
+# programmes MakeCode des pages Blocs : l'image et le code de chaque programme
+# cité par <Blocs sample="…">, dans static/blocs/makecode/.
+#
+# Une fois par jour, à la demande et après chaque release de MakeCode
+# (déclenché par le workflow deploy.yml de steamicc/makecode-steami, une fois
+# le site en ligne), le workflow refait ces fichiers avec generer.mjs du paquet
+# @steamicc/docusaurus-steami, qui lit l'éditeur en ligne. Rien n'est épinglé :
+# c'est le contenu qui décide. La plupart des versions de MakeCode ne changent
+# aucun programme : pas de PR. Un programme en échec fait échouer le run, sans PR.
+#
+# Sinon, il ouvre la PR `chore/makecode-<version>-<empreinte>` : la version en
+# ligne (points remplacés par des tirets), puis le début de l'empreinte git du
+# dossier. Le même contenu donne donc toujours la même branche, et une PR
+# fermée à la main n'est pas rouverte tant que le contenu ne change pas.
+#
+# La PR d'un passage précédent pour le même contenu est réutilisée. Si elle est
+# en conflit avec main et que sa branche ne porte que des commits du robot, la
+# branche est refaite depuis main, poussée avec un bail sur l'ancienne tête, et
+# un commentaire le signale sur la PR ; avec un commit ajouté à la main, un
+# avertissement demande de résoudre le conflit à la main. Les autres PR
+# `chore/makecode-*` encore ouvertes, ouvertes par l'App dans ce dépôt, sont
+# fermées. Leur branche est supprimée, sauf si elle porte un commit ajouté à la
+# main. Rien d'autre n'est fermé.
+#
+# npm ci et la régénération lancent du code tiers : ils passent avant la
+# création du jeton de l'App, et aucun identifiant git n'est gardé dans
+# .git/config. Le jeton n'est donné à git que pour la poussée.
+#
+# Fusion automatique (squash) : par la garde commune
+# .github/scripts/garde-fusion-auto.sh, comme les autres robots suivre-*
+# (voir suivre-easyflash.yml : contrôles, rebase et permission Workflows).
+# Pas de fusion automatique si un programme disparaît de MakeCode : sa page
+# perdrait un éditeur, à relire d'abord.
+#
+# Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET ; App installée sur
+# steamicc/wiki_steami (Contents, Pull requests, Actions et Workflows en
+# écriture) ; « Allow auto-merge » coché ; ruleset sur main exigeant le check
+# « build ». Neutralisé dans les forks.
+# =====================================================================
+name: suivre-makecode
+
+on:
+  schedule:
+    - cron: '29 7 * * *'
+  workflow_dispatch:
+
+# GITHUB_TOKEN ne sert qu'à lire le dépôt : le reste passe par le jeton de la GitHub App.
+permissions:
+  contents: read
+
+# Une seule exécution à la fois : deux lancements simultanés créeraient la même branche.
+concurrency:
+  group: suivre-makecode
+  cancel-in-progress: false
+
+jobs:
+  suivre:
+    name: programmes MakeCode changés ?
+    # Ne pas tourner dans les forks.
+    if: github.repository == 'steamicc/wiki_steami'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Pas de repli sur GITHUB_TOKEN : ses PR attendent une approbation du CI.
+      - name: Vérifie les secrets de la GitHub App
+        env:
+          APP_ID: ${{ secrets.RELEASE_APP_ID }}
+          APP_SECRET: ${{ secrets.RELEASE_APP_SECRET }}
+        run: |
+          set -euo pipefail
+          manquants=()
+          [ -n "$APP_ID" ] || manquants+=(RELEASE_APP_ID)
+          [ -n "$APP_SECRET" ] || manquants+=(RELEASE_APP_SECRET)
+          if [ "${#manquants[@]}" -gt 0 ]; then
+            echo "::error::Secret(s) manquant(s) : ${manquants[*]}. Ajouter dans ce dépôt (Settings > Secrets and variables > Actions) les secrets RELEASE_APP_ID et RELEASE_APP_SECRET de la GitHub App de l'organisation (ceux de steamicc/arduino-steami-lib), et installer l'App sur steamicc/wiki_steami."
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+
+      - run: npm ci
+
+      - name: Installe Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Refait les programmes depuis l'éditeur en ligne
+        run: node node_modules/@steamicc/docusaurus-steami/src/outils/makecode/generer.mjs
+
+      - name: Crée le jeton de la GitHub App
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_SECRET }}
+          # Jeton limité à ce dépôt.
+          owner: ${{ github.repository_owner }}
+          repositories: wiki_steami
+          permission-contents: write
+          permission-pull-requests: write
+          # Workflows : la garde rebase une PR en retard sur main dont un check
+          # exigé est rouge (gh pr update-branch --rebase) ; si main a reçu des
+          # changements de .github/workflows/, GitHub refuse ce push sans cette
+          # permission.
+          permission-workflows: write
+          # La garde de fusion automatique relance une fois un check exigé rouge.
+          permission-actions: write
+
+      - name: Explique l'échec du jeton
+        if: failure() && steps.app.outcome == 'failure'
+        run: |
+          echo "::error::Impossible de créer le jeton de la GitHub App : vérifier que l'App est installée sur steamicc/wiki_steami avec les droits Contents, Pull requests et Actions en écriture, et que RELEASE_APP_ID et RELEASE_APP_SECRET sont ceux de cette App."
+          exit 1
+
+      - name: Compare les programmes à ceux du wiki
+        id: comparaison
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          dossier=static/blocs/makecode
+          git add -- "$dossier"
+          if git diff --cached --quiet -- "$dossier"; then
+            echo "Les programmes MakeCode du wiki sont à jour."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          curl -fL --retry 3 --retry-all-errors --silent --show-error \
+            -o "$RUNNER_TEMP/target.json" https://makecode.steami.cc/target.json
+          version=$(jq -r '.versions.tag // ""' "$RUNNER_TEMP/target.json")
+          if ! [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version de MakeCode « $version » invalide dans target.json, le format attendu est vX.Y.Z"
+            exit 1
+          fi
+          git diff --cached --stat -- "$dossier"
+          # Programmes dont le code ou l'image change, et programmes retirés.
+          changes=$(git diff --cached --name-only --no-renames -- "$dossier" \
+            | sed -nE 's#.*/([^/]+)\.(ts|svg)$#\1#p' | sort -u | wc -l)
+          retires=$(git diff --cached --name-only --no-renames --diff-filter=D -- "$dossier" \
+            | sed -nE 's#.*/([^/]+)\.ts$#\1#p' | sed 's#__#/#' | sort | paste -sd ' ')
+          if [ -n "$retires" ]; then
+            echo "::warning::Programme(s) retiré(s) de MakeCode, PR à relire : $retires"
+          fi
+          empreinte=$(git write-tree --prefix="$dossier/")
+          # Points remplacés par des tirets : .validate-branch-namerc.js refuse les points.
+          branche="chore/makecode-${version//./-}-${empreinte:0:8}"
+          {
+            echo "version=$version"
+            echo "changes=$changes"
+            echo "retires=$retires"
+          } >> "$GITHUB_OUTPUT"
+          # Le même contenu peut déjà avoir une PR, ouverte pour une version précédente.
+          # Seules comptent les PR dont la branche est dans ce dépôt, pas celles des forks.
+          prs=$(gh pr list --state all --limit 1000 \
+            --json number,state,headRefName,isCrossRepository,author \
+            | jq --arg e "-${empreinte:0:8}" '[.[] | select((.isCrossRepository | not)
+                and (.headRefName | startswith("chore/makecode-") and endswith($e)))]')
+          # PR déjà ouverte : on la réutilise, seulement si c'est le robot qui l'a
+          # ouverte (gh écrit app/<slug>).
+          ouverte=$(jq -c 'first(.[] | select(.state == "OPEN")) // empty' <<<"$prs")
+          if [ -n "$ouverte" ]; then
+            pr=$(jq -r .number <<<"$ouverte")
+            branche=$(jq -r .headRefName <<<"$ouverte")
+            auteur=$(jq -r .author.login <<<"$ouverte")
+            if [ "$auteur" != "app/$APP_SLUG" ] && [ "$auteur" != "${APP_SLUG}[bot]" ]; then
+              echo "::warning::La PR #$pr ($branche) a été ouverte par $auteur, pas par le robot : rien à faire."
+              echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "La PR #$pr est déjà ouverte pour $branche."
+            # PR en conflit avec main : elle ne fusionnerait jamais. GitHub calcule
+            # « mergeable » en différé (UNKNOWN juste après un changement de
+            # main) : quelques relectures.
+            for _ in 1 2 3 4 5 6; do
+              vue=$(gh pr view "$pr" --json mergeable,headRefOid)
+              mergeable=$(jq -r .mergeable <<<"$vue")
+              if [ "$mergeable" != "UNKNOWN" ]; then
+                break
+              fi
+              sleep 5
+            done
+            reconstruire=false
+            if [ "$mergeable" = "CONFLICTING" ]; then
+              # Seule une branche faite des seuls commits du robot est refaite :
+              # un commit ajouté à la main serait perdu.
+              etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr/commits" --paginate \
+                | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+              if [ -n "$etrangers" ]; then
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main et porte des commits qui ne sont pas du robot : résoudre le conflit à la main."
+              else
+                echo "::warning::La PR #$pr ($branche) est en conflit avec main : sa branche est reconstruite depuis main."
+                reconstruire=true
+              fi
+            fi
+            {
+              echo "nouvelle=true"
+              echo "pousser=$reconstruire"
+              echo "ouvrir=false"
+              echo "reconstruire=$reconstruire"
+              echo "tete=$(jq -r .headRefOid <<<"$vue")"
+              echo "pr=$pr"
+              echo "branche=$branche"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # PR fermée ou fusionnée avec ce contenu : on ne recommence pas.
+          if [ "$(jq length <<<"$prs")" -gt 0 ]; then
+            echo "::warning::La PR #$(jq -r 'first.number' <<<"$prs"), fermée ou fusionnée, portait déjà ce contenu : rien à faire."
+            echo "nouvelle=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Branche sans PR : une exécution précédente a poussé la branche, puis
+          # l'ouverture de la PR a échoué. On garde la branche et on ouvre la PR.
+          pousser=true
+          if git ls-remote --exit-code --heads origin "$branche" >/dev/null 2>&1; then
+            echo "::warning::La branche $branche existe sans PR : ouverture de la PR sur cette branche."
+            pousser=false
+          fi
+          {
+            echo "nouvelle=true"
+            echo "pousser=$pousser"
+            echo "ouvrir=true"
+            echo "branche=$branche"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Commite et pousse la branche
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.pousser == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          VERSION: ${{ steps.comparaison.outputs.version }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+          # PR en conflit : branche refaite depuis main, poussée avec un bail sur TETE.
+          RECONSTRUIRE: ${{ steps.comparaison.outputs.reconstruire }}
+          TETE: ${{ steps.comparaison.outputs.tete }}
+        run: |
+          set -euo pipefail
+          # Commit au nom du compte robot de l'App (<slug>[bot]).
+          bot_id=$(gh api "users/${APP_SLUG}[bot]" --jq .id)
+          # Jeton de l'App pour git, dans cette étape seulement (rien dans .git/config).
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          # Seul le jeton brut est masqué d'office : sa forme base64 aussi.
+          echo "::add-mask::$auth"
+          # npm ci a tourné dans ce dépôt : il a pu poser des hooks ou un
+          # core.fsmonitor, que git lancerait avec le jeton dans l'environnement.
+          # GIT_CONFIG_* l'emporte sur .git/config.
+          unset GH_TOKEN
+          export GIT_CONFIG_COUNT=2
+          export GIT_CONFIG_KEY_0="core.hooksPath" GIT_CONFIG_VALUE_0="/dev/null"
+          export GIT_CONFIG_KEY_1="core.fsmonitor" GIT_CONFIG_VALUE_1="false"
+          git config user.name "${APP_SLUG}[bot]"
+          git config user.email "${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
+          git switch -c "$BRANCHE"
+          git add -- static/blocs/makecode
+          git commit --quiet -m "chore(configs): programmes MakeCode $VERSION"
+          # En-tête d'authentification ajouté pour la seule poussée.
+          export GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_2="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_2="AUTHORIZATION: basic $auth"
+          if [ "$RECONSTRUIRE" = "true" ]; then
+            # Le bail refuse la poussée si la branche a changé depuis la lecture de la PR.
+            git push --force-with-lease="refs/heads/$BRANCHE:$TETE" origin "$BRANCHE"
+          else
+            git push origin "$BRANCHE"
+          fi
+
+      - name: Ouvre la PR
+        id: ouverture
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.ouvrir == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          VERSION: ${{ steps.comparaison.outputs.version }}
+          CHANGES: ${{ steps.comparaison.outputs.changes }}
+          RETIRES: ${{ steps.comparaison.outputs.retires }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          fusion="La fusion automatique (squash) est activée : la PR est fusionnée dès que le check \`build\` est vert. Pour l'éviter, passer la PR en brouillon : désactiver seulement la fusion automatique ne suffit pas, le robot la réactive à son passage suivant."
+          if [ -n "$RETIRES" ]; then
+            fusion="Pas de fusion automatique : ces programmes n'ont plus de version MakeCode dans le wiki : $RETIRES. Relire les pages qui les citent, puis fusionner à la main."
+          fi
+          corps="$RUNNER_TEMP/corps.md"
+          cat > "$corps" <<EOT
+          Des programmes MakeCode des pages Blocs ont changé dans l'éditeur en ligne, à la version \`$VERSION\`.
+          https://github.com/steamicc/makecode-steami/releases/tag/$VERSION
+
+          Cette PR change seulement \`static/blocs/makecode/\`, refait depuis https://makecode.steami.cc. Programmes dont l'image ou le code change : $CHANGES. Si ce nombre est nul, seule change la version du sample notée dans \`manifeste.json\`.
+
+          $fusion
+          EOT
+          url=$(gh pr create --base main --head "$BRANCHE" \
+            --title "chore(configs): programmes MakeCode $VERSION" \
+            --body-file "$corps")
+          echo "PR ouverte : $url"
+          echo "pr=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      # PR en conflit reconstruite depuis main : un commentaire le dit sur la PR.
+      - name: Signale la reconstruction de la branche
+        if: steps.comparaison.outputs.reconstruire == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          PR: ${{ steps.comparaison.outputs.pr }}
+        run: |
+          set -euo pipefail
+          gh pr comment "$PR" --body "Branche reconstruite depuis main par le robot : la PR était en conflit avec main."
+
+      # Une autre PR du robot porterait un contenu dépassé, que main soit à jour
+      # (PR vide) ou qu'une nouvelle PR la remplace. Seules les PR de l'App, dans
+      # ce dépôt, et dont la branche est chore/makecode-*, sont fermées.
+      - name: Ferme les PR dépassées
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+          BRANCHE: ${{ steps.comparaison.outputs.branche }}
+        run: |
+          set -euo pipefail
+          raison="Superseded: main is already up to date."
+          if [ -n "$PR" ]; then
+            raison="Superseded by #$PR."
+          fi
+          # Pas de --author (index de recherche en retard) : filtre sur l'auteur en jq.
+          anciennes=$(gh pr list --state open --limit 200 \
+            --json number,headRefName,isCrossRepository,author \
+            | jq -r --arg branche "$BRANCHE" --arg a1 "app/$APP_SLUG" --arg a2 "${APP_SLUG}[bot]" \
+              '.[] | select((.isCrossRepository | not)
+                and (.headRefName | startswith("chore/makecode-"))
+                and .headRefName != $branche
+                and (.author.login == $a1 or .author.login == $a2)) | .number')
+          for n in $anciennes; do
+            etrangers=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n/commits" --paginate \
+              | jq -r --arg bot "${APP_SLUG}[bot]" '.[] | select(.author.login != $bot) | .sha')
+            if [ -z "$etrangers" ]; then
+              echo "Fermeture de la PR #$n (contenu dépassé)."
+              gh pr close "$n" --delete-branch --comment "$raison"
+            else
+              echo "::warning::Fermeture de la PR #$n (contenu dépassé) : sa branche porte des commits ajoutés à la main, elle est gardée."
+              gh pr close "$n" --comment "$raison The branch is kept: it has commits not made by the robot."
+            fi
+          done
+
+      # Garde commune .github/scripts/garde-fusion-auto.sh, copiée à l'identique
+      # dans chaque dépôt steamicc qui a un robot.
+      - name: Active la fusion automatique
+        if: steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.retires == ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+          PR: ${{ steps.ouverture.outputs.pr || steps.comparaison.outputs.pr }}
+        run: bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build
