@@ -69,13 +69,13 @@ tree :
 :/flash
 ├── boot.py
 └── lib
-    ├── jacdac.mpy
-    ├── jacdac_choose.mpy
+    ├── jacdac_accelerometer.mpy
+    ├── jacdac_envsensor.mpy
     …
-    └── jacdac_slider.mpy
+    └── jacdac_ultrasonicsensor.mpy
 ```
 
-Cette carte a reçu la bibliothèque Jacdac, dans `lib/` (la liste de ses dix fichiers est abrégée ici). Une carte qui sort de l'installation de MicroPython contient `boot.py` et un `main.py` vide, à un commentaire près.
+Cette carte a reçu les pilotes des modules Jacdac, dans `lib/` (la liste, un fichier par module, est abrégée ici). Une carte qui sort de l'installation de MicroPython contient `boot.py` et un `main.py` vide, à un commentaire près.
 
 La carte range ses fichiers dans `/flash`, environ 240 Ko de sa mémoire flash (voir [Fichiers de la carte](/docs/software/micropython/explorer/fichiers/flash)). Deux noms y ont un rôle particulier :
 

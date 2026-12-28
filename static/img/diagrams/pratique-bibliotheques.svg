@@ -30,8 +30,8 @@
   <text class="nom" x="44" y="172" text-anchor="start">Rien à installer.</text>
   <rect x="412" y="60" width="364" height="132" rx="8" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5"/>
   <text class="nom" x="432" y="88" text-anchor="start" style="fill:#bc4c00">Dans /flash/lib</text>
-  <text x="432" y="114" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#1f2328">jacdac</text>
-  <text class="detail" x="600" y="114" text-anchor="start">pour les modules Jacdac</text>
+  <text x="432" y="114" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#1f2328">jacdac_…</text>
+  <text class="detail" x="600" y="114" text-anchor="start">un par module Jacdac</text>
   <text x="432" y="138" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#1f2328">apds9960</text>
   <text x="432" y="156" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#1f2328">wsen_hids</text>
   <text x="432" y="174" text-anchor="start" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#1f2328">wsen_pads</text>

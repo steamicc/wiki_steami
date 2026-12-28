@@ -20,7 +20,9 @@ Où retrouver chaque notion de la norme dans les bibliothèques de la carte. Mic
 | Annonces, registres, événements | [`jacdac.py`][py] (`Bus`)                                              | [`JacdacBus.cpp`][bus]                                           |
 | Services et modules             | un fichier par module, par exemple [`jacdac_slider.py`][pyslider]      | un fichier par famille, par exemple [`JacdacSlider.cpp`][slider] |
 
-`jacdac_native.py` réunit ce que Python ferait trop lentement : le contrôle, la recherche de la fin d'une trame, les pauses et l'envoi des octets. Côté Arduino, les valeurs de la norme et les durées sont rassemblées dans [`SteamiJacdac_const.h`][const].
+`jacdac_native.py` réunit ce que Python ferait trop lentement : le contrôle, la recherche de la fin d'une trame, les pauses et l'envoi des octets. Tous ces fichiers sont dans le firmware MicroPython de la carte, sauf ceux des modules, qui s'installent à part.
+
+Côté Arduino, les valeurs de la norme et les durées sont rassemblées dans [`SteamiJacdac_const.h`][const].
 
 ### Le port, seul fichier qui connaît la carte {#port}
 
