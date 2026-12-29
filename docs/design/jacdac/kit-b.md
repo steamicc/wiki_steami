@@ -71,7 +71,7 @@ Temps de réveil relevés :
 | Humidité      | 109 ms |
 | Accéléromètre | 77 ms  |
 
-Les premières forces de l'accéléromètre après le réveil sont trop petites, et l'état « prêt » peut arriver trop tôt. Pour le capteur à ultrasons, ce sommeil n'est pas confirmé ; les bibliothèques le traitent comme les deux autres. Elles réveillent un capteur à sa première utilisation, attendent environ 0,2 s, et recommencent si le module redémarre : au prochain appel en Arduino, et dès l'annonce du redémarrage en MicroPython, en arrière-plan, pour qu'un geste fait avant le prochain appel soit entendu. Un capteur qui n'est toujours pas prêt après 0,5 s donne `nan` et sera réinterrogé à l'appel suivant.
+Les premières forces de l'accéléromètre après le réveil sont trop petites, et l'état « prêt » peut arriver trop tôt. Pour le capteur à ultrasons, ce sommeil n'est pas confirmé ; les bibliothèques le traitent comme les deux autres. Elles réveillent un capteur à sa première utilisation, attendent environ 0,2 s, et recommencent si le module redémarre : en arrière-plan dès que la carte a lu l'annonce du redémarrage, pour qu'un geste fait avant le prochain appel soit entendu, puis au prochain appel. Un capteur qui n'est toujours pas prêt après 0,5 s donne `nan` et sera réinterrogé à l'appel suivant.
 
 Le réveil se lit dans [`jacdac_sensor.py`][pysensor] et [`JacdacSensorModule.cpp`][sensor] :
 
@@ -168,10 +168,12 @@ La bibliothèque écrit l'angle avant d'activer la sortie, pour que le bras aill
 
 **Aucun servomoteur n'a encore été branché** : les essais ne vérifient que les réponses du module. Relevé sans servomoteur : le registre d'angle rend 0 après une écriture de −30 ou −45, et 180 après 181, 200 ou 360. Le module borne donc l'angle entre 0° et 180°.
 
-Après un redémarrage du module :
+Après un redémarrage du module, les deux bibliothèques font la même chose :
 
-- en MicroPython, le dernier angle puis l'activation sont réécrits en arrière-plan pour chaque sortie, sans appel du programme, seulement si le module avait accusé réception des deux avant de redémarrer. Un angle ou une activation que le module n'a pas accusé est oublié : la sortie reste coupée jusqu'au prochain appel. Ces trames partent sans accusé ; si celle de l'angle se perd et que celle de l'activation arrive, le servomoteur est alimenté à l'angle de départ de son module. Le premier appel d'une méthode réécrit ensuite l'angle et l'activation, avec accusé ;
-- en Arduino, le dernier angle puis l'activation sont réécrits, avec accusé, au premier appel d'une méthode de l'objet, n'importe laquelle, `isConnected()` comprise. L'activation ne part qu'une fois l'angle accusé ; sinon l'angle est réécrit à l'appel suivant. Seul le module qui avait reçu cet angle le retrouve : le bras d'un module branché à sa place ne bouge pas avant le prochain `setAngle()`. Sans appel, rien n'est réécrit et la sortie reste coupée. Le renvoi en arrière-plan est en cours ([arduino-steami-lib#725](https://github.com/steamicc/arduino-steami-lib/pull/725)).
+- le dernier angle puis l'activation sont réécrits en arrière-plan pour chaque sortie, sans appel du programme, seulement si le module avait accusé réception des deux avant de redémarrer. Un angle ou une activation que le module n'a pas accusé n'est jamais réécrit en arrière-plan : la sortie reste coupée jusqu'au prochain appel, qui essaie de nouveau ;
+- ces trames partent sans accusé. Si celle de l'angle se perd et que celle de l'activation arrive, le servomoteur est alimenté à l'angle de départ de son module, jusqu'au prochain appel ;
+- le premier appel d'une méthode de l'objet, n'importe laquelle, réécrit ensuite l'angle et l'activation, avec accusé. L'activation ne part qu'une fois l'angle accusé ;
+- seul le module qui avait reçu cet angle le retrouve : le bras d'un module branché à sa place ne bouge pas avant le prochain `set_angle()` (`setAngle()` en Arduino).
 
 Voir [Modules qui redémarrent](./redemarrages.md#rattrapage).
 
@@ -189,7 +191,7 @@ Le ruban se commande par de petits programmes lumineux (commande `0x81`), qui re
 
 La bibliothèque limite le courant des LED à 60 mA, partagés à parts égales avec les anneaux (voir [Ce que les bibliothèques règlent](./kit-a.md#budget)). Ce plafond est un choix de la bibliothèque, pas une garantie : le courant réellement disponible sur le connecteur de la carte est estimé entre 20 et 50 mA, voir [Alimentation](./alimentation.md#courant). Pour un ruban, brancher un module Power. Le module commande **32 LED au plus** (mesuré) : une longueur plus grande est acceptée, puis relue à 32. La bibliothèque accepte jusqu'à 75, pour qu'une image entière tienne dans une trame, sans prévenir de cette limite, et attend l'accusé de réception de chaque image.
 
-Une image part dans une seule commande `0x81`, sous la forme d'un programme lumineux : `D0 C0`, le nombre de LED, trois octets par LED, puis `D5 00` pour l'afficher. Après un redémarrage du module, la bibliothèque Arduino réécrit au premier appel d'une méthode la longueur (si le croquis en a déclaré une et que le module en rend une autre), la luminosité, le courant maximal puis la dernière image, comme pour l'[anneau](./kit-a.md#budget) ; sans appel, rien n'est réécrit. La bibliothèque MicroPython réécrit en arrière-plan la longueur (si un appel du programme avait dû l'écrire), la luminosité, le courant maximal puis la dernière image, comme pour l'anneau. Un ruban qui redémarre parce que son image demande trop de courant est réécrit trois fois, à 2 s d'écart, puis laissé éteint en MicroPython ; en Arduino, il l'est à chaque redémarrage, tant que le croquis appelle son objet. Dans les deux cas, brancher un module Power.
+Une image part dans une seule commande `0x81`, sous la forme d'un programme lumineux : `D0 C0`, le nombre de LED, trois octets par LED, puis `D5 00` pour l'afficher. Après un redémarrage du module, les deux bibliothèques réécrivent en arrière-plan la longueur (seulement si un appel du programme avait dû l'écrire, le module en rendant une autre), la luminosité, le courant maximal puis la dernière image, comme pour l'[anneau](./kit-a.md#budget). Le premier appel d'une méthode réécrit ensuite le tout, avec accusé. Un ruban qui redémarre parce que son image demande trop de courant est réécrit en arrière-plan trois fois de suite au plus, à 2 s d'écart, puis laissé éteint. Cette borne ne vaut que pour l'arrière-plan : un programme qui appelle l'objet en boucle réécrit l'image à chaque redémarrage. Dans les deux cas, brancher un module Power.
 
 **Aucun ruban n'a encore été vu allumé.** À confirmer : l'accusé de réception d'une image par le vrai module et la lumière obtenue avec 60 mA. Écrire la longueur ne fait pas redémarrer le module (mesuré).
 

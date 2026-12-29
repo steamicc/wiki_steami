@@ -81,6 +81,7 @@ Notions expliquées dans [Trames, services et événements](./trames.md).
 | Annonce reçue, compteur de redémarrages  | `Bus._announce()`                                             | `JacdacBus::announce()`                     |
 | Annonce de la carte                      | `scheduled()` dans `_start_background()`, `Port.background()` | `packClientAnnounce()`, `announceFromIsr()` |
 | Module disparu                           | `Bus._forget()`                                               | `JacdacBus::forget()`                       |
+| Réécrire après un redémarrage            | `Service._AGAIN`, `Bus._replay()`                             | `JacdacBus::keepState()`, `replayOne()`     |
 | Lire un registre                         | `Bus.get()`                                                   | `JacdacBus::get()`                          |
 | Réutiliser une réponse de moins de 50 ms | `_kept`, `_FRESH_MS`                                          | `kept()`, `keep()`, `JACDAC_KEEP_MS`        |
 | Écrire avec accusé de réception          | `Bus.set()`                                                   | `JacdacBus::set()`                          |
@@ -172,7 +173,7 @@ class Slider(Module):
 
 - `_bind()` commence chaque méthode publique. Il gère à lui seul le module absent, débranché, remplacé ou redémarré.
 - `_configure()`, si la classe la définit, est rappelée après chaque redémarrage du module : c'est la place des réglages et des abonnements aux événements. Elle rend `False` tant que toutes ses réponses ne sont pas arrivées, et sera alors reprise à l'appel suivant.
-- En MicroPython, `Service._AGAIN`, si la classe de service la définit, liste les commandes que le bus réécrit de lui-même en arrière-plan après un redémarrage, sans attendre l'appel suivant : voir [Réécrire après un redémarrage](./micropython.md#rejeu). La bibliothèque Arduino n'a pas d'équivalent.
+- En MicroPython, `Service._AGAIN`, si la classe de service la définit, liste les commandes que le bus réécrit de lui-même en arrière-plan après un redémarrage, sans attendre l'appel suivant : voir [Réécrire après un redémarrage](./micropython.md#rejeu). En Arduino, le pilote confie ces écritures au bus par `JacdacBus::keepState()`, dans un `JacdacState` par service : voir [Réécriture en arrière-plan](./arduino.md#reecriture-arriere-plan).
 - `_unbound()`, si la classe la définit, est appelée quand l'objet perd son module ou le rend : c'est la place où oublier ce que le module a dit (appuis, gestes).
 - `_EXCLUDES` liste les classes qui écartent un module. Le Keycap Button s'en sert pour ne pas prendre un Rotary Button.
 - `_HUNGRY = True` marque un module qui demande le module Power du kit B : sans lui sur le bus, le message `J05` est imprimé.
