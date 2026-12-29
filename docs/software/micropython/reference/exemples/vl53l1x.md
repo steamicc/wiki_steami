@@ -37,7 +37,15 @@ Le driver propose aussi `stop_ranging()`, `device_id()`, `reset()`, `power_off()
 
 Avec chaque distance, le capteur fournit un état de la mesure, qui dit si elle est valable. `distance_mm()` lit cet état avec la distance et renvoie `0` quand la mesure n'est pas valable, par exemple quand rien n'est à portée ou que le signal renvoyé est trop faible. `range_status()` donne l'état de la dernière mesure, numéroté comme dans le driver de STMicroelectronics : `0` pour une mesure valable, `1` quand l'incertitude estimée de la mesure est trop grande, `2` quand le signal renvoyé est trop faible, `7` quand la cible est trop loin pour que la distance soit certaine, `255` avant toute mesure ou quand l'attente expire (`distance_mm()` lève alors une `OSError`). Les exemples traitent tout `0` comme une absence de mesure, et `read()` de la classe `Distance` le renvoie sous la forme −1.
 
-Les exemples gardent les réglages de la configuration par défaut. Pour suivre un objet qui bouge, `set_continuous()` règle la durée d'une mesure (`budget_ms`), le temps entre deux mesures (`period_ms`) et le mode de distance : `"long"`, ou `"short"`, qui voit jusqu'à 1,3 m environ mais supporte mieux une lumière vive. De près, préférer le mode court : en mode long, une mesure de 20 ms sous-estime la distance (66 à 82 mm pour un objet à 120 mm, sur une V1c). Ces réglages durent jusqu'à `reset()` ou `power_off()`. Le driver ne permet pas de choisir la partie du récepteur utilisée.
+Les exemples gardent les réglages de la configuration par défaut. Pour suivre un objet qui bouge, `set_continuous(budget_ms, period_ms, mode)` change trois réglages, tous facultatifs :
+
+- `budget_ms`, la durée d'une mesure : 20, 33, 50, 100 (la valeur par défaut), 200 ou 500 ms, et 15 ms en mode court seulement. Une mesure plus longue est plus stable et porte plus loin.
+- `period_ms`, le temps entre deux mesures, de `budget_ms` à 1000 ms. Par défaut, c'est `budget_ms` plus 5 ms.
+- `mode`, le mode de distance : `"long"` (par défaut), ou `"short"`, qui voit jusqu'à 1,3 m environ mais supporte mieux une lumière vive.
+
+Une autre valeur lève une `ValueError`. Par exemple, `set_continuous(200, 500)` donne deux mesures par seconde, et `set_continuous(33, mode="short")` environ 25 : c'est le réglage de `set_fast()` dans la classe `Distance` (voir [Mesurer la distance](../../explorer/distance/mesurer.md#suivre-un-objet-qui-bouge)). De près, préférer le mode court : en mode long, une mesure de 20 ms sous-estime la distance (66 à 82 mm pour un objet à 120 mm, sur une V1c). Ces réglages durent jusqu'à `reset()` ou `power_off()` ; il faut ensuite créer un nouvel objet `VL53L1X` avant de rappeler `set_continuous()`.
+
+Le driver ne permet pas de choisir la partie du récepteur utilisée.
 
 Le capteur signale aussi chaque nouvelle mesure sur une ligne d'interruption reliée au microcontrôleur (broche PB12). Le driver ne s'en sert pas : `data_ready()` lit l'état de cette ligne dans un registre du capteur, par le bus I²C.
 
