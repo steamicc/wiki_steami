@@ -104,6 +104,8 @@ Comme ceux du kit B ([Capteurs qui dorment](./kit-b.md#sommeil)), plusieurs capt
 | Moisture Sensor, Sonar Sensor et Line Sensor | 3 : le capteur dort                |
 | Solar Sensor, Touch Sensor et Dial Button    | aucune                             |
 
+Endormi, le Sonar Sensor ne répond pas à une demande de lecture ; le Moisture Sensor et le Line Sensor répondent 0.
+
 Les classes `MoistureSensor`, `SolarSensor`, `SonarSensor`, `LineSensor` et `PhSensor` passent par la même base ([`jacdac_sensor.py`][pysensor], `JacdacSensorModule` en Arduino), qui convient aux deux cas :
 
 - elle écrit 1 dans le registre `0x001` de chaque service, puis lit le registre d'état `0x103` ;
@@ -161,14 +163,9 @@ Les servomoteurs annoncent une course de 0 à 270°. Les bibliothèques ne nomme
 
 ## Ce que jouent les émulateurs {#emulateurs}
 
-Les deux [émulateurs](./emulateur.md) jouent les sept modules du kit et le pH Sensor. Ils ont été écrits avant les mesures, avec des hypothèses opposées, pour que chaque bibliothèque rencontre les deux comportements :
+Les deux [émulateurs](./emulateur.md) jouent les sept modules du kit d'après les registres lus sur les vrais : quels capteurs dorment, ce qu'ils répondent endormis, l'ordre des services du Dial Button et les réponses 0 ou 100 % du Line Sensor. Le pH Sensor, jamais essayé, dort dans l'émulateur MicroPython et pas dans l'autre : chaque bibliothèque rencontre ainsi les deux cas.
 
-| Émulateur   | Hypothèse                                                                                                                    |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Arduino     | Les modules ne dorment jamais, n'ont pas de registre d'état, et leurs lectures partent de 0                                  |
-| MicroPython | Les modules dorment après la mise sous tension, répondent des zéros jusqu'à 100 ms après le réveil, puis 50 %, 50 cm ou pH 7 |
-
-Les vrais Moisture, Sonar et Line Sensors dorment, comme le suppose l'émulateur MicroPython ; le Solar Sensor n'a pas de registre d'état, comme le suppose l'émulateur Arduino. Les 100 ms restent inventés. Aucun des deux ne reproduit encore les réponses 0 ou 100 % du Line Sensor ni les sauts du Sonar Sensor.
+Deux choses ne sont pas reproduites : les sauts du Sonar Sensor et sa première distance fausse après un branchement. Les 100 ms que les capteurs mettent à se réveiller sont inventés.
 
 ## Essais qui restent {#essais}
 
