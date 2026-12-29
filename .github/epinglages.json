@@ -1,6 +1,7 @@
 {
   "titre": "chore(configs): épingler {resume}",
-  "checks": ["build"],
+  "checks": { "build": "build.yml" },
+  "preparation": "npm ci",
   "sources": {
     "paquets": {
       "type": "npm",

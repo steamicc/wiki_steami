@@ -49,12 +49,9 @@ case "${1:-}" in
   croquis-sample)
     cloner arduino-steami-sample "$EPINGLAGE_VERSION" "$TMP/sample"
     python3 scripts/convertir-croquis.py "$TMP/sample" --sortie-github "$TMP/sorties"
+    # Le croquis relu dans le sample fait foi : la page le montre, et l'écart est cité dans la PR.
     differents=$(valeur differents)
-    if [ -n "$differents" ]; then
-      echo "Croquis publiés différents du bloc écrit dans la page du wiki : $differents." >&2
-      echo "Les inclure perdrait la version de la page. Reporter la bonne version dans arduino-steami-sample, ou remplacer le bloc de la page." >&2
-      exit 1
-    fi
+    [ -z "$differents" ] || echo "Croquis publiés différents du bloc écrit dans la page, remplacé par celui du sample (l'ancien bloc est dans le diff ; s'il était meilleur, le reporter dans arduino-steami-sample) : $differents." >> "$EPINGLAGE_NOTE"
     convertis=$(valeur convertis)
     [ -z "$convertis" ] || echo "Croquis écrits en ligne remplacés par celui du sample : $convertis." >> "$EPINGLAGE_NOTE"
     unzip -p "$EPINGLAGE_FICHIER" index.json > "$TMP/index.json"
@@ -80,11 +77,21 @@ case "${1:-}" in
     fi
     ;;
   outils-arduino-verifier)
-    jq -n --arg a "$(jq -r .image outils-arduino.json)" \
-      --arg n "$(python3 scripts/suivre-outils-arduino.py image)" '{ancienne: $a, nouvelle: $n}'
+    # Sur leurs propres lignes : dans les arguments de jq, un échec n'arrêterait pas le script.
+    ancienne=$(jq -r .image outils-arduino.json)
+    nouvelle=$(python3 scripts/suivre-outils-arduino.py image)
+    # Le starter peut revenir à une image plus ancienne : rien à épingler.
+    recente=$(python3 scripts/suivre-outils-arduino.py plus-recente "$nouvelle" "$ancienne")
+    [ "$recente" = true ] || nouvelle=$ancienne
+    jq -n --arg a "$ancienne" --arg n "$nouvelle" '{ancienne: $a, nouvelle: $n}'
     ;;
   outils-arduino)
-    python3 scripts/suivre-outils-arduino.py ecrire "$EPINGLAGE_VERSION"
+    python3 scripts/suivre-outils-arduino.py ecrire "$EPINGLAGE_VERSION" --sortie-github "$TMP/sorties"
+    avant=$(valeur stm32duino_avant)
+    apres=$(valeur stm32duino_apres)
+    [ "$avant" = "$apres" ] || echo "Le cœur STM32 passe de $avant à $apres : refaire la capture \`arduino-ide-02-paquet-stm32\` de \`docs/software/arduino/outils/arduino-ide.md\`." >> "$EPINGLAGE_NOTE"
+    [ "$(valeur carte_changee)" != true ] || echo "La carte \`carte-steami.json\` a changé." >> "$EPINGLAGE_NOTE"
+    [ "$(valeur sans_outils)" != true ] || echo "Cette version de la bibliothèque n'a pas de \`outils.json\` : versions des outils inchangées." >> "$EPINGLAGE_NOTE"
     ;;
   *)
     echo "Usage : epingler.sh <source de .github/epinglages.json>" >&2
