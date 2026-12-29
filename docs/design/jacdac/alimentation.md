@@ -171,6 +171,7 @@ Avant de brancher un câble modifié, vérifier au multimètre que le contact 5 
 - Brancher peu de modules à la fois sur la carte, pour rester dans le courant calculé.
 - [Trier les Keycap Button](./redemarrages.md#trier) avant un atelier : certains exemplaires redémarrent, même branchés seuls.
 - Garder les LED à faible luminosité : une LED allumée consomme bien plus qu'un bouton.
+- Garder les modules écartés, sur une surface qui ne conduit pas, et ne pas laisser un module Power dans la chaîne sans son chargeur : dans les deux cas, [toute la chaîne peut s'éteindre](./kit-b.md#power-coupure).
 - Prévoir une alimentation à part pour les servomoteurs, les relais et les rubans de LED. Le module Power du kit B de KittenBot est fait pour cela. Il a alimenté seul une chaîne de neuf modules pendant 90 s sans redémarrage, une fois deux Keycap Button fragiles retirés, avec un câble sans conducteur 5 V vers la carte.
 
 ### Mesurer le rail
