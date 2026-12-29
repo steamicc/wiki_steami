@@ -76,6 +76,8 @@ Elle peut casser l'écran ou blesser. Contrôler les crochets et le fil de sécu
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/ressort) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Se mettre **à deux** : une personne tient la masse, l'autre s'occupe de la carte.
 
 ```python file=.external/micropython-steami-sample/examples/exao/ressort/main.py replie confirm="Nomme le fichier du disque USB RESSORT.CSV et y ajoute les mesures de chaque série après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

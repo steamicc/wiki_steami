@@ -94,6 +94,8 @@ Pourquoi tant de soin ? Pour comparer les deux modes, notre « Soleil », dépla
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/panneau-oriente) et le lancer [dans le simulateur](./index.md#simulateur).
+
 ```python file=.external/micropython-steami-sample/examples/exao/panneau-oriente/main.py replie confirm="Nomme le fichier du disque USB PANNEAU.CSV et y ajoute une ligne toutes les 2 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"
 
 ```

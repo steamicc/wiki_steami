@@ -77,6 +77,8 @@ Le chargeur, lui, reste branché jour et nuit. Le choisir en bon état, le branc
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/assechement-sol) et le lancer [dans le simulateur](./index.md#simulateur).
+
 ### Envoyer le programme
 
 Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la carte** des autres pages. Il s'enregistre donc sur la carte, et démarre ensuite tout seul dès qu'elle est alimentée.
@@ -87,7 +89,7 @@ Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la
 4. Connecter la carte et cliquer sur **Envoyer** (voir [Envoyer sur la carte](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte)). L'éditeur installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler à la sonde. Le programme remplace celui que la carte contenait.
 
 {/*
-EN ATTENTE : le lien ?exemple= ne marche qu'une fois le programme publié et repris par l'éditeur ; essayer alors l'envoi des trois fichiers
+EN ATTENTE : essayer l'envoi des trois fichiers sur une carte
 */}
 
 ### Voir la sonde réagir

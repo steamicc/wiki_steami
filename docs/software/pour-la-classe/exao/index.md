@@ -251,7 +251,19 @@ Pour une activité avec un module Jacdac, ce premier lancement installe aussi `j
 
 Sans Chrome ni Edge, d'autres chemins existent : [installer MicroPython à la main](../../micropython/demarrer/installation.md#méthode-2--glisser-déposer), [installer la bibliothèque `jacdac`](../../micropython/parcours/jacdac/index.md#installer), puis [lancer le programme avec un autre outil](../../micropython/outils/steami-python/sans-chrome.md).
 
-<!-- EN ATTENTE : vérifier que les programmes ExAO tournent dans le simulateur de STeaMi Python avant d'annoncer qu'on peut y préparer la séance. -->
+### Sans carte : préparer la séance dans le simulateur {#simulateur}
+
+Pas de carte sous la main ? Tous les programmes ExAO fonctionnent aussi dans le [simulateur](../../micropython/outils/steami-python/simulateur/index.md) de STeaMi Python : une carte dessinée, avec son écran, ses boutons et son fichier de mesures. De quoi découvrir les gestes, montrer l'écran à la classe ou obtenir un premier fichier pour le tableur.
+
+1. **Ouvrir le programme** avec le lien donné au début du « Premier essai » de chaque fiche, puis cliquer sur **Ouvrir dans un nouveau projet**.
+2. **Choisir Simulateur**, à côté du bouton **Essayer**, puis cliquer sur **Essayer**. Les modules Jacdac du programme sont déjà branchés.
+3. **Cliquer sur le bouton A** de la carte dessinée pour démarrer la mesure.
+4. **Faire varier la mesure** dans l'onglet **Capteurs** : un curseur règle la distance, la température, la lumière ou la force de l'aimant ; un bouton secoue la carte ou la fait tomber.
+5. **Récupérer le fichier** dans l'onglet **Stockage**, avec le bouton **Télécharger**.
+
+Le temps s'y écoule comme sur la carte. Pour un relevé long, remplacer par exemple `PERIODE_S = 600` par `PERIODE_S = 10` au début de `main.py` : une ligne s'ajoute alors toutes les 10 secondes.
+
+Le simulateur montre comment se sert le programme, pas ce que donne l'expérience : ses mesures sont celles des curseurs. Il ne remplace pas l'essai de chaque carte et de chaque module, la veille.
 
 ## Les gestes communs
 

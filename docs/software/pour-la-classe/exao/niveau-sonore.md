@@ -84,6 +84,8 @@ La carte est prête quand l'écran affiche « Lieu 1 », un nombre qui change et
 
 ## Premier essai : trois minutes pour faire connaissance
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/niveau-sonore) et le lancer [dans le simulateur](./index.md#simulateur).
+
 La carte est posée au milieu de la classe. Pour l'instant, elle écoute mais n'enregistre rien. Laisser les élèves jouer un peu : parler, se taire, taper dans les mains. Le nombre suit, avec environ une seconde de retard.
 
 Passer ensuite à un vrai petit relevé. La carte range les mesures par numéro de lieu ; ici, ces numéros servent à distinguer trois ambiances :
