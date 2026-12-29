@@ -52,12 +52,16 @@ Le STM32F103 exécute les commandes et prépare les réponses toutes les 30 ms. 
 
 Le registre ERROR est remis à 0 après chaque lecture :
 
-| Bit | Signification                                                                        |
-| --- | ------------------------------------------------------------------------------------ |
-| 0   | Paramètre invalide                                                                   |
-| 1   | Nom de fichier invalide                                                              |
-| 2   | Fichier plein (remis à 0 par CLEAR_FLASH)                                            |
-| 7   | Échec de la dernière commande ; remis à 0 dès la commande suivante, STATUS y compris |
+| Bit | Signification                                                                                           |
+| --- | ------------------------------------------------------------------------------------------------------- |
+| 0   | Paramètre invalide                                                                                      |
+| 1   | Nom de fichier invalide                                                                                 |
+| 2   | Fichier plein (remis à 0 par CLEAR_FLASH)                                                               |
+| 7   | Échec de la dernière commande qui a lancé une tâche (écriture, effacement, lecture d'un bloc ou du nom) |
+
+Le bit 7 est aussi remis à 0 quand une nouvelle tâche commence. WHO_AM_I, GET_VERSION et STATUS n'y touchent pas : le maître peut attendre que BUSY retombe, puis lire ERROR. Un firmware antérieur à la release 2026-12-29.7 efface ce bit à chaque commande, STATUS y compris : pour voir l'échec avec tous les firmwares, lire ERROR avant STATUS.
+
+WRITE_DATA avec un nombre n supérieur à 30 est refusé : le bit 0 passe à 1 et rien n'est écrit.
 
 ## Commande GET_VERSION
 
