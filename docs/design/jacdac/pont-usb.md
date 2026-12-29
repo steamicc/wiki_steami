@@ -161,7 +161,7 @@ Le reste de la pile est décrit dans [Jacdac sous MakeCode et CODAL](./makecode-
 
 Le pont est dans [`JacdacBridge.cpp`][codalbridge] de codal-jacdac ([codal-jacdac#6](https://github.com/letssteam/codal-jacdac/pull/6)). Il n'existe que sur le STM32WB55. **Mesuré** (essais de cette PR) : V1c avec le kit A (12 modules) et V1b avec le kit B (8 modules), 2 minutes, tous les modules sur le tableau de bord en moins de 1,5 s, aucune trame perdue.
 
-À confirmer : les exemples de codal-steami-samples épinglent une version de codal-jacdac. Le relevé du 2026-12-29 la donne antérieure au pont : un exemple compilé avec ce jeu de versions n'aurait pas de tampon.
+Les exemples de codal-steami-samples épinglent (`target-locked.json`) le commit de codal-jacdac qui précède celui du pont : un exemple compilé avec ce jeu de versions n'a pas de tampon.
 
 ## Côté page
 

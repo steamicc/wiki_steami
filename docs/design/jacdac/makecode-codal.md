@@ -32,7 +32,7 @@ MakeCode n'utilise pas codal-jacdac. Le fork pxt-jacdac apporte son propre fichi
 
 Le fork ne reçoit pas d'issues : les défauts de Jacdac sous MakeCode se suivent dans [makecode-steami](https://github.com/steamicc/makecode-steami/issues).
 
-L'éditeur déployé sur [makecode.steami.cc](https://makecode.steami.cc) fixe pxt-jacdac à un commit précis. La cible CODAL, elle, est prise sur les branches `main` de codal-core et de codal-stm32 le jour de la construction de l'éditeur : le pilote de la ligne n'est pas figé.
+L'éditeur déployé sur [makecode.steami.cc](https://makecode.steami.cc) fixe pxt-jacdac à un commit précis. La cible CODAL, elle, est prise sur les branches `main` de codal-core, de codal-stm32 et de codal-stm32-STEAM32_WB55RG le jour de la construction de l'éditeur : le pilote de la ligne n'est pas figé.
 
 ## Le pilote de la ligne {#pilote}
 
@@ -42,7 +42,7 @@ L'éditeur déployé sur [makecode.steami.cc](https://makecode.steami.cc) fixe p
 
 Le pilote met l'USART1 en semi-duplex (`CR3 = HDSEL | ONEBIT`) : PB6 porte les deux sens et PB7 n'est pas utilisée. Les bibliothèques MicroPython et Arduino font autrement : elles émettent sur PB6 et reçoivent sur PB7 (voir [Émettre et recevoir avec la STeaMi](./steami.md)).
 
-Le pilote n'existe qu'en un exemplaire et seulement sur l'USART1. Une autre broche arrête le programme par `target_panic(DEVICE_HARDWARE_CONFIGURATION_ERROR)`.
+Le pilote n'existe qu'en un exemplaire et seulement sur l'USART1. Il accepte PB6 ou PA9 (le TX de l'USART1). Toute autre broche, ou une seconde instance, arrête le programme par `target_panic(DEVICE_HARDWARE_CONFIGURATION_ERROR)`.
 
 | Moment         | État de PB6                                             |
 | -------------- | ------------------------------------------------------- |
@@ -78,7 +78,7 @@ Aucune interruption par octet. `receiveDMA()` remplit le tampon. L'interruption 
 
 La cible CODAL est construite en `-O0`. Le pilote porte donc `#pragma GCC optimize("O2")`, parce que ses durées se comptent en microsecondes. codal-jacdac force aussi `-O2` sur ses fichiers.
 
-`hw-stm32wb.cpp`, dans pxt-jacdac, ne porte aucun pragma. **Supposé** : le niveau d'optimisation de ce fichier dans l'éditeur déployé n'est pas établi, à confirmer.
+`hw-stm32wb.cpp`, dans pxt-jacdac, ne porte aucun pragma. **Supposé** : le niveau d'optimisation de ce fichier dans l'éditeur déployé n'est pas établi. Une construction locale de l'éditeur, à un commit plus ancien, compile `hw-stm32wb.cpp`, `jdlow.c` et `STM32SingleWireSerial.cpp` en `-O2`.
 
 ## Le fichier matériel de MakeCode {#hw}
 
@@ -94,7 +94,7 @@ octets             sendDMA()
 impulsion de fin   envoyée par le pilote, voir plus haut
 ```
 
-L'USART ouvre son émission par une trame de repos : d'après le commentaire du fichier, le premier octet arrive environ 21 µs après l'appel. L'attente de 30 µs vise donc une pause de 51 µs. Le même commentaire en donne la raison : la norme demande 40 µs au moins, et des modules KittenBot ont été vus redémarrer sur un silence de 60 µs ou plus.
+L'USART ouvre son émission par une trame de repos : d'après le commentaire du fichier, le premier octet arrive environ 21 µs après l'appel. L'attente de 30 µs vise donc une pause de 51 µs. Le même commentaire en donne la raison : d'après lui, la norme demande 40 µs au moins, et des modules KittenBot ont été vus redémarrer sur un silence de 60 µs ou plus. La page [La ligne de données](./ligne.md) donne d'autres bornes pour cette pause : les 51 µs visés sont sous le minimum de son tableau.
 
 Les interruptions sont masquées de la lecture de la ligne jusqu'au lancement du transfert DMA.
 
@@ -138,17 +138,17 @@ Ce délai est plus court que la milliseconde que les bibliothèques MicroPython 
 
 ### En réception
 
-| Étape                          | Délai                           | En cas de dépassement                     |
-| ------------------------------ | ------------------------------- | ----------------------------------------- |
-| Attendre que la ligne remonte  | 1 000 lectures de la broche     | réception abandonnée, `bus_timeout_error` |
-| Recevoir les 4 premiers octets | 250 µs                          | `bus_timeout_error`                       |
-| Recevoir la trame entière      | taille de la trame × 12 + 60 µs | `bus_timeout_error`                       |
+| Étape                                                            | Délai                           | En cas de dépassement                     |
+| ---------------------------------------------------------------- | ------------------------------- | ----------------------------------------- |
+| Attendre que la ligne remonte                                    | 1 000 lectures de la broche     | réception abandonnée, `bus_timeout_error` |
+| Recevoir le début de la trame (les 8 premiers octets encore à 0) | 250 µs                          | `bus_timeout_error`                       |
+| Recevoir la trame entière                                        | taille de la trame × 12 + 60 µs | `bus_timeout_error`                       |
 
 Une trame dont le drapeau `0x80` est à 1 est refusée : `jdlow.c` le réserve à une future version de la norme.
 
 ### Files d'attente
 
-Sous MakeCode, [`app.cpp`][app] garde 10 trames en réception et 10 en émission. Une trame de plus est jetée et comptée dans `packets_dropped`. `jdlow.c` reçoit dans deux tampons qu'il alterne.
+Sous MakeCode, [`app.cpp`][app] garde 11 trames en réception et 11 en émission : la limite de 10 compte les maillons après le premier. La douzième est jetée. En réception, elle est comptée dans `packets_dropped`. En émission, MakeCode la jette sans la compter ; CODAL la compte dans `sendFailureCount()` et `sendPacket()` rend `DEVICE_NO_RESOURCES`. `jdlow.c` reçoit dans deux tampons qu'il alterne.
 
 ### Compteurs de diagnostic
 
@@ -159,7 +159,7 @@ Sous MakeCode, [`app.cpp`][app] garde 10 trames en réception et 10 en émission
 | `bus_timeout_error` | délai de réception dépassé           |
 | `packets_sent`      | trames émises                        |
 | `packets_received`  | trames reçues                        |
-| `packets_dropped`   | trames jetées, file pleine           |
+| `packets_dropped`   | trames reçues jetées, file pleine    |
 
 **Mesuré** (notes de la session CODAL, kits A et B réels) : environ 2 `bus_uart_error` par seconde avec les vrais kits. Elles viennent de l'annonce du module Power, coupée exprès par ce module, et ne signalent pas un défaut.
 
@@ -328,7 +328,7 @@ Le panneau de l'éditeur qui montre les vrais modules lit les trames par USB : v
 - Un bloc « disconnected » s'exécute une fois au démarrage, tant que son module n'est pas trouvé.
 - Avec une carte Jacdac branchée en USB, le simulateur de l'éditeur devient un relais et n'exécute plus le programme. C'est le comportement de pxt-jacdac, le même que sur micro:bit.
 - Pendant l'essai de [makecode-steami#144](https://github.com/steamicc/makecode-steami/pull/144), la ligne d'une V1c est restée à 0 après le chargement d'un programme MakeCode, puis avec tous les programmes essayés ensuite. La cause n'est pas connue. Le kit A n'a donc pas été essayé avec l'éditeur déployé sur cette carte.
-- Les durées autres que l'impulsion de début n'ont pas de mesure publiée avec de vrais modules à 64 MHz.
+- Aucune durée n'a été mesurée sur la ligne avec de vrais modules.
 
 ### Corrigés dans le fork
 
@@ -353,13 +353,13 @@ Restent à essayer sous MakeCode avec de vrais modules : appuis et gestes faits 
 
 Un programme CODAL sans MakeCode utilise la classe [`codal::Jacdac`][cjh] de [codal-jacdac][cjd]. La carte y est un client : elle s'annonce, tient la table des modules et lit leurs registres.
 
-| Limite              | Valeur                          |
-| ------------------- | ------------------------------- |
-| Modules suivis      | 16                              |
-| Services par module | 8, les suivants sont ignorés    |
-| Files de trames     | 10 en réception, 10 en émission |
-| Module oublié       | après 2 000 ms sans annonce     |
-| `readRegister()`    | 3 essais de 50 ms               |
+| Limite              | Valeur                                                                   |
+| ------------------- | ------------------------------------------------------------------------ |
+| Modules suivis      | 16                                                                       |
+| Services par module | 8 avec le service de contrôle, soit 7 utiles ; les suivants sont ignorés |
+| Files de trames     | 11 en réception, 11 en émission                                          |
+| Module oublié       | après 2 000 ms sans annonce                                              |
+| `readRegister()`    | 3 essais de 50 ms                                                        |
 
 Un paquet dont la taille dépasse celle de sa trame est jeté. Une fonction donnée à `onPacket()` ne doit pas attendre une réponse du bus.
 
