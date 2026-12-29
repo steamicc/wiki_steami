@@ -47,7 +47,7 @@ Les blocs passent par la couche `steami` de MicroPython, qui choisit le composan
 
 La config persistante se lit et s'écrit avec les blocs de la zone de configuration : nom de la carte et étalonnages enregistrés (voir [La zone de configuration](../blocs/explorer/fichiers/configuration.md)).
 
-CODAL et MakeCode n'apparaissent pas dans ce tableau : leur support est en cours de reprise. Son état est dans la page [CODAL et MakeCode](./codal.md).
+CODAL et MakeCode n'apparaissent pas dans ce tableau : la page [CODAL et MakeCode](./codal.md) donne la liste des composants gérés.
 
 La V1c n'a pas de capteur de lumière, de couleur ni de gestes : l'APDS-9960 est retiré.
 
@@ -75,4 +75,4 @@ Avec les classes par fonction, un même programme tourne sans changement sur V1a
 - [Blocs](../blocs/index.md) : programmer la carte avec les blocs Vittascience, qui passent par la couche `steami` de MicroPython
 - [MicroPython](../micropython/index.md) : bibliothèque micropython-steami-lib, intégrée au firmware
 - [Arduino](../arduino/index.md) : bibliothèque STeaMi, même API que MicroPython
-- [CODAL et MakeCode](./codal.md) : support en cours de reprise
+- [CODAL et MakeCode](./codal.md) : les composants gérés en C++ avec CODAL, et l'éditeur [makecode.steami.cc](https://makecode.steami.cc/)

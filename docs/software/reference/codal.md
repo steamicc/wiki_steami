@@ -6,35 +6,47 @@ sidebar_position: 3
 
 # CODAL et MakeCode
 
-:::caution Support en cours de reprise
-Pour programmer la carte en classe, choisir [MicroPython](../micropython/index.md), [Arduino](../arduino/index.md) ou les [blocs](../blocs/index.md), avec Vittascience ou [MakeCode](../blocs/outils/makecode/index.md). CODAL s'adresse aujourd'hui aux personnes qui développent en C++ et acceptent des changements fréquents.
+CODAL (Component Oriented Device Abstraction Layer) est un environnement d'exécution en C++, créé par l'université de Lancaster pour la carte micro:bit. MakeCode, l'éditeur de blocs de Microsoft, compile ses programmes avec CODAL.
+
+:::note CODAL ou MakeCode ?
+MakeCode convient à la classe, comme [Vittascience](../blocs/index.md), [MicroPython](../micropython/index.md) et [Arduino](../arduino/index.md). Programmer directement avec CODAL s'adresse aux personnes qui développent déjà en C++.
 :::
 
-CODAL (Component Oriented Device Abstraction Layer) est un environnement d'exécution en C++, créé par l'université de Lancaster pour la carte micro:bit. MakeCode, l'éditeur de blocs de Microsoft, compile ses programmes avec CODAL. L'éditeur de la carte est en ligne sur [makecode.steami.cc](https://makecode.steami.cc/).
+## MakeCode, l'éditeur en ligne
 
-## Ce qui fonctionne
+[makecode.steami.cc](https://makecode.steami.cc/) s'ouvre dans le navigateur, sans installation ni compte. Il permet de :
+
+- programmer la carte en **blocs** ou en **JavaScript**, et passer de l'un à l'autre ;
+- commander l'écran, les boutons, les LED et le buzzer, lire les capteurs, et envoyer des messages par radio à d'autres cartes ;
+- essayer le programme sur une **carte simulée**, puis l'envoyer à la vraie carte par USB ;
+- ajouter les blocs des **modules Jacdac** avec des extensions ;
+- partir d'un exemple, puis enregistrer ou partager son projet.
+
+Les blocs de la carte sont en français ; ceux des modules Jacdac sont encore en anglais. Un programme MakeCode remplace MicroPython sur la carte : voir [Télécharger sur la carte](../blocs/outils/makecode/telecharger.md). Les pages [MakeCode](../blocs/outils/makecode/index.md) présentent l'éditeur pas à pas.
+
+## Ce que CODAL gère
 
 Les pilotes des composants viennent de la bibliothèque Arduino de la carte, [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/codal/README.md) : un programme CODAL utilise les mêmes classes qu'un croquis. L'objet `Steami` reconnaît la version de la carte et choisit le bon capteur et le bon écran.
 
-| Élément                                          | Cartes   |  Géré   |
-| ------------------------------------------------ | -------- | :-----: |
-| LED, boutons et D-PAD                            | Toutes   |   ✅    |
-| Température, humidité et pression (BME280)       | V1c      |   ✅    |
-| Température et humidité (WSEN-HIDS)              | V1a, V1b |   ✅    |
-| Pression (WSEN-PADS)                             | V1a, V1b |   ✅    |
-| Lumière, couleur et geste (APDS-9960)            | V1a, V1b |   ✅    |
-| Distance (VL53L1X)                               | Toutes   |   ✅    |
-| Accéléromètre et gyroscope (ISM330DLC)           | Toutes   |   ✅    |
-| Boussole (LIS2MDL)                               | Toutes   |   ✅    |
-| Microphone (IMP34DT05)                           | Toutes   |   ✅    |
-| Écran couleur (GC9A01)                           | V1c      |   ✅    |
-| Écran OLED (SSD1327)                             | V1a, V1b |   ✅    |
-| Jauge de batterie (BQ27441)                      | Toutes   |   ✅    |
-| Fichier du disque USB et configuration (DAPLink) | Toutes   |   ✅    |
-| Modules Jacdac                                   | Toutes   |   ✅    |
-| Radio entre cartes (`SteamiRadio`)               | Toutes   | À venir |
+| Élément                                          | Cartes   | Géré |
+| ------------------------------------------------ | -------- | :--: |
+| LED, boutons et D-PAD                            | Toutes   |  ✅  |
+| Température, humidité et pression (BME280)       | V1c      |  ✅  |
+| Température et humidité (WSEN-HIDS)              | V1a, V1b |  ✅  |
+| Pression (WSEN-PADS)                             | V1a, V1b |  ✅  |
+| Lumière, couleur et geste (APDS-9960)            | V1a, V1b |  ✅  |
+| Distance (VL53L1X)                               | Toutes   |  ✅  |
+| Accéléromètre et gyroscope (ISM330DLC)           | Toutes   |  ✅  |
+| Boussole (LIS2MDL)                               | Toutes   |  ✅  |
+| Microphone (IMP34DT05)                           | Toutes   |  ✅  |
+| Écran couleur (GC9A01)                           | V1c      |  ✅  |
+| Écran OLED (SSD1327)                             | V1a, V1b |  ✅  |
+| Jauge de batterie (BQ27441)                      | Toutes   |  ✅  |
+| Fichier du disque USB et configuration (DAPLink) | Toutes   |  ✅  |
+| Modules Jacdac                                   | Toutes   |  ✅  |
+| Radio entre cartes (`SteamiRadio`)               | Toutes   |  ✅  |
 
-« Géré » veut dire que le pilote existe et se compile. Les exemples passent tous par l'objet `Steami`. Les essais qui restent à faire sur la carte sont listés dans [codal-steami-samples#30](https://github.com/steamicc/codal-steami-samples/issues/30).
+« Géré » veut dire que le pilote existe et se compile. La radio demande la [pile radio Bluetooth](../preparer/pile-radio/index.md), comme en Arduino. Les exemples passent tous par l'objet `Steami`. Les essais qui restent à faire sur la carte sont listés dans [codal-steami-samples#30](https://github.com/steamicc/codal-steami-samples/issues/30).
 
 ## Essayer un exemple
 
