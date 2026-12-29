@@ -145,7 +145,7 @@ pip install --upgrade --target typings micropython-steami-stubs
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Aucune proposition après le point            | Vérifier que l'extension Python est installée, et que `typings` est dans le dossier ouvert dans VS Code, pas dans un dossier au-dessus. |
 | `sleep_ms` ou `mem_free` est signalé inconnu | La description n'est pas dans `typings` : refaire l'étape 2.                                                                            |
-| `bluetooth` ou `aioble` est souligné         | La description ne contient pas ces deux modules. Le programme marche quand même sur la carte.                                           |
+| `bluetooth` ou `aioble` est souligné         | La description installée est ancienne : la [mettre à jour](#mettre-à-jour).                                                             |
 | La commande `pip` n'est pas trouvée          | Essayer `python -m pip` à la place de `pip`. Sous Debian et Ubuntu, installer d'abord le paquet `python3-pip`.                          |
 
 ## Voir aussi
