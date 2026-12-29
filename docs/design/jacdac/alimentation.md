@@ -161,7 +161,7 @@ Chaque STeaMi produit son propre 5 V sur J5 et J6. Pour relier deux cartes, par 
 :::
 
 - **Un appareil en 3,3 V relié au connecteur.** Le connecteur peut servir de simple liaison série (voir [Émettre et recevoir avec la STeaMi](./steami.md)). Le projet [RobotIA](https://github.com/steamicc/RobotIA) y relie ainsi une caméra alimentée en 3,3 V : seules la masse et la ligne de données sont branchées, et le conducteur 5 V du câble est isolé.
-- **La Breakout Board du Climate Action Kit.** Elle a sa propre batterie. La mise en commun de son alimentation et de celle de la carte n'a pas été étudiée : ne pas la brancher. Voir [Les modules du kit climat](./kit-climat.md).
+- **La Breakout Board du Climate Action Kit.** Elle a sa propre batterie. La relier par un câble Jacdac sans fil 5 V et ne jamais insérer la STeaMi dans son connecteur, dont le 3,3 V est relié directement à celui de la carte. Voir [La Breakout Board](./kit-climat.md#breakout).
 - **Un module Power et la carte ensemble.** Ce montage a servi pendant les comptages de [Modules qui redémarrent](./redemarrages.md#alimentation). La tension du rail n'y a pas été mesurée, et il ne réduit pas les redémarrages. Pour alimenter une chaîne par un module Power, préférer un câble sans conducteur 5 V vers la carte.
 
 Avant de brancher un câble modifié, vérifier au multimètre que le contact 5 V n'est plus relié d'un bout à l'autre, et que les données et la masse le sont encore.

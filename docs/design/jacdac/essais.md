@@ -171,7 +171,7 @@ Chaque suite lit d'abord les classes de service annoncées sur le bus, puis saut
 | Moisture, Solar, Sonar, Line et pH Sensor        | valeur dans l'échelle du capteur                       |
 | `choose`                                         | abandonne après son délai quand personne ne clique     |
 
-Pour le Servo et le ruban, la suite ne vérifie que la réponse du module : le mouvement et la lumière sont à constater par la personne au banc. Les tests du Climate Action Kit et du pH Sensor sont écrits, mais n'ont jamais tourné sur de vrais modules (voir [Ce qui reste à essayer](#reste)).
+Pour le Servo et le ruban, la suite ne vérifie que la réponse du module : le mouvement et la lumière sont à constater par la personne au banc. Les tests du Climate Action Kit et du pH Sensor sont écrits, mais n'ont pas encore tourné sur de vrais modules : ceux du kit ont été essayés à la main (voir [Ce qui reste à essayer](#reste)).
 
 Trois contrôles ne portent pas sur un module en particulier :
 
@@ -206,7 +206,7 @@ Relevé du 2026-12-29. Chaque ligne renvoie à l'issue ou à la PR qui suit les 
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | Kit B                         | Env Sensor contre une référence et première lecture à froid, vrai ruban, surcharge du module Power, cause des redémarrages du Haptic, mêmes essais sur V1c | [micropython-steami-lib#869][i869] |
 | Capteur à ultrasons du kit B  | Le vrai module se tait sur la STeaMi, pour une raison inconnue                                                                                             | [micropython-steami-lib#866][i866] |
-| Climate Action Kit, pH Sensor | Tout : aucun vrai module n'a été lu. Registres facultatifs, démarrage à froid, sens du Dial, nombre de LED                                                 | [micropython-steami-lib#883][i883] |
+| Climate Action Kit, pH Sensor | Démarrage à froid, humidité en terre, Sonar Sensor à la règle, suites de tests, pompe de la Breakout Board ; tout pour le pH Sensor                        | [micropython-steami-lib#883][i883] |
 | Redémarrages                  | L'enquête n'est pas close : une piste d'alimentation est en cours                                                                                          | [micropython-steami-lib#784][i784] |
 | Portage sur micro:bit V2      | En cours, non publié : réception et vrais modules non vérifiés                                                                                             | [micropython-steami-lib#914][p914] |
 

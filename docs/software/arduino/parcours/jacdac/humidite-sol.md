@@ -35,10 +35,10 @@ Ce croquis affiche l'humidité du sol chaque seconde. Tremper la lame dans un ve
 
 ## Essayer
 
-[![La carte et le capteur d'humidité du sol sont reliés par un câble. Quatre exemples : 0 % dans l'air, 20 % dans la terre sèche, 60 % dans la terre arrosée, 95 % dans un verre d'eau. La terre et l'eau restent sous le trait « max » de la lame](/img/diagrams/module-humidite-sol.svg)](pathname:///img/diagrams/module-humidite-sol.svg)
+[![La carte et le capteur d'humidité du sol sont reliés par un câble. Quatre exemples : 0 % dans l'air, 20 % dans la terre sèche, 60 % dans la terre arrosée, 70 % dans un verre d'eau. La terre et l'eau restent sous le trait « max » de la lame](/img/diagrams/module-humidite-sol.svg)](pathname:///img/diagrams/module-humidite-sol.svg)
 
 1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le croquis. Tenir le capteur en l'air, lame bien sèche : la valeur affichée dans le moniteur série est proche de 0.
-2. Planter la lame dans un pot de terre sèche. La valeur monte un peu. La noter.
+2. Planter la lame dans un pot de terre sèche, jusqu'au trait « max ». Noter la valeur.
 3. Verser un peu d'eau dans la terre, à côté de la lame et sans mouiller le haut du module. La valeur monte quand l'eau arrive à la lame.
 4. Attendre que la valeur ne bouge plus et la noter. Les deux nombres sont les repères de ce pot : terre sèche et terre arrosée.
 5. Retirer le capteur et essuyer la lame. La valeur redescend.
@@ -46,6 +46,8 @@ Ce croquis affiche l'humidité du sol chaque seconde. Tremper la lame dans un ve
 ## Comment ça marche
 
 `moisture()` renvoie un nombre de 0 (sec) à 100 (mouillé). C'est l'échelle du capteur, pas la quantité d'eau contenue dans la terre : deux terres différentes ne donnent pas la même valeur. Comparer des mesures faites dans le même pot.
+
+Le capteur est sensible à la hauteur de lame mouillée. Dans un verre d'eau, un module essayé donne 0 % quand la lame trempe au quart, environ 60 % à la moitié et 70 % au trait « max » : il n'atteint pas 100. Enfoncer donc toujours la lame jusqu'au trait, sinon deux mesures ne se comparent pas.
 
 La première lecture du croquis dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 

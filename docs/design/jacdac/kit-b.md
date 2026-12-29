@@ -309,7 +309,7 @@ Les suites de tests et leurs résultats sont décrits dans [Essayer la biblioth�
 ## Voir aussi
 
 - [Les modules du kit A](./kit-a.md) : le comportement relevé sur les six premiers modules.
-- [Les modules du Climate Action Kit](./kit-climat.md) : les modules de Forward Education, pas encore essayés.
+- [Les modules du Climate Action Kit](./kit-climat.md) : les modules de Forward Education et leur comportement relevé.
 - [Alimentation](./alimentation.md) : le courant que la carte peut fournir.
 - [Émulateur de modules](./emulateur.md) : les modules du kit B simulés par une seconde STeaMi.
 

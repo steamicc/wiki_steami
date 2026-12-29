@@ -164,7 +164,7 @@ La ligne ne connaît aucun type de module. Elle répond à une lecture par un ra
 
 L'écart de 20 ms entre les copies vient de jacdac-c, pas d'une mesure sur le kit (commentaire de `ligneJacdac.mjs`). La première annonce d'un module part 37 ms après son branchement, puis est décalée d'un module à l'autre, jusqu'à 518 ms environ : le fichier donne cet étalement comme mesuré, sans les conditions.
 
-**Supposé** : les modules simulés suivent la norme, pas le firmware des modules KittenBot. Ceux du kit B, du Climate Action Kit et le capteur de pH n'ont pas été comparés aux vrais. Le simulateur ne reproduit pas :
+**Supposé** : les modules simulés suivent la norme, pas le firmware des modules KittenBot. Ceux du kit B, du Climate Action Kit et le capteur de pH n'ont pas été comparés aux vrais : le vrai Line Sensor, par exemple, ne répond que 0 ou 100 %. Le simulateur ne reproduit pas :
 
 - la forme des trames ni les collisions ;
 - l'alimentation : le servomoteur tourne sans module Power ;
