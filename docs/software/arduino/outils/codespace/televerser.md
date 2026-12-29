@@ -1,7 +1,7 @@
 ---
 title: 'Envoyer le programme avec la page Téléverser'
 sidebar_position: 3
-description: 'Téléverser le programme compilé depuis Chrome ou Edge, et lire la console série.'
+description: 'Téléverser le programme compilé depuis Chrome ou Edge, lire la console série et voir les modules Jacdac branchés.'
 ---
 
 # Envoyer le programme avec la page Téléverser
@@ -49,6 +49,26 @@ La page **Téléverser** envoie le programme à la carte par USB et affiche ce q
    ![Page Téléverser terminée : barre de progression pleine, message « Programme téléversé. » et console série affichant « Bonjour STeaMi ! » puis 0 et 1](/img/software/arduino/codespace-10-programme-televerse.webp)
 
 6. Pour relancer le programme depuis le début sans débrancher la carte, par exemple pour revoir ses premières lignes dans la console, cliquer sur **Redémarrer la carte**. Si la page répond que le DAPLink est trop ancien, voir [le dépannage](./depannage.md#le-bouton-redémarrer-la-carte-ne-fonctionne-pas).
+
+## Voir les modules Jacdac branchés {#modules-jacdac}
+
+Un croquis utilise des [modules Jacdac](../../parcours/jacdac/index.md) ? La page montre leurs valeurs en direct, pendant que le programme tourne : pratique pour vérifier un branchement sans rien ajouter au code.
+
+1. Brancher les modules, puis téléverser un programme qui en utilise. `steami-exemples jacdac` liste des exemples à compiler.
+2. En bas de la page, ouvrir la section **Modules Jacdac**.
+3. Bouger un curseur, couvrir un capteur : son dessin suit, et sa valeur change. **Courbes** montre les trente dernières secondes.
+
+   ![CAPTURE_JACDAC](/img/software/arduino/codespace-16-modules-jacdac.webp)
+
+Le tableau ne montre que les valeurs que le programme lit. Avec un programme sans Jacdac, il l'indique, et il n'y a rien à voir. La page [Tableau de bord Jacdac](../../../preparer/tableau-de-bord-jacdac.md#fiches) explique chaque message.
+
+:::tip[Refermer la section après usage]
+
+Le tableau et la console se partagent le câble USB. Refermer la section laisse toute la place à la console.
+
+:::
+
+## La console série {#console}
 
 La vitesse de la console est de 115200 bauds, comme dans tous les exemples STeaMi.
 
