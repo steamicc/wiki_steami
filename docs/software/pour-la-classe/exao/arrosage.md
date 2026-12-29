@@ -111,6 +111,8 @@ EN ATTENTE : vérifier sur les vrais modules les deux prises du Power et du Mois
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/arrosage) et le lancer [dans le simulateur](./index.md#simulateur).
+
 ### À blanc, sans une goutte d'eau
 
 Réserve vide, interrupteur de la pompe **coupé**, sonde propre et sèche posée à côté du pot.

@@ -65,6 +65,8 @@ Avaler des aimants au néodyme est dangereux, surtout s'il y en a plusieurs : il
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/pendule) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Avant de mesurer pour de bon, faire une série juste pour voir.
 
 ```python file=.external/micropython-steami-sample/examples/exao/pendule/main.py replie confirm="Nomme le fichier du disque USB PENDULE.CSV et y ajoute une ligne par série ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

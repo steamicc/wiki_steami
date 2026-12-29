@@ -31,7 +31,7 @@ Peut-on vraiment prévoir la pluie ainsi ? Faire parier la classe : si la pressi
 
 :::note Une fiche à essayer avant la classe
 
-Le programme a tourné sur une vraie carte, mais avec des modules imités par une seconde carte, et pas encore avec les vrais. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+Le programme a tourné sur une vraie carte, mais avec des modules imités par une seconde carte, et pas encore avec les vrais. Sa [version Arduino](#arduino), elle, a déjà lu un vrai Env Sensor. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
 
 :::
 
@@ -72,6 +72,8 @@ La carte et les modules ne sont pas étanches. Aucun ne doit recevoir d'eau, et 
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/station-meteo) et le lancer [dans le simulateur](./index.md#simulateur).
+
 ### Envoyer le programme
 
 Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la carte** des autres pages. Il s'enregistre donc sur la carte, et démarre ensuite tout seul dès qu'elle est alimentée.
@@ -81,7 +83,7 @@ Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la
 3. Connecter la carte et cliquer sur **Envoyer** (voir [Envoyer sur la carte](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte)). L'éditeur installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler aux modules. Le programme remplace celui que la carte contenait.
 
 {/*
-EN ATTENTE : le lien ?exemple= ne marche qu'une fois le programme publié et repris par l'éditeur ; essayer alors l'envoi des trois fichiers
+EN ATTENTE : essayer l'envoi des trois fichiers sur une carte
 */}
 
 ### Voir la station réagir
@@ -102,7 +104,7 @@ _Le vrai programme, avec trois jours de météo simulés. Le relevé est très a
 Ce qu'on doit voir : le titre « Météo », une température proche de celle de la salle, une pression voisine de 1000 hPa en plaine, et `--` pour chaque module absent. Rien ne s'enregistre avant l'appui sur le **bouton A**.
 
 {/*
-EN ATTENTE : rien n'est encore essayé sur une carte avec les vrais modules : place en mémoire, souffle sur l'Env Sensor, vitesse maximale de l'anémomètre, relevé de plusieurs jours
+EN ATTENTE : essayer le programme MicroPython avec les vrais modules (il a tourné sur une V1c avec des modules imités ; la version Arduino a tourné avec un vrai Env Sensor, voir arduino-steami-sample#293) : souffle sur l'Env Sensor, vitesse maximale de l'anémomètre, relevé de plusieurs jours
 */}
 
 ### Pourquoi le bulletin annonce un autre nombre

@@ -68,6 +68,8 @@ Relié à l'ordinateur, le câble peut faire tomber la personne et la machine. S
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/acceleration-corps) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Avant de sauter, faire connaissance avec le capteur, carte posée sur la table.
 
 ```python file=.external/micropython-steami-sample/examples/exao/acceleration-corps/main.py replie confirm="Nomme le fichier du disque USB ACCEL.CSV et y ajoute 100 lignes par série après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

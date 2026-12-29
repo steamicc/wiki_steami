@@ -70,6 +70,8 @@ Dehors, dans la cour ou sur un balcon, le ciel est plus ouvert et la courbe plus
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/ensoleillement) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Deux minutes suffisent pour voir le capteur réagir, avant de lui confier une journée entière.
 
 ```python file=.external/micropython-steami-sample/examples/exao/ensoleillement/main.py replie confirm="Nomme le fichier du disque USB SOLEIL.CSV et y ajoute une ligne toutes les 2 minutes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

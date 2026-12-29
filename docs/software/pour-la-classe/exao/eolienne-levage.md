@@ -80,6 +80,8 @@ Avaler des aimants au néodyme est dangereux, surtout s'il y en a plusieurs : il
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/eolienne-levage) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Commencer **sans vent**, en tournant l'axe à la main, pour vérifier que tout est bien placé.
 
 ```python file=.external/micropython-steami-sample/examples/exao/eolienne-levage/main.py replie confirm="Nomme le fichier du disque USB LEVAGE.CSV et y ajoute les mesures à la fin de chaque essai ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

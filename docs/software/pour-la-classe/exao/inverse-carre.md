@@ -82,6 +82,8 @@ Rien d'autre que le carton ne doit entrer dans cette zone : ni la table, ni une 
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/inverse-carre) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Un seul point, pour apprendre les gestes. Placer la boîte à 40 cm et laisser la lampe **éteinte**.
 
 ```python file=.external/micropython-steami-sample/examples/exao/inverse-carre/main.py replie confirm="Nomme le fichier du disque USB CARRE.CSV et y ajoute une ligne par point ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

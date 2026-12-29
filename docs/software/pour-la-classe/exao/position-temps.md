@@ -64,6 +64,8 @@ Pour repérer le capteur sur la vraie carte :
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/position-temps) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Une série pour prendre le coup de main, sans rien noter.
 
 ```python file=.external/micropython-steami-sample/examples/exao/position-temps/main.py replie confirm="Nomme le fichier du disque USB POSITION.CSV et y ajoute les mesures de chaque série après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

@@ -130,6 +130,8 @@ Si l'écran affiche « Autre fichier », la carte contient les mesures d'une aut
 
 ## Premier essai : une nuit de 6 minutes {#fausse-nuit}
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/chambre-nuit) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Avant de confier une vraie nuit à la carte, en jouer une fausse. Un petit groupe la prépare en secret et la joue à l'écart, avec un adulte. Le reste de la classe devra la raconter d'après la courbe.
 
 [![Six cases d'une minute. Le coucher : lampe allumée, voix basses. Silence, lampe éteinte. Un choc : un livre tombe deux fois. Des pas, sans parler. Une lampe de poche allumée 10 secondes. Le lever : lampe allumée, bruit de chaises. Un élève note le moment de chaque événement](/img/diagrams/exao-chambre-nuit-essai.svg)](pathname:///img/diagrams/exao-chambre-nuit-essai.svg)
