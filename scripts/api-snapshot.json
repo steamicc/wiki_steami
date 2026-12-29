@@ -521,7 +521,8 @@
     "Distance": {
       "__init__": [],
       "cm": [],
-      "read": []
+      "read": [],
+      "set_fast": []
     },
     "Gesture": {
       "__init__": [],
@@ -692,6 +693,7 @@
   "steami_screen": {
     "GC9A01Display": {
       "__init__": ["raw"],
+      "arc_rows": ["cx", "cy", "ro", "ri", "secs", "color"],
       "draw_glyphs": ["fc", "glyphs", "n", "bold", "color"],
       "draw_scaled_text": ["text", "x", "y", "color", "scale"],
       "fill": ["color"],
@@ -737,6 +739,7 @@
       "rect": ["x", "y", "w", "h", "color", "fill"],
       "scroll": ["text", "delay_ms", "color"],
       "show": [],
+      "show_rows": ["y", "h"],
       "subtitle": ["*lines", "color"],
       "text": ["text", "at", "color", "scale"],
       "text_height": ["scale"],
@@ -759,6 +762,7 @@
       "range_status": [],
       "read": [],
       "reset": [],
+      "set_continuous": ["budget_ms", "period_ms", "mode"],
       "start_ranging": [],
       "stop_ranging": []
     }

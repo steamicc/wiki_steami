@@ -115,7 +115,7 @@ Les capteurs d'environnement et le magnétomètre ont deux modes :
 
 Le paramètre de `set_continuous()` est une constante du pilote, sauf pour `lis2mdl`, qui attend 10, 20, 50 ou 100 hertz.
 
-Le capteur de distance a ses propres méthodes : `start_ranging()` et `stop_ranging()`.
+Le capteur de distance n'a pas de mesure ponctuelle. Il utilise `start_ranging()` et `stop_ranging()`, et son `set_continuous()` prend la durée d'une mesure, le temps entre deux mesures, en millisecondes, et le mode de distance (voir [les exemples VL53L1X](exemples/vl53l1x.md#le-driver-en-bref)).
 
 ## Calibration de la température
 
