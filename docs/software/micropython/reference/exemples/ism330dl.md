@@ -97,9 +97,9 @@ Le croquis Arduino équivalent, [Orientation](../../../arduino/reference/exemple
 
 ## `motion_orientation.py` {#motion}
 
-**Ce qu'on observe** : la console écrit `ISM330DL gyroscope direction demo`, une ligne vide, puis, cinq fois par seconde, le type de rotation et sa vitesse. Carte immobile, la ligne est `Motion: STABLE  Speed: 0.0 dps`. Quand elle tourne, la ligne donne le type de rotation, par exemple `Motion: TURNING RIGHT  Speed: 85.3 dps`. Faire pivoter la carte à plat sur la table donne `TURNING RIGHT` ou `TURNING LEFT` selon le sens ; la pencher vers un côté ou l'autre donne `TILTING LEFT`, `TILTING RIGHT`, `TILTING UP` ou `TILTING DOWN`. Une carte qui reste penchée sans bouger donne `STABLE` : le gyroscope mesure la rotation, pas la position.
+**Ce qu'on observe** : la console écrit `ISM330DL gyroscope direction demo`, une ligne vide, puis, cinq fois par seconde, le type de rotation et sa vitesse. Carte immobile, la ligne est `Motion: STABLE  Speed: 0.0 dps`. Quand elle tourne, la ligne donne le type de rotation, par exemple `Motion: TURNING_RIGHT  Speed: 85.3 dps`. Faire pivoter la carte à plat sur la table donne `TURNING_RIGHT` ou `TURNING_LEFT` selon le sens ; la pencher vers un côté ou l'autre donne `TILTING_LEFT`, `TILTING_RIGHT`, `TILTING_UP` ou `TILTING_DOWN`. Une carte qui reste penchée sans bouger donne `STABLE` : le gyroscope mesure la rotation, pas la position.
 
-[![Tournée à plat vers la droite : Motion: TURNING RIGHT Speed: 85.3 dps. Immobile, même penchée : Motion: STABLE Speed: 0.0 dps.](/img/diagrams/pilote-ism330dl-rotation.svg)](pathname:///img/diagrams/pilote-ism330dl-rotation.svg)
+[![Tournée à plat vers la droite : Motion: TURNING_RIGHT Speed: 85.3 dps. Immobile, même penchée : Motion: STABLE Speed: 0.0 dps.](/img/diagrams/pilote-ism330dl-rotation.svg)](pathname:///img/diagrams/pilote-ism330dl-rotation.svg)
 
 ```python file=.external/micropython-steami-lib/lib/ism330dl/examples/motion_orientation.py
 
@@ -107,12 +107,12 @@ Le croquis Arduino équivalent, [Orientation](../../../arduino/reference/exemple
 
 **Comment ça marche** : `motion()` lit la vitesse de rotation en dps et ne retient que l'axe qui tourne le plus vite, avec un seuil de 10 dps :
 
-- si la rotation autour de z est la plus rapide des trois et dépasse 10 dps, le résultat est `TURNING RIGHT` quand elle est positive, `TURNING LEFT` quand elle est négative ;
-- sinon, si la rotation autour de x est plus rapide que celle autour de y : `TILTING LEFT` au-dessus de +10 dps, `TILTING RIGHT` en dessous de −10 dps ;
-- sinon, pour la rotation autour de y : `TILTING DOWN` au-dessus de +10 dps, `TILTING UP` en dessous de −10 dps ;
+- si la rotation autour de z est la plus rapide des trois et dépasse 10 dps, le résultat est `TURNING_RIGHT` quand elle est positive, `TURNING_LEFT` quand elle est négative ;
+- sinon, si la rotation autour de x est plus rapide que celle autour de y : `TILTING_LEFT` au-dessus de +10 dps, `TILTING_RIGHT` en dessous de −10 dps ;
+- sinon, pour la rotation autour de y : `TILTING_DOWN` au-dessus de +10 dps, `TILTING_UP` en dessous de −10 dps ;
 - dans tous les autres cas, `STABLE`.
 
-La fonction renvoie deux valeurs : le type, en texte, et la vitesse de l'axe retenu, sans son signe, ou 0 pour `STABLE`. Les noms s'écrivent avec une espace, `TURNING RIGHT`, là où le driver Arduino écrit `TURNING_RIGHT`. Le seuil de 10 dps écarte les rotations très lentes, moins d'un tour en 36 s, et les petites valeurs que le gyroscope donne au repos. Une rotation qui combine plusieurs axes est nommée d'après le plus rapide. Les noms des sens (droite, gauche, haut, bas) sont ceux que le driver associe au signe de chaque axe.
+La fonction renvoie deux valeurs : le type, en texte, et la vitesse de l'axe retenu, sans son signe, ou 0 pour `STABLE`. Les noms sont ceux du driver Arduino. Le seuil de 10 dps écarte les rotations très lentes, moins d'un tour en 36 s, et les petites valeurs que le gyroscope donne au repos. Une rotation qui combine plusieurs axes est nommée d'après le plus rapide. Les noms des sens (droite, gauche, haut, bas) sont ceux que le driver associe au signe de chaque axe.
 
 Le programme lit le gyroscope toutes les 200 ms et écrit une ligne à chaque lecture, même quand rien ne change ; le croquis Arduino équivalent, [Motion](../../../arduino/reference/exemples/ism330dl.md#motion), n'écrit que les changements. Chaque ligne donne la vitesse de l'instant de la lecture : un coup très bref, entre deux lectures, peut passer inaperçu.
 

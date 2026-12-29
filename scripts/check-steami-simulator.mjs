@@ -910,7 +910,7 @@ if (pageFilter.includes('ism330dl') || pageFilter.includes('steami-config')) {
 from ism330dl import ISM330DL
 sensor = ISM330DL(I2C(1))
 assert sensor.orientation() == "TOP_EDGE_DOWN"
-assert sensor.motion() == ("TURNING RIGHT", 45)
+assert sensor.motion() == ("TURNING_RIGHT", 45)
 sensor.set_accel_offset(ox=0.25)
 assert sensor.acceleration_g()[0] == 0.75
 print(sensor.acceleration_g(), sensor.motion())`;
