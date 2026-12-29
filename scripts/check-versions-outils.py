@@ -2,7 +2,7 @@
 """Refuse une version d'outil Arduino ou la carte STeaMi écrite en dur dans une page.
 
 Les versions des outils (outils-arduino.json) et la définition de la carte
-(carte-steami.json) sont tenues à jour par le robot suivre-outils-arduino.yml
+(carte-steami.json) sont tenues à jour par le moteur epinglages.yml
 et lues par les pages avec <CodeBlock> et ${outils...}. Une copie en dur ne
 suivrait pas.
 

@@ -1,4 +1,4 @@
-"""scripts/suivre-outils-arduino.py et workflow suivre-outils-arduino.yml.
+"""scripts/suivre-outils-arduino.py, lancé par le moteur epinglages.yml.
 
 Le robot lit l'image du Codespace épinglée par le modèle de projet
 (steamicc/arduino-steami-starter), la version de la bibliothèque STeaMi que
@@ -18,7 +18,6 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -30,22 +29,15 @@ import yaml
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 
-from test_suivre_prs_robot import Bac, ROBOT, etape, git, pr  # noqa: E402
 
 RACINE = TESTS.parents[1]
 SCRIPT = RACINE / "scripts" / "suivre-outils-arduino.py"
-NOM = "suivre-outils-arduino.yml"
-FLUX = RACINE / ".github" / "workflows" / NOM
-NOMS_BRANCHE = RACINE / ".validate-branch-namerc.js"
 FAUX_GH = TESTS / "faux_gh.py"
 
 spec = importlib.util.spec_from_file_location("suivre_outils_arduino", SCRIPT)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
-COMPARAISON = "Compare l'image du starter à l'image épinglée"
-EPINGLAGE = "Crée la branche et épingle les outils de l'image"
-OUVERTURE = "Ouvre la PR"
 
 # Copie de .devcontainer/devcontainer.json du starter (main, 2026-11-30).
 DEVCONTAINER = """{
@@ -411,184 +403,6 @@ class TestLireAvecGh(unittest.TestCase):
                 module.lire_gh(STARTER)
 
 
-def flux():
-    return yaml.safe_load(FLUX.read_text(encoding="utf-8"))
-
-
-def regle_de_branche():
-    node = shutil.which("node")
-    if node is None:
-        return None
-    sortie = subprocess.run(
-        [node, "-e", "process.stdout.write(require(process.argv[1]).pattern)", str(NOMS_BRANCHE)],
-        capture_output=True, text=True, check=True,
-    ).stdout
-    return re.compile(sortie)
-
-
-def avec_script(bac):
-    (bac.travail / "scripts").mkdir(exist_ok=True)
-    shutil.copy(SCRIPT, bac.travail / "scripts" / SCRIPT.name)
-
-
-class TestWorkflow(unittest.TestCase):
-    def test_declencheurs_et_concurrence(self):
-        f = flux()
-        self.assertEqual(set(f[True]), {"schedule", "workflow_dispatch"})  # « on » lu comme True
-        self.assertEqual(len(f[True]["schedule"]), 1)
-        self.assertEqual(f["concurrency"], {"group": "suivre-outils-arduino",
-                                            "cancel-in-progress": False})
-        self.assertEqual(f["jobs"]["suivre"]["if"], "github.repository == 'steamicc/wiki_steami'")
-        self.assertEqual(f["permissions"], {"contents": "read"})
-
-    def comparer(self, epinglee, image, prs=()):
-        bac = Bac(self)
-        avec_script(bac)
-        (bac.travail / "outils-arduino.json").write_text(
-            json.dumps({**OUTILS, "STeaMi": "v0.50.0", "image": epinglee}), encoding="utf-8")
-        return bac.lancer(etape(NOM, COMPARAISON)["run"], {},
-                          {"prs": list(prs), "contenus": contenus(image=image)})
-
-    def test_image_plus_ancienne_ou_egale_rien(self):
-        for image in ("2026.11.27", "2026.11.28"):
-            with self.subTest(image):
-                res, s, appels = self.comparer("2026.11.28", image)
-                self.assertEqual(res.returncode, 0, res.stderr)
-                self.assertEqual(s.get("nouvelle"), "false")
-                self.assertFalse(any(a[0] == "pr" for a in appels))
-                self.assertIn("à jour", res.stdout)
-
-    def test_image_plus_recente_ouvre_une_pr(self):
-        res, s, _ = self.comparer("2026.11.9", "2026.11.28")
-        self.assertEqual(res.returncode, 0, res.stderr)
-        self.assertEqual(s.get("nouvelle"), "true")
-        self.assertEqual(s.get("pousser"), "true")
-        self.assertEqual(s.get("ouvrir"), "true")
-        self.assertEqual(s.get("actuel"), "2026.11.9")
-        self.assertEqual(s.get("derniere"), "2026.11.28")
-        self.assertEqual(s.get("branche"), "chore/outils-arduino-2026-11-28")
-
-    def test_pr_fermee_pas_recommencee(self):
-        res, s, _ = self.comparer("2026.11.27", "2026.11.28",
-                                  [pr(5, "chore/outils-arduino-2026-11-28", etat="MERGED")])
-        self.assertEqual(res.returncode, 0, res.stderr)
-        self.assertEqual(s.get("nouvelle"), "false")
-
-    def test_image_illisible_echec(self):
-        res, s, _ = self.comparer("2026.11.27", "latest")
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotEqual(s.get("nouvelle"), "true")
-
-    def test_branche_conforme(self):
-        motif = regle_de_branche()
-        if motif is None:
-            self.skipTest("node absent")
-        self.assertRegex("chore/outils-arduino-2026-11-28", motif)
-
-    def epingler(self, fichiers):
-        bac = Bac(self)
-        origine = bac.dir / "origine.git"
-        git("init", "-q", "--bare", "-b", "main", str(origine), cwd=bac.dir)
-        graine = bac.dir / "graine"
-        git("clone", "-q", str(origine), str(graine), cwd=bac.dir)
-        (graine / "scripts").mkdir()
-        shutil.copy(SCRIPT, graine / "scripts" / SCRIPT.name)
-        (graine / "outils-arduino.json").write_text(
-            json.dumps({**OUTILS, "STeaMi": "v0.50.0", "image": "2026.11.27"}, indent=2) + "\n",
-            encoding="utf-8")
-        (graine / "carte-steami.json").write_text(CARTE, encoding="utf-8")
-        git("add", ".", cwd=graine)
-        git("commit", "-qm", "base", cwd=graine)
-        git("push", "-q", "origin", "HEAD:main", cwd=graine)
-        shutil.rmtree(bac.travail)
-        git("clone", "-q", str(origine), str(bac.travail), cwd=bac.dir)
-        env = {"DERNIERE": "2026.11.28", "BRANCHE": "chore/outils-arduino-2026-11-28",
-               "RECONSTRUIRE": "", "TETE": ""}
-        res, s, _ = bac.lancer(etape(NOM, EPINGLAGE)["run"], env,
-                               {"prs": [], "contenus": fichiers})
-        return res, s, origine
-
-    def test_epinglage_un_commit_du_robot(self):
-        nouveaux = {**OUTILS, "stm32duino": "3.2.0"}
-        res, s, origine = self.epingler(contenus(outils=nouveaux))
-        self.assertEqual(res.returncode, 0, res.stderr)
-        branche = "chore/outils-arduino-2026-11-28"
-        self.assertEqual(git("rev-parse", f"{branche}^", cwd=origine),
-                         git("rev-parse", "main", cwd=origine))
-        changes = git("diff", "--name-only", "main", branche, cwd=origine).splitlines()
-        self.assertEqual(changes, ["outils-arduino.json"])
-        self.assertEqual(git("log", "-1", "--format=%an", branche, cwd=origine), f"{ROBOT}[bot]")
-        self.assertEqual(git("log", "-1", "--format=%s", branche, cwd=origine),
-                         "chore(configs): outils Arduino de l'image 2026.11.28")
-        self.assertEqual(s.get("stm32duino_avant"), "3.1.0")
-        self.assertEqual(s.get("stm32duino_apres"), "3.2.0")
-        self.assertEqual(etape(NOM, EPINGLAGE)["id"], "epinglage")
-
-    def test_epinglage_refuse_un_outils_json_incomplet(self):
-        incomplet = {k: v for k, v in OUTILS.items() if k != "arduino-cli"}
-        res, _, origine = self.epingler(contenus(outils=incomplet))
-        self.assertNotEqual(res.returncode, 0)
-        self.assertIn("::error::", res.stdout + res.stderr)
-        branches = git("branch", "--list", "chore/*", cwd=origine)
-        self.assertEqual(branches, "")
-
-    def ouvrir(self, **env):
-        bac = Bac(self)
-        tout = {"ACTUEL": "2026.11.27", "DERNIERE": "2026.11.28",
-                "BRANCHE": "chore/outils-arduino-2026-11-28", "POUSSE": "true",
-                "PAQUET": "v0.50.1", "SANS_OUTILS": "false", "STM32DUINO_AVANT": "3.1.0",
-                "STM32DUINO_APRES": "3.1.0", "CARTE_CHANGEE": "false"}
-        tout.update(env)
-        res, s, appels = bac.lancer(etape(NOM, OUVERTURE)["run"], tout, {"prs": []})
-        self.assertEqual(res.returncode, 0, res.stderr)
-        self.assertEqual(s.get("pr"), "99")
-        creation = next(a for a in appels if a[:2] == ["pr", "create"])
-        return creation, (bac.dir / "corps.md").read_text(encoding="utf-8")
-
-    def test_titre_de_la_pr(self):
-        creation, corps = self.ouvrir()
-        self.assertEqual(creation[creation.index("--title") + 1],
-                         "chore(configs): outils Arduino de l'image 2026.11.28")
-        self.assertIn("`2026.11.28`", corps)
-        self.assertIn("`v0.50.1`", corps)
-        self.assertNotIn("--draft", creation)
-
-    def test_corps_rappelle_la_capture_quand_stm32duino_change(self):
-        _, corps = self.ouvrir(STM32DUINO_APRES="3.2.0")
-        self.assertIn("docs/software/arduino/outils/arduino-ide.md", corps)
-        self.assertIn("capture", corps)
-        self.assertIn("3.2.0", corps)
-
-    def test_corps_sans_rappel_si_stm32duino_ne_change_pas(self):
-        _, corps = self.ouvrir()
-        self.assertNotIn("arduino-ide.md", corps)
-
-    def test_corps_signale_le_tag_sans_outils_json(self):
-        _, corps = self.ouvrir(SANS_OUTILS="true")
-        self.assertIn("outils.json", corps)
-        self.assertIn("inchangées", corps)
-
-    def test_corps_signale_la_carte_changee(self):
-        _, corps = self.ouvrir(CARTE_CHANGEE="true")
-        self.assertIn("carte-steami.json", corps)
-
-    def test_corps_d_une_branche_preparee_par_une_execution_precedente(self):
-        _, corps = self.ouvrir(POUSSE="false", PAQUET="", STM32DUINO_AVANT="",
-                               STM32DUINO_APRES="", CARTE_CHANGEE="", SANS_OUTILS="")
-        self.assertIn("exécution précédente", corps)
-        # Le rappel de capture reste présent : le diff seul le dit.
-        self.assertIn("arduino-ide.md", corps)
-
-    def test_ouverture_lit_les_sorties_de_l_epinglage(self):
-        env = etape(NOM, OUVERTURE)["env"]
-        self.assertEqual(env["STM32DUINO_AVANT"], "${{ steps.epinglage.outputs.stm32duino_avant }}")
-        self.assertEqual(env["STM32DUINO_APRES"], "${{ steps.epinglage.outputs.stm32duino_apres }}")
-        self.assertEqual(env["SANS_OUTILS"], "${{ steps.epinglage.outputs.sans_outils }}")
-        self.assertEqual(env["CARTE_CHANGEE"], "${{ steps.epinglage.outputs.carte_changee }}")
-        self.assertEqual(env["PAQUET"], "${{ steps.epinglage.outputs.paquet }}")
-        self.assertEqual(env["POUSSE"], "${{ steps.comparaison.outputs.pousser }}")
-
-
 class TestFichiersDuWiki(unittest.TestCase):
     """outils-arduino.json, carte-steami.json et la page PlatformIO qui les lit."""
 
@@ -614,12 +428,6 @@ class TestFichiersDuWiki(unittest.TestCase):
                       page)
         self.assertNotRegex(page, r"arduino-steami\.git#v[0-9]")
         self.assertIn("https://github.com/steamicc/arduino-steami-lib/blob/", page)
-
-    def test_robot_des_exemples_ne_touche_plus_la_page(self):
-        texte = (RACINE / ".github" / "workflows" / "suivre-exemples-arduino.yml").read_text(
-            encoding="utf-8")
-        self.assertNotIn("platformio.md", texte)
-        self.assertNotIn("sed -i", texte)
 
     def test_controle_dans_le_build(self):
         build = yaml.safe_load((RACINE / ".github" / "workflows" / "build.yml").read_text(

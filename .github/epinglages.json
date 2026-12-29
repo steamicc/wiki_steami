@@ -1,0 +1,71 @@
+{
+  "titre": "chore(configs): épingler {resume}",
+  "checks": ["build"],
+  "sources": {
+    "paquets": {
+      "type": "npm",
+      "depot": "steamicc/micropython-steami-editor",
+      "workflow": ".github/workflows/release.yml",
+      "paquets": ["@steamicc/board-connection", "@steamicc/docusaurus-steami"],
+      "apres": "bash scripts/epingler.sh paquets"
+    },
+    "micropython": {
+      "type": "release",
+      "depot": "steamicc/micropython-steami-lib",
+      "fichier": "micropython.json",
+      "archive": "steami-micropython-firmware-{version}.bin",
+      "apres": "bash scripts/epingler.sh micropython"
+    },
+    "daplink": {
+      "type": "release",
+      "depot": "steamicc/DAPLink",
+      "fichier": "daplink.json",
+      "cle": "release",
+      "archive": "stm32f103xb_steami32_if_crc.bin"
+    },
+    "easyflash": {
+      "type": "release",
+      "depot": "steamicc/DapLink-EasyFlash",
+      "fichier": "easyflash.json",
+      "cle": "release",
+      "exige": [
+        "easy_flash_daplink-{version}-xpack-ubuntu-*.zip",
+        "easy_flash_daplink-{version}-xpack-windows.zip"
+      ]
+    },
+    "demo": {
+      "type": "release",
+      "depot": "steamicc/micropython-steami-editor",
+      "prefixe": "editor-v",
+      "fichier": "demo.json",
+      "archive": "steami-demo-{version}.zip",
+      "identique_si": "SHA256SUMS"
+    },
+    "exemples-arduino": {
+      "type": "release",
+      "depot": "steamicc/arduino-steami",
+      "fichier": "exemples-arduino.json",
+      "archive": "steami-exemples-{version}.zip",
+      "apres": "bash scripts/epingler.sh exemples-arduino"
+    },
+    "outils-arduino": {
+      "type": "commande",
+      "verifier": "bash scripts/epingler.sh outils-arduino-verifier",
+      "appliquer": "bash scripts/epingler.sh outils-arduino"
+    },
+    "croquis-sample": {
+      "type": "release",
+      "depot": "steamicc/arduino-steami-sample",
+      "fichier": "exemples-arduino-sample.json",
+      "archive": "steami-exemples-{version}.zip",
+      "apres": "bash scripts/epingler.sh croquis-sample"
+    },
+    "programmes-sample": {
+      "type": "release",
+      "depot": "steamicc/micropython-steami-sample",
+      "fichier": "exemples-micropython-sample.json",
+      "archive": "steami-micropython-exemples-{version}.zip",
+      "apres": "bash scripts/epingler.sh programmes-sample"
+    }
+  }
+}

@@ -11,8 +11,7 @@ from pathlib import Path
 
 import yaml
 
-from test_suivre_easyflash import regle_de_branche
-from test_suivre_prs_robot import ROBOT, Bac, etape, etapes, pr
+from bac_robot import ROBOT, Bac, etape, etapes, pr, regle_de_branche
 
 RACINE = Path(__file__).resolve().parents[2]
 NOM = "suivre-makecode.yml"

@@ -2,7 +2,7 @@
 version d'outil Arduino (ststm32, framework-arduinoststm32, platformio,
 STM32duinoBLE) ni la définition de la carte (bloc json avec "f_cpu"). Ces
 valeurs viennent de outils-arduino.json et carte-steami.json, tenus à jour
-par le robot suivre-outils-arduino.
+par le moteur epinglages.yml.
 
 Seuls les noms de paquets comptent : « depuis la version 0.38 » de la
 bibliothèque ne déclenche rien."""

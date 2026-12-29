@@ -3,7 +3,7 @@
 Remplace dans les pages du wiki les croquis Arduino écrits en ligne qui sont
 publiés dans arduino-steami-sample par leur inclusion et le bouton Téléverser.
 
-Lancé par .github/workflows/suivre-croquis-sample.yml dans la PR qui épingle
+Lancé par scripts/epingler.sh dans la PR qui épingle
 une nouvelle release du sample, avec un clone du sample à ce tag. Pour chaque
 bloc `sample=page/exemple` (croquis_en_ligne.py) dont examples/page/exemple/exemple.ino
 existe dans ce clone, le bloc, du délimiteur ouvrant au délimiteur fermant,

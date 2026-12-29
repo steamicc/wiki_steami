@@ -36,7 +36,7 @@ dossier examples/<id> de ce dépôt.
 Avec --non-listes, le script ne vérifie pas les pages : il écrit les exemples de
 la bibliothèque détectés comme destructifs mais absents de la liste, un par
 ligne (« <driver>/examples/<nom>.py<TAB><première opération> », triés), et sort
-avec le code 0, liste vide comprise. Le robot suivre-micropython.yml s'en sert
+avec le code 0, liste vide comprise. Le moteur epinglages.yml s'en sert
 pour signaler ces exemples dans sa PR : ils ne bloquent pas le build tant
 qu'aucune page ne les lance sans confirm.
 

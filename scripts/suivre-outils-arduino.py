@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Outils Arduino du wiki, lus dans l'image du Codespace du modèle de projet.
 
-Utilisé par .github/workflows/suivre-outils-arduino.yml :
+Utilisé par scripts/epingler.sh :
 
   image                  affiche le tag de l'image épinglée par le starter
                          (.devcontainer/devcontainer.json de

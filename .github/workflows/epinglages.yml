@@ -1,0 +1,72 @@
+# Épingle les nouvelles versions amont, toutes dans une seule PR (branche chore/epinglages),
+# fusionnée dès que `build` est vert. Si elle est rouge, le moteur la refait avec moins de versions
+# jusqu'à isoler celle qui casse : cette version reste bloquée par une issue `epinglage-bloque`, et
+# les autres passent. Fonctionnement : https://github.com/steamicc/epinglages
+#
+# Les sources sont dans .github/epinglages.json, et ce que le wiki fait en plus pour chacune dans
+# scripts/epingler.sh. Un passage manqué ou répété est sans effet : les releases amont lancent ce
+# workflow, et le cron rattrape celles qui n'ont pas pu le faire.
+#
+# Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET, App installée sur ce dépôt (Actions,
+# Contents, Issues, Pull requests et Workflows en écriture), fusion automatique autorisée, et
+# ruleset de main qui exige `build` sans que l'App puisse le contourner.
+name: Épinglages
+
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: Afficher la décision sans rien écrire
+        type: boolean
+        default: false
+  schedule:
+    - cron: '23 * * * *'
+  # La CI de la PR est finie : fusion, ou isolement de la version fautive.
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [chore/epinglages]
+  # PR fusionnée : les versions parues entre-temps partent aussitôt.
+  pull_request:
+    types: [closed]
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  issues: read
+  pull-requests: read
+
+# Un passage lit tout l'état : celui qui attend peut en remplacer un autre sans rien perdre.
+concurrency:
+  group: epinglages
+  cancel-in-progress: false
+
+jobs:
+  epingler:
+    if: >-
+      github.repository == 'steamicc/wiki_steami' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository) &&
+      (github.event_name != 'pull_request' || (github.event.pull_request.merged && github.event.pull_request.head.ref == 'chore/epinglages'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.13.1
+          cache: npm
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.2'
+      - run: npm ci
+        env:
+          HUSKY: 0
+      - uses: steamicc/epinglages@v1
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          app-secret: ${{ secrets.RELEASE_APP_SECRET }}
+          essai: ${{ inputs.essai || 'false' }}

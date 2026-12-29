@@ -9,7 +9,7 @@
 # manquerait. Au tag épinglé (test TestDestructifsDuClone), chaque ligne désigne
 # un exemple et la liste nomme tous les destructifs connus (ATTENDUS_AU_TAG_EPINGLE).
 # Un exemple destructif ajouté par la bibliothèque mais absent d'ici ne bloque
-# pas le build : le robot suivre-micropython.yml le signale dans sa PR
+# pas le build : le moteur epinglages.yml le signale dans sa PR
 # (« Exemples destructifs à vérifier » ; à la main : check-micropython-blocks.py
 # --non-listes). L'ajouter ici, avec un commentaire qui dit ce qu'il modifie.
 
