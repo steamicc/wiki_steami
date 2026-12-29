@@ -85,7 +85,7 @@ Si la carte ne répond pas, voir le [Dépannage](./depannage.md).
 
 ## Quand choisir mpremote
 
-mpremote convient quand le programme vit dans des fichiers de l'ordinateur, que l'on modifie dans son éditeur habituel et que l'on lance d'une commande. Il sert aussi dans les scripts : la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) l'utilise pour lancer ses exemples et ses tests sur la carte. La page [Éditeurs et outils](../index.md) compare les quatre outils.
+mpremote convient quand le programme vit dans des fichiers de l'ordinateur, que l'on modifie dans son éditeur habituel (par exemple [VS Code](../vscode.md)) et que l'on lance d'une commande. Il sert aussi dans les scripts : la bibliothèque [micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib) l'utilise pour lancer ses exemples et ses tests sur la carte. La page [Éditeurs et outils](../index.md) compare les quatre outils.
 
 ## Voir aussi
 
