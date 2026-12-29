@@ -8,6 +8,7 @@ la source commune, la recopier dans chaque dépôt, puis mettre à jour REFERENC
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -23,7 +24,9 @@ GARDE = RACINE / ".github" / "scripts" / "garde-fusion-auto.sh"
 FAUX_GH = Path(__file__).resolve().parent / "faux_gh.py"
 REFERENCE = "35c146bd209a4127ede43aabed5907e6e03c67c7efb0cbc4fa2ffda4cc10515d"
 ROBOT = "semantic-release-updater"
-JETON = "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0"
+JETON = "actions/create-github-app-token"
+# Commit complet, puis version en commentaire : la forme que Dependabot met à jour.
+EPINGLAGE = r"^@[0-9a-f]{40} # v\d+\.\d+\.\d+$"
 FUSION = "Active la fusion automatique"
 
 # workflow -> (job, dépôt de la PR, appel attendu, condition de l'étape, dépôts du jeton)
@@ -114,7 +117,6 @@ class TestAppelDesRobots(unittest.TestCase):
                 texte = (FLUX / nom).read_text(encoding="utf-8")
                 self.assertNotIn("app-id:", texte.replace("client-id:", ""))
                 (app,) = [e for e in etapes(nom) if "create-github-app-token" in e.get("uses", "")]
-                self.assertIn(f"uses: {JETON}", texte)
                 self.assertEqual(app["with"]["client-id"], "${{ secrets.RELEASE_APP_ID }}")
                 self.assertEqual(app["with"]["private-key"], "${{ secrets.RELEASE_APP_SECRET }}")
                 self.assertEqual(app["with"]["owner"], "${{ github.repository_owner }}")
@@ -126,6 +128,15 @@ class TestAppelDesRobots(unittest.TestCase):
                 self.assertEqual(app["with"]["permission-workflows"], "write")
                 self.assertEqual(app["with"]["permission-contents"], "write")
                 self.assertEqual(app["with"]["permission-pull-requests"], "write")
+
+    def test_jeton_epingle_a_la_meme_version_partout(self):
+        epinglages = {}
+        for chemin in sorted(FLUX.glob("*.y*ml")):
+            for suite in re.findall(rf"uses: {JETON}(.*)", chemin.read_text(encoding="utf-8")):
+                with self.subTest(chemin.name):
+                    self.assertRegex(suite, EPINGLAGE)
+                epinglages.setdefault(suite, []).append(chemin.name)
+        self.assertEqual(len(epinglages), 1, epinglages)
 
     def test_en_tete_cite_le_lancement_par_l_amont(self):
         for nom, amont in AMONT.items():
