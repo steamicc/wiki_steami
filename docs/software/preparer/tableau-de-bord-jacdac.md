@@ -34,6 +34,8 @@ Le tableau lit ce que la carte et les modules se disent. Il faut donc un program
 
 En MicroPython, le firmware v0.93.0 ou plus récent est nécessaire. La page [Installation du firmware](../micropython/demarrer/installation.md) dit comment le mettre à jour. En Arduino, il faut la bibliothèque STeaMi v0.107.0 ou plus récente. Le gestionnaire de bibliothèques, où elle [s'installe](../arduino/demarrer/installation.md#installer-la-bibliothèque-steami), propose aussi sa mise à jour ; téléverser ensuite de nouveau le croquis.
 
+Avec un Codespace, inutile de changer de page : [la page Téléverser](../arduino/outils/codespace/televerser.md#modules-jacdac) a le même tableau.
+
 Une valeur change quand le programme la lit : pendant une longue pause (`delay()` ou `sleep()`), elle attend la lecture suivante.
 
 Sans programme qui parle aux modules, le tableau propose d'installer le programme universel.
