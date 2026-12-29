@@ -49,10 +49,10 @@ Ce croquis place le servomoteur de la sortie 1 à 0, 90, 180 puis 90 degrés, tr
 
 ## Méthodes
 
-| Méthode                             | Rôle                                                                                                                                                                             |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `JacdacServo servo(number, output)` | l'objet d'un servomoteur ; `output` est la sortie, 1 ou 2 ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
-| `setAngle(angle)`                   | tourne jusqu'à cet angle, en degrés                                                                                                                                              |
+| Méthode                             | Rôle                                                                                                                                                                                                                                                                   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `JacdacServo servo(number, output)` | l'objet d'un servomoteur ; `output` est la sortie, 1 ou 2 (jusqu'à 3 sur la [Breakout Board](../../../../design/jacdac/kit-climat.md#breakout)) ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
+| `setAngle(angle)`                   | tourne jusqu'à cet angle, en degrés                                                                                                                                                                                                                                    |
 
 Comme tous les objets de module, il a aussi `isConnected()`, `identify()` et `deviceId()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les actions ne font rien et le croquis continue (voir [Module absent](./index.md#module-absent)).
 

@@ -53,10 +53,10 @@ Ce programme place le servomoteur de la sortie 1 à 0, 90, 180 puis 90 degrés, 
 
 ## Méthodes
 
-| Méthode                     | Rôle                                                                                                                                                                             |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Servo(number=0, output=1)` | l'objet d'un servomoteur ; `output` est la sortie, 1 ou 2 ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
-| `set_angle(angle)`          | tourne jusqu'à cet angle, en degrés                                                                                                                                              |
+| Méthode                     | Rôle                                                                                                                                                                                                                                                                   |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Servo(number=0, output=1)` | l'objet d'un servomoteur ; `output` est la sortie, 1 ou 2 (jusqu'à 3 sur la [Breakout Board](../../../../design/jacdac/kit-climat.md#breakout)) ; `number` choisit le module quand il y en a plusieurs (voir [Plusieurs modules du même type](./plusieurs-modules.md)) |
+| `set_angle(angle)`          | tourne jusqu'à cet angle, en degrés                                                                                                                                                                                                                                    |
 
 Comme tous les objets de module, il a aussi `is_connected()`, `identify()` et `device_id()` (voir [Lister les modules](./index.md#lister-les-modules)). Sans le module, les actions ne font rien et le programme continue (voir [Module absent](./index.md#module-absent)).
 

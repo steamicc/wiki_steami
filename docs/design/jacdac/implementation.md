@@ -176,7 +176,7 @@ class Slider(Module):
 - En MicroPython, `Service._AGAIN`, si la classe de service la définit, liste les commandes que le bus réécrit de lui-même en arrière-plan après un redémarrage, sans attendre l'appel suivant : voir [Réécrire après un redémarrage](./micropython.md#rejeu). En Arduino, le pilote confie ces écritures au bus par `JacdacBus::keepState()`, dans un `JacdacState` par service : voir [Réécriture en arrière-plan](./arduino.md#reecriture-arriere-plan).
 - `_unbound()`, si la classe la définit, est appelée quand l'objet perd son module ou le rend : c'est la place où oublier ce que le module a dit (appuis, gestes).
 - `_EXCLUDES` liste les classes qui écartent un module. Le Keycap Button s'en sert pour ne pas prendre un Rotary Button.
-- `_HUNGRY = True` marque un module qui demande le module Power du kit B : sans lui sur le bus, le message `J05` est imprimé.
+- `_HUNGRY = True` marque un module qui demande le module Power du kit B : sans lui sur le bus, le message `J05` est imprimé, sauf pour un module à quatre services ou plus, comme la [Breakout Board](./kit-climat.md#breakout), qui a sa propre alimentation.
 - `release()` est héritée de `Module` : tout objet peut rendre son module.
 - `choose()` s'ajoute par une méthode de classe de trois lignes qui appelle `jacdac_choose.choose()`, comme dans [`jacdac_slider.py`][pyslider]. Elle ne reconnaît que trois gestes : l'appui d'un bouton, un clic de l'encodeur, 10 % de course du curseur.
 
