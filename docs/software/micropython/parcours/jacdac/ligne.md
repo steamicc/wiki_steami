@@ -36,19 +36,19 @@ Ce programme affiche cinq fois par seconde un `#` pour chaque point clair et un 
 [![La carte et le capteur de ligne sont reliés par un câble. Le capteur glisse sur une feuille blanche qui porte une ligne noire. À côté de la ligne, les trois points donnent « # ». Le point placé au-dessus de la ligne donne « . » : d'abord le point 1, puis le 2, puis le 3](/img/diagrams/module-ligne.svg)](pathname:///img/diagrams/module-ligne.svg)
 
 1. Brancher le capteur sur le connecteur Jacdac de la carte, puis lancer le programme. Tracer au feutre noir, sur une feuille blanche, une ligne épaisse.
-2. Poser la bille du capteur sur le blanc, à côté de la ligne. Dans la console s'affichent « ### » et trois grands pourcentages.
-3. Faire rouler le capteur en travers de la ligne, lentement. Un « . » apparaît d'un côté, passe au milieu, puis sort de l'autre côté. Le pourcentage du même point baisse en même temps. Si la ligne est assez large pour couvrir deux points, deux « . » s'affichent.
-4. Arrêter le capteur quand le « . » est au milieu : « #.# ». La ligne est sous le point 2, donc le capteur est centré.
-5. Soulever le capteur de quelques centimètres au-dessus du blanc. Les pourcentages changent avec la hauteur, et des « . » peuvent apparaître sans ligne : garder la bille posée sur la feuille.
+2. Poser la bille du capteur sur le blanc, à côté de la ligne. Dans la console s'affichent « ### » et trois fois 100 %.
+3. Faire rouler le capteur en travers de la ligne, lentement. Un « . » apparaît d'un côté, passe au milieu, puis sort de l'autre côté. Le pourcentage du même point passe à 0. Si la ligne est assez large pour couvrir deux points, deux « . » s'affichent.
+4. Arrêter le capteur quand le « . » est au milieu : « #.# ». La ligne est sous le point 2, donc le capteur est centré. Vus de dessus, capteurs vers l'avant, les points 1, 2 et 3 vont de gauche à droite.
+5. Soulever le capteur de quelques centimètres au-dessus du blanc. Sans surface proche, la lumière ne revient plus : trois « . » s'affichent, comme au-dessus du noir. Garder la bille posée sur la feuille.
 
 ## Comment ça marche
 
-- `read()` donne la lumière revenue à chacun des trois points, en pourcentage, dans un tuple : `(90, 5, 88)` quand la ligne noire passe sous le deuxième.
+- `read()` donne la lumière revenue à chacun des trois points, en pourcentage, dans un tuple : `(100, 0, 100)` quand la ligne noire passe sous le deuxième.
 - `is_bright(point)` dit si la surface sous ce point (1, 2 ou 3) est claire : elle renvoie au moins la moitié de la lumière.
 
 La première lecture dure près d'une seconde : la bibliothèque cherche les modules branchés, puis réveille le capteur.
 
-Les mesures changent avec la hauteur du module et avec le papier. Si un trait noir est vu comme clair, ou l'inverse, comparer les valeurs de `read()` avec un seuil choisi après quelques mesures.
+Le module ne répond que 0 ou 100, sans valeur entre les deux. Un 0 veut dire « noir » ou « rien devant » : le capteur ne distingue pas les deux.
 
 ## Méthodes
 

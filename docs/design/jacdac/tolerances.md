@@ -12,7 +12,7 @@ import TOCInline from '@theme/TOCInline';
 
 Le tableau des durées de la norme ne suffit pas pour écrire un pilote. Sur certains points, les modules des kits A et B de KittenBot sont plus stricts que lui, sur d'autres plus souples. Cette page rassemble les mesures de tolérance et les règles que les bibliothèques MicroPython et Arduino en ont tirées. Les autres pages y renvoient.
 
-Ces mesures portent sur quelques exemplaires de deux kits, alimentés par la carte. Elles ne disent rien des modules d'autres fabricants, ni du Climate Action Kit, dont aucun module n'a été essayé (voir [Les modules du kit climat](./kit-climat.md)).
+Ces mesures portent sur quelques exemplaires de deux kits, alimentés par la carte. Elles ne disent rien des modules d'autres fabricants, ni du Climate Action Kit, dont les modules fonctionnent avec la carte mais dont les tolérances n'ont pas été mesurées (voir [Les modules du kit climat](./kit-climat.md)).
 
 <TOCInline toc={toc} />
 

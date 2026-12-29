@@ -159,7 +159,13 @@ Cette section couvre les modules de trois kits :
 
 Le [capteur de pH](./ph.md) (pH Sensor) de Forward Education, qui ne fait pas partie de ces kits, est présenté aussi.
 
-Les programmes du kit B, du Climate Action Kit et du capteur de pH ont été essayés avec des modules simulés par une seconde carte. Les essais avec les vrais modules restent à faire : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)). Ne pas brancher sur la carte le Breakout Board du Climate Action Kit : il a sa propre batterie, et la réunion des deux alimentations n'a pas été étudiée.
+Les modules des trois kits ont été essayés avec la carte. Le capteur de pH ne l'a été qu'avec un module simulé par une seconde carte : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)).
+
+:::warning Climate Action Kit : servomoteurs et Breakout Board
+
+La prise des servomoteurs du Climate Action Kit entre dans un connecteur Jacdac, mais ils ne vont que sur la Breakout Board : sur la chaîne Jacdac, ils peuvent s'agiter sans être commandés. Ne pas insérer la carte STeaMi dans le connecteur de la Breakout Board : leurs alimentations se retrouveraient reliées (voir [la Breakout Board](../../../../design/jacdac/kit-climat.md#breakout)).
+
+:::
 
 <TOCInline toc={toc} />
 
