@@ -348,14 +348,14 @@ Un module choisi reste gardé même si le programme abandonne l'objet. Seul `rel
 
 Un programme ne s'arrête jamais pour un module absent : les lectures rendent `nan`, les actions ne font rien, et les méthodes ignorent un appel qui contient `nan`. La bibliothèque imprime une ligne de la forme `[STeaMi] <nom>: <détail> (<code>)`.
 
-| Code  | Sens                                                                                                 | Fichier                  |
-| ----- | ---------------------------------------------------------------------------------------------------- | ------------------------ |
-| `J01` | Le module n'est pas sur le bus                                                                       | `jacdac.py`              |
-| `J02` | Plusieurs modules du genre : le message dit lequel est pris et quel numéro donner pour l'autre       | `jacdac.py`              |
-| `J03` | Le code natif ne se charge pas (fichier `.mpy` d'un autre firmware) : la bibliothèque est plus lente | `jacdac_port_stm32wb.py` |
-| `J04` | `choose()` attend un module libre de son genre                                                       | `jacdac_choose.py`       |
-| `J05` | Le module (`_HUNGRY`) demande le module Power du kit B, et aucun n'est sur le bus                    | `jacdac.py`              |
-| `J06` | Le module Servo n'a pas la sortie demandée                                                           | `jacdac_servo.py`        |
+| Code  | Sens                                                                                                              | Fichier                  |
+| ----- | ----------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `J01` | Le module n'est pas sur le bus                                                                                    | `jacdac.py`              |
+| `J02` | Plusieurs modules du genre : le message dit lequel est pris et quel numéro donner pour l'autre                    | `jacdac.py`              |
+| `J03` | Le code natif ne se charge pas (fichier `.mpy` d'un autre firmware) : la bibliothèque est plus lente              | `jacdac_port_stm32wb.py` |
+| `J04` | `choose()` attend un module libre de son genre                                                                    | `jacdac_choose.py`       |
+| `J05` | Le module (`_HUNGRY`) demande le module Power du kit B, et aucun n'est sur le bus ; jamais pour la Breakout Board | `jacdac.py`              |
+| `J06` | Le module Servo n'a pas la sortie demandée                                                                        | `jacdac_servo.py`        |
 
 ## L'arrière-plan {#arriere-plan}
 

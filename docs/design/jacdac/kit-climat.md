@@ -152,18 +152,27 @@ La Breakout Board porte les prises des moteurs et de la pompe du kit. Elle a sa 
 
 La relier par un câble Jacdac **sans fil 5 V**, chaque carte gardant sa propre alimentation. **Mesuré** ainsi, sur une V1b en MicroPython :
 
-| Sortie                 | Résultat                                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Prise L (sortie 1)     | Le servomoteur gris prend les angles demandés ; le noir, à rotation continue, s'arrête à 135° et tourne d'un côté ou de l'autre      |
-| Prise M (sortie 2)     | Non essayée                                                                                                                          |
-| Prise R (sortie 3)     | Obéit à une commande envoyée directement ; la classe `Servo` ne va que jusqu'à la sortie 2                                           |
-| Pompe (classe `Relay`) | Trois cycles, état relu juste à chaque fois, sans pompe branchée. Le message qui demande le module Power ne concerne pas cette carte |
+| Sortie                 | Résultat                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Prise L (sortie 1)     | Le servomoteur gris prend les angles demandés ; le noir, à rotation continue, s'arrête à 135° et tourne d'un côté ou de l'autre |
+| Prise M (sortie 2)     | Non essayée                                                                                                                     |
+| Prise R (sortie 3)     | Obéit à une commande envoyée directement, sans passer par la classe `Servo`                                                     |
+| Pompe (classe `Relay`) | Trois cycles, état relu juste à chaque fois, sans pompe branchée                                                                |
 
-Les servomoteurs annoncent une course de 0 à 270°. Les bibliothèques ne nomment pas encore cette carte dans la liste des modules, et rien n'a été essayé en Arduino.
+Les servomoteurs annoncent une course de 0 à 270°.
+
+Dans un programme, les prises L, M et R sont les sorties 1, 2 et 3, et la pompe se commande comme le relais du kit B :
+
+| Prise   | MicroPython                           | Arduino                                   |
+| ------- | ------------------------------------- | ----------------------------------------- |
+| L, M, R | `Servo(output=1)` à `Servo(output=3)` | `JacdacServo(0, 1)` à `JacdacServo(0, 3)` |
+| Pompe   | `Relay()`                             | `JacdacRelay`                             |
+
+Les deux bibliothèques affichent « Breakout Board » dans la liste des modules. Elles ne demandent pas le module Power (message `J05`) pour cette carte, qui a sa propre alimentation : un module à quatre services ou plus n'est pas concerné par ce message. Ces points ont été ajoutés après les mesures du tableau et n'ont été vérifiés que sur un module simulé. En Arduino, rien n'a encore été essayé sur la vraie carte.
 
 ## Ce que jouent les émulateurs {#emulateurs}
 
-Les deux [émulateurs](./emulateur.md) jouent les sept modules du kit d'après les registres lus sur les vrais : quels capteurs dorment, ce qu'ils répondent endormis, l'ordre des services du Dial Button et les réponses 0 ou 100 % du Line Sensor. Le pH Sensor, jamais essayé, dort dans l'émulateur MicroPython et pas dans l'autre : chaque bibliothèque rencontre ainsi les deux cas.
+Les deux [émulateurs](./emulateur.md) jouent les sept modules du kit et la Breakout Board (`breakout`) d'après les registres lus sur les vrais : quels capteurs dorment, ce qu'ils répondent endormis, l'ordre des services du Dial Button et les réponses 0 ou 100 % du Line Sensor. Le pH Sensor, jamais essayé, dort dans l'émulateur MicroPython et pas dans l'autre : chaque bibliothèque rencontre ainsi les deux cas.
 
 Deux choses ne sont pas reproduites : les sauts du Sonar Sensor et sa première distance fausse après un branchement. Les 100 ms que les capteurs mettent à se réveiller sont inventés.
 
@@ -175,7 +184,7 @@ Deux choses ne sont pas reproduites : les sauts du Sonar Sensor et sa première 
 | Moisture Sensor | En terre sèche, puis en terre arrosée                                                                   |
 | Sonar Sensor    | Un panneau plat à 10 et 200 cm, contrôlé à la règle ; à moins de 2 cm ; cinq minutes sans se taire      |
 | Line Sensor     | Débranché pendant une lecture                                                                           |
-| Breakout Board  | Prise M, vraie pompe, et le tout en Arduino                                                             |
+| Breakout Board  | Prise R avec la classe `Servo`, prise M, vraie pompe, et le tout en Arduino                             |
 | pH Sensor       | Contrôle dans une solution tampon                                                                       |
 
 Les suites de tests matériels n'ont pas encore tourné avec ces modules, et rien n'a été essayé sous MakeCode sur une STeaMi. Les suites sont décrites dans [Essayer la bibliothèque](./essais.md).

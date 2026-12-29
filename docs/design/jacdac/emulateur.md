@@ -84,7 +84,7 @@ Le mot donné à `plug` choisit le module joué :
 | ------------------ | ---------------------------------------------------------------------------------- |
 | Kit A              | `keycap`, `rotary`, `slider`, `light`, `magnet`, `ring`                            |
 | Kit B              | `env`, `accelerometer`, `relay`, `haptic`, `servo`, `strip`, `power`, `ultrasonic` |
-| Climate Action Kit | `moisture`, `solar`, `sonar`, `line`, `dial`, `touch`, `lights`                    |
+| Climate Action Kit | `moisture`, `solar`, `sonar`, `line`, `dial`, `touch`, `lights`, `breakout`        |
 | Hors kit           | `ph`                                                                               |
 
 Un vrai module Power se présente comme deux appareils sur le bus, un par canal : il faut deux `plug power` pour en jouer un entier.
@@ -153,7 +153,7 @@ La réponse à `state` contient :
 | `gets`               | Les lectures reçues                                                                         |
 | `pixels`, `shows`    | Pour le ruban : les couleurs dessinées, et le nombre de dessins                             |
 
-Lire `state` vide les écritures, les commandes et `dropped`. Les angles demandés au Servo se lisent dans les registres `1:002` et `2:002`, un par sortie.
+Lire `state` vide les écritures, les commandes et `dropped`. Les angles demandés au Servo se lisent dans les registres `1:002` et `2:002`, un par sortie (`3:002` en plus sur la Breakout Board).
 
 `stats` donne `frames`, `gets`, `sets`, `commands` et `bad_crc`, puis les remet à zéro. `bad_crc` compte une fois chaque suite d'octets non nuls que l'émulateur a dû sauter avant de retrouver une trame juste. Les octets `0x00` que laissent les impulsions ne comptent pas.
 
