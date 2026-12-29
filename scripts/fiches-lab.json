@@ -1,7 +1,7 @@
 {
   "i01-led": {
     "page": "apprendre/premiers-programmes/led",
-    "version": "507855967ec0296f10b1a1b840c677da1e6509f0"
+    "version": "b4c5d7d4fd69cc0065fd69959ae63aaa2acf6677"
   },
   "i02-premier-circuit-breadboard": {
     "page": "apprendre/montages/premier-circuit",
@@ -9,7 +9,7 @@
   },
   "i03-boutons": {
     "page": "apprendre/premiers-programmes/boutons",
-    "version": "b444c9509c137f8d5222eaf3ab8d8402e39dad34"
+    "version": "2df98a9e12317a951caded4c364b4f3fc62ae298"
   },
   "i04-capteur-lumiere": {
     "page": "apprendre/montages/capteur-lumiere",
@@ -21,31 +21,31 @@
   },
   "i06-code-morse": {
     "page": "projets/musique/envoyer-du-morse",
-    "version": "d4e80ae34aaa2081f20f657e9a036eddb891b225"
+    "version": "6e0614a08f466c04e7190d56d7f713e127eabfff"
   },
   "i07-musique": {
     "page": "projets/musique/melodie-tetris",
-    "version": "7088281eaa6a87b4a4979a388b8ce9c9377f8066"
+    "version": "6c37e8cbb7879a5f4448fa7a9ecc827434649853"
   },
   "i08-theremine": {
     "page": "projets/musique/theremine",
-    "version": "74caf9556b3b29c7d6612601f1575e21a57e13e4"
+    "version": "c6af1ed94aa143b7b0ca1d2ec0a739e2eced3fc6"
   },
   "i09-inclinaison-accelerometre": {
     "page": "apprendre/mesurer/inclinaison",
-    "version": "c4bcbe5419681a2f280f773f8afcc6890009fa36"
+    "version": "bbc640acc6505b846f1e12938255b468142d223f"
   },
   "i10-texte-oled": {
     "page": "apprendre/premiers-programmes/texte",
-    "version": "26bf5d1a2ea5969f153b7de043863c0fda1bf4b2"
+    "version": "a3575bd480a2588737a45ae24b35809a51513902"
   },
   "i11-thermometre-lisible": {
     "page": "apprendre/mesurer/thermometre",
-    "version": "1e74fab85fbdbca3c755e72bd786ccd166b5587f"
+    "version": "94763674ee66312035fa62d643ca6f8566299dd2"
   },
   "i12-alarme-mouvement": {
     "page": "projets/objets/alarme-mouvement",
-    "version": "175f3d560b1dd4f3f1fbb4b6bdd10203bd193c44"
+    "version": "d5c9d87b130a358c4ede52d4fe8548d88b18100f"
   },
   "i13-servomoteur": {
     "page": "apprendre/montages/servomoteur",
@@ -53,7 +53,7 @@
   },
   "i14-minuteur-electronique": {
     "page": "projets/objets/minuteur",
-    "version": "364b1cc54e4621e43f83dd5c24e81b7708ffa3a3"
+    "version": "362123512d5458abd08d1084643f671591b6a1e4"
   },
   "i15-collecter-donnees": {
     "page": "apprendre/mesurer/collecter-donnees",
@@ -61,6 +61,6 @@
   },
   "t06-bases-micropython": {
     "page": "apprendre/bases/mini-projet",
-    "version": "77c48c39130dc71da589dd0018ccd081e39268bc"
+    "version": "394928a24604ab186dd5e47662ce4254ebbf548b"
   }
 }
