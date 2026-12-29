@@ -84,7 +84,7 @@ Le mot donné à `plug` choisit le module joué :
 | ------------------ | ---------------------------------------------------------------------------------- |
 | Kit A              | `keycap`, `rotary`, `slider`, `light`, `magnet`, `ring`                            |
 | Kit B              | `env`, `accelerometer`, `relay`, `haptic`, `servo`, `strip`, `power`, `ultrasonic` |
-| Climate Action Kit | `moisture`, `solar`, `sonar`, `line`, `dial`, `touch`, `lights`                    |
+| Climate Action Kit | `moisture`, `solar`, `sonar`, `line`, `dial`, `touch`, `lights`, `breakout`        |
 | Hors kit           | `ph`                                                                               |
 
 Un vrai module Power se présente comme deux appareils sur le bus, un par canal : il faut deux `plug power` pour en jouer un entier.
@@ -153,7 +153,7 @@ La réponse à `state` contient :
 | `gets`               | Les lectures reçues                                                                         |
 | `pixels`, `shows`    | Pour le ruban : les couleurs dessinées, et le nombre de dessins                             |
 
-Lire `state` vide les écritures, les commandes et `dropped`. Les angles demandés au Servo se lisent dans les registres `1:002` et `2:002`, un par sortie.
+Lire `state` vide les écritures, les commandes et `dropped`. Les angles demandés au Servo se lisent dans les registres `1:002` et `2:002`, un par sortie (`3:002` en plus sur la Breakout Board).
 
 `stats` donne `frames`, `gets`, `sets`, `commands` et `bad_crc`, puis les remet à zéro. `bad_crc` compte une fois chaque suite d'octets non nuls que l'émulateur a dû sauter avant de retrouver une trame juste. Les octets `0x00` que laissent les impulsions ne comptent pas.
 
@@ -177,7 +177,8 @@ L'émulateur suit la norme, complétée par des valeurs relevées sur de vrais m
 | Envoi automatique d'une lecture                         | toutes les 102 ms                                      | **Mesuré** sur le kit A, quelle que soit la valeur de `streaming_interval`       |
 | Identifiants de produit, registres et valeurs de départ | ceux du kit A et du kit B                              | **Mesuré** sur les modules, sauf le ruban et le Servo (voir [Limites](#limites)) |
 | Réveil de l'Env Sensor et de l'Accelerometer            | endormis après une mise sous tension ou un redémarrage | **Mesuré** sur le kit B, voir [Capteurs qui dorment](./kit-b.md#sommeil)         |
-| Modules du Climate Action Kit et pH Sensor              | services du catalogue Jacdac                           | **Supposé** : aucun vrai module n'a été lu                                       |
+| Modules du Climate Action Kit                           | services, sommeil et premiers registres lus sur le kit | **Mesuré**                                                                       |
+| pH Sensor                                               | service du catalogue Jacdac                            | **Supposé** : aucun vrai module n'a été lu                                       |
 
 Tant qu'il dort, l'Env Sensor émulé ne donne aucune lecture et l'Accelerometer donne des zéros. Ils se réveillent quand la carte écrit leur intensité, demande une lecture ou demande des échantillons. Une fois réveillé, l'Env Sensor annonce encore « en préparation » jusqu'à la première lecture demandée ou envoyée.
 
@@ -295,7 +296,7 @@ Le contenu des suites, leurs options et la conduite à tenir quand un scénario 
 - **Mesuré** sur le module Servo, sans servomoteur branché : le registre d'angle donne 0 après une demande de −30, et 180 après 181, 200 ou 360. L'émulateur reprend ces deux butées, pas le mouvement.
 - Les diffusions d'arrêt du module Power ne sont pas envoyées.
 - Le capteur à ultrasons émulé répond toujours, alors que le vrai se tait sur la STeaMi ([micropython-steami-lib#866](https://github.com/steamicc/micropython-steami-lib/issues/866)). Son sommeil et son réveil en 100 ms sont **supposés**. Voir [Les modules du kit B](./kit-b.md#ultrasons).
-- **Supposé** : aucun module du Climate Action Kit ni le pH Sensor n'a été lu. Les deux versions prennent exprès des hypothèses opposées, pour que la bibliothèque rencontre les deux. En Arduino, ces modules ne dorment jamais, n'annoncent ni état ni variante et partent de 0. En MicroPython, ils dorment après la mise sous tension, répondent des zéros jusqu'à 100 ms après leur réveil, puis donnent 50 %, 50 cm ou un pH de 7. Les 100 ms sont inventés. Voir [Les modules du kit climat](./kit-climat.md).
+- **Mesuré** : les modules du Climate Action Kit suivent les registres lus sur les vrais. Les sauts du Sonar Sensor ne sont pas reproduits, et les 100 ms de réveil des capteurs sont inventés. **Supposé** : le pH Sensor n'a pas été lu. Il dort dans la version MicroPython et pas dans la version Arduino, pour que la bibliothèque rencontre les deux cas. Voir [Les modules du kit climat](./kit-climat.md#emulateurs).
 - L'émulateur MicroPython ne mesure pas la forme des trames.
 
 Un essai avec de vrais modules reste nécessaire avant de conclure qu'un pilote fonctionne.

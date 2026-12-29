@@ -62,6 +62,8 @@ Pour l'expérience du son, le bip vient du **buzzer**, un minuscule haut-parleur
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/temps-reaction) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Commencer par une série pour rien, juste pour prendre le geste. On s'améliore souvent pendant les premiers essais, et ce progrès fausserait la comparaison.
 
 ```python file=.external/micropython-steami-sample/examples/exao/temps-reaction/main.py replie confirm="Nomme le fichier du disque USB REACTION.CSV et y ajoute une ligne par essai ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

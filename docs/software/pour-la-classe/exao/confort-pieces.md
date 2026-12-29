@@ -74,6 +74,8 @@ Demander une raison à chaque camp, et noter les votes au tableau.
 
 ## Premier essai : ouvrir la fenêtre cinq minutes
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/confort-pieces) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Avant de confier une nuit entière à la carte, la voir réagir en direct.
 
 ### Avant la séance : préparer les cartes {#preparer}

@@ -130,7 +130,7 @@ Les capteurs d'environnement et le magnétomètre ont deux modes :
 
 Pilotes concernés : `SteamiWsenHids`, `SteamiWsenPads`, `SteamiBME280` et `SteamiLIS2MDL`. Le paramètre de `setContinuous()` est une constante propre au pilote (par exemple `WSEN_HIDS_ODR_1_HZ`, ou pour le BME280 l'attente entre deux mesures, comme `BME280_STANDBY_1000_MS`), sauf pour `SteamiLIS2MDL` qui attend une fréquence en hertz.
 
-Le capteur de distance utilise ses propres méthodes : `startRanging()` et `stopRanging()`.
+Le capteur de distance n'a pas de mesure ponctuelle. Il utilise `startRanging()` et `stopRanging()`, et son `setContinuous()` prend la durée d'une mesure et le temps entre deux mesures, en millisecondes (voir [les exemples VL53L1X](exemples/vl53l1x.md#le-driver-en-bref)).
 
 ## Calibration de la température
 

@@ -118,9 +118,9 @@ La puce est montée sur le module tournée d'un quart de tour et retournée. Ses
 | Bord haut en bas             | x = −1 g    | `0x83`, `tilt_left`            | y = −1 g, `tilt_down`  |
 | Bord bas en bas              | x = +1 g    | `0x84`, `tilt_right`           | y = +1 g, `tilt_up`    |
 
-Les forces brutes et les codes sont relevés. Les six positions n'ont pas encore été repassées avec les noms corrigés.
+Les forces brutes et les codes sont relevés. **Mesuré** sur une V1b, le 2026-12-29 : les six positions donnent les noms corrigés en MicroPython, avec 0,93 à 1,07 g sur l'axe attendu. En Arduino, cinq positions tenues sont lues justes, et la sixième (bord bas en bas) n'a été vue que par son geste.
 
-Les autres événements de la norme sont la chute libre (`0x87`), les seuils de force 3 g (`0x88`), 6 g (`0x89`), 8 g (`0x8A`) et 2 g (`0x8C`), et la secousse (`0x8B`). La secousse, 2 g et 3 g ont été relevés. **À confirmer** : la chute libre, 6 g et 8 g. La bibliothèque tient trois zéros d'un module éveillé pour une lecture valable, celle d'une chute libre.
+Les autres événements de la norme sont la chute libre (`0x87`), les seuils de force 3 g (`0x88`), 6 g (`0x89`), 8 g (`0x8A`) et 2 g (`0x8C`), et la secousse (`0x8B`). Tous ont été relevés. **Mesuré** : trois chutes d'environ 40 cm sur un coussin donnent trois chutes libres, en MicroPython comme en Arduino. Avec des chutes plus courtes, la force n'est pas descendue sous 0,44 g et aucune chute libre n'a été annoncée. La bibliothèque tient trois zéros d'un module éveillé pour une lecture valable, celle d'une chute libre.
 
 ## Relais {#relay}
 
@@ -128,15 +128,15 @@ Les autres événements de la norme sont la chute libre (`0x87`), les seuils de 
 | -------- | --------------------------------- | ------- |
 | `0x001`  | 1 pour fermer le contact, 0 sinon | norme   |
 
-Le relais répond, et il a été entendu claquer. D'après KittenBot, le contact supporte au plus 5 V et 1 A : jamais le secteur. La bibliothèque lit l'état sur le module et ne referme pas d'elle-même un contact ouvert par un redémarrage, ni au prochain appel ni en arrière-plan : le programme le referme s'il en a besoin.
+Le relais répond, et il a été entendu claquer : 20 clics pour 10 cycles, en MicroPython comme en Arduino. D'après KittenBot, le contact supporte au plus 5 V et 1 A : jamais le secteur. La bibliothèque lit l'état sur le module et ne referme pas d'elle-même un contact ouvert par un redémarrage, ni au prochain appel ni en arrière-plan : le programme le referme s'il en a besoin.
 
-**À confirmer** : le besoin d'un module Power.
+**Mesuré** sur une V1b, avec six modules sur la chaîne : le relais fonctionne aussi sans module Power (5 cycles, 10 clics). Le message J05 s'affiche alors, et disparaît avec le module Power.
 
 ## Vibreur {#haptic}
 
 La commande `0x80` porte des paires (durée par pas de 8 ms, intensité de 0 à 255). Un corps vide arrête la vibration (norme). La vibration a été sentie. La bibliothèque limite une vibration à 10 s.
 
-**À confirmer** : les vibrations de plus de 2 s, réparties sur plusieurs paires, et le besoin d'un module Power.
+**Mesuré** sur une V1b, en MicroPython et en Arduino : une vibration de 3 s, répartie sur deux paires, est continue, et `vibrate(0)` arrête une vibration en cours. En MicroPython, une vibration de 5 s est continue elle aussi. Sans module Power, le vibreur fonctionne : sur 11 vibrations, une seule a été coupée par un redémarrage du module.
 
 ### Un module qui redémarre de lui-même {#haptic-redemarrages}
 
@@ -173,7 +173,7 @@ Le module annonce **deux services servomoteur**, un par sortie (relevé). Les bi
 
 La bibliothèque écrit l'angle avant d'activer la sortie, pour que le bras aille directement à sa place.
 
-**Aucun servomoteur n'a encore été branché** : les essais ne vérifient que les réponses du module. Relevé sans servomoteur : le registre d'angle rend 0 après une écriture de −30 ou −45, et 180 après 181, 200 ou 360. Le module borne donc l'angle entre 0° et 180°.
+**Mesuré** avec de vrais servomoteurs sur une V1b, en MicroPython et en Arduino : le premier service commande la sortie S1 et le second la sortie S2, sans mélange entre les deux. Les positions à 0°, 90° et 180° sont justes à l'œil. Le module annonce des impulsions de 500 à 2 500 µs pour cette plage. Le servomoteur essayé vibre parfois en butée : cela vient de lui, pas du module. Relevé sans servomoteur : le registre d'angle rend 0 après une écriture de −30 ou −45, et 180 après 181, 200 ou 360. Le module borne donc l'angle entre 0° et 180°.
 
 Après un redémarrage du module, les deux bibliothèques font la même chose :
 
@@ -183,8 +183,6 @@ Après un redémarrage du module, les deux bibliothèques font la même chose :
 - seul le module qui avait reçu cet angle le retrouve : le bras d'un module branché à sa place ne bouge pas avant le prochain `set_angle()` (`setAngle()` en Arduino).
 
 Voir [Modules qui redémarrent](./redemarrages.md#rattrapage).
-
-**À confirmer** : la sortie qui correspond au premier service, la plage d'angle réelle d'un servomoteur, et la position à 0°, 90° et 180°.
 
 ## Ruban de LED {#strip}
 
@@ -226,6 +224,21 @@ Les bibliothèques n'ont pas de méthode pour le couper. Écrire 0 dans le regis
 Le module Power est le plus stable de la chaîne : un seul redémarrage en 12 min de comptage, et aucune réaction aux essais de forme de trame qui font redémarrer les autres modules (voir [Ce que tolèrent les vrais modules](./tolerances.md)).
 
 Branché sur un chargeur, avec un câble sans conducteur 5 V vers la carte, il a alimenté seul une chaîne de neuf modules du kit A pendant 90 s sans redémarrage, une fois retirés deux Keycap Button fragiles. Avec ces deux boutons, les redémarrages continuaient : un module Power ne les supprime donc pas tous. Le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation). Sans module Power, la bibliothèque invite à le brancher (message J05) à la première utilisation d'un relais, d'un servomoteur ou d'un ruban de LED.
+
+### Une chaîne qui s'éteint {#power-coupure}
+
+**Relevé** sur une V1b, le 2026-12-29 : dans la chaîne sans son chargeur, le module Power éteint les voyants de tous les autres modules, et la carte ne reçoit plus aucune annonce. Une fois le module retiré, ou son chargeur rebranché, les autres modules reviennent. L'essai a été fait avec un seul module Power.
+
+Il s'est aussi coupé chargeur branché, et il a fallu le rallumer à la main. **Mesuré** ensuite en Arduino, en surveillant la chaîne :
+
+| Situation                                       | Durée | Coupures         |
+| ----------------------------------------------- | ----- | ---------------- |
+| Repos, sans servomoteur                         | 2 min | 0                |
+| Deux servomoteurs alimentés, immobiles          | 2 min | 0                |
+| Deux servomoteurs en mouvement                  | 2 min | 1, d'environ 1 s |
+| Deux servomoteurs en mouvement, modules écartés | 4 min | 0                |
+
+Aucune surcharge n'a été signalée. **Supposé** : les pastilles nues de deux modules se touchent quand les modules bougent, et le module Power se protège. Le contact n'a pas été provoqué exprès, pour ne pas abîmer un module. Suivi : [micropython-steami-lib#1036](https://github.com/steamicc/micropython-steami-lib/issues/1036).
 
 **À confirmer** : un événement de surcharge, et la tension du rail 5 V quand le module et la carte alimentent ensemble la ligne.
 
@@ -283,23 +296,20 @@ L'intervalle d'annonce, la réponse à la demande d'annonce, la copie des évén
 
 Essais au banc encore à faire, suivis dans [micropython-steami-lib#869](https://github.com/steamicc/micropython-steami-lib/issues/869) :
 
-| Module        | Essai                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| Accelerometer | Les six positions avec les noms corrigés, une chute libre, les gestes en Arduino              |
-| Env Sensor    | Température et humidité face à une référence, première lecture après un démarrage à froid     |
-| Relay         | Besoin d'un module Power, disparition du message J05 quand il est branché                     |
-| Haptic Output | Vibrations de plus de 2 s, besoin d'un module Power                                           |
-| Servo         | Un vrai servomoteur sur chaque sortie, la sortie du premier service, les angles 0°, 90°, 180° |
-| RGB Strip     | Un vrai ruban, la lumière obtenue avec 60 mA                                                  |
-| Power         | Une surcharge                                                                                 |
-| Tous          | Les mêmes essais sur une V1c                                                                  |
+| Module        | Essai                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| Env Sensor    | Température et humidité face à une référence, première lecture après un démarrage à froid |
+| RGB Strip     | Un vrai ruban, la lumière obtenue avec 60 mA                                              |
+| Power         | Une surcharge                                                                             |
+| Haptic Output | La cause de ses redémarrages                                                              |
+| Tous          | Les mêmes essais sur une V1c                                                              |
 
 Les suites de tests et leurs résultats sont décrits dans [Essayer la bibliothèque](./essais.md).
 
 ## Voir aussi
 
 - [Les modules du kit A](./kit-a.md) : le comportement relevé sur les six premiers modules.
-- [Les modules du Climate Action Kit](./kit-climat.md) : les modules de Forward Education, pas encore essayés.
+- [Les modules du Climate Action Kit](./kit-climat.md) : les modules de Forward Education et leur comportement relevé.
 - [Alimentation](./alimentation.md) : le courant que la carte peut fournir.
 - [Émulateur de modules](./emulateur.md) : les modules du kit B simulés par une seconde STeaMi.
 

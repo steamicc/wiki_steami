@@ -54,6 +54,15 @@ Ce programme affiche chaque seconde l'état du module, et prévient quand il a c
 | `DISALLOWED`    | la sortie est coupée                                     |
 | texte vide      | le module est absent                                     |
 
+## Si tous les modules s'éteignent {#chaine-eteinte}
+
+Quand les voyants de tous les modules s'éteignent ensemble, le programme n'est en général pas en cause. Vérifier la chaîne :
+
+1. **Le chargeur du module Power est-il branché ?** Dans la chaîne sans son chargeur, le module Power éteint aussi les autres modules. Brancher le chargeur, ou retirer le module Power de la chaîne.
+2. **Deux modules se touchent-ils ?** Leurs pastilles métalliques ne sont pas protégées. Si elles se touchent, le module Power peut couper le courant. Écarter les modules, puis rallumer le module Power.
+
+Pour éviter ces coupures, poser les modules à quelques centimètres les uns des autres, sur une table en bois, du carton ou du papier, jamais sur du métal.
+
 ## Méthodes
 
 | Méthode            | Rôle                                                      |

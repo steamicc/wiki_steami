@@ -30,7 +30,7 @@ Le linge sèche plus vite quand il y a du vent. Et la terre ? Faire parier la cl
 
 :::note Une fiche à essayer avant la classe
 
-Le programme n'a tourné que dans une simulation : il n'a pas encore été essayé sur une carte avec les vrais modules. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
+Le programme démarre sur une vraie carte, mais l'expérience n'a pas encore été faite en vrai, avec le module. Les mesures données en exemple sont simulées. Faire l'expérience soi-même avant la séance.
 
 :::
 
@@ -77,6 +77,8 @@ Le chargeur, lui, reste branché jour et nuit. Le choisir en bon état, le branc
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/assechement-sol) et le lancer [dans le simulateur](./index.md#simulateur).
+
 ### Envoyer le programme
 
 Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la carte** des autres pages. Il s'enregistre donc sur la carte, et démarre ensuite tout seul dès qu'elle est alimentée.
@@ -85,10 +87,6 @@ Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la
 2. Ouvrir [le programme dans STeaMi Python](https://python.steami.cc/?exemple=exao/assechement-sol), l'[éditeur en ligne](../../micropython/outils/steami-python/index.md), puis cliquer sur **Ouvrir dans un nouveau projet**. Les trois fichiers, `main.py`, `releve.py` et `suivi.py`, arrivent ensemble.
 3. Dans `main.py`, remplacer `PERIODE_S = 600` par `PERIODE_S = 1800`. La carte écrira une ligne toutes les 30 minutes au lieu de 10, et le fichier aura de la place pour une dizaine de jours.
 4. Connecter la carte et cliquer sur **Envoyer** (voir [Envoyer sur la carte](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte)). L'éditeur installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler à la sonde. Le programme remplace celui que la carte contenait.
-
-{/*
-EN ATTENTE : le lien ?exemple= ne marche qu'une fois le programme publié et repris par l'éditeur ; essayer alors l'envoi des trois fichiers
-*/}
 
 ### Voir la sonde réagir
 

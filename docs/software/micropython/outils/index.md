@@ -1,7 +1,7 @@
 ---
 title: Éditeurs et outils
 sidebar_position: 6
-description: Choisir entre STeaMi Python, Thonny, mpremote et Vittascience pour écrire un programme MicroPython et l'envoyer sur la carte STeaMi, ou lancer un programme directement depuis le wiki.
+description: Choisir entre STeaMi Python, Thonny, mpremote, VS Code et Vittascience pour écrire un programme MicroPython et l'envoyer sur la carte STeaMi, ou lancer un programme directement depuis le wiki.
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -45,6 +45,13 @@ image: '/img/software/mpremote/vignette-premiers-pas.webp',
 alt: 'Un terminal : mpremote run bonjour.py',
 lien: '/docs/software/micropython/outils/mpremote',
 },
+{
+titre: 'VS Code',
+texte: 'Un éditeur de code complet, qui connaît les modules de la carte. À utiliser avec mpremote.',
+image: '/img/software/vscode-micropython/vignette.webp',
+alt: 'La liste des fonctions proposées après « screen.t »',
+lien: '/docs/software/micropython/outils/vscode',
+},
 ];
 
 # Éditeurs et outils
@@ -74,5 +81,7 @@ Un programme MicroPython écrit avec un outil marche avec les autres : on peut c
 | Courbes des mesures                     | oui            | oui            | oui               | non               |
 
 Les quatre montrent la console de MicroPython et copient des fichiers sur la carte. Un seul à la fois peut lui parler : fermer ou déconnecter l'un avant d'ouvrir l'autre.
+
+VS Code n'est pas dans ce tableau : il sert à écrire le programme, et mpremote l'envoie sur la carte.
 
 Les « Premiers pas » suivent le même parcours dans chacun, d'un premier programme à un programme qui démarre seul : [STeaMi Python](./steami-python/premiers-pas.md), [Vittascience](./vittascience/premiers-pas.md), [Thonny](./thonny/premiers-pas.md), [mpremote](./mpremote/premiers-pas.md).

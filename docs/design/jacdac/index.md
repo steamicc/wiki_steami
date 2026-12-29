@@ -89,7 +89,7 @@ Les modules :
 
 - [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
 - [Les modules du kit B](./kit-b.md) : capteurs, actionneurs et alimentation, ce qui est relevé et ce qui reste à confirmer.
-- [Les modules du kit climat](./kit-climat.md) : le Climate Action Kit et le capteur de pH, écrits d'après la norme et pas encore essayés.
+- [Les modules du kit climat](./kit-climat.md) : le Climate Action Kit et sa Breakout Board, essayés sur les vrais modules, et le capteur de pH, écrit d'après la norme.
 - [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
 
 Les outils :

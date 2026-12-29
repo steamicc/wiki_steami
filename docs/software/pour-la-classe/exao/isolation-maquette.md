@@ -70,6 +70,8 @@ Placer la boîte loin du soleil, d'un radiateur et d'une porte, et ne plus la d�
 
 ## Premier essai
 
+Pour découvrir le programme sans carte, [l'ouvrir dans STeaMi Python](https://python.steami.cc/?exemple=exao/isolation-maquette) et le lancer [dans le simulateur](./index.md#simulateur).
+
 Cinq minutes, sans eau, pour voir le module réagir et reconnaître les deux places.
 
 ```python file=.external/micropython-steami-sample/examples/exao/isolation-maquette/main.py replie confirm="Nomme le fichier du disque USB ISOLE.CSV et y ajoute une ligne toutes les 10 secondes après un appui sur A ; avec le bouton B tenu au démarrage, efface d'abord son contenu"

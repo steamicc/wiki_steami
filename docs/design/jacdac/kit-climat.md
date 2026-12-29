@@ -1,7 +1,7 @@
 ---
 title: Les modules du Climate Action Kit
 sidebar_position: 13
-description: 'Les sept modules du Climate Action Kit de Forward Education et le capteur de pH : classes, services et registres tirés de la norme, hypothèses des bibliothèques et essais à faire sur les vrais modules.'
+description: 'Les sept modules du Climate Action Kit de Forward Education et le capteur de pH : classes, services et registres, comportement relevé sur les vrais modules, Breakout Board et essais qui restent.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -10,10 +10,10 @@ import TOCInline from '@theme/TOCInline';
 
 # Les modules du Climate Action Kit et le capteur de pH
 
-Les bibliothèques MicroPython et Arduino prennent en charge les sept modules du Climate Action Kit de Forward Education, et le capteur de pH du même fabricant, vendu hors du kit. Cette page donne ce que les pilotes supposent de ces modules.
+Les bibliothèques MicroPython et Arduino prennent en charge les sept modules du Climate Action Kit de Forward Education, et le capteur de pH du même fabricant, vendu hors du kit. Cette page donne ce que les pilotes attendent de ces modules et ce que les vrais modules ont montré.
 
-:::warning Rien n'est mesuré sur les vrais modules
-Tout ce qui suit vient de la norme et du catalogue Jacdac, ou du code des bibliothèques. Aucun de ces modules n'a encore été lu sur une STeaMi : les pilotes n'ont fonctionné qu'avec des modules [émulés](./emulateur.md). Les mesures des pages [kit A](./kit-a.md), [kit B](./kit-b.md) et [Ce que tolèrent les vrais modules](./tolerances.md) concernent des modules KittenBot et ne disent rien de ceux-ci. Suivi des essais : [micropython-steami-lib#883](https://github.com/steamicc/micropython-steami-lib/issues/883) et [arduino-steami-lib#608](https://github.com/steamicc/arduino-steami-lib/issues/608).
+:::info Ce qui est mesuré
+Les sept modules du kit ont été essayés le 29 décembre 2026 sur une V1c, en MicroPython et en Arduino, avec deux modules Power de KittenBot dans la chaîne. Aucune lecture n'a manqué tant que les modules étaient branchés, et aucun module n'a redémarré de lui-même. Un seul exemplaire de chaque a été essayé. Le détail et les essais qui restent sont dans [micropython-steami-lib#883](https://github.com/steamicc/micropython-steami-lib/issues/883) et [arduino-steami-lib#608](https://github.com/steamicc/arduino-steami-lib/issues/608). Le pH Sensor n'a pas encore été essayé.
 :::
 
 <TOCInline toc={toc} />
@@ -33,7 +33,7 @@ modules={[
 
 ## Modules, classes et services {#modules}
 
-**Norme** (catalogue des modules Jacdac), non essayé :
+**Norme** (catalogue des modules Jacdac). **Mesuré** : les sept modules du kit sont nommés par les bibliothèques.
 
 | Module          | Classe MicroPython | Classe Arduino         | Services                                             | Numéro de produit |
 | --------------- | ------------------ | ---------------------- | ---------------------------------------------------- | ----------------- |
@@ -78,81 +78,116 @@ Les noms Arduino sont les mêmes avec le préfixe `Jacdac`.
 
 Avec les deux modules d'une ligne sur le bus, chaque objet prend le premier module libre, dans l'ordre des identifiants. Pour savoir lequel est retenu, comparer `device_id()` (`deviceId()` en Arduino) à la liste de `jacdac.devices()`, qui nomme chaque module d'après son numéro de produit.
 
-Les LED Lights comptent comme un anneau dans le partage des 60 mA décrit dans [Les modules du kit A](./kit-a.md#budget). Le Solar Sensor et le Sonar Sensor passent par la base des capteurs qui dorment, ce que `LightSensor` ne fait pas : voir [Un sommeil supposé](#sommeil).
+Les LED Lights comptent comme un anneau dans le partage des 60 mA décrit dans [Les modules du kit A](./kit-a.md#budget). Le Solar Sensor et le Sonar Sensor passent par la base des capteurs qui dorment, ce que `LightSensor` ne fait pas : voir [Capteurs qui dorment](#sommeil).
 
 ## Line Sensor : trois services d'une même classe {#ligne}
 
-D'après le catalogue, le Line Sensor annonce trois services « lumière réfléchie », un par point de mesure. Une classe de module retrouve d'ordinaire un service par sa classe ; ici les trois ont la même. `LineSensor` relève donc la place de chacun dans l'annonce du module, puis numérote les points 1, 2 et 3 dans cet ordre ([`jacdac_linesensor.py`][line], `JacdacLineSensor` en Arduino).
+Le Line Sensor annonce trois services « lumière réfléchie », un par point de mesure. Une classe de module retrouve d'ordinaire un service par sa classe ; ici les trois ont la même. `LineSensor` relève donc la place de chacun dans l'annonce du module, puis numérote les points 1, 2 et 3 dans cet ordre ([`jacdac_linesensor.py`][line], `JacdacLineSensor` en Arduino).
 
 - `read()` rend les trois valeurs en pour cent. En Arduino, c'est un `JacdacLineSpots` avec les champs `spot1`, `spot2` et `spot3`.
 - `is_bright(spot)` est vrai à partir de 50 % de lumière renvoyée : une surface claire, pas une ligne noire.
 - Sans module, `read()` rend trois `nan` et `is_bright()` rend faux. En MicroPython, un numéro de point autre que 1, 2 ou 3 lève `ValueError`.
 
-**À confirmer** sur le vrai module : que les trois services sont bien annoncés dans l'ordre des points imprimés sur le module.
+**Mesuré** sur le vrai module :
+
+- Il ne répond que 0 ou 100 % : 100 devant une surface claire, 0 devant du noir **ou sans rien devant**. Un capteur soulevé voit donc du noir partout.
+- Vus de dessus, capteurs vers l'avant, les points 1, 2 et 3 vont de gauche à droite. Le circuit les nomme autrement : `IR2`, `IR1` et `IR3`.
 
 Sous MakeCode, la même particularité demande trois rôles liés au rang du service dans le module : voir [Jacdac sous MakeCode et CODAL](./makecode-codal.md).
 
-## Un sommeil supposé {#sommeil}
+## Capteurs qui dorment {#sommeil}
 
-Les capteurs du kit B dorment après la mise sous tension (**Mesuré**, voir [Capteurs qui dorment](./kit-b.md#sommeil)). Rien ne dit que ceux de Forward Education en font autant. Les classes `MoistureSensor`, `SolarSensor`, `SonarSensor`, `LineSensor` et `PhSensor` passent pourtant par la même base ([`jacdac_sensor.py`][pysensor], `JacdacSensorModule` en Arduino), qui convient aux deux cas :
+Comme ceux du kit B ([Capteurs qui dorment](./kit-b.md#sommeil)), plusieurs capteurs de Forward Education dorment après la mise sous tension. **Mesuré**, avant toute autre lecture :
+
+| Module                                       | Réponse au registre d'état `0x103` |
+| -------------------------------------------- | ---------------------------------- |
+| Moisture Sensor, Sonar Sensor et Line Sensor | 3 : le capteur dort                |
+| Solar Sensor, Touch Sensor et Dial Button    | aucune                             |
+
+Endormi, le Sonar Sensor ne répond pas à une demande de lecture ; le Moisture Sensor et le Line Sensor répondent 0.
+
+Les classes `MoistureSensor`, `SolarSensor`, `SonarSensor`, `LineSensor` et `PhSensor` passent par la même base ([`jacdac_sensor.py`][pysensor], `JacdacSensorModule` en Arduino), qui convient aux deux cas :
 
 - elle écrit 1 dans le registre `0x001` de chaque service, puis lit le registre d'état `0x103` ;
 - un capteur qui ne répond pas à `0x103` est tenu pour prêt ;
 - un capteur qui répond « pas prêt » pendant plus de 0,5 s donne `nan`, et sera réveillé de nouveau à l'appel suivant.
 
-Conséquence à surveiller au premier essai : le premier appel d'une méthode dure environ 0,2 s, et un module dont le registre `0x103` ne dirait jamais « prêt » ne donnerait que des `nan`. Les registres `0x001` et `0x103` sont facultatifs dans la norme ; la réponse des vrais modules est le premier point de la liste d'essais.
+Le premier appel d'une méthode dure donc environ 0,2 s. Les capteurs endormis se réveillent à la première lecture.
 
-Le contrôle du 0 des capteurs du kit B vaut aussi ici : un 0 lu sur un capteur qui a dit son état n'est rendu que si le capteur mesure, et un capteur redémarré est réveillé avant d'être relu ([Les modules du kit B](./kit-b.md#sommeil)). **Conception** : essayé seulement sur le Sonar Sensor de l'[émulateur](./emulateur.md) MicroPython, dont le sommeil est supposé.
+Le contrôle du 0 des capteurs du kit B vaut aussi ici : un 0 lu sur un capteur qui a dit son état n'est rendu que si le capteur mesure, et un capteur redémarré est réveillé avant d'être relu ([Les modules du kit B](./kit-b.md#sommeil)). **Conception** : ce contrôle n'a été essayé que sur le Sonar Sensor de l'[émulateur](./emulateur.md) MicroPython.
 
-## Pièges connus avant tout essai {#pieges}
+## Ce que donnent les vrais modules {#pieges}
 
-| Module          | Piège                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Sonar Sensor    | `distance()` rend des centimètres, comme `UltrasonicSensor`. L'extension MakeCode du kit rend des mètres.                |
-| Moisture Sensor | Le pourcentage est l'échelle du capteur, pas une teneur en eau : le comparer à des valeurs lues dans la même terre.      |
-| Dial Button     | Le sens de rotation est à vérifier. L'extension MakeCode du kit prend une position qui baisse pour le sens horaire.      |
-| pH Sensor       | La bibliothèque n'étalonne pas la sonde : contrôler `ph()` dans une solution tampon de pH connu.                         |
-| Sonar Sensor    | L'Ultrasonic Sensor de KittenBot, de même service, se tait sur la STeaMi ([détail](./kit-b.md#ultrasons)). À surveiller. |
+**Mesuré** sur un exemplaire de chaque module :
 
-Tous sont **supposés** ou tirés du code : aucun n'a été observé.
+| Module          | Comportement                                                                                                                                 |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Moisture Sensor | Suit la hauteur de lame mouillée, sans lui être proportionnel : 0 % au quart, environ 59 % à la moitié, 67 % aux trois quarts, 70 % au trait |
+| Solar Sensor    | 18 % couvert, 81 % à la lumière de la pièce, 98 % sous la lampe d'un téléphone                                                               |
+| Sonar Sensor    | Saute d'une lecture à l'autre : de 42 à 54 cm pour une boîte à 50 cm, le plus souvent de 49 à 51 cm                                          |
+| Sonar Sensor    | Sans rien devant : 139, 152, 191 ou 204 cm ; quelques lectures à 822 cm, sans doute sans écho                                                |
+| Sonar Sensor    | Juste après un branchement : environ 1 651 cm pendant une demi-seconde                                                                       |
+| Dial Button     | Un tour complet dans le sens horaire ajoute 20 ; quatre appuis en comptent quatre ; la position repart de 0 après un débranchement           |
+| Touch Sensor    | Trois touchers en comptent trois                                                                                                             |
+| LED Lights      | Huit LED, numérotées dans le sens horaire, couleurs justes                                                                                   |
 
-## Ne pas brancher la Breakout Board {#breakout}
+Conséquences dans un programme :
 
-La Breakout Board du kit a sa propre batterie. Rien ne dit encore que son alimentation peut être mise en commun avec le 5 V que la STeaMi fournit en permanence sur le connecteur : ne pas la brancher sur la carte. La consigne vient de la documentation des bibliothèques, pas d'une mesure. Les modules se branchent directement sur le connecteur Jacdac de la STeaMi ; voir [Alimentation](./alimentation.md).
+- **Moisture Sensor** : enfoncer la lame jusqu'au trait à chaque mesure. Le pourcentage n'est pas une teneur en eau ; le comparer à des valeurs lues dans la même terre.
+- **Sonar Sensor** : lire plusieurs fois et garder la valeur du milieu. `distance()` rend des centimètres, l'extension MakeCode du kit des mètres.
+- **pH Sensor** (non essayé) : la bibliothèque n'étalonne pas la sonde. Contrôler `ph()` dans une solution tampon de pH connu.
 
-## Ce que supposent les émulateurs {#emulateurs}
+Débranchés puis rebranchés, les capteurs d'humidité, solaire et de distance et le Dial Button donnent `nan`, puis leurs valeurs reviennent seules.
 
-Les deux [émulateurs](./emulateur.md) jouent ces huit modules. Faute de relevé, ils prennent exprès des hypothèses opposées, pour que chaque bibliothèque rencontre les deux comportements :
+## La Breakout Board {#breakout}
 
-| Émulateur   | Hypothèse                                                                                                                    |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Arduino     | Les modules ne dorment jamais, n'ont pas de registre d'état, et leurs lectures partent de 0                                  |
-| MicroPython | Les modules dorment après la mise sous tension, répondent des zéros jusqu'à 100 ms après le réveil, puis 50 %, 50 cm ou pH 7 |
+La Breakout Board porte les prises des moteurs et de la pompe du kit. Elle a sa propre batterie et s'annonce sur le bus comme un module à quatre services : trois servomoteurs (`0x12FC9103`) et un relais (`0x183FE656`) pour la pompe.
 
-Les 100 ms sont inventés. Un test réussi sur l'émulateur prouve donc que la bibliothèque traite les deux cas, pas qu'elle fonctionne avec le vrai module.
+:::danger Deux branchements à éviter
 
-## Essais à faire sur les vrais modules {#essais}
+- **Ne pas insérer la STeaMi dans le connecteur de la Breakout Board.** D'après le schéma de la V1b, le 3,3 V de ce connecteur est relié directement à celui de la carte : les deux alimentations se retrouveraient face à face. La liaison Jacdac n'y passe pas non plus, car la Breakout Board l'attend sur la broche P12 et la STeaMi l'a sur ses deux connecteurs Jacdac.
+- **Ne pas brancher les servomoteurs du kit sur la chaîne Jacdac.** Leur prise y entre, mais ce sont des servomoteurs ordinaires, sans circuit Jacdac. L'un d'eux s'est agité dans tous les sens sans qu'aucun programme ne le commande. La bibliothèque ne peut pas le signaler : il n'annonce rien.
 
-Il n'existe qu'un kit. Les essais se font un module à la fois, en gardant au sec l'électronique du Moisture Sensor.
+:::
 
-| Module            | Essai                                                                                                          |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| Tous              | `jacdac.devices()` nomme chaque module                                                                         |
-| Tous les capteurs | Réponse aux registres facultatifs `0x103`, `0x001`, `0x102` et `0x104` à `0x107`, avant toute autre lecture    |
-| Tous les capteurs | Démarrage à froid : module débranché 5 s puis rebranché, la première valeur est une vraie mesure, pas 0        |
-| Tous les capteurs | Débranché pendant une lecture : `nan`, puis les valeurs reviennent                                             |
-| Moisture Sensor   | Dans l'air, dans l'eau jusqu'au repère, en terre sèche, en terre arrosée                                       |
-| Solar Sensor      | Couvert, à la lumière de la pièce, sous une lampe proche                                                       |
-| Sonar Sensor      | Un panneau plat à 10, 50 et 200 cm, contrôlé à la règle ; à moins de 2 cm ; sans rien devant                   |
-| Sonar Sensor      | Cinq minutes sans se taire                                                                                     |
-| Line Sensor       | Papier blanc, ligne noire épaisse sous le point du milieu, tout noir, soulevé de 1 cm ; ordre des trois points |
-| Dial Button       | Un tour complet dans le sens horaire donne +20 ; trois appuis en comptent trois                                |
-| Touch Sensor      | Trois touchers en comptent trois                                                                               |
-| LED Lights        | Huit LED, numérotées dans le sens horaire                                                                      |
+La relier par un câble Jacdac **sans fil 5 V**, chaque carte gardant sa propre alimentation. **Mesuré** ainsi, sur une V1b en MicroPython :
 
-Les essais du capteur de pH ne sont pas encore listés dans une issue ; le premier est le contrôle dans une solution tampon. Sous MakeCode, ces modules n'ont pas non plus été essayés sur une STeaMi.
+| Sortie                 | Résultat                                                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Prise L (sortie 1)     | Le servomoteur gris prend les angles demandés ; le noir, à rotation continue, s'arrête à 135° et tourne d'un côté ou de l'autre |
+| Prise M (sortie 2)     | Non essayée                                                                                                                     |
+| Prise R (sortie 3)     | Obéit à une commande envoyée directement, sans passer par la classe `Servo`                                                     |
+| Pompe (classe `Relay`) | Trois cycles, état relu juste à chaque fois, sans pompe branchée                                                                |
 
-Une fois ces essais faits, les émulateurs et cette page sont à corriger d'après ce qui aura été vu. Les suites de tests sont décrites dans [Essayer la bibliothèque](./essais.md).
+Les servomoteurs annoncent une course de 0 à 270°.
+
+Dans un programme, les prises L, M et R sont les sorties 1, 2 et 3, et la pompe se commande comme le relais du kit B :
+
+| Prise   | MicroPython                           | Arduino                                   |
+| ------- | ------------------------------------- | ----------------------------------------- |
+| L, M, R | `Servo(output=1)` à `Servo(output=3)` | `JacdacServo(0, 1)` à `JacdacServo(0, 3)` |
+| Pompe   | `Relay()`                             | `JacdacRelay`                             |
+
+Les deux bibliothèques affichent « Breakout Board » dans la liste des modules. Elles ne demandent pas le module Power (message `J05`) pour cette carte, qui a sa propre alimentation : un module à quatre services ou plus n'est pas concerné par ce message. Ces points ont été ajoutés après les mesures du tableau et n'ont été vérifiés que sur un module simulé. En Arduino, rien n'a encore été essayé sur la vraie carte.
+
+## Ce que jouent les émulateurs {#emulateurs}
+
+Les deux [émulateurs](./emulateur.md) jouent les sept modules du kit et la Breakout Board (`breakout`) d'après les registres lus sur les vrais : quels capteurs dorment, ce qu'ils répondent endormis, l'ordre des services du Dial Button et les réponses 0 ou 100 % du Line Sensor. Le pH Sensor, jamais essayé, dort dans l'émulateur MicroPython et pas dans l'autre : chaque bibliothèque rencontre ainsi les deux cas.
+
+Deux choses ne sont pas reproduites : les sauts du Sonar Sensor et sa première distance fausse après un branchement. Les 100 ms que les capteurs mettent à se réveiller sont inventés.
+
+## Essais qui restent {#essais}
+
+| Module          | Essai                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| Les capteurs    | Démarrage à froid : module débranché 5 s puis rebranché, la première valeur est une vraie mesure, pas 0 |
+| Moisture Sensor | En terre sèche, puis en terre arrosée                                                                   |
+| Sonar Sensor    | Un panneau plat à 10 et 200 cm, contrôlé à la règle ; à moins de 2 cm ; cinq minutes sans se taire      |
+| Line Sensor     | Débranché pendant une lecture                                                                           |
+| Breakout Board  | Prise R avec la classe `Servo`, prise M, vraie pompe, et le tout en Arduino                             |
+| pH Sensor       | Contrôle dans une solution tampon                                                                       |
+
+Les suites de tests matériels n'ont pas encore tourné avec ces modules, et rien n'a été essayé sous MakeCode sur une STeaMi. Les suites sont décrites dans [Essayer la bibliothèque](./essais.md).
 
 ## Voir aussi
 
