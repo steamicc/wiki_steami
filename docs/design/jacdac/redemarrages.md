@@ -184,7 +184,7 @@ Le suivi est dans [micropython-steami-lib#784](https://github.com/steamicc/micro
 
 ## Ce que les bibliothèques rattrapent, et ce qu'elles perdent {#rattrapage}
 
-Un redémarrage se reconnaît au compteur d'annonces qui redescend. Les deux bibliothèques oublient alors ce qu'elles savaient du module. Elles réécrivent d'elles-mêmes, en arrière-plan et sans attendre un appel, ce que les pilotes lui avaient écrit. Au prochain appel d'une de ses méthodes, elles le règlent de nouveau et lui rendent sa dernière image ou son dernier angle, avec accusé de réception cette fois.
+Un redémarrage se reconnaît au compteur d'annonces qui redescend, ou qui reste le même sous 15 : un module qui redémarre de nouveau entre sa première et sa deuxième annonce dit deux fois le compteur 1. Les deux bibliothèques oublient alors ce qu'elles savaient du module. Elles réécrivent d'elles-mêmes, en arrière-plan et sans attendre un appel, ce que les pilotes lui avaient écrit. Au prochain appel d'une de ses méthodes, elles le règlent de nouveau et lui rendent sa dernière image ou son dernier angle, avec accusé de réception cette fois.
 
 | Réglage ou état                                            | MicroPython                                                                                                                                                                                      | Arduino                                                                                                                                                                                                                                                               |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -213,7 +213,7 @@ D'après le [README de la bibliothèque](https://github.com/steamicc/micropython
 
 Risque qui reste, d'après le README : si la trame d'angle rejouée se perd et que celle d'activation arrive, le servomoteur est alimenté à l'angle de départ de son module.
 
-Limite connue : un redémarrage n'est vu qu'à l'annonce du module, deux fois par seconde. Deux redémarrages entre deux annonces comptent pour un seul. Un module qui redémarre au milieu des trames rejouées sans que la bibliothèque le voie n'en reçoit que la fin (les pixels sans leur plafond) ; le prochain appel de son objet réécrit tout. Le mécanisme est détaillé dans [La bibliothèque MicroPython en détail](./micropython.md#rejeu).
+Limites connues : un redémarrage n'est vu qu'à une annonce du module, deux fois par seconde. Deux redémarrages sans annonce entre eux comptent pour un seul, et un redémarrage dont les premières annonces sont perdues n'est pas vu si la suivante porte un compteur plus grand que le dernier lu : il n'est alors suivi d'aucune réécriture. Un module qui redémarre au milieu des trames rejouées n'en reçoit que la fin (les pixels sans leur plafond) jusqu'à ce que son annonce soit lue ; toute la liste repart alors, et le prochain appel de son objet réécrit tout. Le mécanisme est détaillé dans [La bibliothèque MicroPython en détail](./micropython.md#rejeu).
 
 ### En Arduino : la réécriture en arrière-plan, puis au prochain appel {#arduino-prochain-appel}
 
@@ -221,12 +221,12 @@ D'après le [README de la bibliothèque](https://github.com/steamicc/arduino-ste
 
 En arrière-plan, sans appel du croquis (un anneau rempli une seule fois dans `setup()`, un croquis en attente dans `delay()`) :
 
-- **Déclenchement.** L'annonce d'un module dont le compteur est redescendu, ou le retour d'un module oublié après 2 s sans annonce. Tant que le croquis n'appelle rien, la carte lit cette annonce au plus tard 0,5 s après son arrivée, en même temps qu'elle envoie la sienne.
-- **Contexte.** Les trames partent de l'interruption du DMA de réception, à la priorité la plus basse, levée par le tic système. Aucune ne part tant qu'une méthode tient le bus (classe `Guard`), ni pendant qu'une trame arrive. `fill()`, `clear()`, `show()`, `setPixel()`, `setBrightness()` et `setAngle()` le tiennent du début à la fin, entre deux de leurs échanges aussi. La lecture d'un capteur ou la commande d'un relais le tient pendant la recherche et le réglage du module (`bind()`), puis pendant son échange, et le lâche entre les deux : d'après le code, une trame réécrite peut partir à cet endroit. Le mécanisme est détaillé dans [La bibliothèque Arduino en détail](./arduino.md#reecriture-arriere-plan).
+- **Déclenchement.** L'annonce d'un module dont le compteur est redescendu ou resté le même sous 15, ou le retour d'un module oublié après 2 s sans annonce. Tant que le croquis n'appelle rien, la carte lit cette annonce au plus tard 0,5 s après son arrivée, en même temps qu'elle envoie la sienne.
+- **Contexte.** Les trames partent de l'interruption du DMA de réception, à la priorité la plus basse, levée par le tic système. Aucune ne part tant qu'une méthode tient le bus (classe `Guard`), ni pendant qu'une trame arrive. `fill()`, `clear()`, `show()`, `setPixel()`, `setBrightness()` et `setAngle()` le tiennent du début à la fin, entre deux de leurs échanges aussi. La lecture de l'Env Sensor, de l'accéléromètre, du capteur à ultrasons ou d'un capteur du kit climat le tient aussi du début à la fin. La lecture d'un autre capteur ou la commande d'un relais le tient pendant la recherche et le réglage du module (`bind()`), puis pendant son échange, et le lâche entre les deux : d'après le code, une trame réécrite peut partir à cet endroit. Le mécanisme est détaillé dans [La bibliothèque Arduino en détail](./arduino.md#reecriture-arriere-plan).
 - **Ordre.** Toute la liste, depuis sa première écriture : la longueur d'un ruban s'il y a lieu, la luminosité, le plafond de courant, puis l'image ; pour un servomoteur, l'angle puis l'activation ; pour un capteur qui dort, le réveil. Les pixels ne partent jamais sans le plafond avant eux, ni l'activation sans l'angle.
 - **Dernières valeurs demandées.** La dernière image affichée, le dernier angle, la dernière luminosité, même donnée pendant que le module était débranché. Le plafond de courant est la part actuelle du budget.
 - **Délais.** Une trame toutes les 50 ms, la première 50 ms au plus tôt après la lecture de l'annonce. D'après le README, un anneau retrouve son image 0,2 à 0,7 s après l'annonce de son redémarrage.
-- **Sans accusé.** Ces trames ne demandent pas d'accusé de réception : une trame perdue n'est pas renvoyée avant le prochain appel de l'objet. Un plafond perdu alors que l'image arrive laisse l'image au plafond du module jusqu'à cet appel.
+- **Sans accusé.** Ces trames ne demandent pas d'accusé de réception : une trame perdue n'est pas renvoyée avant le prochain appel de l'objet. Seule exception, une trame dont la pause de départ a été allongée par une interruption, que les vrais modules ignorent : elle repart une fois de plus, 50 ms plus tard. Un plafond perdu alors que l'image arrive laisse l'image au plafond du module jusqu'à cet appel.
 - **Contrôle avant chaque trame.** Le module doit être sur la ligne et annoncer le même service au même index. Sinon, ce qui était gardé pour lui est oublié jusqu'au prochain appel de l'objet.
 - **2 s entre deux réécritures.** Un module qui redémarre de nouveau moins de 2 s après une réécriture reçoit toute la liste 2 s après la dernière de ces trames. Un redémarrage vu au milieu d'une réécriture l'arrête, et toute la liste repart 2 s plus tard.
 - **Trois fois de suite au plus.** Après trois réécritures, le module est laissé tel quel jusqu'à un appel de l'objet dont il accuse toutes les écritures : les réglages et l'image d'un anneau ou d'un ruban, le réveil d'un capteur, l'angle et l'activation d'un servomoteur. Un module qui redémarre chaque fois qu'il reçoit son image, faute de courant, n'est donc pas relancé sans fin.
@@ -249,23 +249,30 @@ Risque qui reste, d'après le README : si la trame d'angle réécrite en arrièr
 
 Limites connues :
 
-- deux redémarrages entre deux annonces d'un module, à moins de 0,5 s d'écart, comptent pour un seul ([arduino-steami-lib#767][ard767]). Si le second tombe au milieu d'une réécriture, les trames restantes vont à un module qui a oublié les premières ;
-- une trame réécrite dont la pause de départ a été allongée par une interruption est comptée comme envoyée. Si le module ne la lit pas, elle n'est pas renvoyée avant le prochain appel de l'objet ([arduino-steami-lib#772](https://github.com/steamicc/arduino-steami-lib/issues/772), trouvé à la lecture du code, pas observé sur une carte) ;
+- un redémarrage n'est vu qu'à une annonce du module. Deux redémarrages sans annonce entre eux comptent pour un seul, et un redémarrage dont les premières annonces sont perdues n'est pas vu si la suivante porte un compteur plus grand que le dernier lu : il n'est alors suivi d'aucune réécriture, en arrière-plan comme au prochain appel ;
+- entre le redémarrage d'un module et son annonce, les trames qui restaient d'une réécriture en cours vont à un module qui a oublié les premières. L'annonce arrête cette réécriture, et toute la liste repart 2 s plus tard ;
+- le second envoi d'une trame à la pause allongée n'est pas accusé non plus, et il n'y en a qu'un. Ce cas vient de la lecture du code : aucune trame allongée n'a été comptée sur une carte ([arduino-steami-lib#781](https://github.com/steamicc/arduino-steami-lib/pull/781)) ;
 - avec deux objets sur le même module, trois cas relevés dans arduino-steami-lib#725 : un angle perdu, puis remplacé par celui d'un autre objet et accusé, est réécrit par le premier objet à son prochain appel ; un objet créé à chaque passage de `loop()` remet à zéro le compte de trois ; un second objet de ruban, créé plus tard avec une autre longueur, écrit quand même la sienne.
 
 Ce qui diffère de MicroPython : la carte lit l'annonce d'un redémarrage jusqu'à 0,5 s après son arrivée quand le croquis n'appelle rien, au lieu de 50 ms ; aucune trame réécrite ne part tant qu'une méthode tient le bus ; et la réécriture ne vit pas plus longtemps que l'objet, alors que MicroPython la continue après la fin du programme et pour un objet abandonné sans `release()`.
 
-### Défauts connus autour de l'annonce
+### Entre le redémarrage et l'annonce {#avant-annonce}
 
-Entre le redémarrage d'un module et sa première annonce, la bibliothèque ne sait pas encore qu'il a redémarré. Des défauts connus tiennent à cette fenêtre. Ils sont reproduits sur des modules simulés ; leur fréquence sur de vrais modules n'est pas mesurée.
+Entre le redémarrage d'un module et sa première annonce, la bibliothèque ne sait pas encore qu'il a redémarré. Le module, lui, répond déjà : il compte ses événements depuis 1, et un capteur dort. Les deux bibliothèques traitent cette fenêtre de la même façon.
 
-| Défaut                                                                            | Suivi                                                                  |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Un appui fait dans cette fenêtre peut passer pour une vieille copie et être perdu | [micropython-steami-lib#973][mpy973], [arduino-steami-lib#764][ard764] |
-| Un capteur lu dans cette fenêtre donne 0 au lieu de `nan` (sauf l'accéléromètre)  | [micropython-steami-lib#972][mpy972], [arduino-steami-lib#763][ard763] |
-| Un second redémarrage avant l'annonce passe inaperçu                              | [micropython-steami-lib#879][mpy879], [arduino-steami-lib#767][ard767] |
+| Cas                                                         | Ce que font les deux bibliothèques                                                                                                                                                                                                                                                                                     |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Appui, aimant ou geste envoyé dans cette fenêtre            | Compté, quel que soit son compteur, si le bus a été lu plus de 200 ms après le dernier événement entendu du même service, avant la lecture qui le trouve. Sinon il est jugé à son compteur (en MicroPython, après l'annonce, à la fenêtre de 400 ms), et il peut passer pour une vieille copie                         |
+| Capteur lu dans cette fenêtre                               | Un 0 n'est rendu qu'après lecture de l'état du capteur (registre `0x103`). Le capteur mesure : c'est un vrai 0. Il dort : il est réveillé, ce qui dure environ 0,2 s, puis relu. Il dort encore, ou son état ne répond pas : `nan`. Un capteur qui n'a jamais dit son état est cru, et rien ne lui est demandé de plus |
+| Second redémarrage entre la première annonce et la deuxième | Vu : le module annonce deux fois le compteur 1. Il est réglé de nouveau et reçoit ses réécritures, en arrière-plan puis au prochain appel                                                                                                                                                                              |
 
-Conséquence du dernier défaut : un redémarrage que la bibliothèque ne voit pas n'est suivi d'aucune réécriture, en arrière-plan comme au prochain appel.
+La règle du 0 vaut pour l'Env Sensor, l'accéléromètre, le capteur à ultrasons et les capteurs du kit climat (Moisture, Solar, Sonar, Line et pH Sensor). Pour l'accéléromètre, trois zéros d'un module qui mesure sont une chute libre, et son état est demandé même s'il ne l'a jamais dit. L'annonce qui suit ne réveille pas le capteur une seconde fois s'il mesure déjà.
+
+Ce qui a été essayé, le 2026-12-29 :
+
+- sur un module émulé (V1c à tester, V1b [émulateur](./emulateur.md), annonce retenue de 300 ms à 1 s) : un appui fait avant l'annonce est compté une fois ; un anneau et un servomoteur redémarrés deux fois au même compteur reçoivent deux fois leurs réglages, leur image ou leur angle ; un capteur de distance lu toutes les 100 ms à travers quatre ou cinq redémarrages ne donne aucun 0. Les scénarios sont listés dans [Essayer la bibliothèque](./essais.md#annonce-retardee) ;
+- **Mesuré** en MicroPython sur le kit B, avec une V1b : à un anneau redémarré deux fois à 1 s d'écart, sans appel, la carte envoie de nouveau la luminosité, le plafond et l'image ; la luminosité relue ensuite est celle du programme, les LED n'ont pas été regardées ([micropython-steami-lib#985][mpy985]). L'Env Sensor, redémarré 5 fois et lu toutes les 100 ms, donne 175 lectures sans aucun 0, dont 29 `nan` ; lu toutes les 10 ms, 1 000 lectures sans aucun 0, dont 70 `nan`. Lu sans le contrôle de l'état, ce vrai capteur ne donne pas de 0 non plus : le 0 n'a été reproduit que sur un capteur émulé ([micropython-steami-lib#986][mpy986]) ;
+- pas essayé : l'appui fait avant l'annonce d'un vrai module, et aucun de ces cas en Arduino sur de vrais modules ([micropython-steami-lib#984][mpy984], [arduino-steami-lib#775][ard775]).
 
 ## Pistes écartées
 
@@ -412,13 +419,11 @@ Une capture passive, à deux cartes sur le câble et sans aucun module, peut don
 [mpy850]: https://github.com/steamicc/micropython-steami-lib/pull/850
 [mpy919]: https://github.com/steamicc/micropython-steami-lib/pull/919
 [mpy920]: https://github.com/steamicc/micropython-steami-lib/pull/920
-[mpy879]: https://github.com/steamicc/micropython-steami-lib/issues/879
-[mpy972]: https://github.com/steamicc/micropython-steami-lib/issues/972
-[mpy973]: https://github.com/steamicc/micropython-steami-lib/issues/973
+[mpy984]: https://github.com/steamicc/micropython-steami-lib/pull/984
+[mpy985]: https://github.com/steamicc/micropython-steami-lib/pull/985
+[mpy986]: https://github.com/steamicc/micropython-steami-lib/pull/986
 [ard592]: https://github.com/steamicc/arduino-steami-lib/pull/592
 [ard598]: https://github.com/steamicc/arduino-steami-lib/pull/598
 [ard657]: https://github.com/steamicc/arduino-steami-lib/pull/657
 [ard662]: https://github.com/steamicc/arduino-steami-lib/pull/662
-[ard763]: https://github.com/steamicc/arduino-steami-lib/issues/763
-[ard764]: https://github.com/steamicc/arduino-steami-lib/issues/764
-[ard767]: https://github.com/steamicc/arduino-steami-lib/issues/767
+[ard775]: https://github.com/steamicc/arduino-steami-lib/pull/775

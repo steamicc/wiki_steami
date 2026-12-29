@@ -102,7 +102,7 @@ Les capteurs du kit B dorment après la mise sous tension (**Mesuré**, voir [Ca
 
 Conséquence à surveiller au premier essai : le premier appel d'une méthode dure environ 0,2 s, et un module dont le registre `0x103` ne dirait jamais « prêt » ne donnerait que des `nan`. Les registres `0x001` et `0x103` sont facultatifs dans la norme ; la réponse des vrais modules est le premier point de la liste d'essais.
 
-Le défaut ouvert des capteurs du kit B vaut aussi ici : un capteur lu juste après son redémarrage, avant sa nouvelle annonce, donne 0 au lieu de `nan` ([micropython-steami-lib#972](https://github.com/steamicc/micropython-steami-lib/issues/972), [arduino-steami-lib#763](https://github.com/steamicc/arduino-steami-lib/issues/763)).
+Le contrôle du 0 des capteurs du kit B vaut aussi ici : un 0 lu sur un capteur qui a dit son état n'est rendu que si le capteur mesure, et un capteur redémarré est réveillé avant d'être relu ([Les modules du kit B](./kit-b.md#sommeil)). **Conception** : essayé seulement sur le Sonar Sensor de l'[émulateur](./emulateur.md) MicroPython, dont le sommeil est supposé.
 
 ## Pièges connus avant tout essai {#pieges}
 

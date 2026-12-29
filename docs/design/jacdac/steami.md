@@ -156,17 +156,18 @@ Dans les deux cas, un pilote ignore les commandes qu'il lit : elles viennent de 
 
 Valeurs communes aux bibliothèques MicroPython et Arduino :
 
-| Action                          | Valeur                                           | Raison                                                                |
-| ------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------- |
-| Annonce du client               | toutes les 500 ms                                | Dit aux modules que la carte est là                                   |
-| Découverte au démarrage         | 600 ms d'écoute                                  | Les modules KittenBot ne répondent pas à une demande d'annonce        |
-| Attente d'une réponse           | 30 ms, puis 2 nouveaux essais                    | Compense une trame perdue                                             |
-| Module considéré absent         | après 2 s de silence, contrôle toutes les 200 ms | Environ quatre annonces manquées                                      |
-| Réponse réutilisée              | pendant 50 ms                                    | Une boucle rapide n'encombre pas la ligne                             |
-| Entre deux trames de la carte   | 1 ms au moins                                    | Voir [Ce que tolèrent les vrais modules](./tolerances.md#ecart)       |
-| Silence demandé avant d'émettre | 100 µs                                           | Plus long que la pause d'un module après son impulsion de départ      |
-| Regards avant d'émettre         | 10 au plus, à 100 µs d'écart                     | Une ligne qui ne se repose jamais ne doit pas retenir une trame       |
-| Copie tardive d'un événement    | écartée pendant 400 ms                           | Après un redémarrage, les copies du dernier événement arrivent encore |
+| Action                          | Valeur                                           | Raison                                                                 |
+| ------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------- |
+| Annonce du client               | toutes les 500 ms                                | Dit aux modules que la carte est là                                    |
+| Découverte au démarrage         | 600 ms d'écoute                                  | Les modules KittenBot ne répondent pas à une demande d'annonce         |
+| Attente d'une réponse           | 30 ms, puis 2 nouveaux essais                    | Compense une trame perdue                                              |
+| Module considéré absent         | après 2 s de silence, contrôle toutes les 200 ms | Environ quatre annonces manquées                                       |
+| Réponse réutilisée              | pendant 50 ms                                    | Une boucle rapide n'encombre pas la ligne                              |
+| Entre deux trames de la carte   | 1 ms au moins                                    | Voir [Ce que tolèrent les vrais modules](./tolerances.md#ecart)        |
+| Silence demandé avant d'émettre | 100 µs                                           | Plus long que la pause d'un module après son impulsion de départ       |
+| Regards avant d'émettre         | 10 au plus, à 100 µs d'écart                     | Une ligne qui ne se repose jamais ne doit pas retenir une trame        |
+| Copie tardive d'un événement    | écartée pendant 400 ms                           | Après un redémarrage, les copies du dernier événement arrivent encore  |
+| Événement pris pour nouveau     | envoyé plus de 200 ms après le dernier entendu   | Un module redémarré recompte ses événements depuis 1 avant son annonce |
 
 En Arduino, une lecture ou une écriture de registre peut recevoir jusqu'à deux essais de plus, quand la pause de départ a été allongée par une interruption. Dans les deux bibliothèques, un module resté sans réponse après tous ses essais n'a plus qu'un essai par appel jusqu'à sa prochaine annonce.
 

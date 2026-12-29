@@ -81,7 +81,14 @@ Le réveil se lit dans [`jacdac_sensor.py`][pysensor] et [`JacdacSensorModule.cp
 4. Après 0,5 s sans état « prêt », abandonner : ce service et les suivants du module donnent `nan`, et le réveil reprend à l'appel suivant.
 5. Sinon, attendre que 0,2 s se soient écoulées depuis le début, pour laisser passer les premières mesures.
 
-Défaut ouvert : un capteur qui vient de redémarrer, lu avant sa nouvelle annonce, donne 0 comme une vraie mesure au lieu de `nan`. Seul l'accéléromètre en est protégé. Le défaut est reproduit sur un capteur simulé ; la réponse du vrai module reste à vérifier ([micropython-steami-lib#972](https://github.com/steamicc/micropython-steami-lib/issues/972), [arduino-steami-lib#763](https://github.com/steamicc/arduino-steami-lib/issues/763)).
+Un capteur qui vient de redémarrer dort de nouveau, et la bibliothèque ne le sait qu'à son annonce. Endormis, certains capteurs répondent 0. Les deux bibliothèques ne rendent donc un 0 qu'après avoir lu l'état du capteur (registre `0x103`) :
+
+- le capteur mesure : c'est un vrai 0 (trois zéros de l'accéléromètre sont une chute libre) ;
+- il dort : il est réveillé, ce qui dure environ 0,2 s, et l'appel rend sa première vraie mesure ;
+- il dort encore, ou son état ne répond pas : `nan` ;
+- il n'a jamais dit son état : le 0 est rendu tel quel, sans autre demande. L'état de l'accéléromètre est toujours demandé.
+
+**Mesuré** en MicroPython sur une V1b, le 2026-12-29 : l'Env Sensor du kit B, redémarré 5 fois et lu toutes les 100 ms, donne 175 lectures sans aucun 0, dont 29 `nan` ; lu toutes les 10 ms, 1 000 lectures sans aucun 0, dont 70 `nan`. Lu sans ce contrôle, ce vrai capteur ne donne pas de 0 non plus : le 0 d'un capteur endormi n'a été reproduit que sur les capteurs de distance de l'[émulateur](./emulateur.md) ([micropython-steami-lib#986](https://github.com/steamicc/micropython-steami-lib/pull/986), [arduino-steami-lib#777](https://github.com/steamicc/arduino-steami-lib/pull/777)).
 
 ## Température et humidité {#env}
 
