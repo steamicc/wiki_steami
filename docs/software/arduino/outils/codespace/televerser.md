@@ -64,12 +64,6 @@ Un croquis utilise des [modules Jacdac](../../parcours/jacdac/index.md) ? La pag
 
 Le tableau ne montre que les valeurs que le programme lit. Avec un programme sans Jacdac, il l'indique, et il n'y a rien à voir. La page [Tableau de bord Jacdac](../../../preparer/tableau-de-bord-jacdac.md#fiches) explique chaque message.
 
-:::tip[Refermer la section après usage]
-
-Le tableau et la console se partagent le câble USB. Refermer la section laisse toute la place à la console.
-
-:::
-
 ## La console série {#console}
 
 La vitesse de la console est de 115200 bauds, comme dans tous les exemples STeaMi.
