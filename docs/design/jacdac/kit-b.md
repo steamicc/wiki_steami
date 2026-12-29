@@ -1,17 +1,18 @@
 ---
 title: Les modules du kit B
-sidebar_position: 6.5
+sidebar_position: 12
+description: "Capteurs, actionneurs et module d'alimentation du kit B de KittenBot : ce qui est mesuré sur les modules, ce qui vient de la norme et ce qui reste à confirmer."
 ---
 
 import TOCInline from '@theme/TOCInline';
 
-<!-- cspell:ignore Keycap Haptic -->
+<!-- cspell:ignore Keycap Haptic Forward -->
 
 # Les modules du kit B de KittenBot
 
 Ce que répondent les modules du kit B : capteurs, actionneurs et module d'alimentation. Chaque information porte son origine :
 
-- **Relevé** : lu sur les vrais modules, avec un seul exemplaire de la plupart d'entre eux.
+- **Mesuré** (« relevé » dans la suite) : lu sur les vrais modules, avec un seul exemplaire de la plupart d'entre eux.
 - **Norme** : écrit dans le [catalogue des services Jacdac](https://jacdac.github.io/jacdac-docs/services/), sans vérification sur le module quand rien d'autre n'est dit.
 - **À confirmer** : pas encore essayé.
 
@@ -49,7 +50,7 @@ Les services et les numéros de produit sont relevés, sauf le numéro de produi
 
 Le numéro de produit du capteur à ultrasons vient du [catalogue des modules Jacdac](https://github.com/microsoft/jacdac/blob/main/devices/kittenbot/ultrasonicsensorv10.json), et une [trace publique](https://github.com/microsoft/jacdac/issues/1353) enregistrée avec une autre carte donne le même. Il n'a pas été lu sur la STeaMi.
 
-La bibliothèque reconnaît un module à ses services. Le capteur à ultrasons a le même que le Sonar Sensor du Climate Action Kit de Forward Education : avec les deux sur le bus, vérifier l'identifiant du module retenu.
+La bibliothèque reconnaît un module à ses services. Le capteur à ultrasons a le même que le Sonar Sensor du Climate Action Kit de Forward Education : voir [Les modules du Climate Action Kit](./kit-climat.md#memes-classes).
 
 ## Capteurs qui dorment {#sommeil}
 
@@ -70,7 +71,17 @@ Temps de réveil relevés :
 | Humidité      | 109 ms |
 | Accéléromètre | 77 ms  |
 
-Les premières forces de l'accéléromètre après le réveil sont trop petites, et l'état « prêt » peut arriver trop tôt. Pour le capteur à ultrasons, ce sommeil n'est pas confirmé ; les bibliothèques le traitent comme les deux autres. Elles réveillent un capteur à sa première utilisation, attendent environ 0,2 s, et recommencent si le module redémarre. Un capteur qui n'est toujours pas prêt après 0,5 s donne `nan` et sera réinterrogé à l'appel suivant.
+Les premières forces de l'accéléromètre après le réveil sont trop petites, et l'état « prêt » peut arriver trop tôt. Pour le capteur à ultrasons, ce sommeil n'est pas confirmé ; les bibliothèques le traitent comme les deux autres. Elles réveillent un capteur à sa première utilisation, attendent environ 0,2 s, et recommencent si le module redémarre : au prochain appel en Arduino, et dès l'annonce du redémarrage en MicroPython, en arrière-plan, pour qu'un geste fait avant le prochain appel soit entendu. Un capteur qui n'est toujours pas prêt après 0,5 s donne `nan` et sera réinterrogé à l'appel suivant.
+
+Le réveil se lit dans [`jacdac_sensor.py`][pysensor] et [`JacdacSensorModule.cpp`][sensor] :
+
+1. Écrire 1 dans le registre `0x001` de chaque service du module.
+2. Lire le registre `0x103` de chaque service jusqu'à la valeur 0. Un service qui ne répond pas à ce registre est tenu pour prêt.
+3. Tant qu'un service n'est pas prêt, lui envoyer la commande de lecture `0x1101` toutes les 20 ms et jeter la réponse. L'Env Sensor reste « en préparation » tant qu'aucune lecture ne lui est demandée (relevé).
+4. Après 0,5 s sans état « prêt », abandonner : ce service et les suivants du module donnent `nan`, et le réveil reprend à l'appel suivant.
+5. Sinon, attendre que 0,2 s se soient écoulées depuis le début, pour laisser passer les premières mesures.
+
+Défaut ouvert : un capteur qui vient de redémarrer, lu avant sa nouvelle annonce, donne 0 comme une vraie mesure au lieu de `nan`. Seul l'accéléromètre en est protégé. Le défaut est reproduit sur un capteur simulé ; la réponse du vrai module reste à vérifier ([micropython-steami-lib#972](https://github.com/steamicc/micropython-steami-lib/issues/972), [arduino-steami-lib#763](https://github.com/steamicc/arduino-steami-lib/issues/763)).
 
 ## Température et humidité {#env}
 
@@ -79,7 +90,9 @@ Les premières forces de l'accéléromètre après le réveil sont trop petites,
 | Température | entier signé i22.10, en °C    | norme   |
 | Humidité    | entier non signé u22.10, en % | norme   |
 
-Le module répond, avec des valeurs plausibles. **À confirmer** : la justesse face à une référence, et la première lecture après un démarrage à froid.
+Le module répond, avec des valeurs plausibles. **Mesuré** sur une V1b, en MicroPython : 2 000 lectures de suite de la température et de l'humidité, toutes répondues, en 35 ms au plus. Les redémarrages du vibreur voisin ne les perturbent pas.
+
+**À confirmer** : la justesse face à une référence, et la première lecture après un démarrage à froid.
 
 ## Accéléromètre {#accelerometre}
 
@@ -108,7 +121,7 @@ Les autres événements de la norme sont la chute libre (`0x87`), les seuils de 
 | -------- | --------------------------------- | ------- |
 | `0x001`  | 1 pour fermer le contact, 0 sinon | norme   |
 
-Le relais répond, et il a été entendu claquer. D'après KittenBot, le contact supporte au plus 5 V et 1 A : jamais le secteur. La bibliothèque lit l'état sur le module et ne referme pas d'elle-même un contact ouvert par un redémarrage.
+Le relais répond, et il a été entendu claquer. D'après KittenBot, le contact supporte au plus 5 V et 1 A : jamais le secteur. La bibliothèque lit l'état sur le module et ne referme pas d'elle-même un contact ouvert par un redémarrage, ni au prochain appel ni en arrière-plan : le programme le referme s'il en a besoin.
 
 **À confirmer** : le besoin d'un module Power.
 
@@ -116,9 +129,31 @@ Le relais répond, et il a été entendu claquer. D'après KittenBot, le contact
 
 La commande `0x80` porte des paires (durée par pas de 8 ms, intensité de 0 à 255). Un corps vide arrête la vibration (norme). La vibration a été sentie. La bibliothèque limite une vibration à 10 s.
 
-Ce module redémarre de lui-même : une fois en 2 min au repos, 7 fois en 2 min pendant que le programme lisait les autres modules (un exemplaire, un seul essai). Aucun autre module de la chaîne n'a redémarré pendant cet essai.
-
 **À confirmer** : les vibrations de plus de 2 s, réparties sur plusieurs paires, et le besoin d'un module Power.
+
+### Un module qui redémarre de lui-même {#haptic-redemarrages}
+
+**Mesuré** sur le seul exemplaire disponible, dans la chaîne du kit B branchée sur une V1b, sans aucune commande de vibration :
+
+| Situation                                         | Durée  | Redémarrages du vibreur |
+| ------------------------------------------------- | ------ | ----------------------- |
+| Repos, la carte ne fait que s'annoncer            | 5 min  | 3                       |
+| Chaque service lisible lu 10 fois par seconde     | 5 min  | 38                      |
+| Mêmes lectures, autres passes en Arduino          | 5 min  | de 16 à 54              |
+| Mêmes lectures en MicroPython                     | 10 min | de 37 à 40              |
+| Valeurs reçues en envoi automatique, sans lecture | 5 min  | 14                      |
+
+- À chaque redémarrage, le module se tait de 300 à 1 100 ms, 600 ms en médiane (58 redémarrages en 7 min).
+- Les corrections de forme des trames de la carte (silences dans une trame, 1 ms entre deux trames) n'ont rien changé à ces nombres. Les essais sont dans [Ce que tolèrent les vrais modules](./tolerances.md#vibreur), qui décrit aussi une fenêtre de 0,3 à 2 ms après une trame d'un module pendant laquelle une trame de la carte triple ces redémarrages.
+- Le vibreur redémarre aussi sous MakeCode. Voir [Modules qui redémarrent](./redemarrages.md).
+
+La cause n'est pas connue.
+
+### Un bruit de moteur pendant les lectures {#bruit}
+
+**Mesuré** avec la même chaîne et un micro posé à côté : un bruit de 1,0 à 2,2 kHz apparaît dès que la carte lit les modules, en Arduino comme en MicroPython, alors qu'aucune commande n'est envoyée au vibreur, au relais ni au servomoteur. L'enregistrement montre des sons de 0,2 à 1,3 s dont la fréquence monte en 100 ms puis se stabilise : la signature d'un moteur, pas d'un relais. Il y a du son pendant 59 % du temps à 10 lectures par seconde, 20 % à 2 lectures par seconde, et 0 à 3 % au repos. L'accéléromètre du kit le perçoit aussi.
+
+**Supposé** : ce bruit vient du vibreur. À confirmer en refaisant l'essai sans lui. Suivi : [micropython-steami-lib#855](https://github.com/steamicc/micropython-steami-lib/issues/855).
 
 ## Servomoteur à deux sorties {#servo}
 
@@ -131,7 +166,16 @@ Le module annonce **deux services servomoteur**, un par sortie (relevé). Les bi
 
 La bibliothèque écrit l'angle avant d'activer la sortie, pour que le bras aille directement à sa place.
 
-**Aucun servomoteur n'a encore été branché** : les essais ne vérifient que les réponses du module. À confirmer : la sortie qui correspond au premier service, la plage d'angle réelle, et la position à 0°, 90° et 180°.
+**Aucun servomoteur n'a encore été branché** : les essais ne vérifient que les réponses du module. Relevé sans servomoteur : le registre d'angle rend 0 après une écriture de −30 ou −45, et 180 après 181, 200 ou 360. Le module borne donc l'angle entre 0° et 180°.
+
+Après un redémarrage du module :
+
+- en MicroPython, le dernier angle puis l'activation sont réécrits en arrière-plan pour chaque sortie, sans appel du programme, seulement si le module avait accusé réception des deux avant de redémarrer. Un angle ou une activation que le module n'a pas accusé est oublié : la sortie reste coupée jusqu'au prochain appel. Ces trames partent sans accusé ; si celle de l'angle se perd et que celle de l'activation arrive, le servomoteur est alimenté à l'angle de départ de son module. Le premier appel d'une méthode réécrit ensuite l'angle et l'activation, avec accusé ;
+- en Arduino, le dernier angle puis l'activation sont réécrits, avec accusé, au premier appel d'une méthode de l'objet, n'importe laquelle, `isConnected()` comprise. L'activation ne part qu'une fois l'angle accusé ; sinon l'angle est réécrit à l'appel suivant. Seul le module qui avait reçu cet angle le retrouve : le bras d'un module branché à sa place ne bouge pas avant le prochain `setAngle()`. Sans appel, rien n'est réécrit et la sortie reste coupée. Le renvoi en arrière-plan est en cours ([arduino-steami-lib#725](https://github.com/steamicc/arduino-steami-lib/pull/725)).
+
+Voir [Modules qui redémarrent](./redemarrages.md#rattrapage).
+
+**À confirmer** : la sortie qui correspond au premier service, la plage d'angle réelle d'un servomoteur, et la position à 0°, 90° et 180°.
 
 ## Ruban de LED {#strip}
 
@@ -143,7 +187,9 @@ Le ruban se commande par de petits programmes lumineux (commande `0x81`), qui re
 | `0x007`  | courant maximal | 200 mA            |
 | `0x081`  | nombre de LED   | 15                |
 
-La bibliothèque limite le courant des LED à 60 mA, partagés avec les anneaux. Ce plafond est un choix de la bibliothèque, pas une garantie : le courant réellement disponible sur le connecteur de la carte est estimé entre 20 et 50 mA, voir [Alimentation](./alimentation.md#courant). Pour un ruban, brancher un module Power. Le module commande **32 LED au plus** (mesuré) : une longueur plus grande est acceptée, puis relue à 32. La bibliothèque accepte jusqu'à 75, pour qu'une image entière tienne dans une trame, sans prévenir de cette limite, et attend l'accusé de réception de chaque image.
+La bibliothèque limite le courant des LED à 60 mA, partagés à parts égales avec les anneaux (voir [Ce que les bibliothèques règlent](./kit-a.md#budget)). Ce plafond est un choix de la bibliothèque, pas une garantie : le courant réellement disponible sur le connecteur de la carte est estimé entre 20 et 50 mA, voir [Alimentation](./alimentation.md#courant). Pour un ruban, brancher un module Power. Le module commande **32 LED au plus** (mesuré) : une longueur plus grande est acceptée, puis relue à 32. La bibliothèque accepte jusqu'à 75, pour qu'une image entière tienne dans une trame, sans prévenir de cette limite, et attend l'accusé de réception de chaque image.
+
+Une image part dans une seule commande `0x81`, sous la forme d'un programme lumineux : `D0 C0`, le nombre de LED, trois octets par LED, puis `D5 00` pour l'afficher. Après un redémarrage du module, la bibliothèque Arduino réécrit au premier appel d'une méthode la longueur (si le croquis en a déclaré une et que le module en rend une autre), la luminosité, le courant maximal puis la dernière image, comme pour l'[anneau](./kit-a.md#budget) ; sans appel, rien n'est réécrit. La bibliothèque MicroPython réécrit en arrière-plan la longueur (si un appel du programme avait dû l'écrire), la luminosité, le courant maximal puis la dernière image, comme pour l'anneau. Un ruban qui redémarre parce que son image demande trop de courant est réécrit trois fois, à 2 s d'écart, puis laissé éteint en MicroPython ; en Arduino, il l'est à chaque redémarrage, tant que le croquis appelle son objet. Dans les deux cas, brancher un module Power.
 
 **Aucun ruban n'a encore été vu allumé.** À confirmer : l'accusé de réception d'une image par le vrai module et la lumière obtenue avec 60 mA. Écrire la longueur ne fait pas redémarrer le module (mesuré).
 
@@ -158,9 +204,17 @@ Un module Power compte pour **deux appareils** sur le bus, un par canal (relevé
 
 Il diffuse aussi à tous les modules d'alimentation une trame de coordination, environ deux fois par seconde (relevé).
 
-Une partie de ces trames arrive avec un CRC faux : le 11ᵉ octet vaut `0xFE` au lieu de `0xAA`, toujours au même endroit (relevé en écoutant la ligne, sur une V1c et une V1b). Ce n'est pas une panne. Dans le [programme de référence de Microsoft](https://github.com/microsoft/jacdac-padauk/blob/main/jd/jdheader.asm), un canal qui reconnaît la trame de l'autre ouvre son interrupteur sur la ligne de données pendant sept bits. La trame devient illisible de l'autre côté, et les deux canaux peuvent alimenter en même temps. Le programme de KittenBot n'est pas public : qu'il reprenne ce mécanisme est une déduction. Les bibliothèques ignorent ces trames, comme toute trame au CRC faux.
+Une partie de ces trames arrive avec un CRC faux : le 11ᵉ octet vaut `0xFE` au lieu de `0xAA`, toujours au même endroit (relevé en écoutant la ligne, sur une V1c et une V1b). Une trame altérée relevée :
 
-Il n'existe pas de méthode pour le couper. Quand il alimente seul la chaîne, lui écrire « non autorisé » le coupe aussi, et il ne revient qu'après avoir débranché puis rebranché son chargeur (relevé).
+```text
+15 59 04 05 5A C9 A4 1F AA AA FE AA 00 3D 80 00
+```
+
+Ce n'est pas une panne. Dans le [programme de référence de Microsoft](https://github.com/microsoft/jacdac-padauk/blob/main/jd/jdheader.asm), un canal qui reconnaît la trame de l'autre ouvre son interrupteur sur la ligne de données pendant sept bits. La trame devient illisible de l'autre côté, et les deux canaux peuvent alimenter en même temps. Le programme de KittenBot n'est pas public : qu'il reprenne ce mécanisme est une déduction. Les bibliothèques ignorent ces trames, comme toute trame au CRC faux.
+
+Les bibliothèques n'ont pas de méthode pour le couper. Écrire 0 dans le registre `0x001` le coupe bien (relevé), mais quand il alimente seul la chaîne il se coupe lui aussi, et ne revient qu'après avoir débranché puis rebranché son chargeur (relevé).
+
+Le module Power est le plus stable de la chaîne : un seul redémarrage en 12 min de comptage, et aucune réaction aux essais de forme de trame qui font redémarrer les autres modules (voir [Ce que tolèrent les vrais modules](./tolerances.md)).
 
 Branché sur un chargeur, avec un câble sans conducteur 5 V vers la carte, il a alimenté seul une chaîne de neuf modules du kit A pendant 90 s sans redémarrage, une fois retirés deux Keycap Button fragiles. Avec ces deux boutons, les redémarrages continuaient : un module Power ne les supprime donc pas tous. Le détail est dans [Modules qui redémarrent](./redemarrages.md#alimentation). Sans module Power, la bibliothèque invite à le brancher (message J05) à la première utilisation d'un relais, d'un servomoteur ou d'un ruban de LED.
 
@@ -174,22 +228,71 @@ Le registre `0x101` donne la distance, en mètres, u16.16 (norme). La classe est
 Le capteur apparaît brièvement, puis se tait, voyant éteint. Les autres modules de la chaîne continuent de fonctionner, et la distance lue vaut alors `nan`. Suivi : [micropython-steami-lib#866](https://github.com/steamicc/micropython-steami-lib/issues/866).
 :::
 
-Relevé avec deux exemplaires, sur une V1c et sur une V1b, chaque fois avec un module Power sur la chaîne :
+**Mesuré** avec deux exemplaires, sur une V1c et sur une V1b, chaque fois avec un module Power sur la chaîne :
 
-- deux apparitions enregistrées, où le capteur émet moins d'une seconde (la bibliothèque le déclare disparu 2 s après sa dernière trame) ;
-- lors de l'une d'elles, des lectures de 0 cm puis 579 cm, dont la justesse n'a pas été contrôlée.
+- les deux capteurs restent éteints, branchés seuls à tour de rôle ou au milieu d'une chaîne dont les autres modules fonctionnent. Le câble est donc hors de cause ;
+- deux apparitions d'un même exemplaire sont enregistrées dans les journaux d'écoute de la V1b. La bibliothèque déclare un module disparu 2 s après sa dernière trame :
 
-Sur une micro:bit, le capteur fonctionne. La [trace publique](https://github.com/microsoft/jacdac/issues/1353), relevée sur une autre carte, montre 10 redémarrages en 27 s, chacun peu après une diffusion de la carte hôte.
+| Apparition                             | Lectures                                   | Déclaré disparu |
+| -------------------------------------- | ------------------------------------------ | --------------- |
+| à 160,7 s                              | 0,0 cm, puis 579,3 cm, plus rien à 161,3 s | à 163,3 s       |
+| à 54,8 s, compteur de redémarrages à 1 | non enregistrées                           | à 57,5 s        |
 
-La cause n'est pas connue. Deux pistes, non vérifiées : une trame adressée à tout un groupe de modules, comme celle du module Power, ferait planter son programme ; ou le 5 V du connecteur ne lui suffirait pas. À essayer en premier : le capteur seul, sans module Power.
+La justesse des deux lectures n'a pas été contrôlée. Le capteur peut donc démarrer sur la STeaMi et envoyer une mesure, puis il s'arrête.
+
+Sur une micro:bit, le capteur fonctionne. La [trace publique](https://github.com/microsoft/jacdac/issues/1353), relevée sur une autre carte, le montre pourtant instable. Sur les 27 s où il est présent :
+
+- il redémarre 10 fois, les autres modules jamais ;
+- sa première annonce arrive chaque fois 234 à 279 ms après une diffusion de la carte hôte, envoyée toutes les 510 ms environ ;
+- environ une diffusion sur cinq est suivie d'un redémarrage.
+
+La carte hôte de cette trace envoie son annonce et une commande `reset_in` à quelques millisecondes d'écart : la trace ne dit pas laquelle des deux compte.
+
+La cause n'est pas connue. Deux pistes, toutes deux **supposées** :
+
+1. Une trame adressée à tout un groupe de modules ferait planter le programme du capteur. Le module Power en envoie environ deux par seconde, et les deux chaînes essayées en avaient un. Reste inexpliqué : sur la micro:bit le capteur repart à chaque fois, sur la STeaMi il reste muet.
+2. Le 5 V du connecteur ne lui suffirait pas. C'est moins probable : le module Power alimentait les chaînes, et la puce de mesure vue sur le module (RCWL-9610) ne demande que 2 à 3 mA, dès 2,8 V.
+
+Ni le schéma ni le firmware de ce module ne sont publics. Aucun des essais prévus n'est encore fait ; dans l'ordre :
+
+1. le capteur seul sur la STeaMi, sans module Power ;
+2. puis avec le module Power ajouté ;
+3. le capteur et le module Power sur son chargeur, sans aucune carte ;
+4. le capteur alimenté par l'adaptateur du micro:bit, relié à la STeaMi par un câble sans 5 V ;
+5. le même capteur sur le micro:bit, avec et sans module Power.
+
+## Ce que ces modules tolèrent {#tolerances}
+
+Deux points propres au kit B :
+
+- sans impulsion de fin, les capteurs du kit B ne répondent presque jamais à une question, alors que les modules du kit A y répondent. Les nombres sont dans [Ce que tolèrent les vrais modules](./tolerances.md#fin) ;
+- cinq modules de la chaîne ont redémarré ensemble en une demi-seconde, à trois reprises (une fois en Arduino, deux en MicroPython), sans que l'incident puisse être provoqué à la demande. **Supposé** : une chute du 5 V de la ligne, ou le flash d'une autre carte branchée sur le même concentrateur USB. Le détail est dans [Modules qui redémarrent](./redemarrages.md).
 
 ## Ce qui n'a pas été relevé sur ce kit
 
 L'intervalle d'annonce, la réponse à la demande d'annonce, la copie des événements et la signification du voyant ont été relevés sur le [kit A](./kit-a.md). Ils restent à confirmer sur les modules du kit B.
 
+Essais au banc encore à faire, suivis dans [micropython-steami-lib#869](https://github.com/steamicc/micropython-steami-lib/issues/869) :
+
+| Module        | Essai                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| Accelerometer | Les six positions avec les noms corrigés, une chute libre, les gestes en Arduino              |
+| Env Sensor    | Température et humidité face à une référence, première lecture après un démarrage à froid     |
+| Relay         | Besoin d'un module Power, disparition du message J05 quand il est branché                     |
+| Haptic Output | Vibrations de plus de 2 s, besoin d'un module Power                                           |
+| Servo         | Un vrai servomoteur sur chaque sortie, la sortie du premier service, les angles 0°, 90°, 180° |
+| RGB Strip     | Un vrai ruban, la lumière obtenue avec 60 mA                                                  |
+| Power         | Une surcharge                                                                                 |
+| Tous          | Les mêmes essais sur une V1c                                                                  |
+
+Les suites de tests et leurs résultats sont décrits dans [Essayer la bibliothèque](./essais.md).
+
 ## Voir aussi
 
 - [Les modules du kit A](./kit-a.md) : le comportement relevé sur les six premiers modules.
+- [Les modules du Climate Action Kit](./kit-climat.md) : les modules de Forward Education, pas encore essayés.
 - [Alimentation](./alimentation.md) : le courant que la carte peut fournir.
 - [Émulateur de modules](./emulateur.md) : les modules du kit B simulés par une seconde STeaMi.
-- [Essais au banc restants](https://github.com/steamicc/micropython-steami-lib/issues/869).
+
+[pysensor]: https://github.com/steamicc/micropython-steami-lib/blob/main/lib/jacdac/jacdac_sensor.py
+[sensor]: https://github.com/steamicc/arduino-steami-lib/blob/main/lib/jacdac/src/JacdacSensorModule.cpp

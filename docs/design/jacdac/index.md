@@ -1,14 +1,18 @@
 ---
 title: Jacdac en détail
 sidebar_position: 20
-description: "Le fonctionnement de Jacdac sur la STeaMi pour qui développe un pilote ou cherche une panne : la norme expliquée, le câblage, l'alimentation et les mesures."
+description: "Le fonctionnement de Jacdac sur la STeaMi pour qui développe un pilote ou cherche une panne : la norme expliquée, le câblage, l'alimentation, les quatre piles logicielles, les outils et les mesures."
 ---
+
+<!-- cspell:ignore jacdac KittenBot Vittascience MakeCode CODAL -->
 
 # Jacdac en détail
 
 Cette section s'adresse à qui veut comprendre ce qui se passe sur la ligne Jacdac : écrire un pilote, ajouter un module, chercher une panne ou préparer une évolution de la carte. Elle demande des bases d'électronique et de liaison série.
 
-Pour simplement utiliser les modules, elle n'est pas nécessaire : la section [Jacdac en MicroPython](/docs/software/micropython/parcours/jacdac) suffit.
+Elle couvre les quatre piles logicielles qui parlent Jacdac sur la carte (la bibliothèque MicroPython, la bibliothèque Arduino, MakeCode et CODAL en C++) et les outils qui les entourent : émulateur de modules, suites d'essais, analyseur, tableau de bord et simulateurs.
+
+Pour seulement utiliser les modules, les sections [Jacdac en MicroPython](../../software/micropython/parcours/jacdac/index.md) et [Jacdac en Arduino](../../software/arduino/parcours/jacdac/index.md) suffisent.
 
 ## Jacdac en quelques phrases
 
@@ -35,17 +39,64 @@ Les pages distinguent quatre sortes d'affirmations :
 
 Les mesures portent sur quelques exemplaires des deux kits de KittenBot (A et B). Elles ne disent rien des modules d'autres fabricants.
 
+## Quelle bibliothèque dans quel outil {#outils}
+
+Les outils ne font pas tous tourner le même code sur la carte. Avant de comparer deux comportements, vérifier d'où vient la bibliothèque.
+
+| Outil                                        | Ce qui parle Jacdac sur la carte                                                                | À savoir                                                                                                                                                                                                                                                                                    |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Firmware MicroPython installé depuis le wiki | La base de la bibliothèque `jacdac`, dans le firmware, et un pilote par module, installé à part | Voir [La bibliothèque MicroPython en détail](./micropython.md)                                                                                                                                                                                                                              |
+| Éditeur python.steami.cc                     | La même bibliothèque : l'éditeur installe les pilotes qu'un programme demande                   | Son simulateur exécute la vraie bibliothèque sur une ligne simulée, voir [Analyseur, tableau de bord, simulateurs](./outils-navigateur.md)                                                                                                                                                  |
+| Croquis Arduino, bibliothèque STeaMi         | La bibliothèque Arduino, compilée avec le croquis                                               | Voir [La bibliothèque Arduino en détail](./arduino.md)                                                                                                                                                                                                                                      |
+| Éditeur Vittascience                         | Un firmware et une bibliothèque MicroPython plus anciens, embarqués par l'éditeur               | Sans deux correctifs de redémarrages ([micropython-steami-lib#919](https://github.com/steamicc/micropython-steami-lib/pull/919), [micropython-steami-lib#920](https://github.com/steamicc/micropython-steami-lib/pull/920)). Relevé sur le dépôt de l'éditeur, version en ligne à confirmer |
+| Éditeur makecode.steami.cc                   | La pile de MakeCode, sans rapport avec les deux bibliothèques                                   | Voir [Jacdac sous MakeCode et CODAL](./makecode-codal.md)                                                                                                                                                                                                                                   |
+| Programme universel proposé par le wiki      | Un programme MakeCode déjà compilé                                                              | Compilé avant que les piles partagent une même adresse pour le tampon lu par USB : les pages regardent les deux adresses, voir [Lire les trames par USB](./pont-usb.md)                                                                                                                     |
+| Programme CODAL en C++                       | La pile CODAL, de la même famille que celle de MakeCode                                         | Voir [Jacdac sous MakeCode et CODAL](./makecode-codal.md)                                                                                                                                                                                                                                   |
+
+## Quel outil pour quelle question {#questions}
+
+| Question                                                   | Outil                                                                                               | Page                                                                                                        |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Quelle forme ont les trames sur la ligne, en microsecondes | L'émulateur Arduino et sa commande `physical on`, ou la capture mesurée de l'analyseur de l'éditeur | [Émulateur de modules](./emulateur.md), [Analyseur, tableau de bord, simulateurs](./outils-navigateur.md)   |
+| Quels modules le programme voit, et avec quelles valeurs   | Le tableau de bord du wiki ou le panneau des modules de l'éditeur, qui lisent les trames par USB    | [Lire les trames par USB](./pont-usb.md), [Analyseur, tableau de bord, simulateurs](./outils-navigateur.md) |
+| Essayer un programme sans carte ni module                  | Le simulateur de l'éditeur, ou les tests sur ordinateur                                             | [Analyseur, tableau de bord, simulateurs](./outils-navigateur.md), [Essayer la bibliothèque](./essais.md)   |
+| Répéter exactement le même geste, ou provoquer une panne   | L'émulateur de modules, sur une seconde STeaMi                                                      | [Émulateur de modules](./emulateur.md)                                                                      |
+| Un pilote fonctionne-t-il sur de vrais modules             | Les suites matérielles, au banc                                                                     | [Essayer la bibliothèque](./essais.md)                                                                      |
+| Un module redémarre-t-il                                   | Le comptage par le compteur d'annonces                                                              | [Modules qui redémarrent](./redemarrages.md)                                                                |
+| Une durée est-elle acceptée par les vrais modules          | Les mesures déjà faites                                                                             | [Ce que tolèrent les vrais modules](./tolerances.md)                                                        |
+
+Aucun outil sans vrai module ne reproduit le programme des modules KittenBot, leur alimentation ni leurs redémarrages.
+
 ## Les pages
 
-1. [La ligne de données](./ligne.md) : un seul fil pour tous, et la forme d'une trame.
-2. [Trames, services et événements](./trames.md) : le contenu des messages, décodé octet par octet.
-3. [Alimentation](./alimentation.md) : ce que demande la norme et ce que fournit le rail 5 V de la carte.
-4. [Émettre et recevoir avec la STeaMi](./steami.md) : câblage, réglages du STM32WB55 et pièges.
-5. [De la norme au code](./implementation.md) : où chaque notion se trouve dans les bibliothèques, et comment ajouter un module.
-6. [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
-7. [Les modules du kit B](./kit-b.md) : capteurs, actionneurs et alimentation, ce qui est relevé et ce qui reste à confirmer.
-8. [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
-9. [Émulateur de modules](./emulateur.md) : une seconde STeaMi joue le rôle des modules, pilotée depuis un ordinateur.
+La norme et la carte :
+
+- [La ligne de données](./ligne.md) : un seul fil pour tous, et la forme d'une trame.
+- [Trames, services et événements](./trames.md) : le contenu des messages, décodé octet par octet.
+- [Alimentation](./alimentation.md) : ce que demande la norme et ce que fournit le rail 5 V de la carte.
+- [Émettre et recevoir avec la STeaMi](./steami.md) : câblage, rôle des broches et durées sur la ligne, pile par pile.
+- [Ce que tolèrent les vrais modules](./tolerances.md) : les durées de trame que les modules acceptent ou refusent, et les règles qui en découlent.
+
+Le code :
+
+- [De la norme au code](./implementation.md) : où chaque notion se trouve dans les bibliothèques, et comment ajouter un module.
+- [La bibliothèque MicroPython en détail](./micropython.md) : fichiers, port, envoi, réception, bus et portage.
+- [La bibliothèque Arduino en détail](./arduino.md) : la ligne, le DMA, les interruptions, et ce qui diffère de MicroPython.
+- [Jacdac sous MakeCode et CODAL](./makecode-codal.md) : les deux piles reprises du micro:bit et le programme universel.
+- [Lire les trames par USB](./pont-usb.md) : le tampon qu'une page web lit dans la mémoire de la carte.
+
+Les modules :
+
+- [Les modules du kit A](./kit-a.md) : services, registres et comportements relevés.
+- [Les modules du kit B](./kit-b.md) : capteurs, actionneurs et alimentation, ce qui est relevé et ce qui reste à confirmer.
+- [Les modules du kit climat](./kit-climat.md) : le Climate Action Kit et le capteur de pH, écrits d'après la norme et pas encore essayés.
+- [Modules qui redémarrent](./redemarrages.md) : causes, déroulé de l'enquête, essais qui restent et méthode de recherche.
+
+Les outils :
+
+- [Émulateur de modules](./emulateur.md) : une seconde STeaMi joue le rôle des modules, pilotée depuis un ordinateur.
+- [Essayer la bibliothèque](./essais.md) : tests sur ordinateur, scénarios sur l'émulateur, suites sur de vrais modules, et ce qui reste à essayer.
+- [Analyseur, tableau de bord, simulateurs](./outils-navigateur.md) : d'où viennent les trames que chaque outil montre, et ce qu'il ne voit pas.
 
 ## Sources de la norme
 
