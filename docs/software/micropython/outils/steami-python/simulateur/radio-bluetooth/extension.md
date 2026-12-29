@@ -15,7 +15,7 @@ Un appareil virtuel est une **extension** : un fichier `extension.mjs`, que chac
 2. Coller l'adresse du dépôt donnée par l'enseignant, puis cliquer sur **Ajouter**. Les dépôts publics de GitHub, GitLab, Codeberg et de la forge des communs numériques éducatifs (`forge.apps.education.fr`) sont acceptés.
 3. L'appareil apparaît avec la mention **Extension personnelle** et l'adresse d'où il vient. **Mettre à jour** charge sa dernière version.
 
-![L'onglet Voisins après le choix Ajouter par une adresse… : le champ Adresse du dépôt de l'extension, rempli avec https://github.com/compte/station-meteo, et les boutons Ajouter et Annuler](/img/software/steami-python/simulateur-extension.webp)
+![L'onglet Voisins après le choix Ajouter par une adresse… : le champ Adresse du dépôt de l'extension, rempli avec l'adresse d'un dépôt GitHub nommé station-meteo, et les boutons Ajouter et Annuler](/img/software/steami-python/simulateur-extension.webp)
 
 L'extension reste ensuite dans le menu, sous **Mes extensions**. Elle s'exécute à part, sans accès aux projets ni à Internet.
 
