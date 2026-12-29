@@ -158,7 +158,7 @@ Sur cette page :
 
 Les mesures données en exemple dans les fiches sont **simulées** : chaque page le dit, et propose les fichiers à télécharger. Elles servent à préparer la séance ou à s'exercer au tableur, pas à connaître le résultat d'une vraie expérience.
 
-Les programmes des activités avec la carte seule ou le kit A ont démarré sur une vraie carte, mais les expériences n'ont pas encore été faites en entier. Ceux du kit B n'ont tourné qu'avec des modules imités, et ceux du Climate Action Kit seulement en simulation. Les trois relevés longs « Niveau sonore », « Confort des pièces » et « Chambre la nuit » ont été essayés sur une vraie carte, mais pas encore avec une classe. Le début de chaque fiche le précise.
+Les programmes des activités avec la carte seule ou le kit A ont démarré sur une vraie carte, mais les expériences n'ont pas encore été faites en entier. Ceux du kit B n'ont tourné qu'avec des modules imités, et ceux du Climate Action Kit seulement en simulation, sauf « Assèchement d'un sol », qui a démarré sur une vraie carte. Les trois relevés longs « Niveau sonore », « Confort des pièces » et « Chambre la nuit » ont été essayés sur une vraie carte, mais pas encore avec une classe. Le début de chaque fiche le précise.
 
 :::
 

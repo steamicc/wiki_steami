@@ -82,10 +82,6 @@ Le programme tient en trois fichiers. C'est trop pour le bouton **Essayer sur la
 2. Ouvrir [le programme dans STeaMi Python](https://python.steami.cc/?exemple=exao/station-meteo), l'[éditeur en ligne](../../micropython/outils/steami-python/index.md), puis cliquer sur **Ouvrir dans un nouveau projet**. Les trois fichiers, `main.py`, `releve.py` et `suivi.py`, arrivent ensemble.
 3. Connecter la carte et cliquer sur **Envoyer** (voir [Envoyer sur la carte](../../micropython/outils/steami-python/carte.md#envoyer-sur-la-carte)). L'éditeur installe aussi `jacdac`, la bibliothèque qui permet à la carte de parler aux modules. Le programme remplace celui que la carte contenait.
 
-{/*
-EN ATTENTE : essayer l'envoi des trois fichiers sur une carte
-*/}
-
 ### Voir la station réagir
 
 [![La carte vue de face. L'écran montre une grandeur à la fois. La croix, en bas à gauche, passe de la température à l'humidité, à la pression, au vent puis à la lumière. Le bouton A démarre le relevé, puis le met en pause](/img/diagrams/exao-station-meteo-ecran.svg)](pathname:///img/diagrams/exao-station-meteo-ecran.svg)
