@@ -69,7 +69,7 @@ Le site est déployé automatiquement sur **GitHub Pages** à chaque push sur `m
 
 ## Simulateur
 
-<!-- cspell:ignore recuperer -->
+<!-- cspell:ignore recuperer epinglages -->
 
 Le bouton **Simuler** de certains programmes MicroPython les lance dans une carte simulée, sans quitter la page. Cette carte est une page construite par l'[éditeur en ligne](https://github.com/steamicc/micropython-steami-editor), livrée dans l'archive `steami-demo-<version>.zip` de ses releases.
 
