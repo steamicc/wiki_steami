@@ -66,7 +66,7 @@ Les autres messages possibles :
 
 `bridge.begin()` vérifie ensuite que le DAPLink répond. La fonction `printHex()` de l'exemple écrit chaque octet en hexadécimal sur deux chiffres, précédé de `0x`. L'adresse affichée est la constante `DAPLINK_BRIDGE_DEFAULT_ADDR` du driver, et non une valeur lue sur la carte ; l'identifiant, lui, est relu avec `deviceId()`.
 
-`readError()` lit le registre d'erreur, ce qui le remet à 0. Le programme ajoute `bad-parameter` si le bit 0 est à 1 et `command-failed` si le bit 7 est à 1. Le firmware efface aussi ce bit 7 à chaque nouvelle commande, lectures de registre comprises : la ligne affiche donc en général `0x00`.
+`readError()` lit le registre d'erreur, ce qui le remet à 0. Le programme ajoute `bad-parameter` si le bit 0 est à 1 et `command-failed` si le bit 7 est à 1. Le firmware garde le bit 7 jusqu'à cette lecture, ou jusqu'à la prochaine écriture, lecture de bloc ou lecture de nom : la ligne affiche `0x00` si aucune commande n'a échoué depuis la lecture précédente.
 
 `hasConfigZone()` décide si la zone peut être lue. Si elle est là, `readConfig()` la lit dans le tableau `zone` de 1024 octets, et la fonction `printZone()` de l'exemple l'écrit caractère par caractère, en remplaçant par un point chaque octet hors de l'intervalle allant de l'espace à `~`. `readConfig()` ne signale pas d'erreur de lecture : quand un bloc n'arrive pas (DAPLink occupé, erreur I²C), elle renvoie les octets des blocs déjà lus, soit 0, 255, 510, 765 ou 1020 octets. Le driver ne peut pas distinguer ces cas d'une zone qui finit là : c'est pourquoi le programme ajoute une remarque après 0 octet et après un multiple de 255.
 
