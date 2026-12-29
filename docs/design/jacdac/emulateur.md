@@ -268,7 +268,7 @@ Trois secondes plus tard, le curseur disparaît ; il revient cinq secondes aprè
 
 ## Lancer les scénarios automatiques
 
-Chaque bibliothèque a une suite de scénarios qui pilote l'émulateur et vérifie ce que voit la carte à tester : 22 scénarios pour MicroPython, 24 pour Arduino. Dans le dépôt de la bibliothèque, avec le câble en place :
+Chaque bibliothèque a une suite de scénarios qui pilote l'émulateur et vérifie ce que voit la carte à tester : 22 scénarios pour MicroPython, 25 pour Arduino. Dans le dépôt de la bibliothèque, avec le câble en place :
 
 ```bash
 make test-jacdac-emulated PORT=<carte à tester> EMULATOR_PORT=<carte émulateur>

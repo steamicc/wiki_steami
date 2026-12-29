@@ -58,7 +58,7 @@ Une seconde STeaMi joue les modules, décrite dans [Émulateur de modules](./emu
 make test-jacdac-emulated PORT=<carte à tester> EMULATOR_PORT=<carte émulateur>
 ```
 
-La commande est la même dans les deux dépôts. La suite MicroPython compte 22 scénarios, la suite Arduino 24. Les scénarios communs ont le même contenu, instruction pour instruction : les deux bibliothèques sont tenues au même comportement.
+La commande est la même dans les deux dépôts. La suite MicroPython compte 22 scénarios, la suite Arduino 25. Les scénarios communs ont le même contenu, instruction pour instruction : les deux bibliothèques sont tenues au même comportement.
 
 | Scénarios                                                 | Ce qui est vérifié                                                                    |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -72,7 +72,7 @@ La commande est la même dans les deux dépôts. La suite MicroPython compte 22 
 | Kit B, capteur à ultrasons, Climate Action Kit, pH Sensor | Chaque pilote lit et commande son module émulé                                        |
 | Trafic et forme des trames d'une boucle de lecture        | Voir ci-dessous                                                                       |
 
-Un scénario n'existe qu'en MicroPython : un bouton choisi, rendu par `release()`, puis choisi de nouveau. Trois n'existent qu'en Arduino : `frame_shape_under_interrupts`, `frames_in_a_row_stay_apart` et `servo_angles`, les deux butées du Servo.
+Un scénario n'existe qu'en MicroPython : un bouton choisi, rendu par `release()`, puis choisi de nouveau. Quatre n'existent qu'en Arduino : `frame_shape_under_interrupts`, `frames_in_a_row_stay_apart`, `servo_angles` (les deux butées du Servo) et `restarted_ring_is_written_again_without_a_call` (l'image d'un anneau redémarré réécrite sans appel du croquis).
 
 ### Ce qui est exigé de la forme des trames {#forme}
 

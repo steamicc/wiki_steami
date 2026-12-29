@@ -49,7 +49,7 @@ La réception passe par DMA1 canal 2, en mode circulaire, dans un anneau de 512 
 
 ### Écoute en arrière-plan
 
-Les interruptions « moitié » et « fin » du DMA de réception tombent tous les 256 octets reçus et appellent `Jacdac.pollFromIsr()` à la priorité la plus basse. Aucune minuterie matérielle n'est prise. `pollFromIsr()` ne fait rien tant qu'une méthode publique tient le bus (classe `Guard`, compteur `_busy`).
+Les interruptions « moitié » et « fin » du DMA de réception tombent tous les 256 octets reçus et appellent `Jacdac.tickFromIsr()` à la priorité la plus basse. Cette fonction lit la ligne (`pollFromIsr()`), puis envoie une trame au plus : l'annonce de la carte si elle est due, sinon la trame suivante d'une [réécriture après un redémarrage](#modules-redemarres). Aucune minuterie matérielle n'est prise. `tickFromIsr()` ne fait rien tant qu'une méthode publique tient le bus (classe `Guard`, compteur `_busy`).
 
 Deux conséquences pour un croquis :
 
@@ -227,21 +227,47 @@ Le tic système (1 ms, `HAL_SYSTICK_Callback()`) lève l'interruption de DMA1 ca
 
 Un croquis qui ne lâche jamais le bus s'annonce quand même : `write()` envoie l'annonce due avant chaque trame, et `keepAnnouncing()` sert aux méthodes qui tiennent le bus longtemps sans émettre, comme `choose()` en attente d'un appui.
 
-## Modules partis, revenus, redémarrés
+## Modules partis, revenus, redémarrés {#modules-redemarres}
 
 Un appareil est oublié après 2 000 ms sans annonce (`JACDAC_GONE_MS`). Le contrôle est fait toutes les 200 ms (`JACDAC_CHECK_MS`), après la lecture du bus. Son attribution à un objet est gardée : rebranché, il revient au même objet, et aucun autre objet ne le prend entre-temps.
 
 Un redémarrage se voit au compteur de l'annonce (4 bits bas), plus petit que le précédent. L'entrée de l'appareil est remise à zéro avec une nouvelle « génération » (16 bits, jamais 0), et le compteur d'événements de ses abonnements redevient inconnu. Au prochain appel d'une méthode, `bind()` voit la génération changée, relit les index de service et relance `configure()`, à chaque appel jusqu'à ce que toute la configuration ait eu ses réponses.
 
-`configure()` réécrit les réglages, puis la dernière image d'un anneau ou d'un ruban (`JacdacPixels::configure()`), ou le dernier angle d'un servomoteur suivi de l'activation de sa sortie (`JacdacServo::configure()`). Il ne referme pas un relais et ne rejoue pas une vibration. Le détail et les cas particuliers sont dans [Modules qui redémarrent](./redemarrages.md#arduino-prochain-appel). Rien n'est réécrit sans appel d'une méthode : la réécriture en arrière-plan de la bibliothèque MicroPython n'existe pas ici ([arduino-steami-lib#725](https://github.com/steamicc/arduino-steami-lib/pull/725), en cours).
+Ce que la carte avait écrit au module est alors réécrit de deux façons : en arrière-plan, sans appel du croquis, puis au prochain appel d'une méthode de l'objet.
+
+### Réécriture en arrière-plan {#reecriture-arriere-plan}
+
+Chaque pilote confie au bus la liste de ses écritures par `JacdacBus::keepState()`, dans un `JacdacState` par service : quatre écritures au plus pour un anneau ou un ruban (longueur d'un ruban, luminosité, plafond de courant, image), deux pour une sortie de servomoteur (angle, activation), une par service d'un capteur qui dort (réveil). Le relais et le vibreur n'en confient aucune. Ces fonctions sont internes à la bibliothèque.
+
+`announce()` appelle `queueReplays()` quand un appareil redémarre, ou revient sur la ligne après avoir été oublié. `replayOne()` envoie ensuite ces écritures depuis `tickFromIsr()`, donc depuis l'interruption de DMA1 canal 2, sans exécuter de code des pilotes :
+
+- une trame par interruption, et une toutes les 50 ms au plus (`JACDAC_REPLAY_STEP_MS`). La première part 50 ms au plus tôt après la lecture de l'annonce ;
+- toute la liste, depuis sa première écriture. Un redémarrage vu au milieu d'une réécriture l'arrête, et la liste entière repart plus tard ;
+- avec le seul drapeau commande, donc sans accusé de réception ;
+- jamais pendant qu'une méthode publique tient le bus, qu'un `get()` ou un `set()` attend sa réponse, qu'une trame arrive, ni moins de 1 ms après une trame de la carte. L'annonce de la carte passe avant ;
+- avant chaque trame, l'appareil doit être sur la ligne et annoncer la même classe de service au même index. Sinon l'état gardé est oublié jusqu'au prochain appel de l'objet ;
+- 2 s au moins (`JACDAC_REPLAY_APART_MS`) entre la dernière trame réécrite après un redémarrage et la réécriture suivante du même service ;
+- trois réécritures de suite au plus (`JACDAC_REPLAY_ROW`). Le compte repart après un appel du croquis dont le module accuse toutes les écritures.
+
+Une écriture du croquis qu'un anneau, un ruban ou un capteur n'accuse pas est réécrite de la même façon, 50 ms plus tard, avec toute la liste et sans attendre les 2 s. Elle compte parmi les trois. Un angle ou une activation qu'un servomoteur n'accuse pas n'est jamais confié à l'arrière-plan.
+
+Le tic système lève l'interruption de DMA1 canal 2 quand une réécriture est due (`replayDue()`), comme pour l'annonce. Tant que le croquis n'appelle rien, la ligne n'est lue qu'à ces interruptions : l'annonce d'un redémarrage est lue au plus tard 0,5 s après son arrivée, avec l'annonce de la carte.
+
+**Conception** : ces délais et ces bornes sont ceux du code et de ses tests natifs. D'après le [README][readme], l'image d'un anneau revient 0,2 à 0,7 s après l'annonce du redémarrage, et une trame réécrite tient l'interruption de priorité la plus basse le temps de sa durée sur la ligne, à 10 µs par octet : environ 0,5 ms pour l'image d'un anneau de 8 LED, 2,6 ms pour celle d'un ruban de 75 LED, 0,3 ms pour un réglage. Ces durées sont calculées, pas mesurées. Pendant ce temps, les autres interruptions continuent et le croquis attend. La réécriture a été essayée sur l'[émulateur](./emulateur.md) (scénario `restarted_ring_is_written_again_without_a_call`), pas sur de vrais modules ([arduino-steami-lib#725][p725]).
+
+### Réécriture au prochain appel {#reecriture-prochain-appel}
+
+`configure()` réécrit tout de nouveau, avec accusé de réception cette fois, puisque la bibliothèque ne sait pas si les trames de l'arrière-plan sont arrivées : les réglages, puis la dernière image d'un anneau ou d'un ruban (`JacdacPixels::configure()`), ou le dernier angle d'un servomoteur suivi de l'activation de sa sortie (`JacdacServo::configure()`). Le module reçoit alors deux fois la même image ou le même angle, sans effet visible. Ce que le module accuse n'est plus à réécrire en arrière-plan.
+
+Ni `configure()` ni l'arrière-plan ne referment un relais ou ne rejouent une vibration. Le détail et les cas particuliers sont dans [Modules qui redémarrent](./redemarrages.md#arduino-prochain-appel).
 
 ## Interruptions et priorités
 
-| Interruption         | Priorité                                      | Rôle                                                                              |
-| -------------------- | --------------------------------------------- | --------------------------------------------------------------------------------- |
-| `DMA1_Channel3_IRQn` | 0, la plus haute (`JACDAC_SEND_IRQ_PRIORITY`) | Armer l'impulsion de fin d'une trame, en moins d'une microseconde d'après le code |
-| `DMA1_Channel2_IRQn` | 15, la plus basse (`JACDAC_DMA_IRQ_PRIORITY`) | Lire la ligne, envoyer l'annonce, servir le pont USB                              |
-| `LCD_IRQn`           | 15                                            | Levée par la page web du [pont USB](./pont-usb.md)                                |
+| Interruption         | Priorité                                      | Rôle                                                                                              |
+| -------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `DMA1_Channel3_IRQn` | 0, la plus haute (`JACDAC_SEND_IRQ_PRIORITY`) | Armer l'impulsion de fin d'une trame, en moins d'une microseconde d'après le code                 |
+| `DMA1_Channel2_IRQn` | 15, la plus basse (`JACDAC_DMA_IRQ_PRIORITY`) | Lire la ligne, envoyer l'annonce et les trames réécrites après un redémarrage, servir le pont USB |
+| `LCD_IRQn`           | 15                                            | Levée par la page web du [pont USB](./pont-usb.md)                                                |
 
 La carte n'a pas d'écran LCD à segments : son interruption est libre et sert de signal à la page.
 
@@ -291,12 +317,12 @@ Le budget de courant des LED (60 mA partagés entre anneaux et rubans) est décr
 
 À définir dans `build_opt.h` (arduino-cli) ou dans `build_flags` (PlatformIO).
 
-| Commutateur                         | Effet                                                                                            | Ce que le croquis doit faire                                                                            |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| `STEAMI_JACDAC_NO_DMA_IRQ_HANDLER`  | Retire les gestionnaires des canaux 2 et 3 du DMA et laisse l'interruption du canal 3 désactivée | Appeler `JacdacUartPort::handleDmaInterrupt()` depuis son `DMA1_Channel2_IRQHandler()`                  |
-| `STEAMI_JACDAC_NO_SYSTICK_CALLBACK` | Retire `HAL_SYSTICK_Callback()`                                                                  | Appeler `JacdacUartPort::handleTick()` depuis le sien, sinon la carte ne s'annonce plus en arrière-plan |
-| `STEAMI_JACDAC_NO_USB_BRIDGE`       | Retire le [pont USB](./pont-usb.md) et `LCD_IRQHandler()`                                        | Rien                                                                                                    |
-| `-DSTEAMI_JACDAC_QUIET_US=100`      | Règle la fenêtre de silence en microsecondes (100 par défaut ; 0 : drapeau `BUSY` seul)          | Rien                                                                                                    |
+| Commutateur                         | Effet                                                                                            | Ce que le croquis doit faire                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `STEAMI_JACDAC_NO_DMA_IRQ_HANDLER`  | Retire les gestionnaires des canaux 2 et 3 du DMA et laisse l'interruption du canal 3 désactivée | Appeler `JacdacUartPort::handleDmaInterrupt()` depuis son `DMA1_Channel2_IRQHandler()`                                                                 |
+| `STEAMI_JACDAC_NO_SYSTICK_CALLBACK` | Retire `HAL_SYSTICK_Callback()`                                                                  | Appeler `JacdacUartPort::handleTick()` depuis le sien, sinon le tic ne déclenche plus ni l'annonce de la carte ni les réécritures après un redémarrage |
+| `STEAMI_JACDAC_NO_USB_BRIDGE`       | Retire le [pont USB](./pont-usb.md) et `LCD_IRQHandler()`                                        | Rien                                                                                                                                                   |
+| `-DSTEAMI_JACDAC_QUIET_US=100`      | Règle la fenêtre de silence en microsecondes (100 par défaut ; 0 : drapeau `BUSY` seul)          | Rien                                                                                                                                                   |
 
 Avec `STEAMI_JACDAC_NO_DMA_IRQ_HANDLER`, les trames partent toujours, mais `send()` arme l'impulsion de fin dans une boucle : une interruption peut de nouveau retarder la fin d'une trame. Pour retrouver la fin par le matériel, le croquis définit `DMA1_Channel3_IRQHandler()`, y appelle `JacdacUartPort::handleSendInterrupt()` et active `DMA1_Channel3_IRQn`.
 
@@ -306,33 +332,35 @@ Chaque trame entière décodée sur la ligne, celles de la carte comprises, est 
 
 ## Défauts connus
 
-Défauts suivis dans les issues et les PR de la bibliothèque. La première ligne est une limite, levée par une PR en cours. Les défauts des cinq dernières lignes, dont l'issue est ouverte, ont été reproduits sur des modules simulés, pas sur de vrais modules.
+Défauts suivis dans les issues de la bibliothèque, toutes ouvertes. Celui de la première ligne a été trouvé à la lecture du code, pas observé sur une carte. Les cinq suivants ont été reproduits sur des modules simulés, pas sur de vrais modules.
 
-| Issue                          | Défaut                                                                                                                                                                                              |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [arduino-steami-lib#725][p725] | Après le redémarrage d'un module, rien n'est réécrit tant que le croquis n'appelle pas une méthode de son objet : un anneau rempli une seule fois reste éteint. Réécriture en arrière-plan en cours |
-| [arduino-steami-lib#763][i763] | Un capteur lu entre son redémarrage et son annonce donne 0 au lieu de `NAN` (seul l'accéléromètre est protégé)                                                                                      |
-| [arduino-steami-lib#764][i764] | Un appui entre le redémarrage et l'annonce d'un module peut être perdu                                                                                                                              |
-| [arduino-steami-lib#765][i765] | Un `get()` appelé depuis un gestionnaire d'événement pendant qu'un autre `get()` attend le perturbe : le premier rend la valeur de l'autre registre. Aucune classe de la bibliothèque ne le fait    |
-| [arduino-steami-lib#766][i766] | Les appuis non lus d'un module débranché passent à celui qui le remplace                                                                                                                            |
-| [arduino-steami-lib#767][i767] | Un second redémarrage avant l'annonce passe inaperçu                                                                                                                                                |
+| Issue                          | Défaut                                                                                                                                                                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [arduino-steami-lib#772][i772] | Une trame réécrite en arrière-plan après un redémarrage, dont la pause de départ a été allongée par une interruption, est comptée comme envoyée : si le module ne la lit pas, elle n'est pas renvoyée avant le prochain appel de l'objet |
+| [arduino-steami-lib#763][i763] | Un capteur lu entre son redémarrage et son annonce donne 0 au lieu de `NAN` (seul l'accéléromètre est protégé)                                                                                                                           |
+| [arduino-steami-lib#764][i764] | Un appui entre le redémarrage et l'annonce d'un module peut être perdu                                                                                                                                                                   |
+| [arduino-steami-lib#765][i765] | Un `get()` appelé depuis un gestionnaire d'événement pendant qu'un autre `get()` attend le perturbe : le premier rend la valeur de l'autre registre. Aucune classe de la bibliothèque ne le fait                                         |
+| [arduino-steami-lib#766][i766] | Les appuis non lus d'un module débranché passent à celui qui le remplace                                                                                                                                                                 |
+| [arduino-steami-lib#767][i767] | Un second redémarrage avant l'annonce passe inaperçu : il n'est suivi d'aucune réécriture, en arrière-plan comme au prochain appel                                                                                                       |
 
 ## Ce qui diffère de MicroPython
 
-Les deux bibliothèques exposent les mêmes classes et le même comportement, sauf pour le moment de la réécriture après le redémarrage d'un module (dernière ligne du tableau ci-dessous). La bibliothèque MicroPython est décrite dans [La bibliothèque MicroPython en détail](./micropython.md).
+Les deux bibliothèques exposent les mêmes classes et le même comportement. La bibliothèque MicroPython est décrite dans [La bibliothèque MicroPython en détail](./micropython.md).
 
 ### Fonctionnement
 
-| Sujet                                         | Arduino                                                                              | MicroPython                                                                                                                              |
-| --------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Écoute en arrière-plan                        | Interruptions du DMA de réception, sans minuterie matérielle                         | Fonction appelée à intervalle régulier par le port (`Port.background()`)                                                                 |
-| Octets et fin de trame                        | Émis par le matériel (DMA, impulsion de l'USART), interruptions actives              | Émis par le programme, interruptions coupées autour de la trame                                                                          |
-| Interruptions coupées par trame               | Impulsion de départ seulement, environ 12 µs                                         | Toute la trame, pour celles que le programme envoie                                                                                      |
-| Pause de départ allongée par une interruption | Mesurée, et essais en plus (`stretched()`)                                           | Pas d'essai en plus : la trame du programme part interruptions coupées                                                                   |
-| La carte reçoit ses propres trames            | Oui, écartées d'après le drapeau commande                                            | Voir [Émettre et recevoir avec la STeaMi](./steami.md)                                                                                   |
-| Après le redémarrage d'un module              | Réglages, image et angle réécrits au prochain appel d'une méthode, jamais sans appel | Réglages, image et angle réécrits en arrière-plan, puis au prochain appel : voir [Modules qui redémarrent](./redemarrages.md#rattrapage) |
+| Sujet                                           | Arduino                                                                                                                                                                                                                                                 | MicroPython                                                                                                                                     |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Écoute en arrière-plan                          | Interruptions du DMA de réception, sans minuterie matérielle                                                                                                                                                                                            | Fonction appelée à intervalle régulier par le port (`Port.background()`)                                                                        |
+| Octets et fin de trame                          | Émis par le matériel (DMA, impulsion de l'USART), interruptions actives                                                                                                                                                                                 | Émis par le programme, interruptions coupées autour de la trame                                                                                 |
+| Interruptions coupées par trame                 | Impulsion de départ seulement, environ 12 µs                                                                                                                                                                                                            | Toute la trame, pour celles que le programme envoie                                                                                             |
+| Pause de départ allongée par une interruption   | Mesurée, et essais en plus (`stretched()`)                                                                                                                                                                                                              | Pas d'essai en plus : la trame du programme part interruptions coupées                                                                          |
+| La carte reçoit ses propres trames              | Oui, écartées d'après le drapeau commande                                                                                                                                                                                                               | Voir [Émettre et recevoir avec la STeaMi](./steami.md)                                                                                          |
+| Réécriture en arrière-plan après un redémarrage | Depuis l'interruption de DMA1 canal 2, première trame 50 ms au plus tôt après la lecture de l'annonce, elle-même lue au plus tard 0,5 s après son arrivée                                                                                               | Depuis le tic de 50 ms, première trame 50 à 150 ms après la lecture de l'annonce : voir [Modules qui redémarrent](./redemarrages.md#rattrapage) |
+| Trame réécrite et méthode en cours              | Jamais tant qu'une méthode tient le bus (`Guard`) : toute la durée de `fill()`, `show()`, `setBrightness()` ou `setAngle()`. La lecture d'un capteur ou la commande d'un relais le tient pendant `bind()`, puis pendant son échange, pas entre les deux | Peut partir, pour un autre module, entre deux échanges d'une méthode                                                                            |
+| Durée de vie de ce qui est gardé                | Celle de l'objet : un objet détruit emporte son image ou son angle                                                                                                                                                                                      | Celle du module : gardé après la fin du programme, et pour un objet abandonné sans `release()`                                                  |
 
-Communs aux deux : 1 ms entre deux trames de la carte, 10 regards avant d'émettre, fenêtre de silence de 100 µs, 30 ms d'attente et 3 essais, module muet, réponses gardées 50 ms, copies d'événements jetées pendant 400 ms, budget de 60 mA pour les LED.
+Communs aux deux : 1 ms entre deux trames de la carte, 10 regards avant d'émettre, fenêtre de silence de 100 µs, 30 ms d'attente et 3 essais, module muet, réponses gardées 50 ms, copies d'événements jetées pendant 400 ms, budget de 60 mA pour les LED. Pour la réécriture après un redémarrage : une trame toutes les 50 ms, sans accusé, 2 s entre deux réécritures d'un même module, trois de suite au plus, puis tout de nouveau au prochain appel, avec accusé.
 
 ### Interface
 
@@ -380,3 +408,4 @@ D'après le [README][readme] de la bibliothèque :
 [p742]: https://github.com/steamicc/arduino-steami-lib/pull/742
 [p748]: https://github.com/steamicc/arduino-steami-lib/pull/748
 [p725]: https://github.com/steamicc/arduino-steami-lib/pull/725
+[i772]: https://github.com/steamicc/arduino-steami-lib/issues/772

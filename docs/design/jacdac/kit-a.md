@@ -72,10 +72,12 @@ Avant d'allumer un anneau, les deux bibliothèques changent ces valeurs de dépa
 
 Les parts sont recalculées quand une lumière arrive sur la ligne ou la quitte. Ces 60 mA sont un choix des bibliothèques, pas une mesure de ce que la carte peut fournir.
 
-Après le redémarrage d'un anneau, les deux bibliothèques ne font pas la même chose :
+Après le redémarrage d'un anneau, les deux bibliothèques font la même chose :
 
-- en MicroPython, la luminosité, le courant maximal puis la dernière image affichée par `fill()`, `clear()` ou `show()` sont réécrits en arrière-plan, sans appel du programme : un anneau rempli une seule fois se rallume. Les pixels changés depuis par `set_pixel()` ne sont pas renvoyés. Le premier appel d'une méthode réécrit ensuite le tout, avec accusé de réception ;
-- en Arduino, la luminosité, le courant maximal puis la dernière image affichée par `fill()`, `clear()` ou `show()` sont réécrits au premier appel d'une méthode de l'objet, n'importe laquelle, `isConnected()` comprise. L'image attend l'accusé de réception du courant maximal, et les pixels changés depuis par `setPixel()` ne sont pas renvoyés. Sans appel, rien n'est réécrit : un anneau rempli une seule fois reste éteint tant que le croquis n'appelle pas son objet. Le renvoi en arrière-plan est en cours ([arduino-steami-lib#725](https://github.com/steamicc/arduino-steami-lib/pull/725)).
+- la luminosité, le courant maximal puis la dernière image affichée par `fill()`, `clear()` ou `show()` sont réécrits en arrière-plan, sans appel du programme : un anneau rempli une seule fois se rallume. Les pixels changés depuis par `set_pixel()` (`setPixel()` en Arduino) ne sont pas renvoyés. Ces trames partent sans accusé de réception ;
+- le premier appel d'une méthode de l'objet, n'importe laquelle, `is_connected()` (`isConnected()` en Arduino) comprise, réécrit ensuite le tout, avec accusé de réception. L'image y attend l'accusé du courant maximal.
+
+Les trames d'arrière-plan partent du tic de 50 ms en MicroPython, et de l'interruption du DMA de réception en Arduino.
 
 Délais et bornes sont dans [Modules qui redémarrent](./redemarrages.md#rattrapage).
 
