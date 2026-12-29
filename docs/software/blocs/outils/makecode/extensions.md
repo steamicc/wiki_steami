@@ -17,7 +17,7 @@ Une extension ajoute des blocs à un projet. Celles de la carte STeaMi servent a
 
 ![La page Extensions : jacdac, jacdac-accelerometer, jacdac-button, jacdac-distance, jacdac-explorer, jacdac-humidity…](/img/software/makecode/extensions.webp)
 
-La catégorie **Modules** apparaît, avec les blocs du module, en anglais :
+La catégorie **Modules** apparaît, avec les blocs du module :
 
 ![La catégorie Modules et les blocs du bouton Jacdac](/img/software/makecode/modules.webp)
 
