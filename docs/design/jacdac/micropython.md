@@ -1,7 +1,7 @@
 ---
 title: La bibliothèque MicroPython en détail
 sidebar_position: 7
-description: 'Le fonctionnement interne de la bibliothèque jacdac en MicroPython : fichiers, contrat du port, envoi et réception des trames, tables du bus, objets de module, défauts ouverts et portage sur une autre carte.'
+description: 'Le fonctionnement interne de la bibliothèque jacdac en MicroPython : fichiers, contrat du port, envoi et réception des trames, tables du bus, objets de module, limites connues et portage sur une autre carte.'
 ---
 
 import TOCInline from '@theme/TOCInline';
@@ -241,11 +241,15 @@ Un `Device` porte `id` (8 octets), `services` (les classes ; le service n est à
 
 Au premier appel, `get_bus()` crée le port et l'ouvre, puis `Bus.start()` diffuse une demande d'annonce et écoute 600 ms (`DISCOVERY_MS`) avec une lecture toutes les 5 ms. Les modules KittenBot ignorent cette demande : c'est l'écoute qui les trouve. `get_bus()` lance ensuite l'arrière-plan.
 
-À chaque annonce reçue, `Bus._announce()` compare le compteur de redémarrages. Pour un module nouveau, ou dont le compteur redescend :
+À chaque annonce reçue, `Bus._announce()` compare le compteur de redémarrages. Pour un module nouveau, ou dont le compteur redescend, ou reste le même sous 15 :
 
 - un nouvel objet `Device` remplace l'ancien. Les objets de module voient ainsi qu'il faut reconfigurer (`device is not self._device`) ;
 - ses réponses gardées dans `_kept` sont effacées ;
 - ses compteurs d'événements sont marqués, pas effacés : tout événement est alors nouveau, sauf les copies tardives du dernier entendu.
+
+Le compteur d'un module monte à chaque annonce jusqu'à 15, où il reste. Sous 15, deux annonces du même compteur viennent donc de deux démarrages : un module qui redémarre de nouveau entre sa première et sa deuxième annonce est vu, et réglé de nouveau. Reste invisible un redémarrage dont les premières annonces sont perdues, quand la suivante porte un compteur plus grand que le dernier lu.
+
+**Mesuré** sur le kit B (V1b, 2026-12-29, [micropython-steami-lib#985](https://github.com/steamicc/micropython-steami-lib/pull/985)) : l'anneau, l'accéléromètre et l'Env Sensor annoncent 1, 2, 3 jusqu'à 15, puis 15, sans valeur répétée sous 15. À un anneau redémarré deux fois à 1 s d'écart, sans appel du programme, la carte envoie de nouveau la luminosité, le plafond et l'image, 2,1 s après la première réécriture ; la luminosité relue ensuite est celle du programme. Les LED n'ont pas été observées. Les autres modules du kit B n'ont été entendus qu'à 15, et le kit A n'a pas été essayé.
 
 Un module est oublié après 2 s sans annonce (`GONE_MS`). Le contrôle se fait toutes les 200 ms (`_CHECK_MS`), après la lecture des trames. L'entrée de `_holders` reste : rebranché, le module revient au même objet.
 
@@ -266,16 +270,22 @@ Un module est oublié après 2 s sans annonce (`GONE_MS`). Le contrôle se fait 
 
 `set()` fabrique la trame une fois, avec le drapeau de demande d'accusé (`0x02`), et retient son contrôle. Elle attend un paquet du service `0x3F`, venu du même module, dont la commande est ce contrôle : 30 ms, trois essais, la même trame à chaque fois. `command()` et `send()` n'attendent rien.
 
-### Les événements et leurs copies
+### Les événements et leurs copies {#evenements}
 
 Un événement est remis aux gestionnaires si son service a un auditeur et si son compteur est inconnu ou en avance : `0 < (compteur - dernier) & 0x7F < 64`. Sans auditeur, il est ignoré et son compteur n'est pas retenu. Les gestionnaires reçoivent le code et le contenu de l'événement. Ils sont appelés depuis la lecture qui a trouvé la trame, donc souvent depuis l'arrière-plan.
 
 **Mesuré** (modules KittenBot, relevé du 2026-12-23 cité dans `jacdac.py`) : un module envoie chaque événement trois fois, à 0, 20 et 120 ms. **Norme** : environ 20 et 100 ms.
 
-Un module qui redémarre recompte ses événements depuis 1. Après un redémarrage ou un `release()`, un événement de même compteur et de même code que le dernier entendu, arrivé moins de 400 ms après lui (`_COPIES_MS`), est donc pris pour une copie et ignoré. Deux limites :
+Un module qui redémarre recompte ses événements depuis 1, et les envoie avant même sa première annonce. Deux règles en tiennent compte.
+
+**Envoyé plus de 200 ms après le dernier entendu** (`_SENT_MS`). L'événement est nouveau quel que soit son compteur, puisque les copies d'un événement partent en 120 ms. Un appui fait entre le redémarrage d'un module et son annonce est ainsi compté. L'heure d'envoi se déduit de la lecture précédente du bus (`Bus._read`, notée à la fin de chaque `_poll()`) : si elle a eu lieu plus de 200 ms après le dernier événement entendu de ce service, ce que la lecture en cours trouve a été envoyé depuis. L'arrière-plan lit le bus toutes les 50 ms. Quand un programme a retenu la carte et qu'aucune lecture n'a eu lieu dans cet intervalle, cette règle ne joue pas : une copie lue très tard reste jugée à son compteur, ou par la règle suivante après un redémarrage.
+
+**Après l'annonce d'un redémarrage ou un `release()`.** Un événement de même compteur et de même code que le dernier entendu, lu moins de 400 ms après lui (`_COPIES_MS`), est pris pour une copie et ignoré. Deux limites :
 
 - l'heure d'une copie est celle où elle est lue, 50 ms plus tard au plus avec l'arrière-plan. Un programme qui retient la carte plus de 280 ms dans un seul appel juste après peut recevoir la dernière copie comme un nouvel événement ;
-- un vrai nouvel événement de même compteur et de même code est perdu s'il tombe dans cette fenêtre.
+- un vrai nouvel événement de même compteur et de même code est perdu s'il est lu dans cette fenêtre sans que la première règle l'ait reconnu : aucune lecture du bus n'a eu lieu plus de 200 ms après le dernier entendu et avant celle qui le trouve. Avec l'arrière-plan, c'est le cas d'un événement envoyé moins de 200 à 250 ms après.
+
+**Conception** : la règle des 200 ms a été essayée sur un module émulé, pas sur un vrai module ([micropython-steami-lib#984](https://github.com/steamicc/micropython-steami-lib/pull/984)).
 
 ## Les objets de module
 
@@ -374,7 +384,7 @@ Un module qui redémarre oublie ce que la carte lui a écrit. Le bus garde donc 
 
 `Service.set()` passe le service à `Bus.set()` (paramètre `again`). Pour une commande de la liste, `Bus.set()` range le contenu écrit dans `Bus._plays`, une entrée par couple (identifiant du module, index de service) : l'état est gardé par module, pas par objet. Les autres classes ne déclarent rien : un relais n'est jamais refermé et une vibration n'est jamais rejouée.
 
-**Le déclenchement.** Quand `Bus._announce()` voit le compteur d'un module redescendre, il marque toutes les commandes gardées de ce module comme dues et fixe l'attente : 50 ms (`_SETTLED_MS`), ou ce qui reste des 2 s (`_AGAIN_MS`) comptées depuis la dernière trame réécrite pour un redémarrage précédent.
+**Le déclenchement.** Quand `Bus._announce()` voit le compteur d'un module redescendre, ou rester le même sous 15, il marque toutes les commandes gardées de ce module comme dues et fixe l'attente : 50 ms (`_SETTLED_MS`), ou ce qui reste des 2 s (`_AGAIN_MS`) comptées depuis la dernière trame réécrite pour un redémarrage précédent.
 
 **L'envoi.** `Bus._replay()`, appelé par le tic de 50 ms de l'[arrière-plan](#arriere-plan), envoie une trame par appel, sans drapeau d'accusé, entre deux échanges du programme. Avant chaque trame, `Bus._there()` vérifie que le module est sur le bus avec le même service au même index ; sinon l'entrée est effacée et le prochain appel de l'objet écrira.
 
@@ -405,20 +415,15 @@ Deux parties des pilotes sont écrites par [`scripts/jacdac_services.py`](https:
 
 Le port donne au module C `_jacdac_bridge` chaque trame rendue par `poll()` et chaque trame envoyée, sans rien ajouter au programme. Une page web reliée par USB les lit dans la mémoire de la carte. Le mécanisme est décrit dans [Lire les trames par USB](./pont-usb.md).
 
-## Défauts ouverts
+## Limites connues
 
-| Défaut                                                                                                       | Qui est concerné                                         | Suivi                                                                                       |
-| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Un capteur qui dort, lu entre son redémarrage et son annonce, donne 0 au lieu de `nan`                       | Capteurs du kit B et du kit climat, sauf l'accéléromètre | [micropython-steami-lib#972](https://github.com/steamicc/micropython-steami-lib/issues/972) |
-| Un appui fait entre le redémarrage d'un module et son annonce peut être pris pour une vieille copie et perdu | Boutons, aimant, gestes                                  | [micropython-steami-lib#973](https://github.com/steamicc/micropython-steami-lib/issues/973) |
-| Un `get()` appelé depuis un gestionnaire d'événement dérange le `get()` en cours, qui rend `None`            | Programmes qui utilisent le bus directement              | [micropython-steami-lib#974](https://github.com/steamicc/micropython-steami-lib/issues/974) |
-| Un Ctrl-C pendant les 600 ms de découverte laisse un bus sans arrière-plan jusqu'au redémarrage logiciel     | Travail à l'invite de commande                           | [micropython-steami-lib#975](https://github.com/steamicc/micropython-steami-lib/issues/975) |
-| Après 6,2 jours sans relecture, une valeur gardée peut passer pour récente                                   | Programmes qui tournent plusieurs jours                  | [micropython-steami-lib#976](https://github.com/steamicc/micropython-steami-lib/issues/976) |
-| Un anneau ou un ruban de plus de 78 LED n'est pas limité : la trame dépasse la taille du protocole           | Aucun module connu                                       | [micropython-steami-lib#977](https://github.com/steamicc/micropython-steami-lib/issues/977) |
+Limites autour des redémarrages et de la [réécriture qui les suit](#rejeu), d'après `jacdac.py` et le README de la bibliothèque :
 
-Les trois premiers ont été reproduits sur des modules simulés ; leur effet sur de vrais modules reste à mesurer.
+- un redémarrage n'est vu qu'à une annonce du module, deux fois par seconde. Deux redémarrages sans annonce entre eux comptent pour un seul, et un redémarrage dont les premières annonces sont perdues n'est pas vu si la suivante porte un compteur plus grand que le dernier lu. Un redémarrage que la bibliothèque ne voit pas n'est suivi d'aucune réécriture ;
+- un module qui redémarre au milieu des trames réécrites n'en reçoit que la fin (les pixels sans leur plafond) jusqu'à ce que son annonce soit lue. Toute la liste repart alors, une fois les 2 s passées ;
+- un événement n'est pris pour nouveau malgré son compteur que si le bus a été lu plus de 200 ms après le précédent : voir [Les événements et leurs copies](#evenements).
 
-Limite connue de la [réécriture après un redémarrage](#rejeu) : un redémarrage n'est vu qu'à l'annonce du module, deux fois par seconde. Deux redémarrages entre deux annonces comptent pour un seul, et un second redémarrage que la bibliothèque ne voit pas n'est suivi d'aucune réécriture ([micropython-steami-lib#879](https://github.com/steamicc/micropython-steami-lib/issues/879)). Ce qui est rattrapé et ce qui est perdu, module par module, est dans [Modules qui redémarrent](./redemarrages.md#rattrapage).
+D'autres points mineurs sur les redémarrages restent suivis dans [micropython-steami-lib#879](https://github.com/steamicc/micropython-steami-lib/issues/879) : un objet `Device` gardé par un programme qui utilise le bus directement, et un module qui revient avec le même identifiant et un autre type. Ce qui est rattrapé et ce qui est perdu, module par module, est dans [Modules qui redémarrent](./redemarrages.md#rattrapage).
 
 ## Porter sur une autre carte {#portage}
 

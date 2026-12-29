@@ -67,7 +67,7 @@ Le service n° 0 est réservé : c'est le **service de contrôle**, présent par
 
 Les quatre bits de poids faible de `0x031F`, ici `F`, comptent les annonces depuis la mise en route. Le compteur part de 1, monte de 1 à chaque annonce et s'arrête à 15.
 
-**Un compteur qui redescend signale donc un redémarrage.** Le client doit alors régler de nouveau le module, qui a tout oublié. C'est aussi l'outil de mesure de la page [Modules qui redémarrent](./redemarrages.md).
+**Un compteur qui redescend signale donc un redémarrage.** Le client doit alors régler de nouveau le module, qui a tout oublié. Un compteur qui se répète sous 15 en signale un aussi : un module qui redémarre entre sa première et sa deuxième annonce dit deux fois 1. Les deux bibliothèques de la STeaMi appliquent ces deux règles. C'est aussi l'outil de mesure de la page [Modules qui redémarrent](./redemarrages.md).
 
 ### L'annonce du client
 

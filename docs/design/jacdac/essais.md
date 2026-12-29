@@ -58,21 +58,39 @@ Une seconde STeaMi joue les modules, décrite dans [Émulateur de modules](./emu
 make test-jacdac-emulated PORT=<carte à tester> EMULATOR_PORT=<carte émulateur>
 ```
 
-La commande est la même dans les deux dépôts. La suite MicroPython compte 22 scénarios, la suite Arduino 25. Les scénarios communs ont le même contenu, instruction pour instruction : les deux bibliothèques sont tenues au même comportement.
+La commande est la même dans les deux dépôts. La suite MicroPython compte 28 scénarios, la suite Arduino 29. Les scénarios communs ont le même contenu, instruction pour instruction : les deux bibliothèques sont tenues au même comportement. Seuls les scénarios de [redémarrage annoncé en retard ou deux fois](#annonce-retardee) ont été écrits séparément dans chaque suite.
 
-| Scénarios                                                 | Ce qui est vérifié                                                                    |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Découverte                                                | Les six modules du kit A sont nommés                                                  |
-| Boutons, molette, curseur, lumière, aimant, anneau        | Valeurs, événements, comptes d'appuis, partage du courant entre deux anneaux          |
-| Redémarrage entre deux clics, anneau redémarré            | Les deux clics sont comptés ; l'anneau reçoit de nouveau sa luminosité et son plafond |
-| Module débranché puis rebranché                           | Le programme continue et retrouve la valeur                                           |
-| Deux modules du même type, `choose`                       | Chaque objet prend un module différent ; `choose` prend celui qui est cliqué          |
-| `mute get`, `mute ack`                                    | Une lecture sans réponse donne `nan` ; une écriture sans accusé échoue                |
-| `identify`                                                | La commande atteint le module                                                         |
-| Kit B, capteur à ultrasons, Climate Action Kit, pH Sensor | Chaque pilote lit et commande son module émulé                                        |
-| Trafic et forme des trames d'une boucle de lecture        | Voir ci-dessous                                                                       |
+| Scénarios                                                    | Ce qui est vérifié                                                                    |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| Découverte                                                   | Les six modules du kit A sont nommés                                                  |
+| Boutons, molette, curseur, lumière, aimant, anneau           | Valeurs, événements, comptes d'appuis, partage du courant entre deux anneaux          |
+| Redémarrage entre deux clics, anneau redémarré               | Les deux clics sont comptés ; l'anneau reçoit de nouveau sa luminosité et son plafond |
+| Redémarrage annoncé en retard, ou deux fois au même compteur | Voir [ci-dessous](#annonce-retardee)                                                  |
+| Module débranché puis rebranché                              | Le programme continue et retrouve la valeur                                           |
+| Deux modules du même type, `choose`                          | Chaque objet prend un module différent ; `choose` prend celui qui est cliqué          |
+| `mute get`, `mute ack`                                       | Une lecture sans réponse donne `nan` ; une écriture sans accusé échoue                |
+| `identify`                                                   | La commande atteint le module                                                         |
+| Kit B, capteur à ultrasons, Climate Action Kit, pH Sensor    | Chaque pilote lit et commande son module émulé                                        |
+| Trafic et forme des trames d'une boucle de lecture           | Voir ci-dessous                                                                       |
 
-Un scénario n'existe qu'en MicroPython : un bouton choisi, rendu par `release()`, puis choisi de nouveau. Quatre n'existent qu'en Arduino : `frame_shape_under_interrupts`, `frames_in_a_row_stay_apart`, `servo_angles` (les deux butées du Servo) et `restarted_ring_is_written_again_without_a_call` (l'image d'un anneau redémarré réécrite sans appel du croquis).
+Hors redémarrages annoncés en retard, un scénario n'existe qu'en MicroPython : un bouton choisi, rendu par `release()`, puis choisi de nouveau. Quatre n'existent qu'en Arduino : `frame_shape_under_interrupts`, `frames_in_a_row_stay_apart`, `servo_angles` (les deux butées du Servo) et `restarted_ring_is_written_again_without_a_call` (l'image d'un anneau redémarré réécrite sans appel du croquis).
+
+### Redémarrage annoncé en retard, ou deux fois {#annonce-retardee}
+
+Ces scénarios jouent un redémarrage comme le fait un vrai module : annoncé quelque temps après le démarrage (`restart <id> <ms>`), ou deux fois de suite au même compteur (deux `restart` à moins de 523 ms d'écart). Ils demandent un émulateur de `protocol` 6 ou plus, et sont sautés, raison donnée, sur un émulateur plus ancien.
+
+| Scénario                                                                                                  | Suite       | Déroulé                                                                                                                      | Exigé                                                                            |
+| --------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `press_before_the_announce_of_a_restart` (`..._counts` en MicroPython)                                    | les deux    | Un bouton redémarre et envoie un clic avant son annonce, retenue 300 ms en Arduino, 500 ms en MicroPython                    | Un appui et un relâchement comptés                                               |
+| `press_after_a_second_restart_with_the_same_counter`                                                      | MicroPython | Un bouton redémarre, envoie un clic, redémarre 400 ms au plus après et annonce 1 une seconde fois, puis envoie un autre clic | Deux appuis depuis le premier redémarrage                                        |
+| `ring_written_again_after_a_second_restart_with_the_same_counter` (`ring_lit_again_...` en MicroPython)   | les deux    | Un anneau redémarre deux fois, à 350 ms d'écart en Arduino, 400 ms au plus en MicroPython                                    | Luminosité, plafond et image écrits de nouveau après le second redémarrage aussi |
+| `servo_written_again_after_a_second_restart_with_the_same_counter` (`servo_set_again_...` en MicroPython) | les deux    | De même pour une sortie de servomoteur                                                                                       | Angle et activation écrits de nouveau                                            |
+| `ultrasonic_gives_no_zero_before_the_announce_of_a_restart`                                               | Arduino     | L'Ultrasonic Sensor, lu toutes les 100 ms, redémarre quatre fois et s'annonce 400 ms plus tard                               | Aucune lecture à 0                                                               |
+| `sonar_reading_is_never_zero_after_a_restart`, deux cas                                                   | MicroPython | Le Sonar Sensor, lu toutes les 100 ms, redémarre avec une annonce retenue 1 s, puis deux fois au même compteur               | Aucune lecture à 0                                                               |
+
+Chaque scénario imprime sur une ligne `RAW` les nombres qu'il juge : garder le journal de l'essai. Leur déroulé dépend du temps que met l'ordinateur entre deux commandes. Quand la séquence visée ne s'est pas produite (l'annonce est partie avant le clic, le second redémarrage est arrivé après le compteur 2), le scénario échoue avec le message « scenario not played ». Ce message ne dit rien de la bibliothèque : relancer l'essai.
+
+**Mesuré** le 2026-12-29 entre une V1c à tester et une V1b émulateur : 27 scénarios passés et 1 sauté en MicroPython (la forme des trames, que l'émulateur MicroPython ne mesure pas), 29 passés en Arduino. Aucune lecture à 0 sur 75 lectures du Sonar Sensor dans chacun des deux cas, ni sur 90 lectures de l'Ultrasonic Sensor. Ces essais portent sur des modules émulés : le délai d'annonce est celui que donne l'essai, pas une durée relevée sur un module. L'Env Sensor émulé se tait tant qu'il dort, comme le vrai : une température lue à 0 n'est pas jouée.
 
 ### Ce qui est exigé de la forme des trames {#forme}
 

@@ -61,7 +61,7 @@ L'outil vient du paquet Python `pyserial`. Le nom du port change selon l'ordinat
 
 ```text
 hello
-OK {"protocol": 5, "impl": "arduino", "physical": true}
+OK {"protocol": 6, "impl": "arduino", "physical": true}
 plug slider
 OK {"id": "ee03000000000001"}
 plug ring
@@ -93,17 +93,20 @@ Un vrai module Power se présente comme deux appareils sur le bus, un par canal 
 
 ### Brancher et débrancher
 
-| Commande                | Effet                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| `plug <type> [id]`      | Ajoute un module d'un des [types](#types)                                                |
-| `unplug <id>`           | Le module se tait, mais garde son état                                                   |
-| `replug <id>`           | Le module revient, avec son état                                                         |
-| `replug <id> cold`      | Le module revient après une coupure de son alimentation : il redémarre à neuf            |
-| `restart <id>`          | Le module redémarre, comme après une coupure de courant                                  |
-| `reset`                 | Retire tous les modules, annule les commandes en attente et coupe le contrôle des trames |
-| `after <ms> <commande>` | Exécute la commande plus tard, par exemple `after 5000 unplug ee03000000000001`          |
+| Commande                | Effet                                                                                                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `plug <type> [id]`      | Ajoute un module d'un des [types](#types)                                                                                                                                                                           |
+| `unplug <id>`           | Le module se tait, mais garde son état                                                                                                                                                                              |
+| `replug <id>`           | Le module revient, avec son état                                                                                                                                                                                    |
+| `replug <id> cold`      | Le module revient après une coupure de son alimentation : il redémarre à neuf                                                                                                                                       |
+| `restart <id>`          | Le module redémarre, comme après une coupure de courant, et s'annonce tout de suite                                                                                                                                 |
+| `restart <id> <ms>`     | De même, mais sa première annonce part `ms` millisecondes plus tard. En attendant, le module répond aux lectures comme un module qui vient de démarrer (un capteur dort) et envoie ses événements, comptés depuis 1 |
+| `reset`                 | Retire tous les modules, annule les commandes en attente et coupe le contrôle des trames                                                                                                                            |
+| `after <ms> <commande>` | Exécute la commande plus tard, par exemple `after 5000 unplug ee03000000000001`                                                                                                                                     |
 
-`restart` répond `ERR restart not visible yet` juste après `plug` : la carte reconnaît un redémarrage au [compteur d'annonces](./trames.md) qui revient en arrière, et ce compteur doit d'abord avoir avancé.
+`restart` répond `ERR restart not visible yet` tant que le module ne s'est pas annoncé depuis son dernier démarrage : deux démarrages sans annonce entre eux n'en font qu'un pour la carte. Un module émulé s'annonce toutes les 523 ms, comme ceux du kit (522 à 524 ms). Deux `restart` à moins de 523 ms d'écart lui font donc annoncer deux fois de suite le compteur 1, ce que les bibliothèques prennent pour un second redémarrage : voir [Le compteur de redémarrages](./trames.md#compteur).
+
+Pendant le délai de `restart <id> <ms>`, `state` donne `restarts` à 0, `unplug` garde le module muet et `replug` le fait s'annoncer tout de suite. Un délai de 2 s ou plus dépasse le temps après lequel la bibliothèque oublie un module qui ne s'annonce plus. La forme avec délai demande un émulateur qui répond `protocol` 6 ou plus à `hello`.
 
 ### Agir sur un module
 
@@ -268,7 +271,7 @@ Trois secondes plus tard, le curseur disparaît ; il revient cinq secondes aprè
 
 ## Lancer les scénarios automatiques
 
-Chaque bibliothèque a une suite de scénarios qui pilote l'émulateur et vérifie ce que voit la carte à tester : 22 scénarios pour MicroPython, 25 pour Arduino. Dans le dépôt de la bibliothèque, avec le câble en place :
+Chaque bibliothèque a une suite de scénarios qui pilote l'émulateur et vérifie ce que voit la carte à tester : 28 scénarios pour MicroPython, 29 pour Arduino. Dans le dépôt de la bibliothèque, avec le câble en place :
 
 ```bash
 make test-jacdac-emulated PORT=<carte à tester> EMULATOR_PORT=<carte émulateur>
@@ -284,6 +287,8 @@ Le contenu des suites, leurs options et la conduite à tenir quand un scénario 
 
 - L'émulateur suit la norme, complétée par des valeurs relevées sur les kits A et B. Il ne contient pas le programme des modules KittenBot.
 - Il ne reproduit pas les redémarrages étudiés dans [Modules qui redémarrent](./redemarrages.md), ni les problèmes d'alimentation, puisque le 5 V n'est pas relié.
+- Le délai de `restart <id> <ms>` est celui que donne l'essai, pas une durée relevée sur un module. Rien d'autre d'un vrai démarrage n'est joué : aucun parasite sur la ligne, et un module qui répond dès la première milliseconde.
+- L'Env Sensor émulé se tait tant qu'il dort, comme le vrai module du kit B : une température lue à 0 juste après un redémarrage n'est donc pas jouée. Ce cas est porté par un capteur de distance, qui répond 0 endormi : l'Ultrasonic Sensor dans la version Arduino, le Sonar Sensor dans la version MicroPython.
 - La limitation de courant du RGB Ring n'est pas reproduite : le registre `0x180` de l'anneau recopie sa luminosité.
 - La variante du Light Sensor n'a pas été relevée : l'émulateur ne répond pas à cette lecture. L'effet d'une autre valeur de `streaming_interval` non plus.
 - Le ruban émulé n'exécute que le programme lumineux qu'envoie la classe `RgbStrip`. Ses registres sont les valeurs par défaut de la norme : sur le vrai module, seul l'identifiant de produit a été lu. La version Arduino dessine 255 LED au plus.
