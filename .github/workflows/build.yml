@@ -8,7 +8,7 @@ on:
     branches:
       - main
   # Lancement à la main (Actions > Build > Run workflow). Les PR du robot
-  # suivre-exemples-arduino.yml, ouvertes avec le jeton de la GitHub App,
+  # epinglages.yml, ouvertes avec le jeton de la GitHub App,
   # déclenchent pull_request normalement.
   workflow_dispatch:
 
@@ -70,13 +70,13 @@ jobs:
       # Versions des outils Arduino (ststm32, framework-arduinoststm32,
       # platformio, STM32duinoBLE) et carte STeaMi (bloc json avec "f_cpu") :
       # aucune page ne les écrit en dur. Elles viennent de outils-arduino.json et
-      # carte-steami.json, tenus à jour par le robot suivre-outils-arduino.yml.
+      # carte-steami.json, tenus à jour par le robot epinglages.yml.
       - name: Versions d'outils
         run: python3 scripts/check-versions-outils.py docs
 
       # Version de DapLink-EasyFlash à télécharger : easyflash.json a le bon
       # format et les pages qui la donnent le lisent au lieu de l'écrire en dur.
-      # Le robot suivre-easyflash.yml fait avancer ce fichier.
+      # Le robot epinglages.yml fait avancer ce fichier.
       - name: Version de DapLink-EasyFlash
         run: python3 scripts/check-easyflash.py
 
@@ -179,7 +179,7 @@ jobs:
       # confrontée à la bibliothèque au tag épinglé, clonée par le prebuild : la
       # détection trouve encore tous les destructifs connus et chaque ligne de la
       # liste désigne un exemple. Un exemple destructif ajouté par la bibliothèque
-      # ne fait pas échouer (suivre-micropython.yml le signale dans sa PR). Le test
+      # ne fait pas échouer (epinglages.yml le signale dans sa PR). Le test
       # est sauté dans test:scripts (clone absent à ce moment-là) ; ici,
       # EXIGER_CLONE=1 refuse qu'il soit sauté.
       - name: Test des exemples destructifs

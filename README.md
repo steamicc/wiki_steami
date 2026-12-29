@@ -69,11 +69,11 @@ Le site est déployé automatiquement sur **GitHub Pages** à chaque push sur `m
 
 ## Simulateur
 
-<!-- cspell:ignore recuperer -->
+<!-- cspell:ignore recuperer epinglages -->
 
 Le bouton **Simuler** de certains programmes MicroPython les lance dans une carte simulée, sans quitter la page. Cette carte est une page construite par l'[éditeur en ligne](https://github.com/steamicc/micropython-steami-editor), livrée dans l'archive `steami-demo-<version>.zip` de ses releases.
 
-- `demo.json` épingle la version et le sha256 de l'archive ; le robot `suivre-demo.yml` les met à jour.
+- `demo.json` épingle la version et le sha256 de l'archive ; le moteur `epinglages.yml` les met à jour.
 - `steami-recuperer-demo` (prebuild) installe la page dans `static/demo/<version>/`, et l'outil qui lit un programme dans `.external/steami-demo/`.
 - Le paquet [`@steamicc/docusaurus-steami`](https://github.com/steamicc/micropython-steami-editor/tree/main/packages/docusaurus-steami), partagé avec le wiki du LAB, affiche le bouton et le cadre, et contient cette commande. Marquer un programme : « Simuler un programme » dans [CONTRIBUTING.md](CONTRIBUTING.md).
 - `e2e/` essaie chaque démo dans un navigateur : `npm run build`, puis `npm run test:simuler`. La CI le fait aussi, avant chaque fusion et avant chaque mise en ligne.
@@ -97,7 +97,7 @@ Le retrait se fait en deux temps. En un seul, les cadres, schémas cliquables co
 1. Dans une même PR :
    - copier `node_modules/@steamicc/docusaurus-steami/src/service-worker/isolation-retrait-1.js` à la place de `static/isolation.js` : les pages ne sont plus isolées, et les cadres passent encore ;
    - retirer le bouton **Simuler** et les mots `simuler` des blocs de code : un clic rechargerait la page sans effet ;
-   - supprimer le robot `.github/workflows/suivre-demo.yml` ;
+   - supprimer la source `demo` de `.github/epinglages.json` ;
    - dans `package.json`, mettre `"fichier": "isolation-retrait-1"` dans `steami.isolation` : le contrôle compare alors à cette version.
 2. Quelques semaines plus tard, dans une autre PR, copier `isolation-retrait-2.js`, du même dossier, à la place de `static/isolation.js` (et `"fichier": "isolation-retrait-2"`) : il se désinstalle des navigateurs. Laisser ce fichier en ligne pour toujours, car un navigateur peut revenir des mois après.
 

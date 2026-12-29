@@ -3,7 +3,7 @@
 Remplace dans les pages du wiki les croquis Arduino écrits en ligne qui sont
 publiés dans arduino-steami-sample par leur inclusion et le bouton Téléverser.
 
-Lancé par .github/workflows/suivre-croquis-sample.yml dans la PR qui épingle
+Lancé par scripts/epingler.sh dans la PR qui épingle
 une nouvelle release du sample, avec un clone du sample à ce tag. Pour chaque
 bloc `sample=page/exemple` (croquis_en_ligne.py) dont examples/page/exemple/exemple.ino
 existe dans ce clone, le bloc, du délimiteur ouvrant au délimiteur fermant,
@@ -35,11 +35,11 @@ Si le croquis publié (sans son en-tête « // Croquis de la page du wiki … »
 diffère du code du bloc, le bloc est converti quand même et un avertissement
 le signale (annotation sous GitHub Actions) : la page affiche désormais le
 croquis publié. Trois causes possibles : croquis corrigé dans la PR du sample
-(voulu), bloc modifié dans le wiki après la fusion de cette PR (le robot ne
-reporte pas la modification : elle serait perdue), ou nom déjà pris par un
-autre croquis. L'id est aussi écrit dans la sortie `differents=` : le workflow
-le cite dans le corps de la PR et l'ouvre en brouillon, sans fusion
-automatique, pour qu'un humain vérifie le diff.
+(voulu), bloc modifié dans le wiki après la fusion de cette PR (la
+modification est à reporter dans le sample), ou nom déjà pris par un autre
+croquis. L'id est aussi écrit dans la sortie `differents=`, que
+scripts/epingler.sh cite dans le corps de la PR d'épinglage ; l'ancien bloc
+reste lisible dans son diff.
 
 Un id converti est retiré de scripts/exemples-arduino-sample-a-documenter.txt
 s'il y figure (check-arduino-examples.py refuse un croquis à la fois utilisé

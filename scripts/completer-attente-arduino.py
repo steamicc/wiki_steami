@@ -2,8 +2,7 @@
 """
 Ajoute à la liste des exemples Arduino à documenter les nouveaux exemples de l'index.
 
-Lancé par les robots suivre-exemples-arduino.yml (source bibliothèque) et
-suivre-croquis-sample.yml (--source sample) dans la PR d'une nouvelle release :
+Lancé par scripts/epingler.sh (source bibliothèque, puis --source sample) dans la PR d'une nouvelle release :
 chaque id de l'index (index.json de l'archive) qui n'est ni documenté dans une
 page (<EssayerExemple id="X" />, ou id="X" source="sample" pour le sample, dans
 docs/) ni déjà en attente est ajouté à la fin de la liste d'attente de la source

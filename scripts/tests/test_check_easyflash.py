@@ -1,7 +1,7 @@
 """scripts/check-easyflash.py : easyflash.json a le bon format ({"release":
 "vX.Y[.Z]"}, rien d'autre), et les pages qui disent quelle version de
 DapLink-EasyFlash télécharger la lisent dans ce fichier au lieu de l'écrire
-en dur. Le robot suivre-easyflash fait avancer ce fichier.
+en dur. Le moteur epinglages.yml fait avancer ce fichier.
 
 Les passages qui décrivent le code ou les essais d'une version précise
 (« Avec la v1.4.1, … », liens blob/v1.4.1/…) restent permis."""

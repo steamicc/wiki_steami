@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Version de DapLink-EasyFlash à télécharger : lue dans easyflash.json.
 
-Le robot suivre-easyflash.yml fait avancer easyflash.json jusqu'à la dernière
+Le moteur epinglages.yml fait avancer easyflash.json jusqu'à la dernière
 release de steamicc/DapLink-EasyFlash. Les pages qui disent quelle version de
 l'outil télécharger (PAGES) le lisent :
 

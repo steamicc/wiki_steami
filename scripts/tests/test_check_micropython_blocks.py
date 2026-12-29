@@ -255,7 +255,7 @@ CLONE = SCRIPTS.parent / LIB
 # Exemples destructifs connus : la détection doit toujours les trouver, et la liste
 # scripts/micropython-exemples-destructifs.txt les nommer. Un exemple destructif
 # ajouté par la bibliothèque n'y est pas encore : il ne fait pas échouer le build
-# (le robot suivre-micropython.yml le signale dans sa PR, voir --non-listes) ; une
+# (le moteur epinglages.yml le signale dans sa PR, voir --non-listes) ; une
 # fois vérifié, l'ajouter ici et à la liste.
 ATTENDUS_AU_TAG_EPINGLE = {
     "daplink_flash/examples/data_logger.py",

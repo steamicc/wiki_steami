@@ -13,7 +13,7 @@
 # rendre-blocs.mjs du même paquet) au commit que le sample
 # épingle dans son interfaces.json (racine de l'archive de la release épinglée
 # par exemples-micropython-sample.json). Changer d'éditeur passe par une
-# release du sample, que suivre-programmes-sample.yml épingle.
+# release du sample, que epinglages.yml épingle.
 #
 # S'il y a un changement dans static/blocs/, le workflow
 # pousse la branche chore/blocs-<run_id> et ouvre une PR, dont le corps liste
@@ -30,7 +30,7 @@
 #
 # La branche est poussée et la PR ouverte avec un jeton d'installation de la
 # GitHub App de l'organisation (secrets RELEASE_APP_ID et RELEASE_APP_SECRET,
-# comme suivre-programmes-sample.yml) : une PR ouverte avec ce jeton déclenche
+# comme epinglages.yml) : une PR ouverte avec ce jeton déclenche
 # build.yml sans approbation manuelle, contrairement à GITHUB_TOKEN.
 #
 # Neutralisé dans les forks.

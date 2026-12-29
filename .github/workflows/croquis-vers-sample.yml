@@ -32,12 +32,12 @@
 # branche repart de main et remplace l'ancienne (--force-with-lease sur le
 # commit vu au clonage).
 #
-# Ensuite, la PR d'épinglage de suivre-croquis-sample.yml, à la release
+# Ensuite, la PR d'épinglage de epinglages.yml, à la release
 # suivante du sample, remplace chaque bloc en ligne par l'inclusion du
 # croquis publié (tâche 14).
 #
 # Jeton : celui de la GitHub App de l'organisation (secrets RELEASE_APP_ID et
-# RELEASE_APP_SECRET, comme suivre-croquis-sample.yml), limité au dépôt
+# RELEASE_APP_SECRET, comme epinglages.yml), limité au dépôt
 # arduino-steami-sample : une PR ouverte avec ce jeton déclenche la CI du
 # sample, contrairement à GITHUB_TOKEN, qui ne sert qu'à lire le wiki.
 #

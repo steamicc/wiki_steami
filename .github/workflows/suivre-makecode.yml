@@ -31,7 +31,7 @@
 #
 # Fusion automatique (squash) : par la garde commune
 # .github/scripts/garde-fusion-auto.sh, comme les autres robots suivre-*
-# (voir suivre-easyflash.yml : contrôles, rebase et permission Workflows).
+# (contrôles, rebase et permission Workflows : voir l'en-tête de la garde).
 # Pas de fusion automatique si un programme disparaît de MakeCode : sa page
 # perdrait un éditeur, à relire d'abord.
 #

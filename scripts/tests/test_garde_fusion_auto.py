@@ -28,54 +28,6 @@ FUSION = "Active la fusion automatique"
 
 # workflow -> (job, dépôt de la PR, appel attendu, condition de l'étape, dépôts du jeton)
 ROBOTS = {
-    "suivre-micropython.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
-    "suivre-daplink.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
-    "suivre-easyflash.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
-    "suivre-exemples-arduino.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
-    "suivre-croquis-sample.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
-    # Pas de fusion automatique si la régénération des blocs a des échecs.
-    "suivre-programmes-sample.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true' && steps.fusion.outputs.activer == 'true'",
-        "wiki_steami",
-    ),
-    "suivre-outils-arduino.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
-    "suivre-connexion.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'",
-        "wiki_steami",
-    ),
-    "suivre-demo.yml": (
-        "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
-        "steps.comparaison.outputs.nouvelle == 'true'", "wiki_steami",
-    ),
     # Pas de fusion automatique si un programme disparaît de MakeCode.
     "suivre-makecode.yml": (
         "suivre", "steamicc/wiki_steami",
@@ -93,14 +45,6 @@ ROBOTS = {
 }
 # Robots lancés aussi par la release de leur dépôt amont.
 AMONT = {
-    "suivre-micropython.yml": "steamicc/micropython-steami-lib",
-    "suivre-exemples-arduino.yml": "steamicc/arduino-steami-lib",
-    "suivre-croquis-sample.yml": "steamicc/arduino-steami-sample",
-    "suivre-programmes-sample.yml": "steamicc/micropython-steami-sample",
-    "suivre-daplink.yml": "dépôt DAPLink",
-    "suivre-easyflash.yml": "steamicc/DapLink-EasyFlash",
-    "suivre-outils-arduino.yml": "steamicc/arduino-steami-starter",
-    "suivre-connexion.yml": "steamicc/micropython-steami-editor",
     "suivre-makecode.yml": "steamicc/makecode-steami",
 }
 

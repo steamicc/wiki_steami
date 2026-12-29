@@ -1,6 +1,6 @@
 """scripts/completer-attente-arduino.py : les exemples de l'index qui ne sont ni
 documentés ni en attente sont ajoutés à la liste d'attente, pour que la PR du
-robot suivre-exemples-arduino.yml passe la vérification lint:arduino-examples.
+moteur epinglages.yml passe la vérification lint:arduino-examples.
 Seuls les exemples retirés ou renommés encore cités restent bloquants."""
 
 import contextlib
