@@ -33,7 +33,7 @@ Appuyer sur **A** envoie `ping` avec un compteur qui augmente de 1 à chaque app
 
 - `radio.setGroup(GROUP)` choisit le groupe, de `0` à `255`. Seules les cartes du même groupe affichent les messages du compteur.
 - `radio.showActivity(screen)` active les icônes et `radio.listen()` lance l'écoute. La boucle appelle `radio.update()` à chaque tour.
-- `radio.sendValue("ping", count)` envoie le compteur. Une trame prend environ 0,6 s à émettre. La carte suspend l'écoute pendant l'émission.
+- `radio.sendValue("ping", count)` envoie le compteur. L'envoi prend environ 0,7 s. La carte suspend l'écoute pendant l'émission.
 - La boucle lit les messages disponibles avec `radio.receive(message)`. Elle affiche le détail dans le moniteur série puis redessine l'écran avec le dernier message reçu. Le nom de la carte est centré et les textes restent en dehors de la bande des icônes.
 
 Pour comparer les messages envoyés à chaque appui avec une annonce de compteur continue, essayer aussi [Radio](./radio.md).

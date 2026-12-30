@@ -53,7 +53,7 @@ Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien 
 
 - `radio.send("Bonjour !")` envoie un texte UTF-8 (jusqu'à 128 octets).
 - `radio.receive(message)` remplit une structure `SteamiRadioMessage` (`kind`, `name`, `value`, `sender`) et renvoie `true` lorsqu'un message était en attente. Pour un texte seul, `kind` vaut `0` et `name` est vide.
-- L'envoi bloque le croquis pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser `boutons.wasPressed(SteamiButton::A)` plutôt que `isPressed()`.
+- L'envoi bloque le croquis pendant environ 0,7 s (et jusqu'à 3 s de plus si une autre carte émet juste avant) : utiliser `boutons.wasPressed(SteamiButton::A)` plutôt que `isPressed()`.
 
 ## 2. Envoyer et recevoir un nombre (dé radio)
 
@@ -112,7 +112,7 @@ Un numéro de groupe évite les interférences entre équipes, mais ne protège 
 
 ## Limites à connaître
 
-- **Durée d'émission** : compter environ 0,6 s par tranche de 22 octets (et jusqu'à 3 s d'attente préalable si une autre carte vient d'émettre). Pendant l'émission, la carte n'écoute pas.
+- **Durée d'émission** : compter environ 0,7 s jusqu'à 22 octets, puis 0,6 s par tranche de 22 octets en plus, avec l'icône d'activité (mesuré sur V1b et V1c). S'y ajoutent jusqu'à 3 s d'attente si une autre carte vient d'émettre. Pendant l'émission, la carte n'écoute pas.
 - **File de 8 messages** : au-delà de 8 messages non lus par `receive()`, le plus ancien est perdu. Appeler `update()` et `receive()` régulièrement dans `loop()`.
 - **Message parti ne veut pas dire message reçu** : `send()` renvoie `false` quand le message est trop long, ou quand la carte n'a pas pu émettre (radio non démarrée, écoute brute de `sniff()`, trame refusée par la radio). Elle ne sait pas si une autre carte a entendu.
 - **Pas d'accusé de réception** : un message perdu n'est pas renvoyé.
