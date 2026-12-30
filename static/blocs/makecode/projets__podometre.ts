@@ -11,7 +11,7 @@ forever(function () {
     force = sensors.acceleration(BoardAxis.Strength)
     if (force > 1.25 && !pied_leve) {
         pied_leve = true
-        pas = pas + 1
+        pas += 1
         console.log("Pas : " + pas)
         afficher(pas)
         pause(300)

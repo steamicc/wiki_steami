@@ -5,8 +5,7 @@ forever(function () {
     a_actif = buttons.check(BoardButton.A, ButtonState.IsPressed)
     b_actif = buttons.check(BoardButton.B, ButtonState.IsPressed)
     if (!a_actif && !b_actif) {
-        leds.setLed(LedColor.Red, false)
-        leds.setLed(LedColor.Blue, false)
+        leds.setLedRGBOff()
         tour_libre = true
     } else if (tour_libre && a_actif) {
         leds.setLed(LedColor.Red, true)

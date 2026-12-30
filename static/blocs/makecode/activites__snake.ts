@@ -79,7 +79,7 @@ function partie() {
         } else {
             serpent.push(tete)
             if (mange) {
-                score = score + 1
+                score += 1
                 if (serpent.length >= cases_cercle) {
                     fin = true
                 } else {
@@ -121,7 +121,7 @@ let cases_cercle = 0
 for (let y = 0; y <= HAUTEUR_GRILLE - 1; y++) {
     for (let x = 0; x <= LARGEUR_GRILLE - 1; x++) {
         if (dans_cercle(x, y)) {
-            cases_cercle = cases_cercle + 1
+            cases_cercle += 1
         }
     }
 }

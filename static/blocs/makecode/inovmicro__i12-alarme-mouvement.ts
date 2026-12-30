@@ -32,8 +32,8 @@ forever(function () {
         premiere_mesure = false
     } else {
         variation = Math.abs(x - x_avant)
-        variation = variation + Math.abs(y - y_avant)
-        variation = variation + Math.abs(z - z_avant)
+        variation += Math.abs(y - y_avant)
+        variation += Math.abs(z - z_avant)
     }
     x_avant = x
     y_avant = y

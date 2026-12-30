@@ -38,7 +38,7 @@ while (sensors.battery(BatteryValue.Charge) >= 10) {
     besoin = randint(0, 1)
     music.tone(400, 300)
     if (demander(besoins[Math.trunc(besoin)]) == besoin) {
-        points = points + 1
+        points += 1
         music.tone(1000, 300)
         montrer("Merci !", screen.faceValue(ScreenFace.Happy))
     } else {

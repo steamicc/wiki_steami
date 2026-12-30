@@ -12,11 +12,11 @@ forever(function () {
     dessiner(noeud)
     while (Math.abs(noeud) < 12) {
         if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-            noeud = noeud - 1
+            noeud += -1
             dessiner(noeud)
         }
         if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-            noeud = noeud + 1
+            noeud += 1
             dessiner(noeud)
         }
         pause(5)

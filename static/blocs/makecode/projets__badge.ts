@@ -10,9 +10,9 @@ function dessiner(couleur: number, visage: boolean, image: number) {
     }
     for (let i = 0; i <= 11; i++) {
         if ((i - image) % 4 == 0) {
-            screen.circle(ScreenShape.Filled, places_x[Math.trunc(i)], places_y[Math.trunc(i)], 4, couleur)
+            screen.circle(ScreenShape.Filled, places_x[i], places_y[i], 4, couleur)
         } else {
-            screen.circle(ScreenShape.Filled, places_x[Math.trunc(i)], places_y[Math.trunc(i)], 4, 0x444444)
+            screen.circle(ScreenShape.Filled, places_x[i], places_y[i], 4, 0x444444)
         }
     }
 }
@@ -42,8 +42,8 @@ forever(function () {
     if (sensors.isPosition(BoardPosition.ScreenDown)) {
         screen.clear()
     } else {
-        dessiner(couleurs[Math.trunc(numero)], visage, image)
-        image = image + 1
+        dessiner(couleurs[numero], visage, image)
+        image += 1
     }
     pause(120)
 })

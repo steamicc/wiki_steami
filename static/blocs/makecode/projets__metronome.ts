@@ -21,11 +21,11 @@ forever(function () {
         afficher(tempo, actif)
     }
     if (buttons.check(BoardButton.Up, ButtonState.WasPressed) && tempo < 200) {
-        tempo = tempo + 5
+        tempo += 5
         afficher(tempo, actif)
     }
     if (buttons.check(BoardButton.Down, ButtonState.WasPressed) && tempo > 40) {
-        tempo = tempo - 5
+        tempo += -5
         afficher(tempo, actif)
     }
     if (actif && control.millis() - dernier >= 60000 / tempo) {

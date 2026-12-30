@@ -5,8 +5,8 @@ function mesurer() {
     while (nombre < 10) {
         pression = sensors.pressure()
         if (pression > 0) {
-            somme = somme + pression
-            nombre = nombre + 1
+            somme += pression
+            nombre += 1
         }
         pause(50)
     }

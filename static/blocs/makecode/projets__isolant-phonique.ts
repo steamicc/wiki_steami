@@ -5,7 +5,7 @@ function mesurer(titre: string) {
     pause(500)
     let somme = 0
     for (let count = 0; count < 60; count++) {
-        somme = somme + sensors.soundLevel()
+        somme += sensors.soundLevel()
         pause(50)
     }
     return somme / 60
@@ -24,7 +24,7 @@ function afficher(reference: number, ecarts: number[], numero: number) {
     for (let ecart of ecarts) {
         hauteur = 1.5 * Math.max(0, Math.min(ecart, 30))
         screen.rectangle(ScreenShape.Filled, x + 1, 88 - hauteur, 10, hauteur, 0x77ff77)
-        x = x + 12
+        x += 12
     }
     if (ecarts.length == 0) {
         screen.subtitle("B : avec isolant")
@@ -59,7 +59,7 @@ forever(function () {
             if (ecarts.length > 6) {
                 ecarts.shift()
             }
-            numero = numero + 1
+            numero += 1
             console.log("Écart : " + Math.roundDecimals(ecarts[ecarts.length - 1], 1) + " dB")
             afficher(reference, ecarts, numero)
         } else {

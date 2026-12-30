@@ -2,7 +2,7 @@ let allumee = false
 forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
         allumee = !allumee
-        console.log("Allumée :" + " " + convertToText(allumee))
+        console.log("Allumée : " + allumee)
     }
     if (allumee) {
         leds.setLed(LedColor.Green, true)

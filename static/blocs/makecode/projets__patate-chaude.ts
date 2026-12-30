@@ -4,7 +4,7 @@ function annoncer() {
 function donner(secondes: number) {
     let autres = radio.boardsNearby()
     if (autres.length > 0) {
-        passe = passe + 1
+        passe += 1
         porteur = autres._pickRandom()
         porteur = porteur.substr(porteur.length - 4, 4)
         reste = secondes
@@ -63,9 +63,9 @@ forever(function () {
         music.tone(660, 40)
         if (control.millis() - seconde >= 1000) {
             seconde = control.millis()
-            reste = reste - 1
+            reste += -1
             if (reste == 0) {
-                passe = passe + 1
+                passe += 1
                 console.log("Perdu")
                 annoncer()
                 music.tone(150, 1000)

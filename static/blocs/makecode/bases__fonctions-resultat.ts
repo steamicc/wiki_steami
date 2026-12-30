@@ -6,7 +6,7 @@ let fahrenheit = 0
 forever(function () {
     celsius = sensors.temperature()
     fahrenheit = en_fahrenheit(celsius)
-    console.log(convertToText(Math.roundDecimals(celsius, 1)) + " " + "°C =" + " " + convertToText(Math.roundDecimals(fahrenheit, 1)) + " " + "°F")
+    console.log(Math.roundDecimals(celsius, 1) + " °C = " + Math.roundDecimals(fahrenheit, 1) + " °F")
     screen.clear()
     screen.title("Fahrenheit")
     screen.value(Math.roundDecimals(fahrenheit, 1), "F")

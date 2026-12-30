@@ -60,7 +60,7 @@ function partie() {
         pos_cactus = pos_cactus - vitesse_cactus
         if (pos_cactus < POS_MIN) {
             pos_cactus = 128
-            points = points + 1
+            points += 1
             vitesse_cactus = Math.min(vitesse_cactus + VITESSE_INCREMENT, VITESSE_CACTUS_MAX)
             gravite = Math.min(gravite + 0.02, GRAVITE_MAX)
         }
@@ -73,8 +73,8 @@ function partie() {
         if (saut_b && y_steami == SOL_Y) {
             vitesse_y = SAUT_GRAND
         }
-        y_steami = y_steami + vitesse_y
-        vitesse_y = vitesse_y + gravite
+        y_steami += vitesse_y
+        vitesse_y += gravite
         if (y_steami > SOL_Y) {
             y_steami = SOL_Y
             vitesse_y = 0

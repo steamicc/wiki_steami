@@ -7,7 +7,7 @@ forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
         somme = 0
         for (let count = 0; count < 50; count++) {
-            somme = somme + sensors.acceleration(BoardAxis.Z)
+            somme += sensors.acceleration(BoardAxis.Z)
             pause(20)
         }
         ecart = somme / 50 - reference

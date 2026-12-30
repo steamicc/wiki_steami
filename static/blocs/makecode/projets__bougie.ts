@@ -16,7 +16,7 @@ forever(function () {
     appui = buttons.check(BoardButton.A, ButtonState.WasPressed)
     if (allumee) {
         if (sensors.isLoud(75)) {
-            souffle = souffle + 1
+            souffle += 1
             dessiner(allumee, 16)
         } else {
             souffle = 0

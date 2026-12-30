@@ -10,6 +10,6 @@ forever(function () {
     if (tour % 10 == 0) {
         console.log(Math.trunc(part * 65535))
     }
-    tour = tour + 1
+    tour += 1
     pause(20)
 })

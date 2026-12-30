@@ -54,7 +54,7 @@ while (disque_pret) {
         if (mesure_immediate || control.millis() - derniere_mesure >= INTERVALLE_MS) {
             mesure_immediate = false
             derniere_mesure = control.millis()
-            numero = numero + 1
+            numero += 1
             temps_s = Math.trunc((derniere_mesure - debut) / 1000)
             temperature = Math.roundDecimals(sensors.temperature(), 1)
             pression = Math.roundDecimals(sensors.pressure(), 1)

@@ -6,8 +6,8 @@ function afficher() {
 }
 function decoder(signe: string) {
     for (let i = 0; i <= codes.length - 1; i++) {
-        if (codes[Math.trunc(i)] == signe) {
-            return lettres[Math.trunc(i)]
+        if (codes[i] == signe) {
+            return lettres[i]
         }
     }
     return "?"

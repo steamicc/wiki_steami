@@ -12,7 +12,7 @@ function avancer(longueur: number, couleur: number) {
     y = fin_y
 }
 function tourner(degres: number) {
-    angle = angle + degres
+    angle += degres
 }
 function carre() {
     aller(38, 36)

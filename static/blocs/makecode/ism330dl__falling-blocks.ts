@@ -61,12 +61,12 @@ function poser() {
         if (extras.listValue(ListValue.Smallest, grille[Math.trunc(rang)]) == 1) {
             grille.removeAt(Math.trunc(rang))
             grille.push([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-            pleines = pleines + 1
+            pleines += 1
         }
-        rang -= 1
+        rang += -1
     }
     if (pleines > 0) {
-        score = score + pleines
+        score += pleines
         music.tone(880, 200)
         dessiner_grille()
     }
@@ -95,7 +95,7 @@ forever(function () {
     perdu = false
     while (!perdu) {
         numero = randint(0, 6)
-        forme = formes[Math.trunc(numero)]
+        forme = formes[numero]
         cote = 3
         if (numero == 0) {
             cote = 4
@@ -110,24 +110,24 @@ forever(function () {
         while (tombe) {
             penche = sensors.acceleration(BoardAxis.Y)
             if (penche > 0.35 && place_libre(forme, ligne, colonne + 1)) {
-                colonne = colonne + 1
+                colonne += 1
             }
             if (penche < -0.35 && place_libre(forme, ligne, colonne - 1)) {
-                colonne = colonne - 1
+                colonne += -1
             }
             if (buttons.check(BoardButton.B, ButtonState.WasPressed) && place_libre(tourner(forme), ligne, colonne)) {
                 forme = tourner(forme)
             }
             if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
                 while (place_libre(forme, ligne - 1, colonne)) {
-                    ligne = ligne - 1
+                    ligne += -1
                 }
             }
             dessiner(forme, ligne, colonne)
             if (control.millis() - chute > 500) {
                 chute = control.millis()
                 if (place_libre(forme, ligne - 1, colonne)) {
-                    ligne = ligne - 1
+                    ligne += -1
                 } else {
                     poser()
                     tombe = false

@@ -12,7 +12,7 @@ function case_(x: number, y: number) {
         if (n == place) {
             return jeton
         }
-        n = n + 1
+        n += 1
     }
     return 0
 }
@@ -26,7 +26,7 @@ function poser(x: number, y: number, joueur: number) {
         } else {
             nouveau.push(jeton)
         }
-        n = n + 1
+        n += 1
     }
     plateau = nouveau
 }
@@ -135,7 +135,7 @@ function partie() {
         place = 0
         for (let jeton of plateau) {
             dessiner_case((place % COLONNES + COLONNES) % COLONNES, Math.floor(place / COLONNES), jeton)
-            place = place + 1
+            place += 1
         }
         dessiner_curseur(col_curseur)
         pause(50)
@@ -161,7 +161,7 @@ function partie() {
                     }
                     break
                 }
-                y -= 1
+                y += -1
             }
         }
     }

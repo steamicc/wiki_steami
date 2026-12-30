@@ -10,9 +10,9 @@ while (points < 20000) {
     for (let count = 0; count < 40; count++) {
         x = 2 * Math.randomDecimal() - 1
         y = 2 * Math.randomDecimal() - 1
-        points = points + 1
+        points += 1
         if (x * x + y * y <= 1) {
-            dedans = dedans + 1
+            dedans += 1
             screen.pixel(64 + 35 * x, 64 + 35 * y, 0xffff55)
         } else {
             screen.pixel(64 + 35 * x, 64 + 35 * y, 0x5555ff)

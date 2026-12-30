@@ -2,7 +2,7 @@ let ecart = 0
 console.log("Garder la carte loin de tout métal")
 let somme = 0
 for (let count = 0; count < 20; count++) {
-    somme = somme + sensors.magneticField(BoardAxis.Strength)
+    somme += sensors.magneticField(BoardAxis.Strength)
     pause(100)
 }
 let repos = somme / 20

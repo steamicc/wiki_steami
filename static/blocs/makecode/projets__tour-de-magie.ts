@@ -10,7 +10,7 @@ let aimant = false
 let hauteur = 0
 let somme = 0
 for (let count = 0; count < 20; count++) {
-    somme = somme + sensors.magneticField(BoardAxis.Strength)
+    somme += sensors.magneticField(BoardAxis.Strength)
     pause(50)
 }
 let repos = somme / 20

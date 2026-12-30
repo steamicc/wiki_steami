@@ -6,7 +6,7 @@ function dessiner(allumee: boolean, claquements: number) {
     } else {
         screen.text("OFF", ScreenPlace.Center, 2, 0x999999)
     }
-    screen.subtitle("Nombre : " + convertToText(claquements) + extras.newLine() + CONSIGNE)
+    screen.subtitle("Nombre : " + claquements + extras.newLine() + CONSIGNE)
 }
 let CONSIGNE = ""
 let instant = 0
@@ -16,7 +16,7 @@ let CLAP_DB = 80
 let HOLD_OFF_MS = 300
 leds.setLed(LedColor.Blue, false)
 if (!sensors.isReady(BoardSensor.Microphone)) {
-    console.log("Pas de microphone :" + " " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
+    console.log("Pas de microphone : " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
     screen.clear()
     screen.title("CLAQUEMENTS")
     screen.subtitle("Pas de micro" + extras.newLine() + sensors.about(SensorDetail.State, BoardSensor.Microphone))
@@ -46,9 +46,9 @@ forever(function () {
             leds.setLed(LedColor.Blue, false)
         }
         if (allumee) {
-            console.log("Claquement " + convertToText(claquements) + " : LED " + "allumée")
+            console.log("Claquement " + claquements + " : LED " + "allumée")
         } else {
-            console.log("Claquement " + convertToText(claquements) + " : LED " + "éteinte")
+            console.log("Claquement " + claquements + " : LED " + "éteinte")
         }
         dessiner(allumee, claquements)
         while (control.millis() - instant < HOLD_OFF_MS) {

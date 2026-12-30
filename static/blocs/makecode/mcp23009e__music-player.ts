@@ -3,8 +3,8 @@ function jouer(titre: string, notes: number[], durees: number[]) {
     screen.clear()
     screen.text(titre, ScreenPlace.Center)
     for (let i = 0; i <= notes.length - 1; i++) {
-        music.tone(notes[Math.trunc(i)], durees[Math.trunc(i)])
-        pause(Math.trunc(1.3 * durees[Math.trunc(i)]))
+        music.tone(notes[i], durees[i])
+        pause(Math.trunc(1.3 * durees[i]))
     }
 }
 function accueil() {
