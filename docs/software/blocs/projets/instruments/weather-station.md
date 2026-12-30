@@ -27,7 +27,7 @@ Selon la page : la température, l'humidité avec une jauge, une courbe pour la 
 
 ## Le programme
 
-<Blocs sample="steami-board/weather-station" alt="Programme en blocs : au démarrage, affecter à page la valeur 0 et à pressions une liste vide ; définir dessiner avec page et courbe : afficher la température, la jauge de l'humidité et sa valeur, le graphique des pressions entre 950 et 1050 ou la boussole selon la page ; répéter indéfiniment : A ou Droite avance la page, B ou Gauche la recule, avec le reste de la division par 4 ; ajouter la pression à la liste, supprimer le premier élément si elle en a plus de 40, dessiner, attendre 200 millisecondes" />
+<Blocs sample="steami-board/weather-station" alt="Programme en blocs : au démarrage, affecter à page la valeur 0 et à pressions une liste vide ; définir dessiner avec page et courbe : afficher la température, la jauge de l'humidité et sa valeur, le graphique des pressions entre 950 et 1050 ou la boussole selon la page ; répéter indéfiniment : A ou Droite avance la page, B ou Gauche la recule, avec le reste de la division par 4 ; ajouter la pression à la liste, supprimer le premier élément si elle en a plus de 40, dessiner, attendre 200 millisecondes" altMakecode="Programme en blocs : au démarrage, page vaut 0 et pressions est un tableau vide ; fonction dessiner avec page et courbe : afficher la température, la jauge de l'humidité et sa valeur, le graphique des pressions entre 950 et 1050 ou la boussole selon la page ; quand le bouton A ou droite est appuyé, avancer la page, et quand le bouton B ou gauche est appuyé, la reculer, avec le reste de la division par 4 ; répéter indéfiniment : ajouter la pression au tableau, supprimer la première valeur s'il en a plus de 40, dessiner, attendre 200 millisecondes" />
 
 ## Comprendre le programme
 
@@ -40,7 +40,7 @@ Selon la page : la température, l'humidité avec une jauge, une courbe pour la 
 <details>
 <summary>Une solution</summary>
 
-Dans `dessiner`, ajouter une branche **sinon si page = 4**, qui affiche <Selon vittascience="[BQ27441] état de charge (%)" makecode="batterie : charge (%)" />. Dans la boucle, les pages vont maintenant de 0 à 4 : remplacer 4 par 5 dans les deux divisions, et 3 par 4 pour reculer.
+Dans `dessiner`, ajouter une branche **sinon si page = 4**, qui affiche <Selon vittascience="[BQ27441] état de charge (%)" makecode="batterie : charge (%)" />. Les pages vont maintenant de 0 à 4 : dans les actions des boutons, remplacer 4 par 5 dans les divisions, et 3 par 4 pour reculer.
 
 </details>
 

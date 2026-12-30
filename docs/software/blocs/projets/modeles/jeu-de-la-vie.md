@@ -29,7 +29,7 @@ Chaque carré vert est une case vivante. En bas, « Tour 12 » veut dire que dou
 
 ## Le programme
 
-<Blocs sample="projets/jeu-de-la-vie" alt="Programme en blocs : au démarrage, affecter à numero 0 et à pause faux, puis semer ; répéter indéfiniment : A sème et remet numero à 0, B change pause en son contraire ; si pause est faux, ajouter 1 à numero et calculer une génération ; définir semer : remplir la liste vivantes de 144 valeurs, 1 trois fois sur dix, sinon 0 ; définir generation : pour chaque case, additionner ses huit voisines, puis ajouter 1 à suivantes et dessiner un carré si la case vit, sinon ajouter 0 ; à la fin, affecter suivantes à vivantes" />
+<Blocs sample="projets/jeu-de-la-vie" alt="Programme en blocs : au démarrage, affecter à numero 0 et à pause faux, puis semer ; répéter indéfiniment : A sème et remet numero à 0, B change pause en son contraire ; si pause est faux, ajouter 1 à numero et calculer une génération ; définir semer : remplir la liste vivantes de 144 valeurs, 1 trois fois sur dix, sinon 0 ; définir generation : pour chaque case, additionner ses huit voisines, puis ajouter 1 à suivantes et dessiner un carré si la case vit, sinon ajouter 0 ; à la fin, affecter suivantes à vivantes" altMakecode="Programme en blocs : au démarrage, numero vaut 0 et pause vaut faux, puis semer ; quand le bouton A est appuyé, semer et définir numero à 0 ; quand le bouton B est appuyé, changer pause en son contraire ; répéter indéfiniment : si pause est faux, calculer une génération et modifier numero de 1 ; fonction semer : remplir le tableau vivantes de 144 valeurs, 1 trois fois sur dix, sinon 0 ; fonction generation : pour chaque case, additionner ses huit voisines, puis ajouter 1 à suivantes si la case vit, sinon 0, et dessiner un carré pour chaque case vivante ; à la fin, définir vivantes à suivantes" />
 
 ## Comprendre le programme
 
@@ -49,7 +49,7 @@ Le simulateur calcule une génération en trois secondes environ.
 <details>
 <summary>Une solution</summary>
 
-Ajouter un **si** pour le bouton haut : donner à `vivantes` une liste de 144 fois 0, puis pour chaque nombre de la liste 53, 66, 76, 77, 78, mettre cette case à 1. Remettre `numero` à 0.
+Ajouter un bloc <Selon vittascience="si le bouton haut a été appuyé" makecode="quand le bouton haut est appuyé" /> : donner à `vivantes` une liste de 144 fois 0, puis pour chaque nombre de la liste 53, 66, 76, 77, 78, mettre cette case à 1. Remettre `numero` à 0.
 
 </details>
 

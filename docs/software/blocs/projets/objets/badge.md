@@ -27,7 +27,7 @@ Le nom au centre et douze points tout autour, dont trois en couleur.
 
 ## Le programme
 
-<Blocs sample="projets/badge" alt="Programme en blocs : au démarrage, affecter à nom Camille et à couleurs une liste de quatre couleurs, calculer avec cosinus et sinus la place de douze points ; répéter indéfiniment : A passe à la couleur suivante, B change visage en son contraire ; si l'écran est vers le bas, effacer l'écran, sinon dessiner et ajouter 1 à image ; attendre 120 millisecondes ; définir dessiner avec couleur, visage et image : le nom, seul ou avec un visage, puis les douze points, dont un sur quatre en couleur" />
+<Blocs sample="projets/badge" alt="Programme en blocs : au démarrage, affecter à nom Camille et à couleurs une liste de quatre couleurs, calculer avec cosinus et sinus la place de douze points ; répéter indéfiniment : A passe à la couleur suivante, B change visage en son contraire ; si l'écran est vers le bas, effacer l'écran, sinon dessiner et ajouter 1 à image ; attendre 120 millisecondes ; définir dessiner avec couleur, visage et image : le nom, seul ou avec un visage, puis les douze points, dont un sur quatre en couleur" altMakecode="Programme en blocs : au démarrage, définir nom à Camille et couleurs à un tableau de quatre couleurs, calculer avec cosinus et sinus la place de douze points ; quand le bouton A est appuyé, passer à la couleur suivante ; quand le bouton B est appuyé, changer visage en son contraire ; répéter indéfiniment : si l'écran est vers le bas, effacer l'écran, sinon dessiner et modifier image de 1 ; attendre 120 millisecondes ; fonction dessiner avec couleur, visage et image : le nom, seul ou avec un visage, puis les douze points, dont un sur quatre en couleur" />
 
 ## Comprendre le programme
 

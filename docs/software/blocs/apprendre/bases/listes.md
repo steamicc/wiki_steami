@@ -12,7 +12,7 @@ Une **liste** garde plusieurs valeurs dans l'ordre. Chacune a un numéro, son **
 
 ![Écran rond de la carte : Planètes, puis Terre au centre et 3 sur 8 en bas](/img/software/micropython/bases/listes.webp)
 
-<Blocs sample="bases/listes" alt="Programme en blocs : au démarrage, affecter à planetes la liste de Mercure à Neptune ; rang part de 0 ; répéter indéfiniment : le bouton Droite ajoute 1 à rang et le bouton Gauche retire 1, avec le reste de la division par la longueur de la liste ; affecter à planete l'élément de rang rang, l'afficher au centre avec le titre Planètes et, en sous-titre, rang + 1 sur la longueur de la liste ; attendre 50 millisecondes" />
+<Blocs sample="bases/listes" alt="Programme en blocs : au démarrage, affecter à planetes la liste de Mercure à Neptune ; rang part de 0 ; répéter indéfiniment : le bouton Droite ajoute 1 à rang et le bouton Gauche retire 1, avec le reste de la division par la longueur de la liste ; affecter à planete l'élément de rang rang, l'afficher au centre avec le titre Planètes et, en sous-titre, rang + 1 sur la longueur de la liste ; attendre 50 millisecondes" altMakecode="Programme en blocs : au démarrage, définir planetes au tableau de Mercure à Neptune ; quand le bouton droite est appuyé, ajouter 1 à rang, et quand le bouton gauche est appuyé, retirer 1, avec le reste de la division par la longueur du tableau ; répéter indéfiniment : définir planete à la valeur de rang rang, l'afficher au centre avec le titre Planètes et, en sous-titre, rang + 1 sur la longueur du tableau ; attendre 50 millisecondes" />
 
 <Vittascience>
 

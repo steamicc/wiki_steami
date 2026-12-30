@@ -42,7 +42,7 @@ Sans deuxième carte, le simulateur en ouvre une au premier message envoyé, ave
 
 Ce premier programme s'envoie à l'identique sur deux cartes ou plus. Dans le groupe `1`, le bouton **A** envoie `"Bonjour !"` et le bouton **B** envoie `"Salut !"`. À la réception, chaque carte écrit le texte dans la console et le fait défiler sur son écran.
 
-<Blocs sample="communication/radio-texte" alt="Programme en blocs : au démarrage, choisir le groupe 1, afficher le titre Radio texte et le nom de la carte, afficher l'activité de la radio ; dans la boucle, si le bouton A a été appuyé envoyer le texte Bonjour !, si le bouton B a été appuyé envoyer le texte Salut ! ; quand un texte est reçu, l'écrire dans la console et le faire défiler à l'écran" />
+<Blocs sample="communication/radio-texte" alt="Programme en blocs : au démarrage, choisir le groupe 1, afficher le titre Radio texte et le nom de la carte, afficher l'activité de la radio ; dans la boucle, si le bouton A a été appuyé envoyer le texte Bonjour !, si le bouton B a été appuyé envoyer le texte Salut ! ; quand un texte est reçu, l'écrire dans la console et le faire défiler à l'écran" altMakecode="Programme en blocs : au démarrage, choisir le groupe 1, afficher le titre Radio texte et le nom de la carte, montrer l'activité de la radio ; quand le bouton A est appuyé, envoyer le texte Bonjour ! ; quand le bouton B est appuyé, envoyer le texte Salut ! ; quand la radio reçoit un texte, l'écrire dans la console et le faire défiler à l'écran" />
 
 ### Essayer le texte
 
@@ -55,9 +55,11 @@ Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien 
 
 ### Points clés à retenir
 
-- L'envoi d'un message prend environ 0,8 s (et jusqu'à 3 s de plus si une autre carte émet juste avant), et la boucle attend pendant ce temps : utiliser le choix **a été appuyé** du bloc **le bouton A …** plutôt que **est appuyé** pour ne manquer aucun appui.
+L'envoi d'un message prend environ 0,8 s, et jusqu'à 3 s de plus si une autre carte émet juste avant.
 
 <Vittascience>
+
+La boucle attend pendant ce temps : utiliser le choix **a été appuyé** du bloc **le bouton A …** plutôt que **est appuyé** pour ne manquer aucun appui.
 
 Le bloc **[Radio] si un texte est reçu dans …** se place dans la boucle. Il n'exécute ses blocs que lorsqu'un texte est arrivé, et range le texte dans la variable choisie.
 
@@ -65,7 +67,9 @@ Le bloc **[Radio] si un texte est reçu dans …** se place dans la boucle. Il n
 
 <MakeCode>
 
-Le bloc **quand la radio reçoit** se pose à part, hors de la boucle. Il exécute ses blocs à chaque texte reçu, et sa variable contient ce texte : la glisser dans un autre bloc pour s'en servir.
+Un appui pendant l'envoi n'est pas perdu : le bloc **quand le bouton A est appuyé** le garde, puis envoie le message suivant.
+
+Le bloc **quand la radio reçoit** se pose à part, lui aussi. Il exécute ses blocs à chaque texte reçu, et sa variable contient ce texte : la glisser dans un autre bloc pour s'en servir.
 
 </MakeCode>
 
@@ -73,7 +77,7 @@ Le bloc **quand la radio reçoit** se pose à part, hors de la boucle. Il exécu
 
 Dans cet exemple (groupe `2`), un appui sur **A** tire un entier au hasard entre 1 et 6 et l'envoie par radio. À la réception, chaque carte affiche le nombre reçu sur son écran et dans la console.
 
-<Blocs sample="communication/radio-nombre" alt="Programme en blocs de dé radio : au démarrage, groupe 2, titre Dé radio et activité radio ; dans la boucle, si le bouton A a été appuyé tirer un entier aléatoire de 1 à 6 et envoyer ce nombre par radio ; quand un nombre est reçu, l'écrire dans la console et l'afficher sur l'écran" />
+<Blocs sample="communication/radio-nombre" alt="Programme en blocs de dé radio : au démarrage, groupe 2, titre Dé radio et activité radio ; dans la boucle, si le bouton A a été appuyé tirer un entier aléatoire de 1 à 6 et envoyer ce nombre par radio ; quand un nombre est reçu, l'écrire dans la console et l'afficher sur l'écran" altMakecode="Programme en blocs : au démarrage, groupe 2, titre Dé radio et activité de la radio ; quand le bouton A est appuyé, tirer un nombre au hasard de 1 à 6 et l'envoyer par radio ; quand la radio reçoit un nombre, l'écrire dans la console et l'afficher sur l'écran" />
 
 ### Essayer le dé
 
@@ -89,7 +93,7 @@ Pour distinguer plusieurs sortes de données dans un même programme (températu
 
 Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le nom `"temp"` et le bouton **B** envoie l'humidité sous le nom `"hum"`. À la réception, tester la variable `name` permet d'afficher chaque mesure avec son titre et son unité (`°C` ou `%`).
 
-<Blocs sample="communication/radio-mesures" alt="Programme en blocs de mesures radio : au démarrage, groupe 3, titre Mesures radio et activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la valeur temp égale à la température arrondie, si le bouton B a été appuyé envoyer la valeur hum égale à l'humidité arrondie ; quand une valeur est reçue, afficher Température ou Humidité sur l'écran selon son nom" />
+<Blocs sample="communication/radio-mesures" alt="Programme en blocs de mesures radio : au démarrage, groupe 3, titre Mesures radio et activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la valeur temp égale à la température arrondie, si le bouton B a été appuyé envoyer la valeur hum égale à l'humidité arrondie ; quand une valeur est reçue, afficher Température ou Humidité sur l'écran selon son nom" altMakecode="Programme en blocs : au démarrage, groupe 3, titre Mesures radio et activité de la radio ; quand le bouton A est appuyé, envoyer la valeur temp égale à la température arrondie ; quand le bouton B est appuyé, envoyer la valeur hum égale à l'humidité arrondie ; quand la radio reçoit une valeur avec un nom, afficher Température ou Humidité sur l'écran selon ce nom" />
 
 ### Essayer les mesures
 
