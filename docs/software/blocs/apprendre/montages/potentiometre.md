@@ -80,6 +80,8 @@ Les pages [Entrée analogique](/docs/software/blocs/explorer/broches/connecteur/
 - [Convertisseur analogique-numérique](https://fr.wikipedia.org/wiki/Convertisseur_analogique-num%C3%A9rique) : comment une tension devient un nombre.
 - [Modulation de largeur d'impulsion](https://fr.wikipedia.org/wiki/Modulation_de_largeur_d%27impulsions) : régler une lumière en l'allumant et en l'éteignant très vite.
 
+**Pour la classe, avec MakeCode** : la fiche [Contrôler avec un potentiomètre](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as05-potentiometre) du projet Let's STEAM, avec un module Jacdac à la place du montage. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Contrôler avec un potentiomètre](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i05-potentiometre) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 **La suite** : [Mesurer la lumière](/docs/software/blocs/apprendre/montages/capteur-lumiere)

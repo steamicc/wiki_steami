@@ -63,5 +63,6 @@ Rien à faire à l'avance : au prochain téléversement, [Vittascience](./instal
 
 ## La suite
 
+- [Fiches Let's STEAM du Wiki@LAB](https://wiki.labaixbidouille.com/projets/lets-steam) : quinze fiches d'activités pour la classe, de la première LED à la collecte de données.
 - [Premiers programmes](../apprendre/premiers-programmes/index.md) : choisir **MakeCode** au-dessus d'un programme pour voir ses blocs dans cet éditeur.
 - [Utiliser MakeCode](../outils/makecode/index.md) : le JavaScript, l'enregistrement et les exemples du wiki.

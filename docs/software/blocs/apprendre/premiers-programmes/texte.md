@@ -102,6 +102,8 @@ La suite : [Afficher la température à l'écran](/docs/software/blocs/apprendre
 - [Susan Kare](https://fr.wikipedia.org/wiki/Susan_Kare) : la graphiste qui a dessiné les premières icônes du Macintosh sur du papier quadrillé.
 - [Mémoire d'image](https://fr.wikipedia.org/wiki/M%C3%A9moire_d%27image) : là où l'image se prépare avant d'être montrée.
 
+**Pour la classe, avec MakeCode** : la fiche [Afficher du texte à l'écran](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as10-ecran-oled) du projet Let's STEAM. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Afficher du texte sur l'écran](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i10-texte-oled) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 **La suite** : [Afficher la température à l'écran](/docs/software/blocs/apprendre/premiers-programmes/ecran)

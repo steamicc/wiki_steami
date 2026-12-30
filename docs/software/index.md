@@ -116,3 +116,4 @@ Cliquer sur une photo pour ouvrir son exemple en MicroPython. Pour voir le même
 - [MicroPython](https://docs.micropython.org/en/latest/) : la documentation officielle de MicroPython.
 - [stm32python.gitlab.io](https://stm32python.gitlab.io/fr/) : des tutoriels STM32 et MicroPython.
 - [Activités STeaMi du Wiki@LAB](https://wiki.labaixbidouille.com/projets/inovmicro-exao) : les fiches pédagogiques MicroPython et ExAO du LAB (projet I-NOVMICRO #2).
+- [Fiches Let's STEAM du Wiki@LAB](https://wiki.labaixbidouille.com/projets/lets-steam) : quinze fiches d'activités en blocs avec MakeCode, à imprimer pour la classe (projet Erasmus+).

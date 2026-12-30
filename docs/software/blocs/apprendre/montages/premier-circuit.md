@@ -81,6 +81,8 @@ La suite : [Régler avec un potentiomètre](/docs/software/blocs/apprendre/monta
 - [Platine d'expérimentation](https://fr.wikipedia.org/wiki/Platine_d%27exp%C3%A9rimentation) : pourquoi la plaque d'essai s'appelle « planche à pain » en anglais.
 - [Loi d'Ohm](https://fr.wikipedia.org/wiki/Loi_d%27Ohm) : le calcul qui permet de choisir la résistance.
 
+**Pour la classe, avec MakeCode** : la fiche [Construire un premier circuit sur breadboard](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as02-breadboard) du projet Let's STEAM, avec un feu de circulation à trois LED. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Construire un premier circuit sur breadboard](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i02-premier-circuit-breadboard) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 **La suite** : [Régler avec un potentiomètre](/docs/software/blocs/apprendre/montages/potentiometre)

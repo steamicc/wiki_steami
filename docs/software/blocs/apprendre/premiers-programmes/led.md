@@ -88,6 +88,8 @@ La seconde attente est aussi utile que la première : sans elle, la LED se rallu
 - [Diode électroluminescente](https://fr.wikipedia.org/wiki/Diode_%C3%A9lectroluminescente) : comment une LED produit de la lumière.
 - [Shuji Nakamura](https://fr.wikipedia.org/wiki/Shuji_Nakamura), prix Nobel de physique 2014 : sans sa LED bleue, pas d'ampoule à LED blanche.
 
+**Pour la classe, avec MakeCode** : la fiche [Faire clignoter une LED](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as01-led) du projet Let's STEAM. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Faire clignoter une LED](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i01-led) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 **La suite** : [Lire les boutons](/docs/software/blocs/apprendre/premiers-programmes/boutons)

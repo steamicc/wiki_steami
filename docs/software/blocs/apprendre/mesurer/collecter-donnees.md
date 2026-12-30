@@ -92,6 +92,8 @@ La page [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-us
 - [Enregistreur de données](https://fr.wikipedia.org/wiki/Enregistreur_de_donn%C3%A9es) : les appareils qui mesurent sans relâche.
 - [Comma-separated values](https://fr.wikipedia.org/wiki/Comma-separated_values) : le format CSV, si simple que tous les logiciels le lisent.
 
+**Pour la classe, avec MakeCode** : la fiche [Collecter des données avec MakeCode](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as15-collecte-donnees) du projet Let's STEAM. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Collecter des données avec la STeaMi](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i15-collecter-donnees) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 **La suite** : [Premiers montages](/docs/software/blocs/apprendre/montages)

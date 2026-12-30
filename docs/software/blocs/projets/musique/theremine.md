@@ -54,4 +54,6 @@ Le capteur envoie une lumière infrarouge invisible et mesure le temps qu'elle m
 - [Caméra temps de vol](https://fr.wikipedia.org/wiki/Cam%C3%A9ra_temps_de_vol) : mesurer une distance avec la lumière.
 - [Mesurer la distance](/docs/software/blocs/explorer/distance/mesurer) : le capteur de la carte et son programme le plus court.
 
+**Pour la classe, avec MakeCode** : la fiche [Fabriquer un thérémine](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as08-theremine) du projet Let's STEAM. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Fabriquer un thérémine](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i08-theremine) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

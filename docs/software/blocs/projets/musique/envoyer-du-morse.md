@@ -66,4 +66,6 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 
 Le sens inverse, retrouver les lettres à partir des signaux, est fait par le décodeur Morse, [en blocs](/docs/software/blocs/projets/musique/morse-code), [en MicroPython](/docs/software/micropython/projets/musique/morse-code) ou [en Arduino](/docs/software/arduino/projets/musique/morse-code).
 
+**Pour la classe, avec MakeCode** : la fiche [Envoyer des messages en code Morse](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as06-morse) du projet Let's STEAM. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Envoyer des messages en code Morse](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i06-code-morse) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

@@ -60,4 +60,6 @@ Pourquoi comparer deux mesures ? Même posée sur une table, la carte sent la pe
 - [Système d'alarme](https://fr.wikipedia.org/wiki/Syst%C3%A8me_d%27alarme) : comment est faite l'alarme d'une maison.
 - [Accélération et vitesse de rotation](/docs/software/blocs/explorer/mouvement/acceleration) : les mesures de l'accéléromètre de la carte.
 
+**Pour la classe, avec MakeCode** : la fiche [Créer une alarme de mouvement](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as12-detecteur-mouvement) du projet Let's STEAM, avec un coffre en carton à protéger. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Créer une alarme de mouvement](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i12-alarme-mouvement) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
