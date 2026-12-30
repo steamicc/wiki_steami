@@ -32,13 +32,13 @@ for (let i = 0; i <= 11; i++) {
 let numero = 0
 let visage = false
 let image = 0
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    numero = (numero + 1) % couleurs.length
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    visage = !visage
+})
 forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        numero = (numero + 1) % couleurs.length
-    }
-    if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-        visage = !visage
-    }
     if (sensors.isPosition(BoardPosition.ScreenDown)) {
         screen.clear()
     } else {

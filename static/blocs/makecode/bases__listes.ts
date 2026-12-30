@@ -1,13 +1,13 @@
 let planete = ""
 let planetes = ["Mercure", "Vénus", "Terre", "Mars", "Jupiter", "Saturne", "Uranus", "Neptune"]
 let rang = 0
+buttons.onEvent(BoardButton.Right, ButtonEvent.Pressed, function () {
+    rang = (rang + 1) % planetes.length
+})
+buttons.onEvent(BoardButton.Left, ButtonEvent.Pressed, function () {
+    rang = (rang - 1 + planetes.length) % planetes.length
+})
 forever(function () {
-    if (buttons.check(BoardButton.Right, ButtonState.WasPressed)) {
-        rang = (rang + 1) % planetes.length
-    }
-    if (buttons.check(BoardButton.Left, ButtonState.WasPressed)) {
-        rang = (rang - 1 + planetes.length) % planetes.length
-    }
     planete = planetes[rang]
     screen.clear()
     screen.title("Planètes")

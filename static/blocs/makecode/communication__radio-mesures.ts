@@ -15,12 +15,9 @@ screen.clear()
 screen.title("Mesures radio")
 screen.subtitle(radio.name())
 radio.showActivity(true)
-forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        radio.sendValue("temp", Math.roundDecimals(sensors.temperature(), 1))
-    }
-    if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-        radio.sendValue("hum", Math.roundDecimals(sensors.humidity(), 1))
-    }
-    pause(50)
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    radio.sendValue("temp", Math.roundDecimals(sensors.temperature(), 1))
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    radio.sendValue("hum", Math.roundDecimals(sensors.humidity(), 1))
 })

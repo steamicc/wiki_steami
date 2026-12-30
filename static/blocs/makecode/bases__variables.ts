@@ -1,14 +1,14 @@
 let compte = 0
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    compte += 1
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    compte += -1
+})
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    compte = 0
+})
 forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        compte += 1
-    }
-    if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-        compte += -1
-    }
-    if (buttons.check(BoardButton.Menu, ButtonState.WasPressed)) {
-        compte = 0
-    }
     screen.clear()
     screen.title("Compteur")
     screen.value(compte)

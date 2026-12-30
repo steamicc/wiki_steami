@@ -1,9 +1,9 @@
 let allumee = false
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    allumee = !allumee
+    console.log("Allumée : " + allumee)
+})
 forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        allumee = !allumee
-        console.log("Allumée : " + allumee)
-    }
     if (allumee) {
         leds.setLed(LedColor.Green, true)
     } else {

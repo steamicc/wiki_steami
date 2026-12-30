@@ -17,13 +17,19 @@ function dessiner(page: number, courbe: number[]) {
 let page = 0
 let pressions: number[] = []
 pressions = []
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    page = (page + 1) % 4
+})
+buttons.onEvent(BoardButton.Right, ButtonEvent.Pressed, function () {
+    page = (page + 1) % 4
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    page = (page + 3) % 4
+})
+buttons.onEvent(BoardButton.Left, ButtonEvent.Pressed, function () {
+    page = (page + 3) % 4
+})
 forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed) || buttons.check(BoardButton.Right, ButtonState.WasPressed)) {
-        page = (page + 1) % 4
-    }
-    if (buttons.check(BoardButton.B, ButtonState.WasPressed) || buttons.check(BoardButton.Left, ButtonState.WasPressed)) {
-        page = (page + 3) % 4
-    }
     pressions.push(sensors.pressure())
     if (pressions.length > 40) {
         pressions.shift()

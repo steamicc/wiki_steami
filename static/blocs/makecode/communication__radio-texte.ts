@@ -7,12 +7,9 @@ screen.clear()
 screen.title("Radio texte")
 screen.subtitle(radio.name())
 radio.showActivity(true)
-forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        radio.sendText("Bonjour !")
-    }
-    if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-        radio.sendText("Salut !")
-    }
-    pause(50)
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    radio.sendText("Bonjour !")
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    radio.sendText("Salut !")
 })
