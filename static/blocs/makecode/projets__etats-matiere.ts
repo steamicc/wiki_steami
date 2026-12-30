@@ -6,8 +6,8 @@ function deplacer(i: number, etat: string) {
         les_x[i] = Math.max(34, Math.min(94, les_x[i] + randint(-4, 4)))
         les_y[i] = Math.max(70, Math.min(94, les_y[i] + randint(-4, 4)))
     } else {
-        les_x[i] = les_x[i] + les_vx[i]
-        les_y[i] = les_y[i] + les_vy[i]
+        les_x[i] = Math.max(37, Math.min(91, les_x[i] + les_vx[i]))
+        les_y[i] = Math.max(37, Math.min(91, les_y[i] + les_vy[i]))
         if (les_x[i] < 38 || les_x[i] > 90) {
             les_vx[i] = 0 - les_vx[i]
         }

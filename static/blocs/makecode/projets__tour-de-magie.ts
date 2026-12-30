@@ -29,7 +29,7 @@ forever(function () {
         hauteur = -9
         while (hauteur < 24) {
             dessiner(hauteur)
-            music.tone(700 + 20 * hauteur, 40)
+            music.playTone(700 + 20 * hauteur, 40)
             hauteur += 3
         }
         pause(1000)

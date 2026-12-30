@@ -16,7 +16,7 @@ for (let count = 0; count < 10; count++) {
     a = randint(2, 9)
     b = randint(2, 9)
     produit = a * b
-    erreur = produit + [-1, 1]._pickRandom() * a
+    erreur = produit + [-1, 1]._pickRandom() * [a, b]._pickRandom()
     bonne = [buttons.button(BoardButton.A), buttons.button(BoardButton.B)]._pickRandom()
     if (bonne == buttons.button(BoardButton.A)) {
         reponse = poser(a + " x " + b, produit, erreur)
