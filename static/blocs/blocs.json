@@ -199,8 +199,8 @@
   },
   "bases/boucle-while": {
     "page": "software/blocs/apprendre/bases/boucle-while.md",
-    "source": "main-vittascience.py",
-    "empreinte": "5e831cebc1111e5690581511716803c6e8460389522c190d78b3acbcf4c523fc",
+    "source": "main.py",
+    "empreinte": "d584f49f4519c2a6b796f0cd03fd01346afb53f61b9455145daf78aade84a03d",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "bases/boucles-imbriquees": {
@@ -445,8 +445,8 @@
   },
   "inovmicro/i01-led": {
     "page": "software/blocs/apprendre/premiers-programmes/led.md",
-    "source": "main-vittascience.py",
-    "empreinte": "5cbff6863fd7410e168323601336218d207cd9d5caa617bfa5c2afac0285f853",
+    "source": "main.py",
+    "empreinte": "9bd4de00f64501994d163989a20da56e90db9c5dfab7f1039d072e4f52ce76f6",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i02-premier-circuit-breadboard": {
@@ -457,8 +457,8 @@
   },
   "inovmicro/i03-boutons": {
     "page": "software/blocs/apprendre/premiers-programmes/boutons.md",
-    "source": "main-vittascience.py",
-    "empreinte": "a5aac9b137dc01a89b76e371feefb0837b31d12fe4fe6ae2526fffd9617c7144",
+    "source": "main.py",
+    "empreinte": "99cad6deb6c8262c8d9a0ce122510762215f9c6252ac014a9a1331228d272924",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i04-capteur-lumiere": {
@@ -499,14 +499,14 @@
   },
   "inovmicro/i10-texte-ecran": {
     "page": "software/blocs/apprendre/premiers-programmes/texte.md",
-    "source": "main-vittascience.py",
-    "empreinte": "1c6337398cd645bab269e710abf42b044e49ce4d1afee78cd9d396d6238cf9cc",
+    "source": "main.py",
+    "empreinte": "af2176f175f1c937b50704cd8ccc87911f34c4d3cfe017645e8b3569882d5553",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i11-thermometre": {
     "page": "software/blocs/apprendre/mesurer/thermometre.md",
-    "source": "main-vittascience.py",
-    "empreinte": "823cd0808d4b75822a7266ef5cc8846868d7910fb6ec6e1d2b406cc49f4947b5",
+    "source": "main.py",
+    "empreinte": "508e133beea896b7906dbb12a91cd0b23e3d558c83a27374059310b798015e8b",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i12-alarme-mouvement": {
@@ -541,8 +541,8 @@
   },
   "io/appuis-boucle-lente": {
     "page": "software/blocs/explorer/led-boutons/boutons/appuis-brefs.md",
-    "source": "main-vittascience.py",
-    "empreinte": "c79a314141c2fd7350241affaaaf1d58723b389a468366c1edba43d42dcf908f",
+    "source": "main.py",
+    "empreinte": "ba5900d9bafcd5b2b2b856696d7e45245469231b75f4d795b6f6f66c6c9ba8d4",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "io/attendre-un-appui": {

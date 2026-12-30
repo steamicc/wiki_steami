@@ -11,8 +11,7 @@ try:
         a_actif = steami_buttons.is_pressed('A')
         b_actif = steami_buttons.is_pressed('B')
         if not a_actif and (not b_actif):
-            steami_led.off(Led.RED)
-            steami_led.off(Led.BLUE)
+            steami_led.off()
             tour_libre = True
         elif tour_libre and a_actif:
             steami_led.on(Led.RED)
