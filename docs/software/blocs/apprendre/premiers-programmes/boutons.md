@@ -20,7 +20,7 @@ La STeaMi porte trois de ces boutons sur sa face avant : **A**, **B** et **MENU*
 
 L'arbitre dit « Top ! ». Le premier qui appuie allume sa LED : rouge pour le bouton A, bleue pour le bouton B. L'autre bouton est alors sans effet. Quand les deux boutons sont relâchés, la LED s'éteint et un nouveau tour commence.
 
-<Blocs sample="inovmicro/i03-boutons" alt="Une boucle « répéter indéfiniment » range l'état des boutons A et B dans deux variables, puis un bloc « si / sinon si » éteint les LED quand les deux boutons sont relâchés, ou allume la LED rouge ou bleue du premier bouton appuyé si le tour est libre. Une pause de 20 millisecondes termine chaque tour de boucle." />
+<Blocs sample="inovmicro/i03-boutons" alt="Une boucle sans fin range l'état des boutons A et B dans deux variables, puis un bloc « si / sinon si » éteint les LED quand les deux boutons sont relâchés, ou allume la LED rouge ou bleue du premier bouton appuyé si le tour est libre. Une pause de 20 millisecondes termine chaque tour de boucle." />
 
 ![Deux vues du bas de la carte simulée : bouton A appuyé, LED rouge ; bouton B appuyé, LED bleue](/img/software/fiches/duel-rouge-bleu.webp)
 

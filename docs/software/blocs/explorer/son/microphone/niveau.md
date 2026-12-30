@@ -12,7 +12,7 @@ description: "Mesurer le bruit en dB et l'afficher."
 
 Ce programme affiche le bruit autour de la carte sur l'écran, en décibels, et l'écrit dans la console deux fois par seconde :
 
-<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, afficher la valeur arrondie du niveau sonore en dB, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
+<Blocs sample="microphone/niveau" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Son, si le niveau sonore est supérieur à 0, afficher sa valeur arrondie en dB, sinon afficher Pas de son au centre, écrire le niveau sonore dans la console, attendre 500 millisecondes" />
 
 ## Essayer
 

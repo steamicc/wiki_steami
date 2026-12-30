@@ -8,7 +8,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Montre
 
-<Blocs sample="ecran/montre" alt="Programme en blocs : au démarrage, effacer l'écran, afficher l'horloge à 10 h 10 min 30 s, montrer l'image" />
+<Blocs sample="ecran/montre" alt="Programme en blocs : au démarrage, effacer l'écran, afficher l'horloge à 10 h 10 min 30 s" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

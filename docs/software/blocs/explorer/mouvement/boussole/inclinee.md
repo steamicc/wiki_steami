@@ -24,7 +24,7 @@ Ce choix demande une boussole étalonnée (voir [Calibration](/docs/software/blo
 
 Ce programme écrit les deux caps dans la console deux fois par seconde, et lance un étalonnage de 12 secondes sur un appui sur MENU :
 
-<Blocs sample="boussole/inclinee" alt="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, écrire Boussole prête dans la console ; répéter indéfiniment, si le bouton Menu a été appuyé, calibrer la boussole pendant 12 s et écrire le résultat dans la console, affecter à compense le cap corrigé de l'inclinaison, affecter à a_plat le cap, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" />
+<Blocs sample="boussole/inclinee" alt="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, écrire Boussole prête dans la console ; répéter indéfiniment, si le bouton Menu a été appuyé, calibrer la boussole pendant 12 s et écrire le résultat dans la console, affecter à a_plat le cap, affecter à compense le cap corrigé de l'inclinaison, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" altMakecode="Programme en blocs : une fonction degres qui écrit un cap arrondi suivi de °, ou nan ; au démarrage, si la boussole est prête, écrire Boussole prête dans la console, sinon Pas de boussole et son état ; répéter indéfiniment, si le bouton Menu a été appuyé, calibrer la boussole pendant 12 s et écrire le résultat dans la console, affecter à a_plat le cap, affecter à compense le cap corrigé de l'inclinaison, écrire à plat et compensé avec les deux caps dans la console, attendre 500 millisecondes" />
 
 ## Essayer
 

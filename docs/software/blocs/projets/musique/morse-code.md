@@ -47,6 +47,6 @@ Au démarrage, après les deux listes, ajouter **5** à la fin de `lettres` et *
 
 </details>
 
-**Différence avec MicroPython** : le programme en texte écrit aussi dans la console, et le bas y efface la dernière lettre quand aucun signe n'est en cours. Il ne joue pas de son. Voir la page [en MicroPython](/docs/software/micropython/projets/musique/morse-code).
+**Différence avec MicroPython** : le bas du programme en texte efface la dernière lettre quand aucun signe n'est en cours. Il ne joue pas de son. Voir la page [en MicroPython](/docs/software/micropython/projets/musique/morse-code).
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/blocs/explorer/led-boutons/boutons). **Voir aussi** : [Envoyer du Morse](/docs/software/blocs/projets/musique/envoyer-du-morse), qui utilise deux boutons.

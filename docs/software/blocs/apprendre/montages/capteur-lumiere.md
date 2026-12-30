@@ -45,7 +45,7 @@ Passer la main au-dessus de la photorésistance : la valeur baisse. L'éclairer 
 ## Comment ça marche
 
 - **Le seuil** : la variable `SEUIL_CLAIR` sépare le clair du sombre.
-- **La mesure** : <Selon vittascience="lire la broche analogique" makecode="valeur analogique de la broche P3" /> mesure la tension de P3 et donne un nombre de 0 à <Selon vittascience="4095" makecode="1023" />. Un calcul en tire la variable `part`, de 0 à 1. Multipliée par 65535, elle devient `lumiere`, un nombre entier de 0 à 65535.
+- **La mesure** : <Selon vittascience="lire la broche analogique" makecode="valeur analogique de la broche P3" /> mesure la tension de P3 et donne un nombre de 0 à <Selon vittascience="4095" makecode="1023" />. Un calcul en tire la variable `part`, de 0 à 1. Multipliée par 65535, elle devient `lumiere`, un nombre entier de 0 à 65535 environ.
 - **La décision** : le bloc **si / sinon** compare la mesure au seuil. Le programme éteint d'abord la LED, puis allume la bonne couleur, pour ne pas mélanger le rouge et le vert.
 
 <Vittascience>

@@ -13,7 +13,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-![Écran rond de 128 pixels d'une V1a ou V1b : Bonjour écrit en blanc, à gauche du centre](/img/software/blocs/ecran-texte-v1b.webp)
+![Écran rond de 128 pixels d'une V1a ou V1b : Bonjour écrit en blanc, au milieu](/img/software/blocs/ecran-texte-v1b.webp)
 
 </Release>
 <Release releases="v1c">

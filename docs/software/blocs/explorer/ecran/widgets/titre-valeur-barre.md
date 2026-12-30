@@ -8,7 +8,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Titre, valeur et barre
 
-<Blocs sample="ecran/titre-valeur-barre" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, afficher la barre distance sur 500, montrer l'image, attendre 200 millisecondes" />
+<Blocs sample="ecran/titre-valeur-barre" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Distance, afficher la valeur distance en mm, afficher la barre distance sur 500, attendre 200 millisecondes" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">
@@ -39,7 +39,7 @@ Le **+** du bloc **afficher la valeur …** ajoute des entrées facultatives : l
 
 Ce programme écrit TEMP au-dessus d'une température :
 
-<Blocs sample="ecran/premier-programme" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre STeaMi, afficher la valeur 21.5 en °C avec le nom TEMP, afficher le sous-titre Bonjour !, montrer l'image" />
+<Blocs sample="ecran/premier-programme" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le titre STeaMi, afficher la valeur 21.5 en °C avec le nom TEMP, afficher le sous-titre Bonjour !" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

@@ -93,7 +93,7 @@ Il faut deux cartes, avec le même programme.
 
 Pour distinguer plusieurs sortes de données dans un même programme (température, humidité, commande…), <Selon vittascience="[Radio] envoyer la valeur … = …" makecode="envoyer par radio la valeur … = …" /> associe un **nom** et une **valeur**.
 
-Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le nom `"temp"` et le bouton **B** envoie l'humidité sous le nom `"hum"`. À la réception, tester la variable `name` permet d'afficher chaque mesure avec son titre et son unité (`°C` ou `%`).
+Dans cet exemple (groupe `3`), le bouton **A** envoie la température sous le nom `"temp"` et le bouton **B** envoie l'humidité sous le nom `"hum"`. À la réception, tester la variable <Selon vittascience="name" makecode="nom" /> permet d'afficher chaque mesure avec son titre et son unité (`C` ou `%`).
 
 <Blocs sample="communication/radio-mesures" alt="Programme en blocs de mesures radio : au démarrage, groupe 3, titre Mesures radio et activité radio ; dans la boucle, si le bouton A a été appuyé envoyer la valeur temp égale à la température arrondie, si le bouton B a été appuyé envoyer la valeur hum égale à l'humidité arrondie ; quand une valeur est reçue, afficher Température ou Humidité sur l'écran selon son nom" altMakecode="Programme en blocs : au démarrage, groupe 3, titre Mesures radio et activité de la radio ; quand le bouton A est appuyé, envoyer la valeur temp égale à la température arrondie ; quand le bouton B est appuyé, envoyer la valeur hum égale à l'humidité arrondie ; quand la radio reçoit une valeur avec un nom, afficher Température ou Humidité sur l'écran selon ce nom" />
 

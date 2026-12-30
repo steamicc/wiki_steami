@@ -21,7 +21,7 @@ Chaque tirage oublie le précédent : la même activité peut sortir deux fois d
 <details>
 <summary>Une solution</summary>
 
-Dans le dernier bloc qui affiche le sous-titre, remplacer « Bouton A » par un bloc <Selon vittascience="créer le texte" makecode="concaténation" /> qui réunit <Selon vittascience="entier aléatoire entre 5 et 30" makecode="nombre au hasard de 5 à 30" /> et le texte « minutes », avec un espace devant.
+Dans le bloc qui affiche le sous-titre après le tirage, et non au démarrage, remplacer « Bouton A » par un bloc <Selon vittascience="créer le texte" makecode="concaténation" /> qui réunit <Selon vittascience="entier aléatoire entre 5 et 30" makecode="nombre au hasard de 5 à 30" /> et le texte « minutes », avec un espace devant.
 
 </details>
 

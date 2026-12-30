@@ -9,7 +9,7 @@ description: "Dessiner une rose des vents qui suit le nord, sur l'écran de la c
 
 Ce programme dessine une rose des vents qui tourne avec la carte, et écrit la direction dans la console :
 
-<Blocs sample="boussole/cap" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher la boussole au cap, montrer l'image, écrire la direction dans la console, attendre 200 millisecondes" />
+<Blocs sample="boussole/cap" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher la boussole au cap, écrire la direction dans la console, attendre 200 millisecondes" />
 
 ![Écran rond de 240 pixels d'une V1c : une rose des vents avec N à gauche, E en haut, S à droite et W en bas, l'aiguille vers N](/img/software/blocs/boussole-cap-v1c.webp)
 

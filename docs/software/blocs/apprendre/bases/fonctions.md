@@ -10,7 +10,7 @@ Une **fonction** range des blocs sous un nom, pour les réutiliser. Le programme
 
 Ici, `clignoter` fait clignoter la LED : trois fois en rouge, cinq fois en vert, puis une fois en bleu.
 
-![La carte STeaMi V1c avec sa LED allumée](/img/software/io/leds-v1c.webp)
+![La LED de la carte STeaMi V1c allumée en vert](/img/software/micropython/bases/booleens.webp)
 
 <Blocs sample="bases/fonctions" alt="Programme en blocs : au démarrage, appeler clignoter avec la couleur rouge 3 fois, vert 5 fois, puis bleu 1 fois, et écrire Fini dans la console ; définir clignoter avec les paramètres couleur et fois : répéter fois fois allumer la LED de cette couleur, attendre 200 millisecondes, l'éteindre, attendre 200 millisecondes" />
 

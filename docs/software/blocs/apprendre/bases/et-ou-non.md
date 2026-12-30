@@ -8,7 +8,7 @@ description: 'Combiner deux boutons.'
 
 Les blocs **et**, **ou** et **non** combinent des conditions. La LED est verte quand A et B sont appuyés ensemble, bleue quand un seul l'est.
 
-![La carte STeaMi V1c avec sa LED allumée](/img/software/io/leds-v1c.webp)
+![La LED de la carte STeaMi V1c allumée en vert](/img/software/micropython/bases/booleens.webp)
 
 <Blocs sample="bases/et-ou-non" alt="Programme en blocs : répéter indéfiniment : affecter à a la valeur le bouton A est appuyé, à b la valeur le bouton B est appuyé, éteindre toutes les LED ; si a et b alors allumer la LED verte, sinon si a ou b alors allumer la LED bleue ; attendre 50 millisecondes" />
 

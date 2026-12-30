@@ -24,7 +24,7 @@ Le buzzer joue un la, 440 Hz, tant que le bouton A est appuyé.
 
 </MakeCode>
 
-<Blocs sample="io/jouer-son" alt="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors jouer 440 Hz pendant 100 ms, attendre 100 millisecondes" />
+<Blocs sample="io/jouer-son" alt="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors jouer 440 Hz pendant 100 ms, attendre 100 millisecondes" altMakecode="Programme en blocs : répéter indéfiniment, si le bouton A est appuyé alors jouer 440 Hz pendant 100 ms, en attendant la fin de la note" />
 
 <Vittascience>
 

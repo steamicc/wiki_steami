@@ -56,7 +56,7 @@ Tracer ensuite le graphique : le nombre de couches sur l'axe horizontal, l'atté
 
 ## Le programme
 
-<Blocs sample="projets/isolant-phonique" alt="Programme en blocs : au démarrage, affecter à reference la valeur 0 et à ecarts une liste vide, écrire Isolant et A : sans rien ; répéter indéfiniment : si A est appuyé, affecter à reference la mesure Sans rien, vider ecarts et afficher ; si B est appuyé et si reference est positive, ajouter à ecarts la référence moins la mesure Avec isolant, retirer la première valeur s'il y en a plus de 6, et afficher ; définir mesurer avec titre : faire la moyenne de 60 niveaux sonores ; définir afficher avec reference et ecarts : dessiner une barre par écart" />
+<Blocs sample="projets/isolant-phonique" alt="Programme en blocs : au démarrage, affecter à reference la valeur 0 et à ecarts une liste vide, écrire Isolant et A : sans rien ; répéter indéfiniment : si A est appuyé, affecter à reference la mesure Sans rien, vider ecarts et afficher ; si B est appuyé et si reference est positive, ajouter à ecarts la référence moins la mesure Avec isolant, retirer la première valeur s'il y en a plus de 6, et afficher ; définir mesurer avec titre : faire la moyenne de 60 niveaux sonores ; définir signaler_panne : dire que le microphone ne répond pas ; définir afficher avec reference, ecarts et numero : dessiner une barre par écart, et écrire le numéro du dernier essai" />
 
 ## Comprendre le programme
 

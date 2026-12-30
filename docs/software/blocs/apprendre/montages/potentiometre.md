@@ -39,7 +39,7 @@ Quand le bouton tourne d'un bout à l'autre, la tension du curseur passe de 0 à
 
 La LED suit le bouton. Plusieurs fois par seconde, la valeur lue s'écrit dans la console.
 
-<Blocs sample="inovmicro/i05-potentiometre" alt="Au démarrage, les blocs règlent la sortie PWM de la broche P10 à 1 kHz. Dans une boucle sans fin, ils lisent la broche P3, en déduisent la luminosité de la LED en pourcentage, écrivent la valeur sur la console un tour sur dix et attendent 20 ms." />
+<Blocs sample="inovmicro/i05-potentiometre" alt="Au démarrage, les blocs règlent la sortie PWM de la broche P10 à 1 kHz. Dans une boucle sans fin, ils lisent la broche P3, en déduisent la luminosité de la LED, écrivent la valeur sur la console un tour sur dix et attendent 20 ms." />
 
 ## Comment ça marche
 
