@@ -1,15 +1,15 @@
-let angle = -90
-while (angle < 91) {
-    edge.servo(EdgePwmPin.P10, angle + 90)
+let angle = 0
+while (angle < 181) {
+    modules.servo1.setAngle(angle)
     console.log(angle)
     pause(300)
     angle += 10
 }
-angle = 90
-while (angle > -91) {
-    edge.servo(EdgePwmPin.P10, angle + 90)
+angle = 180
+while (angle > -1) {
+    modules.servo1.setAngle(angle)
     console.log(angle)
     pause(300)
     angle -= 10
 }
-edge.servo(EdgePwmPin.P10, 90)
+modules.servo1.setAngle(90)
