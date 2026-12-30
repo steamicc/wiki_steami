@@ -39,12 +39,12 @@ Au démarrage, « Retourne-moi ». Ensuite, la réponse tirée au hasard, au cen
 
 ## Le programme
 
-<Blocs sample="projets/boule-magique" alt="Programme en blocs : au démarrage, affecter à reponses une liste de six réponses et à retournee la valeur faux, afficher Une question ? et Retourne-moi ; répéter indéfiniment : affecter à position l'orientation de la carte ; si l'écran est vers le bas alors affecter à retournee la valeur vrai ; sinon si l'écran est vers le haut et retournee alors affecter à retournee la valeur faux, tirer une réponse au hasard dans la liste, l'écrire dans la console et l'afficher ; attendre 50 millisecondes" />
+<Blocs sample="projets/boule-magique" alt="Programme en blocs : au démarrage, affecter à reponses une liste de six réponses et à retournee la valeur faux, afficher Une question ? et Retourne-moi ; répéter indéfiniment : affecter à position l'orientation de la carte ; si l'écran est vers le bas alors affecter à retournee la valeur vrai ; sinon si l'écran est vers le haut et retournee alors affecter à retournee la valeur faux, tirer une réponse au hasard dans la liste, l'écrire dans la console et l'afficher ; attendre 50 millisecondes" altMakecode="Programme en blocs : au démarrage, définir reponses à un tableau de six réponses, afficher Une question ? et Retourne-moi ; quand la carte est écran vers le bas, définir retournee à vrai ; quand la carte est écran vers le haut, si retournee alors définir retournee à faux, tirer une réponse au hasard dans le tableau, l'écrire dans la console et l'afficher" />
 
 ## Comprendre le programme
 
 - **Comment la carte sait-elle qu'elle est retournée ?** L'accéléromètre sent la pesanteur, donc où est le bas. Il donne une position : <Selon vittascience="SCREEN_DOWN" makecode="écran vers le bas" /> ou <Selon vittascience="SCREEN_UP" makecode="écran vers le haut" />.
-- **À quoi sert la variable `retournee` ?** Elle se souvient que l'écran a été vers le bas. Sans elle, une carte simplement posée écran vers le haut donnerait des réponses sans arrêt.
+- **À quoi sert la variable `retournee` ?** Elle se souvient que l'écran a été vers le bas. Sans elle, une carte qui se retrouve écran vers le haut, même sans avoir été retournée, donnerait une réponse.
 - **D'où vient la réponse ?** Le programme en tire une au hasard dans une liste. La carte ne connaît pas la question !
 
 **Défi** : écrire ses propres réponses, et en ajouter deux.
