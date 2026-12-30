@@ -815,6 +815,12 @@
     "empreinte": "9f2610f3d94da41d66eb35eba338ceae1f8c38196ed9958470e4da8891cea393",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
+  "projets/morse-micro": {
+    "page": "software/blocs/projets/musique/morse-micro.md",
+    "source": "main-vittascience.py",
+    "empreinte": "dce0f84badbb949446492b75f7d1bdecca000e99bb4deb2d7b2b623d3a9cce1f",
+    "interfaces": "6761083e129cad5020c46800c027df9127383d77"
+  },
   "projets/mot-sur-le-front": {
     "page": "software/blocs/projets/jeux/mot-sur-le-front.md",
     "source": "main-vittascience.py",

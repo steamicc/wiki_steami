@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Dix projets musicaux en blocs pour la carte STeaMi : mélodies, piano, métronome, émetteur Morse, thérémine et accordeur.'
+description: 'Onze projets musicaux en blocs pour la carte STeaMi : mélodies, piano, métronome, code Morse, thérémine et accordeur.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -78,6 +78,13 @@ texte: 'Un seul bouton pour les points et les traits.',
 image: '/img/software/blocs/ecrans/morse.webp',
 alt: 'Écran rond de la carte : Morse, un point et un trait au centre',
 lien: '/docs/software/blocs/projets/musique/morse-code',
+},
+{
+titre: 'Écouter du Morse',
+texte: 'Une carte joue du Morse, une autre l’entend et écrit le message.',
+image: '/img/software/micropython/projets/morse-micro.webp',
+alt: 'Écran rond de la carte : trois points, la lettre S en grand et le texte SOS',
+lien: '/docs/software/blocs/projets/musique/morse-micro',
 },
 ];
 

@@ -396,6 +396,9 @@
     "projets/metronome": {
       "sample": "v1.87.2"
     },
+    "projets/morse-micro": {
+      "sample": "v1.87.2"
+    },
     "projets/mot-sur-le-front": {
       "sample": "v1.87.2"
     },
