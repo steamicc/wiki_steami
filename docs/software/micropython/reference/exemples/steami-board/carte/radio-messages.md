@@ -29,7 +29,7 @@ Appuyer sur **A** sur l'une des cartes. Son compteur augmente et elle envoie la 
 
 - `radio.set_group(GROUP)` choisit un groupe de `0` à `255`. Pour vérifier le filtrage, changer `GROUP` sur une carte et observer quelles cartes affichent le message.
 - `radio.show_activity(screen)` confie l'icône à la radio. `radio.listen()` lance l'écoute.
-- `radio.send_value('ping', count)` envoie le nom et le compteur. Une trame prend environ 0,6 s à émettre. La carte suspend l'écoute pendant l'émission.
+- `radio.send_value('ping', count)` envoie le nom et le compteur. L'envoi prend environ 0,8 s. La carte suspend l'écoute pendant l'émission.
 - `radio.receive()` lit le prochain message avec son type, son nom éventuel, sa valeur et son identifiant d'émetteur. Le programme vide la file à chaque tour et écrit les messages dans la console.
 
 Le bouton **Arrêter** de la console, ou **Ctrl-C**, interrompt le programme. Le bloc `finally` appelle `radio.end()` pour arrêter l'écoute.

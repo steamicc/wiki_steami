@@ -55,7 +55,7 @@ Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien 
 
 ### Points clés à retenir
 
-- L'envoi d'un message prend environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant), et la boucle attend pendant ce temps : utiliser le choix **a été appuyé** du bloc **le bouton A …** plutôt que **est appuyé** pour ne manquer aucun appui.
+- L'envoi d'un message prend environ 0,8 s (et jusqu'à 3 s de plus si une autre carte émet juste avant), et la boucle attend pendant ce temps : utiliser le choix **a été appuyé** du bloc **le bouton A …** plutôt que **est appuyé** pour ne manquer aucun appui.
 
 <Vittascience>
 
@@ -154,7 +154,7 @@ Ces blocs sont dans **Radio**, groupes **Messages**, **Réception** et **Réglag
 
 </MakeCode>
 
-- **Durée d'émission** : compter environ 0,6 s par tranche de 22 octets (et jusqu'à 3 s d'attente si une autre carte vient d'émettre). Pendant l'émission, la carte n'écoute pas.
+- **Durée d'émission** : compter environ 0,8 s jusqu'à 22 octets, puis 0,6 s par tranche de 22 octets en plus, avec l'icône d'activité (mesuré en MicroPython sur V1c). S'y ajoutent jusqu'à 3 s d'attente si une autre carte vient d'émettre. Pendant l'émission, la carte n'écoute pas.
 - **File de 8 messages** : au-delà de 8 messages en attente, le plus ancien est perdu.
 
 <Vittascience>
