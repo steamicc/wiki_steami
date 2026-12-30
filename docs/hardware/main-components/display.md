@@ -18,36 +18,38 @@ L'écran est connecté au processeur applicatif (STM32WB55) via le bus SPI1 inte
 <ReleaseTabs>
 <Release releases="v1a v1b">
 
-| Caractéristique | Détail                                               |
-| --------------- | ---------------------------------------------------- |
-| Modèle          | Winstar WEO128128BWPP3N00001                         |
-| Fabricant       | Winstar                                              |
-| Contrôleur      | SSD1327                                              |
-| Technologie     | OLED rond (blanc)                                    |
-| Résolution      | 128 x 128 pixels                                     |
-| Niveaux de gris | 4 bits (16 niveaux)                                  |
-| Interface       | SPI1 (interne)                                       |
-| Connecteur      | FFC/FPC 24 positions, pas 0.50 mm (Molex 52435-2471) |
-| Alimentation    | +3V3 et +14V5 (élévateur LMR62421, U4)               |
+| Caractéristique               | Détail                                               |
+| ----------------------------- | ---------------------------------------------------- |
+| Modèle                        | Winstar WEO128128BWPP3N00001                         |
+| Fabricant                     | Winstar                                              |
+| Contrôleur                    | SSD1327                                              |
+| Technologie                   | OLED rond (blanc)                                    |
+| Résolution                    | 128 x 128 pixels                                     |
+| Niveaux de gris               | 4 bits (16 niveaux)                                  |
+| Interface                     | SPI1 (interne)                                       |
+| Température de fonctionnement | -40 °C à 80 °C (stockage : -40 °C à 85 °C)           |
+| Connecteur                    | FFC/FPC 24 positions, pas 0.50 mm (Molex 52435-2471) |
+| Alimentation                  | +3V3 et +14V5 (élévateur LMR62421, U4)               |
 
 Pour la V1a, la référence de l'écran est celle du dossier de conception ; la nomenclature A contient le même connecteur J7 et le même élévateur U4 que la V1b.
 
 </Release>
 <Release releases="v1c">
 
-| Caractéristique | Détail                                                     |
-| --------------- | ---------------------------------------------------------- |
-| Modèle          | Winstar WF0128BTYAA4DNN0 (sans dalle tactile)              |
-| Fabricant       | Winstar                                                    |
-| Contrôleur      | GC9A01                                                     |
-| Technologie     | TFT IPS rond, rétroéclairage LED                           |
-| Diagonale       | 1,28 pouce                                                 |
-| Résolution      | 240 x 240 pixels                                           |
-| Interface       | SPI1 (interne)                                             |
-| Connecteur      | FFC/FPC 18 positions (F32R-1A7H1-11018)                    |
-| Alimentation    | +3V3 ; l'élévateur LMR62421 (U4) des V1a et V1b est retiré |
+| Caractéristique               | Détail                                                     |
+| ----------------------------- | ---------------------------------------------------------- |
+| Modèle                        | Winstar WF0128BTYAA4DNN0 (sans dalle tactile)              |
+| Fabricant                     | Winstar                                                    |
+| Contrôleur                    | GC9A01                                                     |
+| Technologie                   | TFT IPS rond, rétroéclairage LED                           |
+| Diagonale                     | 1,28 pouce                                                 |
+| Résolution                    | 240 x 240 pixels                                           |
+| Interface                     | SPI1 (interne)                                             |
+| Température de fonctionnement | -20 °C à 70 °C (stockage : -30 °C à 80 °C)                 |
+| Connecteur                    | FFC/FPC 18 positions (F32R-1A7H1-11018)                    |
+| Alimentation                  | +3V3 ; l'élévateur LMR62421 (U4) des V1a et V1b est retiré |
 
-La référence de l'écran ne figure ni dans le schéma ni dans la nomenclature C : elle vient des échanges avec le bureau d'études lors de la conception de l'indice C. Le contrôleur, la diagonale et la technologie du panneau proviennent des fiches distributeurs du WF0128BTYAA4DNN0.
+La référence de l'écran ne figure ni dans le schéma ni dans la nomenclature C : elle vient des échanges avec le bureau d'études lors de la conception de l'indice C. Le contrôleur, la diagonale, la technologie du panneau et la plage de température proviennent de la fiche technique de Winstar (WF0128BTYAA4DNN0#).
 
 </Release>
 </ReleaseTabs>

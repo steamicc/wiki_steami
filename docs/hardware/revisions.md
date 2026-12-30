@@ -240,11 +240,11 @@ Le [dossier de conception](../design/index.md) liste les exigences de la carte. 
 | FCT-57         | V1a (indice A)           | Le dessin d'assemblage de l'indice A donne à J8 une empreinte de 2 × 5 pastilles au pas de 1,27 mm, et non un connecteur d'une rangée.                                     |
 | FCT-58         | V1a, V1b, V1c            | Le brochage de J8 suit l'ordre GND, VREF, SWDIO, NRST, SWCLK (broches 1, 3, 5, 7 et 9), et non l'ordre recommandé GND, SWCLK, 3V, SWDIO.                                   |
 | PHY-01         | V1a (indice A), V1b, V1c | Le circuit imprimé mesure environ 61,3 × 91,9 mm : sa largeur, prise aux languettes Jacdac, dépasse les 60 mm exigés. Aucun dessin d'assemblage n'existe pour l'indice A1. |
+| ENV-01         | V1a, V1b, V1c            | L'écran ne couvre pas les 85 °C exigés : d'après les fiches techniques de Winstar, l'OLED des V1a et V1b fonctionne de -40 °C à 80 °C, le TFT de la V1c de -20 °C à 70 °C. |
 
 :::caution À confirmer
 
 - **FCT-19 (V1c)** : le schéma relie le rétroéclairage au +3V3 et à la masse via R57 et R62. La nomenclature C les indique non montées. Leur montage sur les cartes de série reste à confirmer.
-- **ENV-01 (V1c)** : la plage de fonctionnement de l'écran TFT annoncée par les distributeurs (-20 °C à 70 °C) ne couvre pas les 85 °C exigés.
 
 :::
 

@@ -43,7 +43,7 @@ L'écran ne figure dans aucune nomenclature : sa référence vient du dossier de
 - **Connecteur** : FFC/FPC 18 positions (F32R-1A7H1-11018)
 - **Interface** : SPI1
 
-L'écran ne figure ni dans le schéma ni dans la nomenclature C : sa référence vient des échanges avec le bureau d'études lors de la conception de l'indice C, ses caractéristiques des fiches distributeurs.
+L'écran ne figure ni dans le schéma ni dans la nomenclature C : sa référence vient des échanges avec le bureau d'études lors de la conception de l'indice C, ses caractéristiques de la fiche technique de Winstar.
 
 </Release>
 </ReleaseTabs>
