@@ -63,6 +63,8 @@ La page [Mouvement](/docs/software/blocs/explorer/mouvement) présente aussi le 
 - [Apesanteur](https://fr.wikipedia.org/wiki/Apesanteur) : pourquoi les astronautes flottent, comme la carte pendant sa chute.
 - [Podomètre](https://fr.wikipedia.org/wiki/Podom%C3%A8tre) : compter les pas avec un accéléromètre.
 
+**Pour la classe, avec MakeCode** : la fiche [Mesurer l'inclinaison avec l'accéléromètre](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as09-accelerometre) du projet Let's STEAM, avec l'anti-triche d'un flipper. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Mesurer l'inclinaison](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i09-inclinaison-accelerometre) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._
 
 **La suite** : [Collecter des données](/docs/software/blocs/apprendre/mesurer/collecter-donnees)

@@ -57,4 +57,6 @@ La partition est séparée des blocs qui la jouent. Pour jouer un autre air, seu
 
 La fiche du LAB donne aussi des airs de [Super Mario Bros, Pac-Man, Kirby et Zelda](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i07-musique), prêts à jouer.
 
+**Pour la classe, avec MakeCode** : la fiche [Composer une mélodie](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as07-musique) du projet Let's STEAM. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Composer une mélodie](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i07-musique) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

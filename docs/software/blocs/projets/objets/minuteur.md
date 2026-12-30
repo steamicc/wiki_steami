@@ -59,4 +59,6 @@ Le temps restant est toujours calculé depuis le **départ**. Retirer simplement
 - [Horloge à quartz](https://fr.wikipedia.org/wiki/Horloge_%C3%A0_quartz) : ce qui rythme la plupart des montres.
 - [Technique Pomodoro](https://fr.wikipedia.org/wiki/Technique_Pomodoro) : travailler avec un minuteur de cuisine.
 
+**Pour la classe, avec MakeCode** : la fiche [Fabriquer un minuteur à œufs électronique](https://wiki.labaixbidouille.com/ressources/lets-steam/r1as14-minuteur) du projet Let's STEAM, avec un cadran en carton et un servomoteur. Elle contient des notes pour l'enseignant, les corrigés et une version à imprimer.
+
 _D'après la fiche [Fabriquer un minuteur électronique](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i14-minuteur-electronique) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

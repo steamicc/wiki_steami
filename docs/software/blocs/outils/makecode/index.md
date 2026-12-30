@@ -121,5 +121,6 @@ La plupart des programmes en blocs du wiki existent dans les deux éditeurs. Ave
 
 ## Voir aussi
 
+- [Fiches Let's STEAM du Wiki@LAB](https://wiki.labaixbidouille.com/projets/lets-steam) : quinze fiches d'activités avec MakeCode, à imprimer pour la classe
 - [Explorer la carte](../../explorer/index.md) : les blocs de chaque composant
 - [CODAL et MakeCode](../../../reference/codal.md) : ce qui se trouve derrière MakeCode
