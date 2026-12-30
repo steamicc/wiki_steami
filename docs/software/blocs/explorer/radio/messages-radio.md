@@ -71,6 +71,8 @@ Un appui pendant l'envoi n'est pas perdu : le bloc **quand le bouton A est appuy
 
 Le bloc **quand la radio reçoit** se pose à part, lui aussi. Il exécute ses blocs à chaque texte reçu, et sa variable contient ce texte : la glisser dans un autre bloc pour s'en servir.
 
+Plusieurs textes envoyés de suite s'affichent l'un après l'autre : le suivant attend que le précédent ait fini de défiler, ce qui prend plusieurs secondes. Il n'est pas perdu.
+
 </MakeCode>
 
 ## 2. Envoyer et recevoir un nombre (dé radio)
