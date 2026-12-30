@@ -35,6 +35,7 @@ if not steami_battery.begin():
 nom_carte = steami_radio.name()
 print('Nom de la carte : ' + str(nom_carte))
 steami_radio.set_interval(150)
+steami_radio.listen(False)
 
 while True:
     print('Tâche BLE : début du scan...')

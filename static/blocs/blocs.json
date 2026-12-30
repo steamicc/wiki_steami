@@ -8,7 +8,7 @@
   "activites/battery-ble-scan-adv": {
     "page": "software/blocs/parcours/consommation/ecoute.md",
     "source": "main-vittascience.py",
-    "empreinte": "8cea01f4addaa4b3be0e657f441a3ed1a3ac0e956bcee38d6452135d8f5ec4b9",
+    "empreinte": "ba2b3985cb2911b1baa73a8dca335cf13645ec7861ca4dae0d20f9dfc77f9d33",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "activites/battery-buzzer": {
@@ -788,7 +788,7 @@
   "projets/etats-matiere": {
     "page": "software/blocs/projets/modeles/etats-matiere.md",
     "source": "main-vittascience.py",
-    "empreinte": "aba069372a6574a1c40991d500e522219e28b201e1830739c1c91f83bd822f8c",
+    "empreinte": "05f63653c421c9491ce12a29faaea60f79aa6dbea2e6b9ae2f82b6cf9c1c58eb",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "projets/isolant-phonique": {
@@ -860,7 +860,7 @@
   "projets/quiz-tables": {
     "page": "software/blocs/projets/jeux/quiz-tables.md",
     "source": "main-vittascience.py",
-    "empreinte": "c912985da21c7ab4e7a71e643bfa7258e26cacaf30d3dbaa6339e4b0544b3dfb",
+    "empreinte": "5e9377555ad1062f85e753f6ce368584552d32860783ad5dffbe0534c9339b93",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "projets/respiration": {
@@ -890,13 +890,13 @@
   "projets/tortue": {
     "page": "software/blocs/projets/objets/tortue.md",
     "source": "main-vittascience.py",
-    "empreinte": "33f5baef21c5c0a97b59c7873b53126c20d7f6d65f78ed15b9936cc1d6e3de67",
+    "empreinte": "af7408dd06aa51ddd0bca7e7321a33ccd810df14123130853f591d182d30b0c0",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "projets/tour-de-magie": {
     "page": "software/blocs/projets/objets/tour-de-magie.md",
     "source": "main-vittascience.py",
-    "empreinte": "b9092088e8b30a473333ade7cf20cdcd8a8f71decf76b185034198e7fa2e1f9a",
+    "empreinte": "6c3d7e4a3a76e0b276422e4606296613f679881e876351994901db054871a8a8",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "projets/vitesse": {
