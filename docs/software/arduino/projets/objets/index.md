@@ -1,7 +1,7 @@
 ---
 title: Objets et animations
 sidebar_position: 4
-description: 'Onze programmes en Arduino pour la carte STeaMi : un badge, une bougie à souffler, une respiration guidée, une tortue qui dessine, un tour de magie, une alarme, une lampe à claquements, un minuteur, une serrure à code, un Tamagotchi et une démo à menus.'
+description: 'Douze programmes en Arduino pour la carte STeaMi : un badge, une bougie à souffler, un visage du confort, une respiration guidée, une tortue qui dessine, un tour de magie, une alarme, une lampe à claquements, un minuteur, une serrure à code, un Tamagotchi et une démo à menus.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -22,6 +22,13 @@ texte: 'Souffler sur la carte éteint la flamme.',
 image: '/img/software/micropython/projets/bougie.webp',
 alt: 'Écran rond : une bougie allumée',
 lien: '/docs/software/arduino/projets/objets/bougie',
+},
+{
+titre: 'Un visage pour le confort',
+texte: 'Content, triste ou en colère selon la température et l’humidité.',
+image: '/img/software/micropython/projets/visage-confort.webp',
+alt: 'Écran rond : un visage vert et souriant, 21.5 C et 49 %',
+lien: '/docs/software/arduino/projets/objets/visage-confort',
 },
 {
 titre: 'Une respiration guidée',

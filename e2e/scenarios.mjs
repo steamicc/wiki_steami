@@ -567,6 +567,15 @@ export const SCENARIOS = {
     },
   },
 
+  'projets/visage-confort': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Température', '45'));
+      await expect(carte.texte).toContainText('CHAUD');
+      await change(carte, () => regler(carte, 'Température', '10'));
+      await expect(carte.texte).toContainText('FROID');
+    },
+  },
+
   'projets/vitesse': {
     async jouer({ carte }) {
       await expect(async () => {

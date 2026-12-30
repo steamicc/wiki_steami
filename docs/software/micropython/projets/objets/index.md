@@ -1,7 +1,7 @@
 ---
 title: 'Objets et animations'
 sidebar_position: 4
-description: 'Onze projets en MicroPython pour la carte STeaMi : badge, bougie à souffler, respiration guidée, tortue, tour de magie, alarme, claquements, minuteur, serrure, Tamagotchi et une démo à menus.'
+description: 'Douze projets en MicroPython pour la carte STeaMi : badge, bougie à souffler, visage du confort, respiration guidée, tortue, tour de magie, alarme, claquements, minuteur, serrure, Tamagotchi et une démo à menus.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -22,6 +22,13 @@ texte: 'Souffler sur la carte éteint la flamme.',
 image: '/img/software/micropython/projets/bougie.webp',
 alt: 'Écran rond : une bougie allumée',
 lien: '/docs/software/micropython/projets/objets/bougie',
+},
+{
+titre: 'Un visage pour le confort',
+texte: 'Content, triste ou en colère selon la température et l’humidité.',
+image: '/img/software/micropython/projets/visage-confort.webp',
+alt: 'Écran rond : un visage vert et souriant, 21.5 C et 49 %',
+lien: '/docs/software/micropython/projets/objets/visage-confort',
 },
 {
 titre: 'Une respiration guidée',
