@@ -63,4 +63,4 @@ La catégorie **Broches** a aussi des blocs pour un servomoteur (**tourner le se
 
 </MakeCode>
 
-Le branchement et un programme complet sont dans [Animer un servomoteur](/docs/software/blocs/apprendre/montages/servomoteur).
+Le plus simple reste le module Jacdac Servo, qui fabrique lui-même ce signal : voir [Animer un servomoteur](/docs/software/blocs/apprendre/montages/servomoteur).

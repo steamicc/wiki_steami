@@ -1,7 +1,7 @@
 ---
 title: Premiers montages
 sidebar_position: 4
-description: 'Brancher des composants sur le connecteur de la carte STeaMi : trois LED, un potentiomètre, une photorésistance et un servomoteur.'
+description: 'Brancher des composants sur la carte STeaMi : trois LED, un potentiomètre, une photorésistance et un servomoteur.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -32,7 +32,7 @@ lien: '/docs/software/blocs/apprendre/montages/capteur-lumiere',
 titre: 'Animer un servomoteur',
 texte: 'Un bras qui se place à un angle précis.',
 image: '/img/diagrams/montage-servomoteur.svg',
-alt: 'Schéma du montage : un servomoteur commandé par P10, avec une alimentation 5 V externe',
+alt: 'Schéma du montage : la carte, les modules Jacdac Servo et Power, un servomoteur sur la sortie 1 et un chargeur',
 lien: '/docs/software/blocs/apprendre/montages/servomoteur',
 ancres: ['pwm-servo-sweep'],
 },

@@ -10,7 +10,7 @@ description: 'Le kit cybersécurité du Wiki@LAB : écouter, chiffrer, attaquer 
 
 Le [kit cybersécurité](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/c00-kit-cybersecurite) montre comment un message peut être écouté, deviné, détourné ou falsifié, et comment s'en protéger. Chaque partie raconte une attaque, puis la parade.
 
-Tout se joue par radio, entre des cartes STeaMi. Une équipe reçoit **trois cartes** (V1b ou V1c), qui tiennent chacune un rôle : un client, un serveur et, selon l'activité, une carte malveillante ou une autorité de certification. La partie III demande aussi un servomoteur.
+Tout se joue par radio, entre des cartes STeaMi. Une équipe reçoit **trois cartes** (V1b ou V1c), qui tiennent chacune un rôle : un client, un serveur et, selon l'activité, une carte malveillante ou une autorité de certification. La partie III demande aussi un servomoteur, avec les modules [Servo](/docs/software/micropython/parcours/jacdac/servo) et [Power](/docs/software/micropython/parcours/jacdac/power) du kit Jacdac B de KittenBot et un chargeur USB-C.
 
 ![Une carte cliente envoie par radio un message à une carte serveur. Une troisième carte, malveillante, l’entend aussi : elle peut écouter, deviner, imiter ou falsifier. Chaque partie du kit montre une attaque, puis la parade.](/img/diagrams/pratique-cybersecurite.svg)
 

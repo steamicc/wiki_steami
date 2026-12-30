@@ -43,4 +43,4 @@ Les autres broches du connecteur n'ont pas de canal de timer : `PWM(Pin("P0"))` 
 
 `deinit()` arrête le signal et libère le canal. Pour un servomoteur, régler `freq=50` et une impulsion de 1 à 2 ms avec `duty_ns()` (en nanosecondes : `led.duty_ns(1500000)` pour 1,5 ms).
 
-Le branchement et un programme complet sont dans [Animer un servomoteur](/docs/software/micropython/apprendre/montages/servomoteur).
+Le plus simple reste le module Jacdac Servo, qui fabrique lui-même ce signal : voir [Animer un servomoteur](/docs/software/micropython/apprendre/montages/servomoteur).
