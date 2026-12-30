@@ -37,6 +37,13 @@ image: '/img/diagrams/architecture-v1c.svg',
 alt: "Schéma de l'architecture de la V1c",
 lien: '/docs/software/micropython/reference/conventions',
 },
+{
+titre: "L'écran et ses maquettes",
+texte: 'Ce que dessine chaque widget, à côté de la maquette dont il part.',
+image: '/img/software/micropython/jumelles/ecran-jauge-v1c.webp',
+alt: 'Une jauge ronde sur l’écran de la V1c',
+lien: '/docs/software/micropython/reference/ecran-et-maquettes',
+},
 ];
 
 # Référence
