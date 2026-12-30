@@ -12,120 +12,81 @@ Une figurine tourne la tête dans une vitrine, le gouvernail d'un bateau radioco
 
 Un moteur ordinaire tourne tant qu'il est alimenté. Un servomoteur mesure sa position, la corrige, et s'arrête à l'angle demandé.
 
-**Matériel** : la carte, un adaptateur pour le connecteur edge, un petit servomoteur (par exemple un SG-90), une alimentation externe d'environ 5 V (par exemple un boîtier de 4 piles AA) et des fils. **Durée** : environ 30 minutes.
+**Matériel** : la carte, les modules [Servo](/docs/software/micropython/parcours/jacdac/servo) et [Power](/docs/software/micropython/parcours/jacdac/power) du kit Jacdac B de KittenBot, un petit servomoteur (par exemple un SG-90) et un chargeur USB-C. **Durée** : environ 30 minutes.
 
 ## Le montage
 
-![Le signal du servomoteur sur P10, son alimentation 5 V externe, et la masse commune avec GND](/img/diagrams/montage-servomoteur.svg)
+![La carte, le module Servo et le module Power sur un même câble ; le servomoteur sur la sortie 1, le chargeur sur le module Power ; le bras à 0°, au centre à 90°, puis à 180°](/img/diagrams/montage-servomoteur.svg)
 
-:::warning Une alimentation à part
+1. Brancher le servomoteur sur la sortie 1 du module Servo, marquée `S1`, en suivant les couleurs de fils écrites sur le module : marron, rouge, orange.
+2. Relier les modules Servo et Power au connecteur Jacdac de la carte, dans n'importe quel ordre.
+3. Brancher le chargeur sur le module Power.
+4. Brancher la carte. Fixer un bras léger sur l'axe, sans forcer.
 
-Le connecteur de la carte ne donne que du 3,3 V, et un servomoteur demande beaucoup de courant. L'alimenter avec les piles, et ne relier **aucun fil** entre le + des piles et la carte.
+:::warning Le module Power est nécessaire
+
+Un servomoteur demande plus de courant que la carte n'en donne. Sans le module Power et son chargeur, le bras ne tourne pas, ou mal.
 
 :::
 
-Débrancher la carte et retirer une pile, puis :
-
-1. Relier le fil **noir ou marron** du servomoteur au **-** des piles.
-2. Relier aussi ce **-** à la broche **GND** de la carte. C'est la **masse commune** : sans elle, le servomoteur tremble ou ne bouge pas.
-3. Relier le fil **jaune ou orange**, le signal, à la broche **P10**.
-4. Relier le fil **rouge** au **+** des piles.
-5. Vérifier les couleurs : inverser le rouge et le noir peut abîmer le servomoteur.
-6. Remettre la pile, puis brancher la carte. Un petit sursaut du bras est normal.
-
 ## Le programme
 
-Le bras va d'un bout à l'autre de sa course : −90°, une seconde de pause, +90°, une seconde de pause, et ainsi de suite. La console écrit chaque angle.
+Le bras va d'un bout à l'autre de sa course : 0°, une seconde de pause, 180°, une seconde de pause, et ainsi de suite. La console écrit chaque angle.
 
-<Blocs sample="inovmicro/i13-servomoteur" alt="Dans une boucle répétée indéfiniment, le servomoteur branché sur P10 est placé à -90°, l'angle s'affiche et le programme attend une seconde, puis il fait de même à +90°." />
+<Blocs sample="inovmicro/i13-servomoteur" alt="Dans une boucle répétée indéfiniment, le servomoteur de la sortie 1 du module Servo est placé à 0°, l'angle s'affiche et le programme attend une seconde, puis il fait de même à 180°." />
 
 ## Comment ça marche
 
-La carte parle au servomoteur par des **impulsions** : 50 fois par seconde, le fil de signal passe un court instant à 3,3 V. La durée de l'impulsion donne l'angle.
+Le module Servo parle au servomoteur par des **impulsions** : 50 fois par seconde, il met le fil de signal à l'état haut un court instant. La durée de l'impulsion, le plus souvent de 0,5 à 2,5 millisecondes, donne l'angle. Le programme n'a pas à la calculer : la carte envoie l'angle au module, et le module fabrique le signal.
+
+- <Selon vittascience="[Servo Jacdac] mettre la sortie 1 à l'angle … °" makecode="tourner le servo1 à … °" /> envoie l'angle au module Servo, de 0 à 180°.
+- **La pause** laisse au bras le temps d'arriver : le bloc n'attend pas la fin du mouvement.
 
 <Vittascience>
 
-Elle est de 0,6 milliseconde pour −90°, 1,55 pour 0° et 2,5 pour +90°.
+À l'arrêt, le programme ramène le bras au centre, à 90°. Le servomoteur continue à tenir cette position. La console aide en cas de problème : `J01` veut dire qu'aucun module ne répond, `J05` que le module Power manque. Le simulateur de l'éditeur ne montre pas les modules Jacdac : essayer ce programme sur la carte.
 
 </Vittascience>
 
 <MakeCode>
 
-Elle est de 0,5 milliseconde pour −90°, 1,5 pour 0° et 2,5 pour +90°.
-
-Le bloc du servomoteur compte les angles **de 0 à 180°**, et non de −90° à +90° : il suffit d'ajouter 90.
-
-| Position du bras   | Angle dans le bloc |
-| ------------------ | ------------------ |
-| −90°, un bout      | 0                  |
-| 0°, le centre      | 90                 |
-| +90°, l'autre bout | 180                |
+Les blocs du module viennent de l'extension `jacdac-servo`, déjà ajoutée à cet exemple (voir [Extensions](/docs/software/blocs/outils/makecode/extensions)). Le servomoteur tient sa position entre deux ordres.
 
 </MakeCode>
-
-- <Selon vittascience="[Servomoteur] contrôler l'angle à" makecode="tourner le servo de P10 à … °" /> calcule la durée de l'impulsion et l'envoie. Un angle trop petit ou trop grand est ramené à la borne la plus proche.
-- **La pause** laisse au bras le temps d'arriver.
-
-<Vittascience>
-
-À l'arrêt, le programme ramène le bras au centre. Le servomoteur continue à tenir cette position.
-
-</Vittascience>
-
-<MakeCode>
-
-Le servomoteur tient sa position entre deux ordres. Le bloc **relâcher le servo de P10** le laisse libre.
-
-</MakeCode>
-
-Le menu du bloc propose P7, P10 et P11. P7 et P11 partagent leur compteur avec le buzzer : P10 est le choix le plus sûr.
 
 ### Si le bras tremble ou ne bouge pas
 
-- Vérifier la masse commune : -, GND et fil noir ensemble.
-- Vérifier les piles et le fil rouge.
-- Vérifier que le signal est bien sur P10.
-- Si le bras force et bourdonne aux deux bouts, ce modèle a une course plus courte. Réduire la course, par exemple de −60° à +60°.
-
-<MakeCode>
-
-Dans le bloc, −60° et +60° s'écrivent 30 et 150.
-
-</MakeCode>
+- Vérifier que le module Power est branché, avec son chargeur.
+- Vérifier le sens de la prise du servomoteur et la sortie : `S1`.
+- Si le bras force et bourdonne aux deux bouts, ce modèle a une course plus courte. Réduire la course, par exemple de 30° à 150°.
 
 ## À essayer
 
-1. Changer les deux angles, par exemple −45° et +45°. Changer aussi les nombres dans les blocs <Selon vittascience="écrire dans la console" makecode="envoyer le texte" /> : ils ne se mettent pas à jour tout seuls.
-2. Ajouter une courte pause au centre, avec un bloc <Selon vittascience="[Servomoteur] contrôler l'angle à 0" makecode="tourner le servo de P10 à 90 °" /> suivi d'une pause.
+1. Changer les deux angles, par exemple 45° et 135°. Changer aussi les nombres dans les blocs <Selon vittascience="écrire dans la console" makecode="envoyer le texte" /> : ils ne se mettent pas à jour tout seuls.
+2. Ajouter une courte pause au centre : un bloc du servomoteur réglé sur 90°, suivi d'une pause.
 3. Raccourcir les pauses : à partir de quelle durée le bras n'a-t-il plus le temps d'arriver ?
-
-<MakeCode>
-
-Dans le bloc, −45° et +45° s'écrivent 45 et 135.
-
-</MakeCode>
 
 **Défi** : obtenir un mouvement lent et régulier, comme un essuie-glace. Le bras doit passer par tous les angles, par petits pas.
 
 ## Balayage par pas de 10° {#pwm-servo-sweep}
 
-Ce second programme va de −90° à +90° par pas de 10°, avec 0,3 seconde entre deux angles, revient à −90°, puis se place au centre. Il ne tourne qu'une fois et garde le même montage. Chaque angle s'écrit dans la console, et le servomoteur reste maintenu au centre à la fin.
+Ce second programme va de 0° à 180° par pas de 10°, avec 0,3 seconde entre deux angles, revient à 0°, puis se place au centre, à 90°. Il ne tourne qu'une fois et garde le même montage. Chaque angle s'écrit dans la console, et le servomoteur reste maintenu au centre à la fin.
 
 <Vittascience>
 
-Les blocs **compter avec** vont jusqu'à 91 et −91, et non 90 et −90 : le compte s'arrête avant la valeur de fin.
+Les blocs **compter avec** vont jusqu'à 181 et −1, et non 180 et 0 : le compte s'arrête avant la valeur de fin.
 
 </Vittascience>
 
 <MakeCode>
 
-La variable `angle` va de −90 à +90, et le bloc du servomoteur reçoit `angle + 90`. Chaque boucle **tant que** change `angle` de 10 à la fin de chaque tour. Les conditions, **angle < 91** et **angle > -91**, laissent passer 90 et −90.
+Chaque boucle **tant que** change `angle` de 10 à la fin de chaque tour. Les conditions, **angle < 181** et **angle > -1**, laissent passer 180 et 0.
 
 </MakeCode>
 
-<Blocs sample="activites/pwm-servo-sweep" alt="Programme en blocs : au démarrage, une boucle où angle va de -90 à 90 par pas de 10 : tourner le servomoteur de la broche P10 à cet angle, écrire angle dans la console, attendre 0.3 seconde ; puis une boucle où angle va de 90 à -90 par pas de -10, avec les mêmes trois étapes ; enfin remettre le servomoteur de la broche P10 au centre" />
+<Blocs sample="activites/pwm-servo-sweep" alt="Programme en blocs : au démarrage, une boucle où angle va de 0 à 180 par pas de 10 : placer le servomoteur de la sortie 1 à cet angle, écrire angle dans la console, attendre 0.3 seconde ; puis une boucle où angle va de 180 à 0 par pas de -10, avec les mêmes trois étapes ; enfin remettre le servomoteur au centre, à 90 degrés" />
 
-La page [Sortie PWM](/docs/software/blocs/explorer/broches/connecteur/pwm) donne les autres usages de ce type de signal.
+La page [Sortie PWM](/docs/software/blocs/explorer/broches/connecteur/pwm) montre ce type de signal, produit par une broche de la carte.
 
 ## Pour comprendre
 

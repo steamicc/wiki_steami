@@ -34,4 +34,4 @@ Ce croquis fait s'allumer puis s'éteindre peu à peu, trois fois, une LED branc
 
 Pour un servomoteur, utiliser la bibliothèque `Servo` du cœur STM32duino. Elle prend aussi TIM16 : ne pas utiliser `analogWrite(P10)` dans un croquis qui pilote un servomoteur.
 
-Le branchement et un programme complet sont dans [Animer un servomoteur](/docs/software/arduino/apprendre/montages/servomoteur).
+Le plus simple reste le module Jacdac Servo, qui fabrique lui-même ce signal : voir [Animer un servomoteur](/docs/software/arduino/apprendre/montages/servomoteur).
