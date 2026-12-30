@@ -117,7 +117,9 @@ Les cartes simulées n'ont pas de distance entre elles : la force du signal y va
 
 <MakeCode>
 
-Le simulateur de MakeCode joue lui-même une deuxième carte, nommée `STeaMi-51A0`. Sous la carte simulée, quand le programme se sert de la radio :
+Quand un programme annonce et écoute, le simulateur de MakeCode ouvre une seconde carte, avec le même programme. Deux programmes différents se parlent dans la [page à deux éditeurs](https://makecode.steami.cc/multi). Voir [Plusieurs cartes](/docs/software/blocs/outils/makecode/plusieurs-cartes).
+
+Tant que la carte simulée est seule, la page joue une autre carte, nommée `STeaMi-51A0` :
 
 - un champ **message d'une autre carte** : écrire `42` ou `Bonjour`, puis cliquer sur le bouton à droite du champ. L'autre carte annonce cette valeur. `Porte=1` l'annonce sous le nom `Porte` ;
 - un curseur, **signal de l'autre carte**, l'approche ou l'éloigne, de −30 à −100 dBm ;
@@ -128,8 +130,6 @@ Pour essayer une écoute :
 1. Dans **répéter indéfiniment**, afficher **nombre annoncé par STeaMi-51A0** sur l'écran, puis placer une pause de 200 ms.
 2. Écrire `42` dans le champ et envoyer : la carte simulée affiche 42.
 3. Remplacer le nombre annoncé par **signal de STeaMi-51A0 (dBm)**, puis déplacer le curseur du signal : la valeur suit.
-
-Deux programmes différents ne se parlent pas d'un simulateur à l'autre : pour un vrai échange, il faut deux cartes.
 
 </MakeCode>
 

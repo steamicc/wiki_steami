@@ -41,7 +41,7 @@ Sans deuxième carte, voir [Essayer sans deuxième carte](/docs/software/blocs/e
 
 <MakeCode>
 
-Il faut de vraies cartes : le simulateur de MakeCode ne joue qu'une seule autre carte, sous un autre nom que ceux des scénarios.
+Sans carte, la [page à deux éditeurs](/docs/software/blocs/outils/makecode/plusieurs-cartes#deux-editeurs) simule deux rôles à la fois, par exemple [le capteur et le relais du scénario 1](https://makecode.steami.cc/multi#example:/examples/activites-scenario-1-peripheral-1:|:example:/examples/activites-scenario-1-relay). Un scénario complet demande de vraies cartes.
 
 </MakeCode>
 

@@ -40,6 +40,13 @@ alt: 'La carte simulée avec trois curseurs',
 lien: '/docs/software/blocs/outils/makecode/simulateur',
 },
 {
+titre: 'Plusieurs cartes',
+texte: 'Simuler deux cartes qui se parlent par radio, et les montrer en grand.',
+image: '/img/software/makecode/vignette-plusieurs-cartes.webp',
+alt: 'Deux cartes simulées côte à côte, la LED de celle de droite allumée en vert',
+lien: '/docs/software/blocs/outils/makecode/plusieurs-cartes',
+},
+{
 titre: 'Télécharger',
 texte: 'Envoyer le programme à la carte, par USB ou comme un fichier.',
 image: '/img/software/makecode/menu-telecharger.webp',

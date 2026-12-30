@@ -34,7 +34,7 @@ Il faut aussi un firmware MicroPython à jour (v0.70.0 ou plus récent).
 
 <MakeCode>
 
-Sans deuxième carte, le simulateur en joue une : écrire un message dans le champ sous la carte simulée (`Bonjour !`, `4` ou `temp=21.5`), puis cliquer sur le bouton à sa droite.
+Sans deuxième carte, le simulateur en ouvre une au premier message envoyé, avec le même programme. Voir [Plusieurs cartes](/docs/software/blocs/outils/makecode/plusieurs-cartes). Pour recevoir un message précis, l'écrire dans le champ sous la carte simulée tant qu'elle est seule (`Bonjour !`, `4` ou `temp=21.5`), puis cliquer sur le bouton à sa droite.
 
 </MakeCode>
 
