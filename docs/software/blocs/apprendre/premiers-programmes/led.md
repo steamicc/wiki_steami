@@ -4,7 +4,7 @@ sidebar_position: 1
 description: 'Un premier programme : allumer, attendre, éteindre, recommencer.'
 ---
 
-<!-- cspell:ignore Novmicro delai -->
+<!-- cspell:ignore Novmicro DELAI -->
 
 # Faire clignoter la LED
 
@@ -58,15 +58,15 @@ Dans **Répéter indéfiniment**, chaque couleur demande quatre blocs :
 
 ## Régler la vitesse avec une variable
 
-Pour changer la vitesse, il faut corriger trois nombres. Une **variable** évite cela : c'est une boîte qui porte un nom et garde une valeur. Dans ce deuxième programme, la LED bleue clignote, et la variable `delai` garde la durée de chaque attente. Il suffit de la changer à un seul endroit.
+Pour changer la vitesse, il faut corriger trois nombres. Une **variable** évite cela : c'est une boîte qui porte un nom et garde une valeur. Dans ce deuxième programme, la LED bleue clignote, et la variable `DELAI` garde la durée de chaque attente. Il suffit de la changer à un seul endroit.
 
-<Blocs sample="inovmicro/i01-led" alt="La variable delai reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend delai millisecondes, la LED s'éteint et le programme attend encore delai millisecondes." />
+<Blocs sample="inovmicro/i01-led" alt="La variable DELAI reçoit la valeur 500. Puis, dans une boucle sans fin, la LED bleue s'allume, le programme attend DELAI millisecondes, la LED s'éteint et le programme attend encore DELAI millisecondes." />
 
 <Vittascience>
 
 Les mots changent un peu, l'idée reste la même :
 
-- **La variable `delai`** reçoit 500 au début. Les deux blocs **attendre** la lisent.
+- **La variable `DELAI`** reçoit 500 au début. Les deux blocs **attendre** la lisent.
 - **Répéter tant que vrai** recommence sans fin, comme **Répéter indéfiniment** : « vrai » ne change jamais.
 - **Essayer** contient le programme. **Dans tous les cas** contient ce qu'il faut faire à la fin, même si le programme est arrêté au milieu : **[LED] éteindre toutes les LED**. La LED ne reste donc jamais allumée.
 
@@ -74,14 +74,14 @@ Les mots changent un peu, l'idée reste la même :
 
 <MakeCode>
 
-- **La variable `delai`** reçoit 500 dans **au démarrage**, avec le bloc **définir delai à 500** (Variables). Les deux pauses la lisent.
+- **La variable `DELAI`** reçoit 500 dans **au démarrage**, avec le bloc **définir DELAI à 500** (Variables). Les deux pauses la lisent.
 - **répéter indéfiniment** recommence sans fin, comme dans le premier programme.
 
 </MakeCode>
 
 La seconde attente est aussi utile que la première : sans elle, la LED se rallume trop vite pour que l'œil la voie s'éteindre.
 
-À essayer : donner à `delai` la valeur 100, puis 2000, et changer la couleur dans les deux blocs de la LED, dans la boucle.
+À essayer : donner à `DELAI` la valeur 100, puis 2000, et changer la couleur dans les deux blocs de la LED, dans la boucle.
 
 ## Pour comprendre
 
