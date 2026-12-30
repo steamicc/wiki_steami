@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Dix projets musicaux en MicroPython pour la carte STeaMi : mélodies, thérémine, métronome, accordeur, piano et code Morse.'
+description: 'Onze projets musicaux en MicroPython pour la carte STeaMi : mélodies, thérémine, instrument à air, métronome, accordeur, piano et code Morse.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -36,6 +36,13 @@ texte: 'Jouer de la musique sans toucher la carte.',
 image: '/img/software/fiches/mouvement.webp',
 alt: "La face avant de la carte STeaMi, avec le capteur de distance à droite de l'écran",
 lien: '/docs/software/micropython/projets/musique/theremine',
+},
+{
+titre: 'Un instrument à air',
+texte: "La main choisit la note, l'inclinaison choisit l'octave.",
+image: '/img/software/micropython/projets/instrument-air.webp',
+alt: 'Écran rond : cinq lames vertes, dont une remplie, et le nom de la note',
+lien: '/docs/software/micropython/projets/musique/instrument-air',
 },
 {
 titre: 'Une mélodie qui accélère',

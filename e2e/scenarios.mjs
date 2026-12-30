@@ -584,6 +584,15 @@ export const SCENARIOS = {
     },
   },
 
+  'projets/instrument-air': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Distance', '80'));
+      await expect(carte.texte).toContainText('DO medium : 523 Hz');
+      await change(carte, () => regler(carte, 'Inclinaison gauche / droite', '40'));
+      await expect(carte.texte).toContainText('DO aigu : 1046 Hz');
+    },
+  },
+
   'projets/vitesse': {
     async jouer({ carte }) {
       await expect(async () => {
