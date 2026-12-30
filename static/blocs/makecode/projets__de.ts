@@ -20,14 +20,11 @@ function dessiner(face: number) {
 let face = 0
 dessiner(1)
 console.log("Secouer la carte")
-forever(function () {
-    if (sensors.isShaken()) {
-        for (let i = 0; i <= 7; i++) {
-            face = randint(1, 6)
-            dessiner(face)
-            pause(30 * i)
-        }
-        console.log("Lancer : " + face)
+sensors.onMove(BoardMove.Shaken, function () {
+    for (let i = 0; i <= 7; i++) {
+        face = randint(1, 6)
+        dessiner(face)
+        pause(30 * i)
     }
-    pause(20)
+    console.log("Lancer : " + face)
 })
