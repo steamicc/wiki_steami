@@ -11,7 +11,7 @@ import { AccueilCartes } from '@site/src/components/AccueilSection';
 export const cartes = [
 {
 titre: 'Jeux et défis',
-texte: "Dé, quiz, tir à la corde, Snake, Puissance 4, labyrinthe à incliner : quinze jeux.",
+texte: "Dé, quiz, tir à la corde, Snake, Puissance 4, labyrinthe à incliner : seize jeux.",
 image: '/img/software/arduino/activites/dino-steam-partie-v1c.webp',
 alt: 'Une partie de Dino Steam : le personnage saute, un cactus arrive par la droite',
 lien: '/docs/software/arduino/projets/jeux',

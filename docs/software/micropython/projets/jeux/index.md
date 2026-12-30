@@ -1,7 +1,7 @@
 ---
 title: 'Jeux et défis'
 sidebar_position: 1
-description: 'Quinze jeux en MicroPython pour la carte STeaMi : dé, quiz, tir à la corde, Simon, Snake, Dino Steam, Puissance 4 et jeux à incliner.'
+description: 'Seize jeux en MicroPython pour la carte STeaMi : dé, quiz, tir à la corde, Simon, Snake, Dino Steam, Puissance 4 et jeux à incliner.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -71,6 +71,13 @@ texte: "Appuyer dès que GO ! s'écrit dans la console : combien de milliseconde
 image: '/img/software/carte-v1c-dessus.webp',
 alt: 'La carte STeaMi V1c vue de dessus, avec son D-PAD',
 lien: '/docs/software/micropython/projets/jeux/reaction-timer',
+},
+{
+titre: 'Le jeu de réflexes',
+texte: 'Pencher, appuyer ou couvrir : obéir le plus vite possible, dix fois de suite.',
+image: '/img/software/micropython/projets/reflexes.webp',
+alt: 'Écran rond : APPUYER, une flèche verte vers le bas',
+lien: '/docs/software/micropython/projets/jeux/reflexes',
 },
 {
 titre: 'Le jeu de Simon',

@@ -576,6 +576,14 @@ export const SCENARIOS = {
     },
   },
 
+  // L'ordre est tiré au hasard : attendre qu'il arrive, sans y répondre.
+  'projets/reflexes': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await expect(carte.texte).toContainText('Manche 1 : ', { timeout: 20_000 });
+    },
+  },
+
   'projets/vitesse': {
     async jouer({ carte }) {
       await expect(async () => {
