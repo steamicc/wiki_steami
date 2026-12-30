@@ -116,7 +116,7 @@
   "activites/pwm-servo-sweep": {
     "page": "software/blocs/apprendre/montages/servomoteur.md",
     "source": "main-vittascience.py",
-    "empreinte": "d4557743b223424585142bec73f2186fafe102c75ca41478a3c85a88ebaf46a5",
+    "empreinte": "3e9d7b99ba25e4b703de7c9a5a26f8ee4f84c704247fc94978ac362b20b8826d",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "activites/scenario-1-peripheral-1": {
@@ -518,7 +518,7 @@
   "inovmicro/i13-servomoteur": {
     "page": "software/blocs/apprendre/montages/servomoteur.md",
     "source": "main-vittascience.py",
-    "empreinte": "4ae787a1b4232b1dd2ee69ad144db16f4463692a6d33c466ca0a58bbd109e73a",
+    "empreinte": "ca286f63eee1bfde990e3efb6385d0421c69acbbd58c2611ddca944956aa6d0d",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "inovmicro/i14-minuteur": {
