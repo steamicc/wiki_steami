@@ -1,7 +1,7 @@
 let de = 0
 radio.onReceivedNumber(function (numberData) {
     console.log(numberData)
-    screen.clear()
+    screen.rectangle(ScreenShape.Filled, 0, 13, 128, 115, 0x000000)
     screen.title("Dé radio")
     screen.value(numberData)
 })
