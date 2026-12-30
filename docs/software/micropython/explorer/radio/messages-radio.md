@@ -50,7 +50,7 @@ Il faut deux cartes. Avec une seule, l'icône d'ondes montre l'envoi, mais rien 
 
 - `radio.send('Bonjour !')` envoie une chaîne de caractères (jusqu'à 128 octets en UTF-8).
 - `radio.receive()` renvoie le plus ancien message reçu sous forme d'un quadruplet `(genre, nom, valeur, expediteur)`, ou `None` si la file est vide. Pour un texte seul, `genre` vaut `0` et `nom` vaut `None`.
-- L'envoi bloque le programme pendant environ 0,6 s (et jusqu'à 3 s si une autre carte émet juste avant) : utiliser `boutons.was_pressed('A')` plutôt que `is_pressed('A')` pour ne manquer aucun appui.
+- L'envoi bloque le programme pendant environ 0,8 s (et jusqu'à 3 s de plus si une autre carte émet juste avant) : utiliser `boutons.was_pressed('A')` plutôt que `is_pressed('A')` pour ne manquer aucun appui.
 
 ## 2. Envoyer et recevoir un nombre (dé radio)
 
@@ -111,7 +111,7 @@ Une valeur invalide (groupe hors `0..255`, message de plus de 128 octets) lève 
 
 ## Limites à connaître
 
-- **Durée d'émission** : un message est découpé en trames de 22 octets, chacune répétée 3 fois. Compter environ 0,6 s par tranche de 22 octets (et jusqu'à 3 s d'attente préalable si une autre carte vient d'émettre). Pendant l'émission, la carte n'écoute pas.
+- **Durée d'émission** : un message est découpé en trames de 22 octets, chacune répétée 3 fois. Compter environ 0,8 s jusqu'à 22 octets, puis 0,6 s par tranche de 22 octets en plus, avec l'icône d'activité (mesuré sur V1c). S'y ajoutent jusqu'à 3 s d'attente si une autre carte vient d'émettre. Pendant l'émission, la carte n'écoute pas.
 - **File de 8 messages** : au-delà de 8 messages en attente non lus par `receive()`, le plus ancien est perdu. Vider la file régulièrement dans la boucle principale.
 - **Message parti ne veut pas dire message reçu** : `send()` renvoie `False` quand la carte n'a pas pu émettre (radio non démarrée, écoute brute de `sniff()`, trame refusée par la radio). Elle ne sait pas si une autre carte a entendu.
 - **Pas d'accusé de réception** : si la carte destinataire est en train d'émettre au même moment ou hors de portée, le message n'est pas renvoyé.
