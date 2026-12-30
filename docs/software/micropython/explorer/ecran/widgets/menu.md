@@ -29,6 +29,6 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-`menu(liste, selected=i)` écrit les éléments un par ligne, en gris ; l'élément d'indice `i` s'écrit en blanc, précédé de `>`, sur une barre gris foncé. Les deux écrans montrent six lignes : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
+`menu(liste, selected=i)` écrit les éléments un par ligne, en gris, centrés sur l'écran ; l'élément d'indice `i` s'écrit en blanc sur une barre gris foncé, avec `>` au bord gauche de la barre. Les deux écrans montrent six lignes : une liste plus longue défile pour garder la sélection visible. `menu()` ne vérifie pas l'indice : le programme le garde lui-même entre 0 et `len(liste) - 1`, comme le fait ici le `%`.
 
 Dans ce programme, les boutons UP et DOWN du D-PAD déplacent la sélection, lus par `was_pressed()` de `steami.Buttons` ; au-dessus du premier élément, elle revient au dernier. L'exemple [ddap_menu.py](../../../reference/exemples/steami-board/ecran/menu.md) fait de même en lisant le D-PAD avec le pilote `MCP23009E`.
