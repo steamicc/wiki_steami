@@ -51,6 +51,7 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 1. Envoyer SOS : A A A, une pause, B B B, une pause, A A A. La console doit écrire `...---...`.
 2. Envoyer son prénom, à l'aide du tableau. Quelqu'un d'autre le retrouve à l'oreille.
 3. Aller deux fois plus vite : `DUREE_POINT = 50` et `DUREE_TIRET = 150`. Le trait doit rester trois fois plus long que le point.
+4. Avec une deuxième carte, lancer [Écouter du Morse](/docs/software/micropython/projets/musique/morse-micro) : elle entend les signaux et écrit les lettres. Laisser deux secondes entre deux lettres, plus que dans le tableau : elle attend une seconde de silence avant d'écrire.
 
 **Défi** : faire envoyer SOS tout seul par le bouton MENU, avec les bons silences.
 
