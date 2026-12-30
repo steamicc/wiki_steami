@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Onze projets musicaux en MicroPython pour la carte STeaMi : mélodies, thérémine, instrument à air, métronome, accordeur, piano et code Morse.'
+description: 'Douze projets musicaux en MicroPython pour la carte STeaMi : mélodies, thérémine, instrument à air, métronome, accordeur, piano et code Morse.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
