@@ -29,7 +29,7 @@ Ce croquis le lance pour 5 secondes et le recharge dans `loop()`. Un appui sur A
 
 1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur le bouton Reset de la carte : il écrit `Démarrage`, puis `Chien de garde lancé (5 s) : appuyer sur A pour ne plus le recharger`.
 2. Attendre plus de 5 secondes sans rien toucher : la carte ne redémarre pas, car `loop()` appelle `reload()`. Une V1c est restée en marche 9 secondes ainsi.
-3. Appuyer sur le bouton A : le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre (à confirmer sur la carte).
+3. Appuyer sur le bouton A : le croquis compte les secondes, de 0 à 4 ou 5, puis la carte redémarre. Sur une V1c, le redémarrage est venu 4,96 s après l'appui.
 4. Lire la ligne suivante : `Redémarrage par le chien de garde`. Le croquis recommence de lui-même.
 5. Appuyer sur Reset : le croquis écrit de nouveau `Démarrage`. Ce redémarrage ne vient pas du chien de garde.
 

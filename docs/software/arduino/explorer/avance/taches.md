@@ -26,7 +26,7 @@ Le croquis suivant fait trois choses en même temps, pendant 30 secondes : il fa
 
 [![Sur la même frise de cinq secondes, la LED bleue fait un éclat par seconde, l'écran affiche la température toutes les 2 s, le bouton A est compté à chaque appui](/img/diagrams/avance-taches.svg)](pathname:///img/diagrams/avance-taches.svg)
 
-1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur Reset : la LED bleue fait un éclat bref par seconde, et l'écran affiche le titre `millis()` et la température (ce qui se voit sur la carte est à confirmer).
+1. Ouvrir le moniteur série à 115200 bauds, puis appuyer sur Reset : la LED bleue fait un éclat bref par seconde, et l'écran affiche le titre `millis()` et la température.
 2. Appuyer plusieurs fois sur le bouton A : le moniteur série écrit `Appuis sur A : 1`, puis 2, puis 3, pendant que la LED continue de clignoter.
 3. Réchauffer la carte en la tenant dans les mains : la température change à l'écran, au plus une fois toutes les deux secondes.
 4. Au bout de 30 secondes, le moniteur série écrit `Fin` et la LED reste éteinte. Appuyer sur Reset pour recommencer.

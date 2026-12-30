@@ -27,7 +27,7 @@ Le détail du format est donné dans [DAPLink : Format JSON de la config zone](.
 
 ## Lire la configuration
 
-`Steami.config()` renvoie la configuration de la carte, lue au premier appel comme en MicroPython, ou `nullptr` si le firmware DAPLink n'a pas de zone de configuration (les anciens firmwares) ou si la zone est illisible. D'après la documentation de la bibliothèque, elle marche aussi quand la release a été forcée (à confirmer sur la carte). Ce programme ne modifie rien :
+`Steami.config()` renvoie la configuration de la carte, lue au premier appel comme en MicroPython, ou `nullptr` si le firmware DAPLink n'a pas de zone de configuration (les anciens firmwares) ou si la zone est illisible. Elle marche aussi quand la release a été forcée. Ce programme ne modifie rien :
 
 ```cpp file=.external/arduino-steami-sample/examples/stockage/lire-configuration/lire-configuration.ino
 
