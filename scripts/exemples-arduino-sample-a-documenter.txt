@@ -31,3 +31,4 @@ inovmicro/i08-theremine
 inovmicro/premier-programme
 inovmicro/t06-bases-micropython
 exao/arrosage
+projets/visage-confort
