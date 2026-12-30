@@ -8,7 +8,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 # Les formes
 
-<Blocs sample="ecran/formes" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner un cercle vide de centre x 64 y 64 et de rayon 40, dessiner un rectangle vide en x 34 y 34 de largeur 60 et hauteur 60, dessiner une ligne de (24, 64) à (104, 64), dessiner un triangle vide (64, 24), (29, 84), (99, 84), montrer l'image" />
+<Blocs sample="ecran/formes" alt="Programme en blocs : au démarrage, effacer l'écran, dessiner un cercle vide de centre x 64 y 64 et de rayon 40, dessiner un rectangle vide en x 34 y 34 de largeur 60 et hauteur 60, dessiner une ligne de (24, 64) à (104, 64), dessiner un triangle vide (64, 24), (29, 84), (99, 84)" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

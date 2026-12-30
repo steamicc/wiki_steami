@@ -22,7 +22,7 @@ Jouer à pierre-feuille-ciseaux contre la carte.
 
 <video src="/img/software/blocs/projets/pierre-feuille-ciseaux-video.webm" poster="/img/software/blocs/projets/pierre-feuille-ciseaux-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de la carte : quatre manches contre la carte, avec le choix de la carte, le résultat et le score"></video>
 
-D'abord les trois choix, placés comme les directions de la croix. Ensuite, le choix de la carte en haut et le résultat au centre. En bas, le score : les points du joueur, puis ceux de la carte.
+D'abord les trois choix : Pierre à gauche, Feuille au centre, Ciseaux à droite. Ensuite, le choix de la carte en haut et le résultat au centre. En bas, le score : les points du joueur, puis ceux de la carte.
 
 ## Le programme
 
@@ -33,6 +33,12 @@ D'abord les trois choix, placés comme les directions de la croix. Ensuite, le c
 - **Pourquoi numéroter les choix ?** Pierre vaut 0, feuille 1, ciseaux 2. Chaque choix bat alors celui qui le précède, et pierre bat ciseaux.
 - **Comment trouver le gagnant avec un seul calcul ?** Le **reste de (moi − autre) ÷ 3** vaut 0 pour une égalité, 1 si le joueur gagne, 2 s'il perd.
 - **Un exemple** : pierre contre ciseaux donne 0 − 2 = −2, et un reste de 1. La pierre gagne.
+
+<MakeCode>
+
+- **Pourquoi deux blocs « reste de » ?** Dans MakeCode, le reste d'un nombre négatif est négatif : le reste de −2 divisé par 3 vaut −2. Ajouter 3, puis reprendre le reste, donne 1.
+
+</MakeCode>
 
 **Défi** : recommencer à zéro dès qu'un joueur a 5 points.
 

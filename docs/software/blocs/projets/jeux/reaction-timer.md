@@ -58,6 +58,6 @@ Appuyer avant « GO ! » fait perdre la manche : « Trop tôt ! ».
 
 </details>
 
-**Différence avec MicroPython** : le programme en texte se joue avec la croix et écrit dans la console. Voir la page [en MicroPython](/docs/software/micropython/projets/jeux/reaction-timer).
+**Différence avec MicroPython** : le programme en texte se joue avec la croix. Voir la page [en MicroPython](/docs/software/micropython/projets/jeux/reaction-timer).
 
 **Pour comprendre** : [Boutons et D-PAD](/docs/software/blocs/explorer/led-boutons/boutons).

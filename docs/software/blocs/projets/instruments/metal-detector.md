@@ -30,7 +30,7 @@ Une jauge et l'écart avec le champ normal, en microteslas (µT), l'unité du ch
 
 ## Le programme
 
-<Blocs sample="lis2mdl/metal-detector" alt="Programme en blocs : au démarrage, écrire Garder la carte loin de tout métal, faire la moyenne de 20 mesures de la force totale du magnétomètre dans repos et l'écrire dans la console ; répéter indéfiniment : affecter à ecart la valeur absolue de la force totale moins repos, afficher la jauge et la valeur en uT ; si ecart > 8, jouer 800 + 35 × ecart Hz pendant 60 ms ; attendre 150 millisecondes" />
+<Blocs sample="lis2mdl/metal-detector" alt="Programme en blocs : au démarrage, écrire Garder la carte loin de tout métal, faire la moyenne de 20 mesures de la force totale du magnétomètre dans repos et l'écrire dans la console ; répéter indéfiniment : affecter à ecart la valeur absolue de la force totale moins repos, afficher la jauge et la valeur en uT ; si ecart > 8, jouer 800 + 35 × ecart Hz, avec ecart limité à 60, pendant 60 ms ; attendre 150 millisecondes" />
 
 ## Comprendre le programme
 

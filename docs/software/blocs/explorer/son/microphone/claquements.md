@@ -12,7 +12,7 @@ description: 'Compter les claquements de mains avec le microphone.'
 
 ![L'écran rond d'un projet qui compte les claquements](/img/software/micropython/activites/clap-led-v1c.webp)
 
-<Blocs sample="microphone/claquements" alt="Programme en blocs : au démarrage, mesurer le niveau sur 20 ms, affecter à claquements la valeur 0 et à fort la valeur faux ; répéter indéfiniment : si une nouvelle mesure est disponible, affecter à maintenant son plus fort que 70 dB ; si maintenant et non fort, ajouter 1 à claquements et l'écrire dans la console ; affecter maintenant à fort ; attendre 5 millisecondes" />
+<Blocs sample="microphone/claquements" alt="Programme en blocs : au démarrage, mesurer le niveau sur 20 ms, affecter à claquements la valeur 0 et à fort la valeur faux ; répéter indéfiniment : si une nouvelle mesure est disponible, affecter à maintenant son plus fort que 70 dB ; si maintenant et non fort, ajouter 1 à claquements et l'écrire dans la console ; affecter maintenant à fort ; attendre 5 millisecondes" altMakecode="Programme en blocs : au démarrage, écrire Pas de microphone dans la console si le microphone n'est pas prêt, mesurer le niveau sur 20 ms, affecter à claquements la valeur 0 et à fort la valeur faux ; répéter indéfiniment : si une nouvelle mesure est disponible, affecter à maintenant son plus fort que 70 dB ; si maintenant et non fort, ajouter 1 à claquements et l'écrire dans la console ; affecter maintenant à fort ; attendre 5 millisecondes" />
 
 ## Essayer
 

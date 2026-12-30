@@ -14,7 +14,7 @@ description: 'Une carte sur la porte, une autre qui prévient.'
 
 <Vittascience>
 
-Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte). Les curseurs du champ magnétique remplacent l'aimant, en bien plus faible : affecter 30 à `limite`, puis en monter deux à 100 pour fermer la porte, et les remettre à 0 pour l'ouvrir.
+Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/blocs/explorer/radio/annonces-radio#essayer-sans-deuxieme-carte). Les curseurs du champ magnétique remplacent l'aimant, en bien plus faible : affecter 30 à `limite`, puis monter **X** et **Z** à 100 pour fermer la porte, et les remettre à 0 pour l'ouvrir.
 
 </Vittascience>
 
@@ -53,7 +53,7 @@ Les deux cartes affichent « Fermée » en vert ou « Ouverte » en rouge. L'ala
 
 ## Le programme
 
-<Blocs sample="projets/alarme-porte" alt="Programme en blocs : au démarrage, affecter à limite la valeur 350, afficher A : sur la porte et B : avec moi, attendre un appui ; si c'est B, recevoir, sinon surveiller ; définir attendre avec consigne : afficher la consigne jusqu'à un appui sur A ; définir mesurer : la moyenne de 10 mesures du champ sur les axes x, y et z ; définir ecart avec champ : la somme des trois différences avec la mesure du moment ; définir surveiller : mesurer porte ouverte, puis l'effet de l'aimant porte fermée, et recommencer s'il est inférieur à deux fois limite ; ensuite annoncer Porte = 0 si l'écart dépasse deux fois limite, Porte = 1 s'il est sous limite ; définir recevoir : lire la valeur diffusée par Porte, afficher Ouverte et sonner si elle vaut 1, Fermée si elle vaut 0, sinon Muet ; définir afficher avec titre, texte et couleur" />
+<Blocs sample="projets/alarme-porte" alt="Programme en blocs : au démarrage, affecter à limite la valeur 350, afficher A : la porte et B : avec moi, attendre un appui ; si c'est B, recevoir, sinon surveiller ; définir attendre avec consigne : afficher la consigne jusqu'à un appui sur A ; définir mesurer : la moyenne de 10 mesures du champ sur les axes x, y et z ; définir ecart avec champ : la somme des trois différences avec la mesure du moment ; définir surveiller : mesurer porte ouverte, puis l'effet de l'aimant porte fermée, et recommencer s'il est inférieur à deux fois limite ; ensuite annoncer Porte = 0 si l'écart dépasse deux fois limite, Porte = 1 s'il est sous limite ; définir recevoir : lire la valeur diffusée par Porte, afficher Ouverte et sonner si elle vaut 1, Fermée si elle vaut 0, sinon Muet ; définir afficher avec titre, texte et couleur" />
 
 ## Comprendre le programme
 

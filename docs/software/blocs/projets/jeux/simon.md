@@ -37,7 +37,7 @@ La direction s'écrit du côté où elle se trouve : « Haut » en haut, « Gauc
 - **Pourquoi parcourir la liste deux fois ?** La boucle <Selon vittascience="pour chaque élément direction dans la liste" makecode="pour l'élément direction de sequence" /> sert une première fois à montrer la suite, une seconde fois à la vérifier.
 - **Pourquoi le score vaut-il la longueur de `sequence` moins 1 ?** La dernière manche est ratée : elle ne compte pas.
 
-**Défi** : montrer les directions deux fois plus vite.
+**Défi** : montrer les directions plus vite.
 
 <details>
 <summary>Une solution</summary>

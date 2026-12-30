@@ -30,7 +30,7 @@ Haut et bas parcourent un menu de trois mesures, droite affiche celle qui est ch
 
 <Vittascience>
 
-**attendre un appui et renvoyer le bouton** arrête le programme jusqu'à un appui, puis donne le nom du bouton : UP, DOWN, LEFT ou RIGHT pour la croix.
+<Selon vittascience="attendre un appui pendant … ms et renvoyer le bouton" makecode="prochain bouton appuyé" /> arrête le programme jusqu'à un appui, puis donne le nom du bouton : UP, DOWN, LEFT ou RIGHT pour la croix.
 
 </Vittascience>
 

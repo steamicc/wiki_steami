@@ -9,7 +9,7 @@ description: 'Programmer la carte qui allume sa LED selon le code du second rela
 
 # Scénario 2 : actionneur
 
-L'actionneur écoute `STeaMi-R2` seulement : le code passe donc par les deux relais. À chaque nouveau code, il allume 200 ms la LED rouge, verte ou bleue.
+L'actionneur prend le code de `STeaMi-R2` seulement : le code passe donc par les deux relais. L'écran montre aussi les distances annoncées par les autres cartes. À chaque nouveau code, il allume 200 ms la LED rouge, verte ou bleue.
 
 [![STeaMi-A est la dernière carte de la chaîne. Il reçoit le code de STeaMi-R2 : 0, il allume sa LED rouge ; 1, sa LED verte ; 2, sa LED bleue. Il n'annonce rien.](/img/diagrams/scenario-2-actionneur.svg)](pathname:///img/diagrams/scenario-2-actionneur.svg)
 

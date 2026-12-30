@@ -19,11 +19,9 @@ Entendre un obstacle approcher, comme avec le radar de recul d'une voiture : les
 3. À 20 cm, les bips commencent. Ils accélèrent quand la main s'approche.
 4. Remonter la main : ils ralentissent, puis s'arrêtent.
 
-## À l'écran
+## Dans la console
 
-![L'écran rond d'une jauge de distance](/img/software/micropython/projets/radar-screen.webp)
-
-La distance de l'obstacle, sur une jauge.
+L'écran reste noir : ce radar s'écoute. À chaque bip, la console écrit la distance de l'obstacle, par exemple `Distance : 152 mm`.
 
 ## Le programme
 

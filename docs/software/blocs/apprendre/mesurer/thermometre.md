@@ -20,7 +20,7 @@ Deux fois par seconde environ, la carte mesure la température. Elle dessine une
 
 <Blocs sample="inovmicro/i11-thermometre" alt="Programme en blocs qui définit une fonction confort selon la température, puis répète toutes les 500 ms la lecture du capteur et l'affichage de la jauge de 0 à 50 °C, de la valeur arrondie et du message de confort." />
 
-<video src="/img/software/fiches/i11-thermometre.webm" autoPlay loop muted playsInline style={{maxWidth: '280px', width: '100%'}} aria-label="Écran de la STeaMi V1c : la jauge et la température passent de 14 à 28 degrés, et le message de Trop froid à Un peu chaud"></video>
+<video src="/img/software/fiches/i11-thermometre.webm" autoPlay loop muted playsInline style={{maxWidth: '280px', width: '100%'}} aria-label="Écran de la STeaMi V1c : la jauge et la température passent de 14 à 33 degrés, et le message de Trop froid à Trop chaud"></video>
 
 Pour voir la valeur monter, souffler doucement sur la carte ou poser un doigt sur le capteur.
 

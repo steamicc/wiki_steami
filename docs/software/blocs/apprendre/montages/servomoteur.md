@@ -44,7 +44,7 @@ Le module Servo parle au servomoteur par des **impulsions** : 50 fois par second
 
 <Vittascience>
 
-À l'arrêt, le programme ramène le bras au centre, à 90°. Le servomoteur continue à tenir cette position. La console aide en cas de problème : `J01` veut dire qu'aucun module ne répond, `J05` que le module Power manque. Le simulateur de l'éditeur ne montre pas les modules Jacdac : essayer ce programme sur la carte.
+À l'arrêt, le programme ramène le bras au centre, à 90°. Le servomoteur continue à tenir cette position. La console aide en cas de problème : `J01` veut dire que le module Servo ne répond pas, `J05` que le module Power manque. Le simulateur de l'éditeur ne montre pas les modules Jacdac : essayer ce programme sur la carte.
 
 </Vittascience>
 
@@ -70,7 +70,7 @@ Les blocs du module viennent de l'extension `jacdac-servo`, déjà ajoutée à c
 
 ## Balayage par pas de 10° {#pwm-servo-sweep}
 
-Ce second programme va de 0° à 180° par pas de 10°, avec 0,3 seconde entre deux angles, revient à 0°, puis se place au centre, à 90°. Il ne tourne qu'une fois et garde le même montage. Chaque angle s'écrit dans la console, et le servomoteur reste maintenu au centre à la fin.
+Ce second programme va de 0° à 180° par pas de 10°, avec 0,3 seconde entre deux angles, revient à 0°, puis se place au centre, à 90°. Il ne tourne qu'une fois et garde le même montage. Chaque angle du balayage s'écrit dans la console, et le servomoteur reste maintenu au centre à la fin.
 
 <Vittascience>
 

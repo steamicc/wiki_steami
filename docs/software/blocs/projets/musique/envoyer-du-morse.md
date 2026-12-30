@@ -55,7 +55,7 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 
 1. Envoyer SOS : A A A, une pause, B B B, une pause, A A A. La console doit écrire `...---...`.
 2. Envoyer son prénom, à l'aide du tableau. Quelqu'un d'autre le retrouve à l'oreille.
-3. Aller deux fois plus vite : 50 millisecondes pour le point et 150 pour le trait. Changer chaque durée à deux endroits, dans le bloc du buzzer et dans la pause qui le suit.
+3. Aller deux fois plus vite : 50 millisecondes pour le point et 150 pour le trait. Avec Vittascience, changer chaque durée à deux endroits : dans le bloc du buzzer et dans la pause qui le suit. Avec MakeCode, un seul endroit suffit.
 4. Avec une deuxième carte, lancer [Écouter du Morse](/docs/software/blocs/projets/musique/morse-micro) : elle entend les signaux et écrit les lettres. Poser les deux cartes côte à côte, car le buzzer ne porte pas loin. Laisser deux secondes entre deux lettres, plus que dans le tableau : elle attend une seconde de silence avant d'écrire.
 
 **Défi** : faire envoyer SOS tout seul par le bouton Menu, avec les bons silences. Un bloc **répéter … fois**, réglé sur 3, évite de recopier les mêmes blocs.

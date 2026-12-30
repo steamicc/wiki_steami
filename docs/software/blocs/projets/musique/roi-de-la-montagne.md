@@ -21,7 +21,7 @@ description: "« Dans l'antre du roi de la montagne », de plus en plus vite et 
 
 ## Le programme
 
-<Blocs sample="io/roi-de-la-montagne" alt="Programme en blocs : une mélodie écrite une seule fois et jouée trois fois par des fonctions, une octave plus haut et plus vite à chaque fois" />
+<Blocs sample="io/roi-de-la-montagne" alt="Programme en blocs : une mélodie écrite une seule fois et jouée trois fois par des boucles, une octave plus haut et plus vite à chaque fois" />
 
 ## Comprendre le programme
 

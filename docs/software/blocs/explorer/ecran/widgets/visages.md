@@ -22,7 +22,7 @@ Le bloc **afficher le visage …** a seize choix : treize visages (content, tris
 
 ![Les seize dessins du bloc, huit par ligne : content, triste, surpris, endormi, en colère, amoureux aux yeux en cœur, tête de mort et neutre, puis clin d'œil, rieur, langue tirée, perplexe, lunettes de soleil, coche, croix et cœur](/img/software/micropython/visages.webp)
 
-<Blocs sample="ecran/visages" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le visage content en taille grand, montrer l'image" />
+<Blocs sample="ecran/visages" alt="Programme en blocs : au démarrage, effacer l'écran, afficher le visage content en taille grand" />
 
 <ReleaseTabs>
 <Release releases="v1a v1b">

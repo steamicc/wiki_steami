@@ -16,7 +16,7 @@ Une **liste** garde plusieurs valeurs dans l'ordre. Chacune a un numéro, son **
 
 <Vittascience>
 
-**longueur de planetes** donne le nombre d'éléments, 8. **reste de … ÷ 8** ramène à 0 après Neptune, et à la dernière planète quand on recule depuis la première : le parcours tourne en rond.
+**longueur de planetes** donne le nombre d'éléments, 8. Le **reste de la division** par cette longueur ramène à 0 après Neptune, et à la dernière planète quand on recule depuis la première : le parcours tourne en rond.
 
 </Vittascience>
 
