@@ -59,6 +59,6 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 - [Code Morse international](https://fr.wikipedia.org/wiki/Code_Morse_international) : la table complète et l'histoire du code.
 - [SOS](https://fr.wikipedia.org/wiki/SOS) : pourquoi ce signal de détresse a été choisi.
 
-Le sens inverse, retrouver les lettres à partir des signaux, est fait par [Le décodeur Morse](/docs/software/arduino/projets/musique/morse-code).
+Le sens inverse, retrouver les lettres à partir des signaux, est fait par [Écouter du Morse](/docs/software/arduino/projets/musique/morse-micro), au son, ou par [Le décodeur Morse](/docs/software/arduino/projets/musique/morse-code), avec la croix.
 
 _D'après la fiche [Envoyer des messages en code Morse](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i06-code-morse) du Wiki@LAB, qui propose aussi un déroulé pour la classe. Projet I-Novmicro #2, adapté de Let's STEAM, licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr)._

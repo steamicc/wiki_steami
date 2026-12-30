@@ -86,6 +86,13 @@ image: '/img/software/micropython/projets/morse-code.webp',
 alt: 'Écran rond de la carte : Morse, trois points au centre et les lettres S et O en bas',
 lien: '/docs/software/arduino/projets/musique/morse-code',
 },
+{
+titre: 'Écouter du Morse',
+texte: 'Une carte joue du Morse, une autre l’entend et écrit le message.',
+image: '/img/software/micropython/projets/morse-micro.webp',
+alt: 'Écran rond de la carte : trois points, la lettre S en grand et le texte SOS',
+lien: '/docs/software/arduino/projets/musique/morse-micro',
+},
 ];
 
 # Musique et sons

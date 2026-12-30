@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Écouter la lettre A en Morse</title>
+  <desc id="desc">Le niveau du son au fil du temps. Un son de 100 ms dépasse le seuil : un point. Un son de 300 ms : un trait. Le seuil est 10 dB au-dessus du bruit de la pièce. Après 1 seconde de silence, la carte écrit la lettre A.</desc>
+  <defs>
+    <style>
+      .fond   { fill: #ffffff; stroke: #d0d7de; }
+      .carte  { fill: #e0f2f1; stroke: #00796b; stroke-width: 1.5; }
+      .gris   { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+      .titre  { font-size: 18px; font-weight: 700; fill: #1f2328; }
+      .nom    { font-size: 15px; font-weight: 700; fill: #1f2328; }
+      .detail { font-size: 13px; fill: #57606a; }
+      .axe    { fill: none; stroke: #57606a; stroke-width: 1.5; }
+      .fleche { fill: none; stroke: #1f2328; stroke-width: 2; stroke-linecap: round; }
+      .sep    { stroke: #d0d7de; stroke-width: 1; }
+    </style>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8"
+            markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#1f2328"/>
+    </marker>
+  </defs>
+
+  <rect class="fond" x="0.5" y="0.5" width="799" height="339" rx="12"/>
+  <text class="titre" x="24" y="38" text-anchor="start">La durée du son fait le signe, le silence termine la lettre</text>
+  <line x1="60.0" y1="250.0" x2="775.0" y2="250.0" stroke="#57606a" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="110.0" y="110" width="40.0" height="140" rx="2" fill="#8fd0ff" stroke="none" stroke-width="1.5"/>
+  <rect x="190.0" y="110" width="120.0" height="140" rx="2" fill="#8fd0ff" stroke="none" stroke-width="1.5"/>
+  <line x1="60.0" y1="185.0" x2="775.0" y2="185.0" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text class="detail" x="775" y="175" text-anchor="end" style="fill:#bc4c00">10 dB au-dessus du bruit de la pièce</text>
+  <polyline points="60.0,220.7 68.0,220.8 76.0,235.1 84.0,234.6 92.0,222.6 100.0,224.2 108.0,225.3" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="156.0,229.1 164.0,229.7 172.0,224.4 180.0,220.1 188.0,220.8" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="316.0,227.8 324.0,220.0 332.0,225.2 340.0,233.1 348.0,221.7 356.0,223.3 364.0,224.2 372.0,221.5 380.0,223.8 388.0,223.4 396.0,230.3 404.0,220.3 412.0,220.6 420.0,233.4 428.0,223.9 436.0,224.6 444.0,228.6 452.0,227.5 460.0,228.2 468.0,221.2 476.0,228.0 484.0,222.7 492.0,230.3 500.0,221.9 508.0,221.6 516.0,228.6 524.0,226.9 532.0,221.3 540.0,224.4 548.0,228.2 556.0,232.5 564.0,230.8 572.0,224.8 580.0,233.3 588.0,221.5 596.0,231.7 604.0,221.4 612.0,231.0 620.0,220.7 628.0,224.7 636.0,227.9 644.0,227.7 652.0,225.6 660.0,226.6 668.0,231.0 676.0,232.7 684.0,227.8 692.0,221.1 700.0,226.0 708.0,234.8 716.0,222.9 724.0,224.4 732.0,221.5 740.0,232.9 748.0,224.1 756.0,235.1 764.0,225.6 772.0,231.6" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text class="nom" x="130.0" y="90" text-anchor="middle">point</text>
+  <text class="nom" x="250.0" y="90" text-anchor="middle">trait</text>
+  <text class="detail" x="130.0" y="274" text-anchor="middle">100 ms</text>
+  <text class="detail" x="250.0" y="274" text-anchor="middle">300 ms</text>
+  <path class="fleche" d="M314.0 294 H706.0" marker-start="url(#fl)" marker-end="url(#fl)"/>
+  <text class="detail" x="510.0" y="316" text-anchor="middle">1 seconde de silence</text>
+  <circle cx="732.0" cy="120.0" r="26" fill="#1f2328" stroke="none" stroke-width="1.5"/>
+  <text x="732.0" y="129" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">A</text>
+</svg>
