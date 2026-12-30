@@ -28,7 +28,7 @@ Un chapeau, puis le visage qui en sort quand l'aimant approche.
 
 ## Le programme
 
-<Blocs sample="projets/tour-de-magie" alt="Programme en blocs : définir dessiner avec hauteur : un cercle jaune et ses deux yeux, placés selon la hauteur, puis le chapeau par-dessus ; au démarrage, faire la moyenne de 20 mesures de la force totale du magnétomètre dans repos, affecter à sorti faux et dessiner le chapeau seul ; répéter indéfiniment : affecter à aimant valeur absolue de la force moins repos > 40 ; si aimant et non sorti, faire monter le visage avec une note de plus en plus aiguë ; si sorti et non aimant, le cacher ; attendre 50 millisecondes" />
+<Blocs sample="projets/tour-de-magie" alt="Programme en blocs : définir dessiner avec hauteur : un cercle jaune et ses deux yeux, placés selon la hauteur, puis le chapeau par-dessus ; au démarrage, faire la moyenne de 20 mesures de la force totale du magnétomètre dans repos, affecter à sorti faux et dessiner le chapeau seul ; répéter indéfiniment : affecter à aimant valeur absolue de la force moins repos > 40 ; si aimant et non sorti, faire monter le visage avec une note de plus en plus aiguë, attendue avant le pas suivant ; si sorti et non aimant, le cacher ; attendre 50 millisecondes" />
 
 ## Comprendre le programme
 

@@ -27,7 +27,7 @@ La multiplication et les deux réponses. À la fin, le score sur 10.
 
 ## Le programme
 
-<Blocs sample="projets/quiz-tables" alt="Programme en blocs : au démarrage, affecter à score la valeur 0 ; répéter 10 fois : tirer a et b entre 2 et 9, calculer produit, calculer erreur en ajoutant ou en retirant a, tirer au sort bonne entre A et B, poser la question avec la bonne réponse à gauche si bonne = A, sinon à droite ; si reponse = bonne ajouter 1 à score et afficher Juste !, sinon Non, puis le produit ; attendre 1500 millisecondes ; à la fin, afficher le score sur 10 ; définir poser avec question, gauche et droite : afficher la question et les deux réponses, puis renvoyer le bouton appuyé" />
+<Blocs sample="projets/quiz-tables" alt="Programme en blocs : au démarrage, affecter à score la valeur 0 ; répéter 10 fois : tirer a et b entre 2 et 9, calculer produit, calculer erreur en ajoutant ou en retirant a ou b, tirer au sort bonne entre A et B, poser la question avec la bonne réponse à gauche si bonne = A, sinon à droite ; si reponse = bonne ajouter 1 à score et afficher Juste !, sinon Non, puis le produit ; attendre 1500 millisecondes ; à la fin, afficher le score sur 10 ; définir poser avec question, gauche et droite : afficher la question et les deux réponses, puis renvoyer le bouton appuyé" />
 
 ## Comprendre le programme
 
