@@ -22,7 +22,7 @@ Dans cette page, les deux cartes simulées portent le même nom : remplacer, au 
 
 <MakeCode>
 
-Sans carte, le simulateur suffit : une ligne, sous la carte simulée, joue une deuxième carte. Appuyer sur **A** : la patate part chez elle. Pour la renvoyer, écrire `2:0000:12` sur cette ligne et valider avec **Entrée** : deuxième passe, la patate est chez 0000, la carte simulée, et il reste 12 secondes. À chaque renvoi, augmenter le premier nombre de 2 : 4, puis 6.
+Sans carte, le simulateur suffit : il ouvre une [seconde carte](/docs/software/blocs/outils/makecode/plusieurs-cartes) avec le même programme. Appuyer sur le **A** d'une carte, puis de l'autre : la patate passe de l'une à l'autre.
 
 </MakeCode>
 

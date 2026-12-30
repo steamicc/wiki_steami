@@ -20,7 +20,7 @@ Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/
 
 <MakeCode>
 
-Sans carte, le simulateur suffit : une ligne, sous la carte simulée, joue une deuxième carte. Y écrire 1, puis 2, puis 3, en validant avec **Entrée** : chaque nouveau nombre est un éclat de cette carte.
+Sans carte, le simulateur suffit : il ouvre une [seconde carte](/docs/software/blocs/outils/makecode/plusieurs-cartes) avec le même programme, et les deux lucioles se rapprochent toutes seules.
 
 </MakeCode>
 

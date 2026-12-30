@@ -20,7 +20,7 @@ Sans carte, ouvrir le programme dans la [page à deux éditeurs](/docs/software/
 
 <MakeCode>
 
-Sans carte, le simulateur suffit : une ligne, sous la carte simulée, joue une deuxième carte. Y écrire 1, puis valider avec **Entrée** : cette carte est malade. 0 la rend saine et 2 la guérit.
+Sans carte, le simulateur suffit : il ouvre une [seconde carte](/docs/software/blocs/outils/makecode/plusieurs-cartes) avec le même programme. Appuyer sur le **A** d'une carte : l'autre finit par tomber malade. Baisser le curseur du signal éloigne les cartes.
 
 </MakeCode>
 

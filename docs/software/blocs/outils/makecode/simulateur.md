@@ -20,13 +20,13 @@ Dès qu'un programme utilise un capteur, son curseur apparaît sous la carte. Ce
 
 Déplacer un curseur : l'écran de la carte suit. Pour le mouvement, deux curseurs penchent la carte et deux boutons la secouent ou la lâchent.
 
-| Partie de la carte            | Dans le simulateur                                             |
-| ----------------------------- | -------------------------------------------------------------- |
-| boutons A, B, MENU et flèches | se cliquent sur le dessin                                      |
-| pastilles à toucher           | se cliquent, dès que le programme les utilise                  |
-| écran, LED, buzzer            | s'affichent et s'entendent                                     |
-| capteurs                      | un curseur par mesure utilisée                                 |
-| radio                         | une autre carte simulée envoie un message, écrit sous la carte |
+| Partie de la carte            | Dans le simulateur                                           |
+| ----------------------------- | ------------------------------------------------------------ |
+| boutons A, B, MENU et flèches | se cliquent sur le dessin                                    |
+| pastilles à toucher           | se cliquent, dès que le programme les utilise                |
+| écran, LED, buzzer            | s'affichent et s'entendent                                   |
+| capteurs                      | un curseur par mesure utilisée                               |
+| radio                         | une [seconde carte](./plusieurs-cartes.md) s'ouvre et répond |
 
 ## Les boutons du simulateur
 
@@ -55,5 +55,6 @@ Pour s'arrêter à un endroit précis, cliquer sur le rond au début d'un bloc :
 
 ## Voir aussi
 
+- [Plusieurs cartes](./plusieurs-cartes.md) : deux cartes simulées qui se parlent par radio
 - [Données et graphiques](./donnees.md) : tracer la courbe d'un capteur simulé
 - [Télécharger](./telecharger.md) : passer du simulateur à la carte
