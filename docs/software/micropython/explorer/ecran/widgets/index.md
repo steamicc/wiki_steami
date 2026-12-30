@@ -65,6 +65,6 @@ Tous les widgets ne vont pas ensemble : certains occupent tout l'écran. Ces com
 | Un visage légendé      | `title()`, `face(compact=True)`, `subtitle()`              |
 
 - `compass()` et `watch()` s'emploient seuls : un titre passerait sur la rose ou sur le cadran.
-- Après `menu()`, pas de `subtitle()` : sur l'écran de 128 pixels, la dernière ligne du menu et le sous-titre se superposent.
+- Après `menu()`, pas de `subtitle()` : la sixième ligne du menu descend jusqu'à la place du sous-titre.
 
 La page [L'écran et ses maquettes](../../../reference/ecran-et-maquettes.md) montre chacun de ces écrans.
