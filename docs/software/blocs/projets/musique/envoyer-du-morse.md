@@ -56,6 +56,7 @@ Le programme fait durer les points et les traits. Les silences dépendent de la 
 1. Envoyer SOS : A A A, une pause, B B B, une pause, A A A. La console doit écrire `...---...`.
 2. Envoyer son prénom, à l'aide du tableau. Quelqu'un d'autre le retrouve à l'oreille.
 3. Aller deux fois plus vite : 50 millisecondes pour le point et 150 pour le trait. Changer chaque durée à deux endroits, dans le bloc du buzzer et dans la pause qui le suit.
+4. Faire écouter les signaux par une deuxième carte, qui écrit les lettres : c'est l'étape 4 de la [fiche du Wiki@LAB](https://wiki.labaixbidouille.com/ressources/inovmicro-exao/i06-code-morse), avec un programme en blocs pour Vittascience.
 
 **Défi** : faire envoyer SOS tout seul par le bouton Menu, avec les bons silences. Un bloc **répéter … fois**, réglé sur 3, évite de recopier les mêmes blocs.
 

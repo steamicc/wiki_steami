@@ -22,7 +22,7 @@ Une carte joue du Morse, une autre l'écoute et le traduit. Il n'y a ni fil ni r
 2. Téléverser le croquis sur la première carte et rester silencieux pendant une seconde, jusqu'à lire `J'écoute`.
 3. Appuyer sur A : la LED verte s'allume le temps du son. Si elle reste éteinte, rapprocher les cartes, ou relancer le croquis : un bruit pendant la première seconde rend la carte moins sensible.
 4. Attendre une seconde : la carte écrit E, la lettre qui s'écrit avec un seul point.
-5. Envoyer SOS, trois points, trois traits, trois points, en marquant une pause d'une seconde entre les lettres.
+5. Envoyer SOS, trois points, trois traits, trois points, en laissant deux secondes entre les lettres. Avec des pauses plus courtes, les lettres se mélangent et la carte écrit `?`.
 
 Trois secondes de silence ajoutent une espace entre deux mots. Seules les lettres de A à Z sont connues : un autre code donne `?`.
 
