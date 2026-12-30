@@ -26,7 +26,7 @@ Le dessin, tracé trait après trait. La tortue elle-même ne se voit pas.
 
 ## Le programme
 
-<Blocs sample="projets/tortue" alt="Programme en blocs : au démarrage, affecter à x et y la valeur 64, à angle et numero la valeur 0 ; répéter indéfiniment : effacer l'écran, dessiner la figure numero, attendre un appui sur A et passer au numéro suivant ; définir aller avec nouveau_x et nouveau_y ; définir avancer avec longueur et couleur : tracer une ligne depuis x, y dans la direction de angle ; définir tourner avec degres ; définir carre, etoile, spirale et rosace avec ces trois ordres" />
+<Blocs sample="projets/tortue" alt="Programme en blocs : au démarrage, affecter à x et y la valeur 64, à angle et numero la valeur 0 ; répéter indéfiniment : effacer l'écran, dessiner la figure numero, attendre un appui sur A et passer au numéro suivant ; définir aller avec nouveau_x et nouveau_y ; définir avancer avec longueur et couleur : tracer une ligne depuis x, y dans la direction de angle, montrer l'écran et attendre 50 millisecondes ; définir tourner avec degres ; définir carre, etoile, spirale et rosace avec ces trois ordres" />
 
 ## Comprendre le programme
 

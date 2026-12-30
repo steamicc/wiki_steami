@@ -39,7 +39,7 @@ Le bras va d'un bout à l'autre de sa course : 0°, une seconde de pause, 180°,
 
 Le module Servo parle au servomoteur par des **impulsions** : 50 fois par seconde, il met le fil de signal à l'état haut un court instant. La durée de l'impulsion, le plus souvent de 0,5 à 2,5 millisecondes, donne l'angle. Le programme n'a pas à la calculer : la carte envoie l'angle au module, et le module fabrique le signal.
 
-- <Selon vittascience="[Servo Jacdac] mettre la sortie 1 à l'angle … °" makecode="tourner le servo1 à … °" /> envoie l'angle au module Servo, de 0 à 180°.
+- <Selon vittascience="[Servo Jacdac] mettre la sortie 1 à l'angle … °" makecode="tourner le servo 1 à … °" /> envoie l'angle au module Servo, de 0 à 180°.
 - **La pause** laisse au bras le temps d'arriver : le bloc n'attend pas la fin du mouvement.
 
 <Vittascience>
