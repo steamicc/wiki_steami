@@ -10,11 +10,8 @@ screen.clear()
 screen.title("Dé radio")
 screen.subtitle(radio.name())
 radio.showActivity(true)
-forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        de = randint(1, 6)
-        console.log(de)
-        radio.sendNumber(de)
-    }
-    pause(50)
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    de = randint(1, 6)
+    console.log(de)
+    radio.sendNumber(de)
 })

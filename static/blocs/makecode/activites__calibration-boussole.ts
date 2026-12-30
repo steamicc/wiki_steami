@@ -6,13 +6,13 @@ let x_min = 1000
 let x_max = -1000
 let y_min = 1000
 let y_max = -1000
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    x_min = 1000
+    x_max = -1000
+    y_min = 1000
+    y_max = -1000
+})
 forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        x_min = 1000
-        x_max = -1000
-        y_min = 1000
-        y_max = -1000
-    }
     x = sensors.magneticField(BoardAxis.X)
     y = sensors.magneticField(BoardAxis.Y)
     if (x < x_min) {

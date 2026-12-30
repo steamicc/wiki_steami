@@ -7,6 +7,10 @@ let force = 0
 let pas = 0
 let pied_leve = false
 afficher(pas)
+buttons.onEvent(BoardButton.Menu, ButtonEvent.Pressed, function () {
+    pas = 0
+    afficher(pas)
+})
 forever(function () {
     force = sensors.acceleration(BoardAxis.Strength)
     if (force > 1.25 && !pied_leve) {
@@ -18,10 +22,6 @@ forever(function () {
     }
     if (force < 1.1) {
         pied_leve = false
-    }
-    if (buttons.check(BoardButton.Menu, ButtonState.WasPressed)) {
-        pas = 0
-        afficher(pas)
     }
     pause(20)
 })

@@ -32,14 +32,14 @@ let vivantes: number[] = []
 let numero = 0
 let pause_ = false
 semer()
+buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
+    semer()
+    numero = 0
+})
+buttons.onEvent(BoardButton.B, ButtonEvent.Pressed, function () {
+    pause_ = !pause_
+})
 forever(function () {
-    if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        semer()
-        numero = 0
-    }
-    if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-        pause_ = !pause_
-    }
     if (!pause_) {
         generation()
         numero += 1

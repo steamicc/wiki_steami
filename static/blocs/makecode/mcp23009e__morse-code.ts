@@ -18,6 +18,20 @@ let codes = [".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....", "..", ".--
 let signe = ""
 let texte = ""
 afficher()
+buttons.onEvent(BoardButton.Left, ButtonEvent.Pressed, function () {
+    texte = texte + decoder(signe)
+    signe = ""
+    console.log("Texte : " + texte)
+    afficher()
+})
+buttons.onEvent(BoardButton.Up, ButtonEvent.Pressed, function () {
+    texte = texte + " "
+    afficher()
+})
+buttons.onEvent(BoardButton.Down, ButtonEvent.Pressed, function () {
+    signe = ""
+    afficher()
+})
 forever(function () {
     if (buttons.check(BoardButton.Right, ButtonState.IsPressed)) {
         debut = control.millis()
@@ -30,20 +44,6 @@ forever(function () {
         } else {
             signe = signe + "-"
         }
-        afficher()
-    }
-    if (buttons.check(BoardButton.Left, ButtonState.WasPressed)) {
-        texte = texte + decoder(signe)
-        signe = ""
-        console.log("Texte : " + texte)
-        afficher()
-    }
-    if (buttons.check(BoardButton.Up, ButtonState.WasPressed)) {
-        texte = texte + " "
-        afficher()
-    }
-    if (buttons.check(BoardButton.Down, ButtonState.WasPressed)) {
-        signe = ""
         afficher()
     }
     pause(10)

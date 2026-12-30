@@ -12,7 +12,7 @@ Une variable peut ne garder qu'un oui ou un non : **vrai** ou **faux**. Ici, `al
 
 ![La LED de la carte allumée en vert, entre la croix et les boutons A, B et MENU](/img/software/micropython/bases/booleens.webp)
 
-<Blocs sample="bases/booleens" alt="Programme en blocs : allumee part de faux ; répéter indéfiniment : si le bouton A a été appuyé, affecter à allumee la valeur non allumee et l'écrire dans la console ; si allumee alors allumer la LED verte, sinon l'éteindre ; attendre 50 millisecondes" />
+<Blocs sample="bases/booleens" alt="Programme en blocs : allumee part de faux ; répéter indéfiniment : si le bouton A a été appuyé, affecter à allumee la valeur non allumee et l'écrire dans la console ; si allumee alors allumer la LED verte, sinon l'éteindre ; attendre 50 millisecondes" altMakecode="Programme en blocs : quand le bouton A est appuyé, définir allumee à non allumee et l'écrire dans la console ; répéter indéfiniment : si allumee alors allumer la LED verte, sinon l'éteindre ; attendre 50 millisecondes" />
 
 **non allumee** donne le contraire de `allumee`. Le même bouton sert donc à allumer et à éteindre, comme un interrupteur.
 
@@ -29,7 +29,17 @@ Le bloc **si** accepte directement `allumee` : la variable est déjà une répon
 <details>
 <summary>Une solution</summary>
 
-Avant le second **si**, ajouter un bloc **si le bouton B a été appuyé**, qui contient <Selon vittascience="affecter à allumee la valeur faux" makecode="définir allumee à faux" />.
+<Vittascience>
+
+Avant le second **si**, ajouter un bloc **si le bouton B a été appuyé**, qui contient **affecter à allumee la valeur faux**.
+
+</Vittascience>
+
+<MakeCode>
+
+Ajouter un bloc **quand le bouton B est appuyé**, qui contient **définir allumee à faux**.
+
+</MakeCode>
 
 </details>
 
