@@ -14,7 +14,7 @@ import EssayerExemple from '@site/src/components/EssayerExemple';
 
 Ce croquis fait s'allumer puis s'éteindre peu à peu, trois fois, une LED branchée sur P10.
 
-`analogWrite()` produit un signal carré dont le rapport cyclique se règle : de quoi faire varier la luminosité d'une LED. `analogWriteResolution(16)` donne une valeur de 0 à 65535, comme `duty_u16()` en MicroPython, et `analogWriteFrequency(1000)` règle la fréquence à 1000 Hz ; la fréquence réellement obtenue est à confirmer. Seules les broches reliées à un canal de timer du microcontrôleur donnent un PWM, dont P10. P10 est la seule broche du connecteur sur le timer TIM16 : son PWM est indépendant du buzzer.
+`analogWrite()` produit un signal carré dont le rapport cyclique se règle : de quoi faire varier la luminosité d'une LED. `analogWriteResolution(16)` donne une valeur de 0 à 65535, comme `duty_u16()` en MicroPython, et `analogWriteFrequency(1000)` règle la fréquence à 1000 Hz. Seules les broches reliées à un canal de timer du microcontrôleur donnent un PWM, dont P10. P10 est la seule broche du connecteur sur le timer TIM16 : son PWM est indépendant du buzzer.
 
 ```cpp file=.external/arduino-steami-sample/examples/io/pwm/pwm.ino
 
