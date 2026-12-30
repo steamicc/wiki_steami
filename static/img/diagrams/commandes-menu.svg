@@ -27,18 +27,18 @@
   <text x="116" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#c9d1d9">MENU</text>
   <rect x="46" y="122" width="140" height="23" rx="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
   <text x="54" y="138" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">&gt;</text>
-  <text x="70" y="138" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">Batterie</text>
-  <text x="70" y="162" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Pression</text>
-  <text x="70" y="186" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Humidité</text>
+  <text x="116" y="138" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Batterie</text>
+  <text x="116" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#b1bac4">Pression</text>
+  <text x="116" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#b1bac4">Humidité</text>
   <text x="116" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">D:OK</text>
   <text x="116" y="231" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">G:Retour</text>
   <circle cx="400.0" cy="162.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>
   <text x="400" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#c9d1d9">MENU</text>
-  <text x="354" y="138" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Batterie</text>
+  <text x="400" y="138" text-anchor="middle" font-size="14" font-weight="600" fill="#b1bac4">Batterie</text>
   <rect x="330" y="146" width="140" height="23" rx="3" fill="#57606a" stroke="none" stroke-width="1.5"/>
   <text x="338" y="162" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">&gt;</text>
-  <text x="354" y="162" text-anchor="start" font-size="14" font-weight="600" fill="#ffffff">Pression</text>
-  <text x="354" y="186" text-anchor="start" font-size="14" font-weight="600" fill="#b1bac4">Humidité</text>
+  <text x="400" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Pression</text>
+  <text x="400" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="#b1bac4">Humidité</text>
   <text x="400" y="214" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">D:OK</text>
   <text x="400" y="231" text-anchor="middle" font-size="13" font-weight="600" fill="#b1bac4">G:Retour</text>
   <circle cx="684.0" cy="162.0" r="88" fill="#1f2328" stroke="none" stroke-width="1.5"/>

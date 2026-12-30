@@ -15,7 +15,7 @@ Exemple `ddap_menu.py` de la bibliothèque `steami_screen` ([micropython-steami-
 
 ## Ce qu'on observe
 
-`Menu` en haut, puis les éléments de la liste, un par ligne, en gris : `Temperature`, `Humidity`, `Distance`, `Light`, `Battery` et `Proximity`. L'élément sélectionné s'écrit en blanc, précédé de `>`, sur une barre rectangulaire gris foncé. Au démarrage, c'est `Temperature`. Le bouton DOWN du D-PAD descend la sélection d'un élément, UP la remonte, et la liste boucle : DOWN sur `Proximity` revient à `Temperature`, UP sur `Temperature` passe à `Proximity`. Un bouton maintenu enfoncé fait défiler la sélection d'un élément par image : toutes les 250 ms environ, plus le temps de dessiner l'image et de l'envoyer.
+`Menu` en haut, puis les éléments de la liste, un par ligne, centrés et en gris : `Temperature`, `Humidity`, `Distance`, `Light`, `Battery` et `Proximity`. L'élément sélectionné s'écrit en blanc sur une barre rectangulaire gris foncé, avec `>` au bord gauche de la barre. Au démarrage, c'est `Temperature`. Le bouton DOWN du D-PAD descend la sélection d'un élément, UP la remonte, et la liste boucle : DOWN sur `Proximity` revient à `Temperature`, UP sur `Temperature` passe à `Proximity`. Un bouton maintenu enfoncé fait défiler la sélection d'un élément par image : toutes les 250 ms environ, plus le temps de dessiner l'image et de l'envoyer.
 
 <video src="/img/software/micropython/exemples/menu-video.webm" poster="/img/software/micropython/exemples/menu-video.webp" autoPlay loop muted playsInline width="640" style={{maxWidth: '100%', borderRadius: '12px'}} aria-label="Vidéo de l'écran et du D-PAD : DOWN descend la sélection jusqu'à Proximity, sur la sixième ligne, puis UP la remonte"></video>
 
