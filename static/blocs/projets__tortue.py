@@ -1,5 +1,6 @@
 import math
 from steami import Screen
+import utime
 from steami import Buttons
 
 steami_screen = Screen()
@@ -22,6 +23,7 @@ def avancer(longueur, couleur):
     fin_y = y + longueur * math.sin(radians)
     steami_screen.line(steami_screen.u(x), steami_screen.u(y), steami_screen.u(fin_x), steami_screen.u(fin_y), color=couleur)
     steami_screen.show()
+    utime.sleep_ms(50)
     x = fin_x
     y = fin_y
 
