@@ -64,7 +64,7 @@ Dans `decoder()`, ajouter ces lignes avant la boucle :
 
 </details>
 
-**Dans l'autre sens** : [Envoyer du Morse](/docs/software/arduino/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun.
+**Dans l'autre sens** : [Envoyer du Morse](/docs/software/arduino/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun. [Écouter du Morse](/docs/software/arduino/projets/musique/morse-micro) les reconnaît au son, avec le microphone.
 
 **En MicroPython** : [Le décodeur Morse](/docs/software/micropython/projets/musique/morse-code).
 

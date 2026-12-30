@@ -1,7 +1,7 @@
 ---
 title: Jeux et défis
 sidebar_position: 1
-description: 'Quinze jeux en Arduino pour la carte STeaMi : dé, quiz, tir à la corde, réflexes, Simon, Snake, Dino Steam, Puissance 4, blocs qui tombent et labyrinthe à incliner.'
+description: 'Seize jeux en Arduino pour la carte STeaMi : dé, quiz, tir à la corde, réflexes, Simon, Snake, Dino Steam, Puissance 4, blocs qui tombent et labyrinthe à incliner.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -71,6 +71,13 @@ texte: "Appuyer dès que la LED s'allume : combien de millisecondes ?",
 image: '/img/software/io/leds-v1c.webp',
 alt: 'La carte STeaMi V1c avec sa LED allumée en jaune',
 lien: '/docs/software/arduino/projets/jeux/reaction-timer',
+},
+{
+titre: 'Le jeu de réflexes',
+texte: 'Pencher, appuyer ou couvrir : obéir le plus vite possible, dix fois de suite.',
+image: '/img/software/micropython/projets/reflexes.webp',
+alt: 'Écran rond : APPUYER, une flèche verte vers le bas',
+lien: '/docs/software/arduino/projets/jeux/reflexes',
 },
 {
 titre: 'Le jeu de Simon',

@@ -1,7 +1,7 @@
 ---
 title: Musique et sons
 sidebar_position: 3
-description: 'Dix projets musicaux en Arduino pour la carte STeaMi : mélodies, thérémine, accordeur, piano, métronome, lecteur de musique et code Morse.'
+description: 'Douze projets musicaux en Arduino pour la carte STeaMi : mélodies, thérémine, instrument à air, accordeur, piano, métronome, lecteur de musique et code Morse.'
 ---
 
 import { AccueilCartes } from '@site/src/components/AccueilSection';
@@ -36,6 +36,13 @@ texte: 'Jouer de la musique sans toucher la carte.',
 image: '/img/software/fiches/mouvement.webp',
 alt: "La face avant de la carte STeaMi, avec le capteur de distance à droite de l'écran",
 lien: '/docs/software/arduino/projets/musique/theremine',
+},
+{
+titre: 'Un instrument à air',
+texte: "La main choisit la note, l'inclinaison choisit l'octave.",
+image: '/img/software/micropython/projets/instrument-air.webp',
+alt: 'Écran rond : cinq lames vertes, dont une remplie, et le nom de la note',
+lien: '/docs/software/arduino/projets/musique/instrument-air',
 },
 {
 titre: 'Une mélodie qui accélère',
@@ -78,6 +85,13 @@ texte: 'Un appui court, un appui long : la carte écrit la lettre.',
 image: '/img/software/micropython/projets/morse-code.webp',
 alt: 'Écran rond de la carte : Morse, trois points au centre et les lettres S et O en bas',
 lien: '/docs/software/arduino/projets/musique/morse-code',
+},
+{
+titre: 'Écouter du Morse',
+texte: 'Une carte joue du Morse, une autre l’entend et écrit le message.',
+image: '/img/software/micropython/projets/morse-micro.webp',
+alt: 'Écran rond de la carte : trois points, la lettre S en grand et le texte SOS',
+lien: '/docs/software/arduino/projets/musique/morse-micro',
 },
 ];
 

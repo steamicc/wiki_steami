@@ -526,6 +526,16 @@ export const SCENARIOS = {
     },
   },
 
+  'projets/morse-micro': {
+    async jouer({ carte }) {
+      await expect(carte.texte).toContainText("J'écoute");
+      await regler(carte, 'Bruit', '90');
+      await pause(600);
+      await regler(carte, 'Bruit', '40');
+      await expect(carte.texte).toContainText('Lettre : T');
+    },
+  },
+
   'projets/isolant-phonique': {
     async jouer({ carte }) {
       await expect(carte.texte).toContainText('A : mesurer');
@@ -573,6 +583,23 @@ export const SCENARIOS = {
       await expect(carte.texte).toContainText('CHAUD');
       await change(carte, () => regler(carte, 'Température', '10'));
       await expect(carte.texte).toContainText('FROID');
+    },
+  },
+
+  // L'ordre est tiré au hasard : attendre qu'il arrive, sans y répondre.
+  'projets/reflexes': {
+    async jouer({ carte }) {
+      await change(carte, () => appuyer(carte, 'Bouton A'));
+      await expect(carte.texte).toContainText('Manche 1 : ', { timeout: 20_000 });
+    },
+  },
+
+  'projets/instrument-air': {
+    async jouer({ carte }) {
+      await change(carte, () => regler(carte, 'Distance', '80'));
+      await expect(carte.texte).toContainText('DO medium : 523 Hz');
+      await change(carte, () => regler(carte, 'Inclinaison gauche / droite', '40'));
+      await expect(carte.texte).toContainText('DO aigu : 1046 Hz');
     },
   },
 

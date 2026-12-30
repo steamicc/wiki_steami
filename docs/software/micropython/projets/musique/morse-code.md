@@ -62,7 +62,7 @@ TABLE_MORSE['.....'] = '5'
 
 **Dossier** : <LienSample id="mcp23009e/morse-code" />.
 
-**Dans l'autre sens** : [Envoyer du Morse](/docs/software/micropython/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun.
+**Dans l'autre sens** : [Envoyer du Morse](/docs/software/micropython/projets/musique/envoyer-du-morse) joue les points et les traits sur le buzzer, un bouton pour chacun. [Écouter du Morse](/docs/software/micropython/projets/musique/morse-micro) les reconnaît au son, avec le microphone.
 
 **En Arduino** : [Le décodeur Morse](/docs/software/arduino/projets/musique/morse-code).
 
