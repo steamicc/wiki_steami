@@ -8,6 +8,7 @@ function avancer(longueur: number, couleur: number) {
     let fin_x = x + longueur * Math.cos(radians)
     let fin_y = y + longueur * Math.sin(radians)
     screen.line(x, y, fin_x, fin_y, couleur)
+    pause(50)
     x = fin_x
     y = fin_y
 }

@@ -33,6 +33,7 @@ if (!sensors.isReady(BoardSensor.Battery)) {
 let nom_carte = radio.name()
 console.log("Nom de la carte : " + nom_carte)
 radio.setInterval(150)
+radio.listen(false)
 forever(function () {
     console.log("Tâche BLE : début du scan...")
     screen.clear()
