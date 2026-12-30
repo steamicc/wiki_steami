@@ -1,11 +1,11 @@
 radio.onReceivedValue(function (name, value) {
     console.log(name + " : " + value)
     if (name == "temp") {
-        screen.clear()
+        screen.rectangle(ScreenShape.Filled, 0, 13, 128, 115, 0x000000)
         screen.title("Température")
         screen.value(value, "C")
     } else if (name == "hum") {
-        screen.clear()
+        screen.rectangle(ScreenShape.Filled, 0, 13, 128, 115, 0x000000)
         screen.title("Humidité")
         screen.value(value, "%")
     }
