@@ -35,7 +35,7 @@ Le menu du bloc de bouton propose aussi **a été appuyé** : ce choix est vrai 
 
 ## À essayer
 
-1. Choisir le vert pour le joueur B, dans le bloc qui allume la LED et dans celui qui l'éteint.
+1. Choisir le vert pour le joueur B, dans le bloc qui allume la LED.
 2. Tester B avant A, en échangeant les deux cas : l'avantage change de camp.
 3. Mettre 1000 au lieu de 20 dans la pause : un appui bref passe inaperçu entre deux lectures.
 
