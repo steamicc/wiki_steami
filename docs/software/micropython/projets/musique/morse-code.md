@@ -52,10 +52,10 @@ La même chose, avec le texte entier : le code après chaque appui, par exemple 
 <details>
 <summary>Une solution</summary>
 
-Ajouter une ligne à la fin de `TABLE_MORSE`, juste avant l'accolade :
+Ajouter une ligne juste après `TABLE_MORSE` :
 
 ```python norun
-    '.....': '5',
+TABLE_MORSE['.....'] = '5'
 ```
 
 </details>
