@@ -5,6 +5,8 @@ sidebar_label: 'Confort'
 description: "Exemple ScreenComfort de la bibliothèque STeaMi : afficher la température et l'humidité côte à côte, avec un verdict de confort."
 ---
 
+<!-- cspell:ignore ecran Ecran -->
+
 import EssayerExemple from '@site/src/components/EssayerExemple';
 
 <!-- cspell:ignore colour dbfs lroundf vline rssi -->
@@ -46,4 +48,4 @@ Les positions `SteamiAt` et les fonctions de mise en page sont décrites dans [M
 
 ## En MicroPython
 
-Cet exemple n'a pas de jumelle MicroPython. Les mêmes widgets (`title()`, `value()` avec `at="W"` ou `at="E"`, `subtitle()`) se trouvent dans la page [Titre, valeur et barre](../../../../../micropython/explorer/ecran/widgets/titre-valeur-barre.md) de la catégorie Écran en MicroPython.
+L'exemple `ecran/deux-valeurs` fait la même chose avec les mêmes widgets : `title()`, `value()` avec `at="W"` ou `at="E"`, `subtitle()`. Il est montré dans la page [Titre, valeur et barre](../../../../../micropython/explorer/ecran/widgets/titre-valeur-barre.md#deux-valeurs-côte-à-côte).

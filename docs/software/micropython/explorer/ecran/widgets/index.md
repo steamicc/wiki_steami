@@ -49,3 +49,22 @@ Les widgets calculent leur place à partir de la taille de l'écran : le même a
 - [Montre](./montre.md)
 - [Visages](./visages.md)
 - [Texte défilant](./texte-defilant.md)
+
+## Combiner les widgets
+
+Tous les widgets ne vont pas ensemble : certains occupent tout l'écran. Ces combinaisons tiennent sur les deux écrans, à dessiner dans cet ordre :
+
+| À afficher             | Appels, dans l'ordre                                       |
+| ---------------------- | ---------------------------------------------------------- |
+| Une mesure             | `title()`, `value()`, `subtitle()`                         |
+| Une mesure et sa barre | `title()`, `value()`, `bar()`, `subtitle()`                |
+| Deux mesures           | `title()`, `value(at="W")`, `value(at="E")`, `subtitle()`  |
+| Une jauge              | `gauge()` d'abord, puis `title()`, `value()`, `subtitle()` |
+| Une courbe             | `title()`, `graph()`, `subtitle()`                         |
+| Un menu                | `title()`, `menu()`                                        |
+| Un visage légendé      | `title()`, `face(compact=True)`, `subtitle()`              |
+
+- `compass()` et `watch()` s'emploient seuls : un titre passerait sur la rose ou sur le cadran.
+- Après `menu()`, pas de `subtitle()` : sur l'écran de 128 pixels, la dernière ligne du menu et le sous-titre se superposent.
+
+La page [L'écran et ses maquettes](../../../reference/ecran-et-maquettes.md) montre chacun de ces écrans.
