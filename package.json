@@ -49,7 +49,7 @@
     "@docusaurus/preset-classic": "3.10.2",
     "@mdx-js/react": "^3.0.0",
     "@steamicc/board-connection": "0.23.2",
-    "@steamicc/docusaurus-steami": "0.18.0",
+    "@steamicc/docusaurus-steami": "0.19.0",
     "clsx": "^2.0.0",
     "js-yaml": "4.3.3",
     "pagefind": "1.6.0",
