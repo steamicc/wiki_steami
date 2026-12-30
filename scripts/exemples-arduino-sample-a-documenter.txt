@@ -33,3 +33,6 @@ inovmicro/t06-bases-micropython
 exao/arrosage
 inovmicro/i16-station-collectrice
 inovmicro/i16-station-emettrice
+projets/instrument-air
+projets/morse-micro
+projets/reflexes
