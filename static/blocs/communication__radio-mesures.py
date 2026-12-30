@@ -60,12 +60,12 @@ while True:
     if name != None:
         print(str(name) + ' : ' + str(value))
         if name == 'temp':
-            steami_screen.clear()
+            steami_screen.rect(steami_screen.u(0), steami_screen.u(13), steami_screen.u(128), steami_screen.u(115), color=(0, 0, 0), fill=True)
             steami_screen.title('Température')
             steami_screen.value(value, unit='C')
             steami_screen.show()
         elif name == 'hum':
-            steami_screen.clear()
+            steami_screen.rect(steami_screen.u(0), steami_screen.u(13), steami_screen.u(128), steami_screen.u(115), color=(0, 0, 0), fill=True)
             steami_screen.title('Humidité')
             steami_screen.value(value, unit='%')
             steami_screen.show()

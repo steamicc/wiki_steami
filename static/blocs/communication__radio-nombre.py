@@ -56,7 +56,7 @@ while True:
     numberData = steami_radio_take(1)
     if numberData != None:
         print(str(numberData))
-        steami_screen.clear()
+        steami_screen.rect(steami_screen.u(0), steami_screen.u(13), steami_screen.u(128), steami_screen.u(115), color=(0, 0, 0), fill=True)
         steami_screen.title('Dé radio')
         steami_screen.value(numberData, unit='')
         steami_screen.show()

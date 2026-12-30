@@ -338,13 +338,13 @@
   "communication/radio-mesures": {
     "page": "software/blocs/explorer/radio/messages-radio.md",
     "source": "main-vittascience.py",
-    "empreinte": "cba87c3a1d97916ed1b5a97d925f55a5cde609d406969c863645652e902db3da",
+    "empreinte": "bd284818e13a366890aeecefe723d13c6d6d7390bff3556c61f4e56b68fbea22",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "communication/radio-nombre": {
     "page": "software/blocs/explorer/radio/messages-radio.md",
     "source": "main-vittascience.py",
-    "empreinte": "9f9aef232e66d8c07fa740f9201fc881badfd5665ee9d1d0d6c0114e445d53b5",
+    "empreinte": "09443ebf45aef66e49a8a1cf5fbaf43d24bf3698f6bb4a8b40058d868b3c7e37",
     "interfaces": "6761083e129cad5020c46800c027df9127383d77"
   },
   "communication/radio-texte": {
