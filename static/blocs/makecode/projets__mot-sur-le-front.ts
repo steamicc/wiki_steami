@@ -23,7 +23,7 @@ forever(function () {
             pause(50)
         }
         if (sensors.isPosition(BoardPosition.ScreenDown)) {
-            trouves = trouves + 1
+            trouves += 1
             console.log("Trouvé : " + mot)
             music.tone(1320, 150)
         } else {

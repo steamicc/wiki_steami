@@ -13,9 +13,9 @@ function mesurer() {
     let y = 0
     let z = 0
     for (let count = 0; count < 10; count++) {
-        x = x + sensors.magneticField(BoardAxis.X) / 10
-        y = y + sensors.magneticField(BoardAxis.Y) / 10
-        z = z + sensors.magneticField(BoardAxis.Z) / 10
+        x += sensors.magneticField(BoardAxis.X) / 10
+        y += sensors.magneticField(BoardAxis.Y) / 10
+        z += sensors.magneticField(BoardAxis.Z) / 10
         pause(50)
     }
     return [x, y, z]

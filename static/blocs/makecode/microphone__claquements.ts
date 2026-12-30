@@ -1,6 +1,6 @@
 let maintenant = false
 if (!sensors.isReady(BoardSensor.Microphone)) {
-    console.log("Pas de microphone :" + " " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
+    console.log("Pas de microphone : " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
 }
 sensors.setSoundWindow(20)
 let claquements = 0
@@ -10,7 +10,7 @@ forever(function () {
         maintenant = sensors.isLoud(70)
         if (maintenant && !fort) {
             claquements += 1
-            console.log("Claquement" + " " + convertToText(claquements))
+            console.log("Claquement " + claquements)
         }
         fort = maintenant
     }

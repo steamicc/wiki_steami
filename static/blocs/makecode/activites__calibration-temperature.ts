@@ -7,7 +7,7 @@ forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
         somme = 0
         for (let count = 0; count < 10; count++) {
-            somme = somme + sensors.temperature()
+            somme += sensors.temperature()
             pause(500)
         }
         ecart = somme / 10 - reference

@@ -10,9 +10,9 @@ let rang = 0
 afficher("Serrure", "Fermée")
 forever(function () {
     bouton = buttons.nextPress()
-    attendu = secret[Math.trunc(rang)]
+    attendu = secret[rang]
     if (bouton == attendu) {
-        rang = rang + 1
+        rang += 1
         music.tone(880, 60)
         afficher("Serrure", rang + " sur " + secret.length)
     } else {

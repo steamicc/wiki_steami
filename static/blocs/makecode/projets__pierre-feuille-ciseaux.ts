@@ -28,21 +28,21 @@ forever(function () {
         autre = randint(0, 2)
         ecart = ((moi - autre) % 3 + 3) % 3
         screen.clear()
-        screen.title(noms[Math.trunc(autre)])
+        screen.title(noms[autre])
         if (ecart == 0) {
             screen.text("Égalité", ScreenPlace.Center, 2, 0xffff55)
             music.tone(440, 200)
         } else if (ecart == 1) {
-            mes_points = mes_points + 1
+            mes_points += 1
             screen.text("Gagné !", ScreenPlace.Center, 2, 0x77ff77)
             music.tone(880, 300)
         } else {
-            ses_points = ses_points + 1
+            ses_points += 1
             screen.text("Perdu", ScreenPlace.Center, 2, 0xff5555)
             music.tone(200, 400)
         }
         screen.subtitle(mes_points + " - " + ses_points)
-        console.log(noms[Math.trunc(moi)] + " contre " + noms[Math.trunc(autre)])
+        console.log(noms[moi] + " contre " + noms[autre])
         pause(2000)
     }
 })

@@ -8,7 +8,7 @@ for (let count = 0; count < 3; count++) {
     while (niveau > 0) {
         edge.writeAnalog(EdgePwmPin.P10, niveau * 6.25 * 1023 / 100)
         pause(30)
-        niveau -= 1
+        niveau += -1
     }
 }
 edge.writeAnalog(EdgePwmPin.P10, 0)

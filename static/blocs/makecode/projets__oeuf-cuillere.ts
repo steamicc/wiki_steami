@@ -34,8 +34,8 @@ forever(function () {
         pause(20)
         vx = (vx + 2 * sensors.acceleration(BoardAxis.Y)) * 0.97
         vy = (vy - 2 * sensors.acceleration(BoardAxis.X)) * 0.97
-        x = x + vx
-        y = y + vy
+        x += vx
+        y += vy
     }
     record = Math.max(record, temps)
     console.log("Tenu " + temps + " s, record " + record + " s")

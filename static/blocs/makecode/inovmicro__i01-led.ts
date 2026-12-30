@@ -1,7 +1,7 @@
-let delai = 500
+let DELAI = 500
 forever(function () {
     leds.setLed(LedColor.Blue, true)
-    pause(delai)
+    pause(DELAI)
     leds.setLed(LedColor.Blue, false)
-    pause(delai)
+    pause(DELAI)
 })

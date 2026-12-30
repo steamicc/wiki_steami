@@ -1,26 +1,32 @@
-function confort(t: number) {
-    if (t < 16) {
+function confort(temperature: number) {
+    if (temperature < SEUIL_FROID) {
         return "Trop froid !"
     }
-    if (t < 20) {
+    if (temperature < SEUIL_FRAIS) {
         return "Un peu frais"
     }
-    if (t <= 26) {
+    if (temperature <= SEUIL_CONFORT) {
         return "Confortable"
     }
-    if (t <= 30) {
+    if (temperature <= SEUIL_CHAUD) {
         return "Un peu chaud"
     }
     return "Trop chaud !"
 }
 let temperature = 0
 let TEMP_MIN = 0
+TEMP_MIN = 0
 let TEMP_MAX = 50
+let SEUIL_FROID = 16
+let SEUIL_FRAIS = 20
+let SEUIL_CONFORT = 26
+let SEUIL_CHAUD = 30
+let PAUSE_MS = 500
 forever(function () {
     temperature = sensors.temperature()
     screen.clear()
-    screen.gauge(temperature, 0, 50)
+    screen.gauge(temperature, TEMP_MIN, TEMP_MAX)
     screen.value(Math.roundDecimals(temperature, 1), "°C", "Température")
     screen.subtitle(confort(temperature))
-    pause(500)
+    pause(PAUSE_MS)
 })

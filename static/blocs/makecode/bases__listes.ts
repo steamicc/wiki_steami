@@ -8,7 +8,7 @@ forever(function () {
     if (buttons.check(BoardButton.Left, ButtonState.WasPressed)) {
         rang = (rang - 1 + planetes.length) % planetes.length
     }
-    planete = planetes[Math.trunc(rang)]
+    planete = planetes[rang]
     screen.clear()
     screen.title("Planètes")
     screen.text(planete, ScreenPlace.Center)

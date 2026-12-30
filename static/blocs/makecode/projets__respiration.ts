@@ -17,6 +17,6 @@ forever(function () {
     while (rayon > 19) {
         dessiner("Souffle", rayon)
         pause(110)
-        rayon -= 1
+        rayon += -1
     }
 })

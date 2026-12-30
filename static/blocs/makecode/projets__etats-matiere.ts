@@ -1,18 +1,18 @@
 function deplacer(i: number, etat: string) {
     if (etat == "Solide") {
-        les_x[Math.trunc(i)] = 40 + (12 * (i % 5) + randint(-1, 1))
-        les_y[Math.trunc(i)] = 94 - (12 * Math.floor(i / 5) + randint(-1, 1))
+        les_x[i] = 40 + (12 * (i % 5) + randint(-1, 1))
+        les_y[i] = 94 - (12 * Math.floor(i / 5) + randint(-1, 1))
     } else if (etat == "Liquide") {
-        les_x[Math.trunc(i)] = Math.max(34, Math.min(94, les_x[Math.trunc(i)] + randint(-4, 4)))
-        les_y[Math.trunc(i)] = Math.max(70, Math.min(94, les_y[Math.trunc(i)] + randint(-4, 4)))
+        les_x[i] = Math.max(34, Math.min(94, les_x[i] + randint(-4, 4)))
+        les_y[i] = Math.max(70, Math.min(94, les_y[i] + randint(-4, 4)))
     } else {
-        les_x[Math.trunc(i)] = les_x[Math.trunc(i)] + les_vx[Math.trunc(i)]
-        les_y[Math.trunc(i)] = les_y[Math.trunc(i)] + les_vy[Math.trunc(i)]
-        if (les_x[Math.trunc(i)] < 38 || les_x[Math.trunc(i)] > 90) {
-            les_vx[Math.trunc(i)] = 0 - les_vx[Math.trunc(i)]
+        les_x[i] = les_x[i] + les_vx[i]
+        les_y[i] = les_y[i] + les_vy[i]
+        if (les_x[i] < 38 || les_x[i] > 90) {
+            les_vx[i] = 0 - les_vx[i]
         }
-        if (les_y[Math.trunc(i)] < 38 || les_y[Math.trunc(i)] > 90) {
-            les_vy[Math.trunc(i)] = 0 - les_vy[Math.trunc(i)]
+        if (les_y[i] < 38 || les_y[i] > 90) {
+            les_vy[i] = 0 - les_vy[i]
         }
     }
 }
@@ -55,7 +55,7 @@ forever(function () {
         screen.clear()
         screen.rectangle(ScreenShape.Outline, 29, 29, 70, 70, 0x999999)
         for (let i = 0; i <= 14; i++) {
-            screen.circle(ScreenShape.Filled, les_x[Math.trunc(i)], les_y[Math.trunc(i)], 4, couleur)
+            screen.circle(ScreenShape.Filled, les_x[i], les_y[i], 4, couleur)
         }
         screen.title(etat)
         screen.subtitle(Math.roundDecimals(temperature, 1) + " C")

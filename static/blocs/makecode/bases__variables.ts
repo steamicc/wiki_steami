@@ -1,10 +1,10 @@
 let compte = 0
 forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
-        compte = compte + 1
+        compte += 1
     }
     if (buttons.check(BoardButton.B, ButtonState.WasPressed)) {
-        compte = compte - 1
+        compte += -1
     }
     if (buttons.check(BoardButton.Menu, ButtonState.WasPressed)) {
         compte = 0

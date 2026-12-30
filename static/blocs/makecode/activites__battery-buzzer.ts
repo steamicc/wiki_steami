@@ -15,7 +15,7 @@ function attendre(pas: number) {
             }
         }
         pause(100)
-        compteur = compteur + 1
+        compteur += 1
     }
 }
 function mesurer_moyenne(f: number, d: number) {

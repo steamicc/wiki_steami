@@ -2,7 +2,7 @@ function devenir(nouvel_etat: number) {
     etat = nouvel_etat
     secondes = 0
     radio.announceNumber(etat)
-    console.log("Je suis " + noms[Math.trunc(etat)])
+    console.log("Je suis " + noms[etat])
 }
 function afficher(malades: number, voisines: number) {
     screen.clear()
@@ -13,7 +13,7 @@ function afficher(malades: number, voisines: number) {
     } else {
         screen.circle(ScreenShape.Filled, 64, 58, 34, 0x5555ff)
     }
-    screen.text(noms[Math.trunc(etat)], ScreenPlace.Center)
+    screen.text(noms[etat], ScreenPlace.Center)
     screen.subtitle("Malades : " + malades + " sur " + voisines)
 }
 let malades = 0
@@ -40,12 +40,12 @@ forever(function () {
     }
     if (control.millis() - derniere >= 1000) {
         derniere = control.millis()
-        secondes = secondes + 1
+        secondes += 1
         malades = 0
         cartes = radio.boardsNearby()
         for (let carte of cartes) {
             if (radio.isHeard(carte) && radio.numberOf(carte) == 1) {
-                malades = malades + 1
+                malades += 1
                 signal = radio.signal(carte)
                 proche = radio.isHeard(carte) && signal >= -80
                 if (etat == 0 && proche) {

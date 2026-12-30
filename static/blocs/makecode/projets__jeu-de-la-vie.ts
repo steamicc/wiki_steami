@@ -14,14 +14,14 @@ function generation() {
     let suivantes: number[] = []
     screen.clear()
     for (let case_ = 0; case_ <= 143; case_++) {
-        avant = vivantes[Math.trunc((case_ - 13 + 144) % 144)] + (vivantes[Math.trunc((case_ - 12 + 144) % 144)] + (vivantes[Math.trunc((case_ - 11 + 144) % 144)] + vivantes[Math.trunc((case_ - 1 + 144) % 144)]))
-        apres = vivantes[Math.trunc((case_ + 1) % 144)] + (vivantes[Math.trunc((case_ + 11) % 144)] + (vivantes[Math.trunc((case_ + 12) % 144)] + vivantes[Math.trunc((case_ + 13) % 144)]))
-        if (avant + apres == 3 || avant + (apres + vivantes[Math.trunc(case_)]) == 3) {
+        avant = vivantes[(case_ - 13 + 144) % 144] + (vivantes[(case_ - 12 + 144) % 144] + (vivantes[(case_ - 11 + 144) % 144] + vivantes[(case_ - 1 + 144) % 144]))
+        apres = vivantes[(case_ + 1) % 144] + (vivantes[(case_ + 11) % 144] + (vivantes[(case_ + 12) % 144] + vivantes[(case_ + 13) % 144]))
+        if (avant + apres == 3 || avant + (apres + vivantes[case_]) == 3) {
             suivantes.push(1)
         } else {
             suivantes.push(0)
         }
-        if (vivantes[Math.trunc(case_)] == 1) {
+        if (vivantes[case_] == 1) {
             screen.rectangle(ScreenShape.Filled, 4 + 10 * (case_ % 12), 4 + 10 * Math.floor(case_ / 12), 9, 9, 0x77ff77)
         }
     }
@@ -42,7 +42,7 @@ forever(function () {
     }
     if (!pause_) {
         generation()
-        numero = numero + 1
+        numero += 1
     }
     pause(50)
 })

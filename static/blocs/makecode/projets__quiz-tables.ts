@@ -25,7 +25,7 @@ for (let count = 0; count < 10; count++) {
     }
     screen.clear()
     if (reponse == bonne) {
-        score = score + 1
+        score += 1
         screen.title("Juste !")
     } else {
         screen.title("Non")

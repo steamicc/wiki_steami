@@ -5,7 +5,7 @@ while (nombre > 0) {
     screen.title("Départ dans")
     screen.value(nombre)
     pause(1000)
-    nombre -= 1
+    nombre += -1
 }
 screen.clear()
 screen.text("Partez !", ScreenPlace.Center)

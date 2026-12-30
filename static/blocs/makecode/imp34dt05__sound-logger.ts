@@ -15,7 +15,7 @@ while (pret) {
     maximum = 0
     for (let count = 0; count < 100; count++) {
         niveau = sensors.soundLevel()
-        somme = somme + niveau
+        somme += niveau
         maximum = Math.max(maximum, niveau)
         pause(100)
     }

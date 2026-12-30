@@ -4,13 +4,13 @@ forever(function () {
     leds.setLedRGBOff()
     if (temperature < 19) {
         leds.setLed(LedColor.Blue, true)
-        console.log("Trop froid :" + " " + convertToText(temperature))
+        console.log("Trop froid : " + temperature)
     } else if (temperature > 25) {
         leds.setLed(LedColor.Red, true)
-        console.log("Trop chaud :" + " " + convertToText(temperature))
+        console.log("Trop chaud : " + temperature)
     } else {
         leds.setLed(LedColor.Green, true)
-        console.log("Bien :" + " " + convertToText(temperature))
+        console.log("Bien : " + temperature)
     }
     pause(1000)
 })

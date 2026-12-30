@@ -7,7 +7,7 @@ forever(function () {
     if (buttons.check(BoardButton.A, ButtonState.WasPressed)) {
         somme = 0
         for (let count = 0; count < 25; count++) {
-            somme = somme + sensors.soundLevel()
+            somme += sensors.soundLevel()
             pause(200)
         }
         ecart = somme / 25 - reference

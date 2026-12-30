@@ -27,14 +27,14 @@ forever(function () {
     for (let carte of cartes) {
         nombre = radio.numberOf(carte)
         if (radio.isHeard(carte)) {
-            somme = somme + nombre
+            somme += nombre
         }
     }
     passe = control.millis() - depart + avance
     if (somme != avant) {
         avant = somme
         ecart = ((1825 - passe) % 3000 + 3000) % 3000 - 1500
-        avance = avance + 0.3 * ecart
+        avance += 0.3 * ecart
     }
     if (passe >= 3000) {
         depart = control.millis()

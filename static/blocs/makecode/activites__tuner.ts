@@ -4,7 +4,7 @@ function note_de(hz: number) {
     let proche = Math.round(midi)
     cents = Math.round((midi - proche) * 100)
     let indice = (proche % 12 + 12) % 12
-    let lettre = noms_notes[Math.trunc(indice)]
+    let lettre = noms_notes[indice]
     let octave = Math.floor(proche / 12) - 1
     nom_note = lettre + octave
 }

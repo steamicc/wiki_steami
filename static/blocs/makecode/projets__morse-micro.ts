@@ -11,8 +11,8 @@ function message(ligne: string) {
 }
 function decoder(signe: string) {
     for (let i = 0; i <= codes.length - 1; i++) {
-        if (codes[Math.trunc(i)] == signe) {
-            return lettres[Math.trunc(i)]
+        if (codes[i] == signe) {
+            return lettres[i]
         }
     }
     return "?"
@@ -34,7 +34,7 @@ for (let count = 0; count < 50; count++) {
         seuil = niveau
     }
 }
-seuil = seuil + 10
+seuil += 10
 message("Ecoute")
 forever(function () {
     niveau = mesurer()
@@ -43,7 +43,7 @@ forever(function () {
             crete = niveau
         }
         leds.setLed(LedColor.Green, true)
-        son = son + 20
+        son += 20
         silence = 0
     } else {
         leds.setLedRGBOff()
@@ -53,7 +53,7 @@ forever(function () {
             signe = signe + "."
         }
         son = 0
-        silence = silence + 20
+        silence += 20
         if (silence == 1000) {
             crete = 0
         }

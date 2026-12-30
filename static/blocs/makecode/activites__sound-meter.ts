@@ -16,7 +16,7 @@ function dessiner(db: number, le_plus_fort: number) {
     } else {
         screen.text("--" + " " + "dB SPL", ScreenPlace.Center, 2)
     }
-    screen.subtitle("max " + convertToText(Math.round(le_plus_fort)))
+    screen.subtitle("max " + Math.round(le_plus_fort))
 }
 let db = 0
 let FENETRE_MS = 200
@@ -25,7 +25,7 @@ let JAUGE_MAX = 100
 let SEUIL_FORT_DB = 60
 let SEUIL_TRES_FORT_DB = 80
 if (!sensors.isReady(BoardSensor.Microphone)) {
-    console.log("Pas de microphone :" + " " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
+    console.log("Pas de microphone : " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
     screen.clear()
     screen.title("SONOMÈTRE")
     screen.subtitle("Pas de micro" + extras.newLine() + sensors.about(SensorDetail.State, BoardSensor.Microphone))
@@ -34,7 +34,7 @@ if (!sensors.isReady(BoardSensor.Microphone)) {
     }
 }
 sensors.setSoundWindow(FENETRE_MS)
-console.log("Microphone:" + " " + sensors.about(SensorDetail.Chip, BoardSensor.Microphone))
+console.log("Microphone: " + sensors.about(SensorDetail.Chip, BoardSensor.Microphone))
 let le_plus_fort = 0.0
 forever(function () {
     if (sensors.isSoundReady()) {
@@ -42,7 +42,7 @@ forever(function () {
         if (db > le_plus_fort) {
             le_plus_fort = db
         }
-        console.log(convertToText(Math.roundDecimals(db, 1)) + " dB SPL (max " + convertToText(Math.roundDecimals(le_plus_fort, 1)) + ")")
+        console.log(Math.roundDecimals(db, 1) + " dB SPL (max " + Math.roundDecimals(le_plus_fort, 1) + ")")
         dessiner(db, le_plus_fort)
     }
     pause(10)

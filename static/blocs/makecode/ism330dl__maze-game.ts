@@ -82,9 +82,9 @@ forever(function () {
         mouvement = direction()
         if (mouvement != 0 && cases[Math.trunc(joueur + mouvement)] == 0) {
             dessiner_case(joueur, screen.color(0x000000))
-            joueur = joueur + mouvement
+            joueur += mouvement
             dessiner_case(joueur, screen.color(0xffff55))
-            pas = pas + 1
+            pas += 1
         }
         pause(200)
     }

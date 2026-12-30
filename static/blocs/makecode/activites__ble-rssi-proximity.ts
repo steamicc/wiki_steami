@@ -44,7 +44,7 @@ while (reste > 0) {
         est_balise = true
         break
     }
-    reste -= 1
+    reste += -1
 }
 if (!est_balise) {
     console.log("Bouton HAUT relâché -> mode SCANNER")
@@ -75,7 +75,7 @@ if (est_balise) {
             rssi = radio.signal(NOM_BALISE)
             rssi_courant = moyenne_rssi(rssi)
             console.log("RSSI : " + rssi + " dBm, moyenne : " + rssi_courant + " dBm")
-            compteur_affichage = compteur_affichage + 1
+            compteur_affichage += 1
             if (compteur_affichage >= 3) {
                 compteur_affichage = 0
                 proximite = rssi_vers_proximite(rssi_courant)

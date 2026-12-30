@@ -11,11 +11,11 @@ forever(function () {
     niveau = sensors.soundLevel()
     maintenant = control.millis()
     if (niveau > fond + 10) {
-        serie = serie + 1
-        fond = fond + 0.001 * (niveau - fond)
+        serie += 1
+        fond += 0.001 * (niveau - fond)
     } else {
         serie = 0
-        fond = fond + 0.05 * (niveau - fond)
+        fond += 0.05 * (niveau - fond)
     }
     if (serie >= 2) {
         derniere = maintenant
