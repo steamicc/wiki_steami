@@ -76,7 +76,7 @@ Des projets complets en Arduino, à lancer tels quels puis à transformer. Au-de
 ## Bon à savoir avant de commencer
 
 - **Écran** : ces projets tournent sur les trois releases (voir [Révisions de la carte](/docs/hardware/revisions)). L'écran de la V1c est en couleur, celui de la V1a et de la V1b en 16 niveaux de gris, sans lettres accentuées (voir [Écran](../explorer/ecran/index.md)). Sauf mention contraire, le moniteur série est à 115200 bauds.
-- **Avec des cartes en MicroPython** : la plupart des croquis reprennent les boutons, les seuils et les textes du programme [en MicroPython](../../micropython/projets/index.md). Le chronomètre de réaction, le jeu de Simon, le décodeur Morse et le niveau à bulle s'en écartent, et leur page dit en quoi. Les trames Bluetooth, elles, sont les mêmes : une carte Arduino et une carte MicroPython peuvent jouer ensemble un même projet à plusieurs cartes.
+- **Avec des cartes en MicroPython** : la plupart des croquis reprennent les boutons, les seuils et les textes du programme [en MicroPython](../../micropython/projets/index.md). Le chronomètre de réaction, le jeu de Simon et le niveau à bulle s'en écartent, et leur page dit en quoi. Les trames Bluetooth, elles, sont les mêmes : une carte Arduino et une carte MicroPython peuvent jouer ensemble un même projet à plusieurs cartes.
 - **Sources** : les croquis viennent du dépôt [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample) (licence GPL-3.0). Pour les compiler sur l'ordinateur, installer la bibliothèque STeaMi : voir [Bibliothèques STeaMi](../demarrer/installation.md).
 
 :::note Essais incomplets sur une carte

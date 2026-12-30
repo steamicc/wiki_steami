@@ -75,8 +75,8 @@ lien: '/docs/software/arduino/projets/musique/music-player',
 {
 titre: 'Le décodeur Morse',
 texte: 'Un appui court, un appui long : la carte écrit la lettre.',
-image: '/img/software/carte-v1c-dessus.webp',
-alt: 'La carte STeaMi V1c vue de dessus, avec son D-PAD',
+image: '/img/software/micropython/projets/morse-code.webp',
+alt: 'Écran rond de la carte : Morse, trois points au centre et les lettres S et O en bas',
 lien: '/docs/software/arduino/projets/musique/morse-code',
 },
 ];
