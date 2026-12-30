@@ -215,13 +215,13 @@ Tous les objets de module ont aussi ces méthodes :
 
 Un croquis ne s'arrête jamais parce qu'un module manque ou a été débranché : les lectures renvoient `NAN` (affiché `nan`), les actions ne font rien, et chaque objet écrit une seule ligne dans le moniteur série. Les méthodes qui reçoivent un nombre ignorent un appel avec `NAN` : `ring.fill(0, 0, sensor.lightLevel())` ne fait rien tant que le capteur est débranché.
 
-| Code  | Signification                                                                                                                          |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `J01` | Le module n'est pas sur le bus Jacdac.                                                                                                 |
-| `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                        |
-| `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)). |
-| `J05` | Le module a besoin du [module Power](./power.md), qui n'est pas sur le bus.                                                            |
-| `J06` | Le module Servo n'a pas la sortie demandée : 1 ou 2.                                                                                   |
+| Code  | Signification                                                                                                                                                       |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `J01` | Le module n'est pas sur le bus Jacdac. Si le message parle du chargeur, aucun module ne répond : voir [Si tous les modules s'éteignent](./power.md#chaine-eteinte). |
+| `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                                                     |
+| `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)).                              |
+| `J05` | Le module a besoin du [module Power](./power.md), qui n'est pas sur le bus.                                                                                         |
+| `J06` | Le module Servo n'a pas la sortie demandée : 1 ou 2.                                                                                                                |
 
 Ces lignes ne s'affichent qu'après `Serial.begin(115200)`. Un objet retrouve son module dès qu'il est rebranché.
 

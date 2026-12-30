@@ -235,14 +235,14 @@ Tous les objets de module ont aussi ces méthodes :
 
 Un programme ne s'arrête jamais parce qu'un module manque ou a été débranché : les lectures renvoient `nan` (l'écran de la carte affiche `--`), les actions ne font rien, et chaque objet écrit une seule ligne dans la console. Les méthodes qui reçoivent un nombre ignorent un appel avec `nan` : `anneau.fill((0, 0, capteur.light_level()))` ne fait rien tant que le capteur est débranché.
 
-| Code  | Signification                                                                                                                          |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `J01` | Le module n'est pas sur le bus Jacdac.                                                                                                 |
-| `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                        |
-| `J03` | Les fichiers `.mpy` ont été compilés pour un autre firmware : la bibliothèque marche, plus lentement. Mettre le firmware à jour.       |
-| `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)). |
-| `J05` | Le module a besoin du [module Power](./power.md), qui n'est pas sur le bus.                                                            |
-| `J06` | Le module Servo n'a pas la sortie demandée : 1 ou 2.                                                                                   |
+| Code  | Signification                                                                                                                                                       |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `J01` | Le module n'est pas sur le bus Jacdac. Si le message parle du chargeur, aucun module ne répond : voir [Si tous les modules s'éteignent](./power.md#chaine-eteinte). |
+| `J02` | Plusieurs modules de ce type sont branchés ; le message dit lequel est utilisé.                                                                                     |
+| `J03` | Les fichiers `.mpy` ont été compilés pour un autre firmware : la bibliothèque marche, plus lentement. Mettre le firmware à jour.                                    |
+| `J04` | `choose()` attend un module de son type qu'aucun autre objet ne tient (voir [Plusieurs modules du même type](./plusieurs-modules.md)).                              |
+| `J05` | Le module a besoin du [module Power](./power.md), qui n'est pas sur le bus.                                                                                         |
+| `J06` | Le module Servo n'a pas la sortie demandée : 1 ou 2.                                                                                                                |
 
 Un objet retrouve son module dès qu'il est rebranché.
 
