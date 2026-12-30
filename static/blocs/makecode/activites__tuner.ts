@@ -1,36 +1,35 @@
-function note_de(hz: number) {
-    let logarithme = Math.naturalLog(hz / 440) / Math.naturalLog(2)
-    let midi = 69 + 12 * logarithme
+function chercher_note(hertz: number) {
+    let midi = 69 + 12 * Math.naturalLog(hertz / 440) / Math.naturalLog(2)
     let proche = Math.round(midi)
     cents = Math.round((midi - proche) * 100)
-    let indice = (proche % 12 + 12) % 12
-    let lettre = noms_notes[indice]
-    let octave = Math.floor(proche / 12) - 1
-    nom_note = lettre + octave
+    nom = NOMS_NOTES[proche % 12] + (Math.idiv(proche, 12) - 1)
 }
-function dessiner(hz: number, nom: string, ecart: number) {
+function dessiner(hertz: number, note_lue: string, ecart: number) {
     let signe = ""
     screen.clear()
     screen.title("ACCORDEUR")
-    if (nom != "") {
+    if (note_lue.length > 0) {
+        if (Math.abs(ecart) <= JUSTE_CENTS) {
+            screen.text(note_lue, ScreenPlace.Center, 2, 0x77ff77)
+        } else {
+            screen.text(note_lue, ScreenPlace.Center, 2, 0xffff55)
+        }
         if (ecart >= 0) {
             signe = "+"
-        } else {
-            signe = ""
         }
-        screen.text(nom, ScreenPlace.Center, 2)
-        screen.subtitle(Math.roundDecimals(hz, 1) + " Hz" + extras.newLine() + signe + ecart + " cents")
-        console.log(Math.roundDecimals(hz, 1) + " Hz  " + nom + " " + signe + ecart + " cents")
+        screen.subtitle(Math.roundDecimals(hertz, 1) + " Hz" + extras.newLine() + signe + ecart + " cents")
+        console.log(Math.roundDecimals(hertz, 1) + " Hz  " + note_lue + " " + signe + ecart + " cents")
     } else {
-        screen.text("--", ScreenPlace.Center, 2)
+        screen.text("--", ScreenPlace.Center, 2, 0x999999)
         screen.subtitle("Jouer une note")
     }
 }
 let hz = 0
-let nom_affiche = ""
-let noms_notes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
-let nom_note = ""
 let cents = 0
+let nom = ""
+let precedente = ""
+let JUSTE_CENTS = 5
+let NOMS_NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 if (!sensors.isReady(BoardSensor.Microphone)) {
     console.log("Pas de microphone : " + sensors.about(SensorDetail.State, BoardSensor.Microphone))
     screen.clear()
@@ -41,20 +40,18 @@ if (!sensors.isReady(BoardSensor.Microphone)) {
     }
 }
 console.log("Faire un son : siffler, chanter ou jouer une note.")
-let precedente = ""
 forever(function () {
-    hz = sensors.soundFrequency()
-    nom_note = ""
+    hz = sensors.soundFrequency(60)
+    nom = ""
     cents = 0
     if (hz >= 100) {
-        note_de(hz)
+        chercher_note(hz)
     }
-    if (nom_note == precedente) {
-        nom_affiche = nom_note
+    if (nom == precedente) {
+        dessiner(hz, nom, cents)
     } else {
-        nom_affiche = ""
+        dessiner(hz, "", cents)
     }
-    dessiner(hz, nom_affiche, cents)
-    precedente = nom_note
+    precedente = nom
     pause(100)
 })

@@ -1,22 +1,30 @@
-function dessiner(distance: number) {
-    screen.clear()
-    if (distance < 0 || distance > 1000) {
-        screen.title("RADAR")
-        screen.text("----" + " " + "mm", ScreenPlace.Center, 2)
-        screen.subtitle("Hors de portée")
-    } else {
-        if (distance < 300) {
-            screen.gauge(1000 - distance, 0, 1000, 0xff5555)
-        } else if (distance < 600) {
-            screen.gauge(1000 - distance, 0, 1000, 0xffff55)
-        } else {
-            screen.gauge(1000 - distance, 0, 1000, 0x77ff77)
-        }
-        screen.title("RADAR")
-        screen.value(distance, "mm")
+let distance = 0
+let proximite = 0
+if (!sensors.isReady(BoardSensor.Distance)) {
+    console.log("VL53L1X absent : " + sensors.about(SensorDetail.State, BoardSensor.Distance))
+    while (true) {
+        pause(1000)
     }
 }
 forever(function () {
-    dessiner(sensors.distance(DistanceUnit.Millimeters))
+    distance = sensors.distance(DistanceUnit.Millimeters)
+    screen.clear()
+    screen.title("RADAR")
+    if (distance < 0 || distance > 1000) {
+        screen.gauge(0, 0, 1000, 0x666666)
+        screen.text("---- mm", ScreenPlace.Center, 2)
+        screen.subtitle("Hors de portée")
+    } else {
+        proximite = 1000 - distance
+        if (proximite > 700) {
+            screen.gauge(proximite, 0, 1000, 0xff5555)
+        } else if (proximite > 400) {
+            screen.gauge(proximite, 0, 1000, 0xbbbbbb)
+        } else {
+            screen.gauge(proximite, 0, 1000, 0x999999)
+        }
+        screen.value(distance, "mm")
+        screen.subtitle("Proximité")
+    }
     pause(50)
 })
