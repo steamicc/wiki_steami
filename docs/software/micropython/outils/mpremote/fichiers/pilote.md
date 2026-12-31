@@ -24,7 +24,7 @@ Une copie dans `/flash/lib` ne sert donc à rien pour un pilote déjà intégré
 **Sans rien copier**, depuis la racine d'un clone de micropython-steami-lib, monter le dossier du pilote et lancer un de ses exemples :
 
 ```bash
-mpremote mount lib/ism330dl run lib/ism330dl/examples/basic_read.py
+mpremote soft-reset mount lib/ism330dl run lib/ism330dl/examples/basic_read.py
 ```
 
 `/remote` contient alors le dossier `ism330dl` du pilote : `import ism330dl` le trouve avant la version du firmware.

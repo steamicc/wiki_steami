@@ -2,7 +2,7 @@
      role="img" aria-labelledby="titre desc"
      font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
   <title id="titre">Ce que mpremote fait au programme de la carte</title>
-  <desc id="desc">La carte exécute son main.py. À la première commande, mpremote l'interrompt comme Ctrl-C, puis redémarre MicroPython à chaud : boot.py est exécuté, main.py ne l'est pas. mpremote exécute ensuite ses commandes. Quand il se termine, la carte attend dans la console : main.py ne repart qu'au prochain redémarrage complet, par le bouton Reset ou par mpremote reset. La commande mpremote repl, seule, n'interrompt rien : elle affiche ce que le programme écrit.</desc>
+  <desc id="desc">La carte exécute son main.py. À la première commande, mpremote l'interrompt comme Ctrl-C ; les variables et les modules importés restent en mémoire. mpremote exécute ensuite ses commandes, sans relancer main.py. Quand il se termine, la carte attend dans la console : main.py ne repart qu'au prochain redémarrage complet, par le bouton Reset ou par mpremote reset. La commande mpremote repl, seule, n'interrompt rien : elle affiche ce que le programme écrit.</desc>
   <defs>
     <style>
       .sch-fond   { fill: #ffffff; stroke: #d0d7de; }
@@ -41,8 +41,8 @@
 
   <rect class="sch-bloc sch-stop" x="216" y="64" width="176" height="72" rx="6"/>
   <text class="sch-nom" x="304" y="88" text-anchor="middle">interrompu</text>
-  <text class="sch-detail" x="304" y="108" text-anchor="middle">comme Ctrl-C, puis</text>
-  <text class="sch-detail" x="304" y="124" text-anchor="middle">redémarrage à chaud</text>
+  <text class="sch-detail" x="304" y="108" text-anchor="middle">comme Ctrl-C, la carte</text>
+  <text class="sch-detail" x="304" y="124" text-anchor="middle">garde ses variables</text>
 
   <path class="sch-lien" d="M394 100 H422" marker-end="url(#fl)"/>
 

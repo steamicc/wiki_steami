@@ -52,9 +52,9 @@ Tant que tout va bien, la boucle de ce programme nourrit le chien de garde. Un a
 
 ### Lire la cause du redémarrage
 
-Au lancement suivant, le programme peut annoncer « Redémarrage par le chien de garde ». Mais **Essayer sur la carte** et `mpremote mount` commencent par un redémarrage logiciel, et la carte oublie alors la cause précédente : le programme écrit « Démarrage ».
+Au lancement suivant, le programme peut annoncer « Redémarrage par le chien de garde ». Mais **Essayer sur la carte** commence par un redémarrage logiciel, comme `mpremote soft-reset`, et la carte oublie alors la cause précédente : le programme écrit « Démarrage ».
 
-Pour voir le message, lancer le programme avec [mpremote](../../outils/mpremote/index.md), depuis son dossier. Après le redémarrage de la carte, quitter avec Ctrl-], puis ajouter `resume`, qui évite le redémarrage logiciel :
+Pour voir le message, lancer le programme avec [mpremote](../../outils/mpremote/index.md), depuis son dossier. Après le redémarrage de la carte, quitter avec Ctrl-], puis relancer sans `soft-reset` (`resume` évite le redémarrage logiciel avec les versions de mpremote antérieures à la 1.30) :
 
 ```bash
 mpremote resume mount . repl

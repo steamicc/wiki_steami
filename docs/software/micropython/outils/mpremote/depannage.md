@@ -101,10 +101,14 @@ ImportError: no module named 'mesure'
 
 Le programme importe un module que la carte ne trouve pas.
 
-- **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet)).
+- **Un fichier du projet** lancé avec `run` : `run` n'envoie que le fichier nommé, pas ses voisins. Lancer avec `mpremote soft-reset mount . run main.py`, ou copier le module sur la carte (voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet)).
 - **Un module d'aide d'un exemple du wiki** (`show_lines`, `servo`, `calibration`, `mesh`…) : récupérer le dossier complet de l'exemple et le monter (voir [Un exemple avec des modules d'aide](/docs/software/micropython/outils/mpremote/fichiers/exemple#un-exemple-avec-des-modules-daide)).
 - **Un module de la carte**, `steami` par exemple : le firmware n'est pas celui de la STeaMi, ou il est trop ancien (voir [Un nom inconnu du firmware](#un-nom-inconnu-du-firmware)).
 - **`apds9960`**, **`wsen_hids`** ou **`wsen_pads`**, sur une V1a ou une V1b : ces pilotes ne sont pas dans le firmware et s'installent à part (voir [Installer une bibliothèque](/docs/software/micropython/outils/mpremote/fichiers/bibliotheque)).
+
+## Une modification reste sans effet
+
+Le programme se comporte comme avant la modification d'un fichier, ou `import main` ne lance rien : la carte a gardé le module déjà importé. Commencer la commande par `soft-reset`, par exemple `mpremote soft-reset mount . run main.py`, ou appuyer sur Ctrl-D dans la console (voir [Repartir d'un état propre](./commandes.md#repartir-dun-état-propre)).
 
 ## `the driver … is not on this board` (E21)
 

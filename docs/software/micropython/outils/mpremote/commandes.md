@@ -116,6 +116,16 @@ mpremote exec "pass"
 
 Avant sa première commande, mpremote interrompt le programme en cours (voir [Ce que mpremote fait au programme de la carte](./fonctionnement.md#ce-que-mpremote-fait-au-programme-de-la-carte)).
 
+### Repartir d'un état propre
+
+Entre deux commandes, la carte **garde les variables et les modules déjà importés**. Un module modifié sur l'ordinateur n'est donc pas relu : `import` rend celui qui est en mémoire. Pour repartir de zéro, commencer la commande par `soft-reset` :
+
+```bash
+mpremote soft-reset run main.py
+```
+
+Les versions de mpremote antérieures à la 1.30 font ce redémarrage d'elles-mêmes ; `soft-reset` y convient aussi.
+
 ### Un programme sans fin avec mount
 
 Avec `mount`, Ctrl-C **bloque mpremote** si le programme ne s'est pas terminé, que ce soit après `mount . run main.py` ou `mount . exec "import main"`. mpremote veut démonter le dossier en envoyant une commande à la carte, mais le programme tourne toujours et ne répond pas.
@@ -123,7 +133,7 @@ Avec `mount`, Ctrl-C **bloque mpremote** si le programme ne s'est pas terminé, 
 Pour un programme qui tourne sans fin, monter le dossier et ouvrir la console, puis importer le programme :
 
 ```bash
-mpremote mount . repl
+mpremote soft-reset mount . repl
 ```
 
 ```text
@@ -145,7 +155,7 @@ Si mpremote est déjà bloqué après un Ctrl-C, fermer le terminal, ou appuyer 
 ## mount : prêter un dossier à la carte
 
 ```bash
-mpremote mount . run main.py
+mpremote soft-reset mount . run main.py
 ```
 
 ```text
@@ -165,9 +175,9 @@ Composant : BME280
 - `open("donnees.csv", "w")` écrit dans le dossier de l'ordinateur ;
 - rien n'est copié sur la carte.
 
-C'est la façon la plus simple de mettre au point un projet en plusieurs fichiers : modifier un fichier, relancer la commande, sans copie. Les fichiers passent par le câble à chaque lecture : un gros fichier se charge plus lentement que depuis `/flash`. Quand mpremote se termine, `/remote` disparaît. Voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet).
+C'est la façon la plus simple de mettre au point un projet en plusieurs fichiers : modifier un fichier, relancer la commande, sans copie. `soft-reset` fait relire les modules modifiés (voir [Repartir d'un état propre](#repartir-dun-état-propre)). Les fichiers passent par le câble à chaque lecture : un gros fichier se charge plus lentement que depuis `/flash`. Quand mpremote se termine, `/remote` disparaît. Voir [Un projet en plusieurs fichiers](/docs/software/micropython/outils/mpremote/fichiers/projet).
 
-Après `mount`, une console ouverte dans la même commande garde le dossier : `mpremote mount . repl`, puis `import mesure` à l'invite. C'est aussi la bonne façon de lancer un programme sans fin (voir [Un programme sans fin avec mount](#un-programme-sans-fin-avec-mount)).
+Après `mount`, une console ouverte dans la même commande garde le dossier : `mpremote soft-reset mount . repl`, puis `import mesure` à l'invite. C'est aussi la bonne façon de lancer un programme sans fin (voir [Un programme sans fin avec mount](#un-programme-sans-fin-avec-mount)).
 
 ## Les fichiers de la carte
 
@@ -262,7 +272,7 @@ mpremote cp bonjour.py :bonjour.py + ls
 mpremote a1 run bonjour.py
 ```
 
-Les commandes enchaînées partagent la même connexion : la carte n'est interrompue et redémarrée à chaud qu'une fois, avant la première. Les variables créées par l'une restent visibles des suivantes :
+Les commandes enchaînées partagent la même connexion : le programme de la carte n'est interrompu qu'une fois, avant la première. Les variables créées par l'une restent visibles des suivantes :
 
 ```bash
 mpremote exec "x = 21" eval "x * 2"
@@ -272,13 +282,13 @@ mpremote exec "x = 21" eval "x * 2"
 42
 ```
 
-`resume` reprend la session sans redémarrage à chaud : `mpremote resume eval "x"` relit une variable laissée par une commande précédente, tant que la carte n'a pas redémarré. Elle garde aussi la cause du dernier redémarrage, que le redémarrage à chaud efface (voir [Chien de garde](../../explorer/avance/watchdog.md)).
+Elles restent aussi d'une ligne à l'autre : `mpremote eval "x"` relit ensuite `x`, tant que la carte n'a pas redémarré. Avec une version de mpremote antérieure à la 1.30, ajouter `resume` : `mpremote resume eval "x"`. La cause du dernier redémarrage est gardée de la même façon ; `soft-reset` l'efface (voir [Chien de garde](../../explorer/avance/watchdog.md)).
 
 ## Redémarrer
 
 | Commande              | Effet                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------- |
-| `mpremote soft-reset` | redémarre MicroPython à chaud : variables effacées, `main.py` non relancé             |
+| `mpremote soft-reset` | redémarre MicroPython à chaud : variables et modules effacés, `main.py` non relancé   |
 | `mpremote reset`      | redémarre la carte comme le bouton **Reset** : `boot.py` puis `main.py` sont exécutés |
 
 Ni l'un ni l'autre n'efface les fichiers de la carte. La commande `mpremote bootloader` ne sert pas avec la STeaMi : MicroPython s'installe par le lecteur **STEAMI** (voir [Installer MicroPython](../../demarrer/installation.md)).
