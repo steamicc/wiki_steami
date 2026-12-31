@@ -13,7 +13,7 @@
 # « feat(examples): Add the wiki sketches. » (fusion squash : c'est ce titre
 # que lit semantic-release). La CI du sample compile les croquis ; le robot
 # active la fusion automatique (squash) de cette PR : elle fusionne seule dès
-# que la vérification obligatoire `compile` est verte. Si `compile` est
+# que la vérification obligatoire `ci-ok` est verte. Si `ci-ok` est
 # rouge et que la PR est en retard sur main, la garde commune
 # .github/scripts/garde-fusion-auto.sh rebase d'abord la branche (gh pr
 # update-branch --rebase) : d'où la permission Workflows du jeton, sans
@@ -47,7 +47,7 @@
 #   requests, Actions (relance d'un check rouge par la garde) et Workflows
 #   (rebase par la garde d'une PR en retard sur main) en écriture ;
 # - « Allow auto-merge » activé dans les réglages de arduino-steami-sample
-#   (Settings > General > Pull Requests), et la vérification `compile`
+#   (Settings > General > Pull Requests), et la vérification `ci-ok`
 #   exigée sur sa branche main par un ruleset.
 #
 # Essai à blanc : Actions > croquis-vers-sample > Run workflow, case
@@ -257,7 +257,7 @@ jobs:
       # Garde commune .github/scripts/garde-fusion-auto.sh (copiée à l'identique
       # dans chaque dépôt steamicc qui a un robot) : PR ouverte par le robot dans
       # arduino-steami-sample (règles lues sur ce dépôt, pas sur le wiki), check
-      # « compile » exigé sur sa branche par défaut sans contournement possible,
+      # « ci-ok » exigé sur sa branche par défaut sans contournement possible,
       # ni brouillon ni étiquette « garder-ouverte », puis fusion automatique
       # (squash). Si elle est déjà activée et qu'un check exigé est rouge, la
       # garde rebase la branche si elle est en retard sur main, sinon elle
@@ -268,4 +268,4 @@ jobs:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           APP_SLUG: ${{ steps.app.outputs.app-slug }}
           PR: ${{ steps.ouverture.outputs.pr }}
-        run: bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" compile
+        run: bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" ci-ok

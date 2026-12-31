@@ -843,11 +843,11 @@ class TestFluxRobot(unittest.TestCase):
         self.assertEqual(fusion["if"], etapes["Ouvre ou met à jour la PR"]["if"])
         self.assertGreater(noms.index("Active la fusion automatique"), noms.index("Ouvre ou met à jour la PR"))
         self.assertEqual(fusion["env"]["PR"], "${{ steps.ouverture.outputs.pr }}")
-        # Garde commune (fork, auteur, « compile » exigé sur le sample sans
+        # Garde commune (fork, auteur, « ci-ok » exigé sur le sample sans
         # contournement, brouillon) : voir test_garde_fusion_auto.
         self.assertEqual(
             fusion["run"].strip(),
-            'bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" compile',
+            'bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" ci-ok',
         )
 
     def test_single_branch_and_pr(self):

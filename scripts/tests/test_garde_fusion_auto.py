@@ -34,14 +34,14 @@ ROBOTS = {
     # Pas de fusion automatique si un programme disparaît de MakeCode.
     "suivre-makecode.yml": (
         "suivre", "steamicc/wiki_steami",
-        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" build',
+        'bash .github/scripts/garde-fusion-auto.sh "$GITHUB_REPOSITORY" "$PR" "$APP_SLUG" ci-ok',
         "steps.comparaison.outputs.nouvelle == 'true' && steps.comparaison.outputs.retires == ''",
         "wiki_steami",
     ),
     # Ce robot ouvre sa PR dans le dépôt sample : la garde lit les règles de ce dépôt.
     "croquis-vers-sample.yml": (
         "croquis", "steamicc/arduino-steami-sample",
-        'bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" compile',
+        'bash .github/scripts/garde-fusion-auto.sh steamicc/arduino-steami-sample "$PR" "$APP_SLUG" ci-ok',
         "${{ !inputs.essai && (steps.preparation.outputs.pousser == 'true' || steps.pr.outputs.pr != '') }}",
         "arduino-steami-sample",
     ),
@@ -158,7 +158,7 @@ class TestGardeExecutee(unittest.TestCase):
 
     def lancer(self, nom, etat_pr, check_runs=None, jobs=None, **autres):
         _, depot, _, _, _ = ROBOTS[nom]
-        contexte = "compile" if depot.endswith("sample") else "build"
+        contexte = "ci-ok"
         d = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, d, True)
         (d / "bin").mkdir()
@@ -216,7 +216,7 @@ class TestGardeExecutee(unittest.TestCase):
         for nom in ROBOTS:
             with self.subTest(nom):
                 _, depot, _, _, _ = ROBOTS[nom]
-                contexte = "compile" if depot.endswith("sample") else "build"
+                contexte = "ci-ok"
                 res, appels, depot = self.lancer(
                     nom, {"autoMergeRequest": {"mergeMethod": "SQUASH"}},
                     check_runs=[{"id": 5, "name": contexte, "status": "completed",
@@ -231,7 +231,7 @@ class TestGardeExecutee(unittest.TestCase):
 
     def rouge_sur_branche_en_retard(self, nom, **autres):
         _, depot, _, _, _ = ROBOTS[nom]
-        contexte = "compile" if depot.endswith("sample") else "build"
+        contexte = "ci-ok"
         # Run déjà relancé une fois : le rebase passe quand même.
         return self.lancer(
             nom, {"autoMergeRequest": {"mergeMethod": "SQUASH"}},

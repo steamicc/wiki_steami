@@ -429,10 +429,10 @@ class TestFichiersDuWiki(unittest.TestCase):
         self.assertNotRegex(page, r"arduino-steami\.git#v[0-9]")
         self.assertIn("https://github.com/steamicc/arduino-steami-lib/blob/", page)
 
-    def test_controle_dans_le_build(self):
+    def test_controle_dans_la_ci(self):
         build = yaml.safe_load((RACINE / ".github" / "workflows" / "build.yml").read_text(
             encoding="utf-8"))
-        runs = [e.get("run", "") for e in build["jobs"]["build"]["steps"]]
+        runs = [e.get("run", "") for e in build["jobs"]["lint"]["steps"]]
         self.assertIn("python3 scripts/check-versions-outils.py docs", runs)
 
 
