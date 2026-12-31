@@ -79,7 +79,7 @@ Les messages de commit suivent les [Conventional Commits](https://www.convention
 
 ### Scopes (optionnels)
 
-`wip`, `configs`, `formatting`, `code`, `ci`, `docs`, `hardware`, `software`, `design`
+`wip`, `configs`, `formatting`, `code`, `ci`, `docs`, `hardware`, `software`, `design`, `blocs`
 
 ### Exemples
 
@@ -97,6 +97,7 @@ chore: remove old requirements section
 - Le sujet est en **minuscules** (lower-case)
 - Pas de point à la fin du sujet
 - Le body est limité à 100 caractères par ligne (warning)
+- Le titre de la PR suit le même format : il devient le message du commit fusionné
 
 ## Workflow de contribution
 
@@ -113,9 +114,8 @@ chore: remove old requirements section
    ```
 
 5. **Ouvrir une Pull Request** avec une description du changement
-6. **Attendre la CI** : commitlint + taille des fichiers + format + lint:md + lint:js + build + broken links check
-7. **Attendre la review** : 1 approbation requise
-8. **Merge** : squash merge sur main (historique linéaire)
+6. **Attendre la CI** : commitlint (commits et titre de la PR) + taille des fichiers + format + lint:md + lint:js + build + broken links check
+7. **Merge** : squash merge sur main (historique linéaire), une fois la PR relue et la CI verte ; aucune approbation n'est exigée
 
 ## Rendre un programme MicroPython exécutable
 
@@ -283,7 +283,7 @@ Voir le [README](README.md) pour la structure des dossiers.
 
 - Push direct interdit — toute modification passe par une PR
 - Le build CI doit passer (commitlint + format + lint + build)
-- 1 approbation de review requise
+- Aucune approbation n'est exigée
 - Historique linéaire (squash merge)
 
 ## Aide
