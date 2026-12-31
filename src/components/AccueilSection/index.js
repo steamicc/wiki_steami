@@ -10,6 +10,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import ApercuBlocs from '../ParcoursLangages/ApercuBlocs';
 import {
   cleEntree,
   verifierEntrees,
@@ -27,21 +28,36 @@ export function AccueilCartes({ cartes, illustree = false }) {
   verifierEntrees('cartes', cartes, CHAMPS_CARTE);
   return (
     <div className={styles.cartes}>
-      {cartes.map((carte) => (
-        <Link key={cleEntree(carte)} to={carte.lien} className={styles.carte}>
-          {/* Ancres d'une ancienne page découpée : un vieux lien tombe sur la carte. */}
-          {(carte.ancres || []).map((id) => (
-            <span key={id} id={id} />
-          ))}
-          <div className={styles.corpsCarte}>
-            <span className={styles.titre}>{carte.titre}</span>
-            <span className={styles.texte}>{carte.texte}</span>
-          </div>
-          <div className={illustree ? styles.cadreIllustre : styles.cadreImage}>
-            <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
-          </div>
-        </Link>
-      ))}
+      {cartes.map((carte) =>
+        carte.apercus ? (
+          <article key={cleEntree(carte)} className={styles.carte}>
+            <Link to={carte.lien} className={styles.lienCarte}>
+              {(carte.ancres || []).map((id) => (
+                <span key={id} id={id} />
+              ))}
+              <div className={styles.corpsCarte}>
+                <span className={styles.titre}>{carte.titre}</span>
+                <span className={styles.texte}>{carte.texte}</span>
+              </div>
+            </Link>
+            <ApercuBlocs apercus={carte.apercus} className={styles.cadreApercus} />
+          </article>
+        ) : (
+          <Link key={cleEntree(carte)} to={carte.lien} className={styles.carte}>
+            {/* Ancres d'une ancienne page découpée : un vieux lien tombe sur la carte. */}
+            {(carte.ancres || []).map((id) => (
+              <span key={id} id={id} />
+            ))}
+            <div className={styles.corpsCarte}>
+              <span className={styles.titre}>{carte.titre}</span>
+              <span className={styles.texte}>{carte.texte}</span>
+            </div>
+            <div className={illustree ? styles.cadreIllustre : styles.cadreImage}>
+              <Image src={carte.image} alt={carte.alt} className={styles.imageCarte} />
+            </div>
+          </Link>
+        ),
+      )}
     </div>
   );
 }

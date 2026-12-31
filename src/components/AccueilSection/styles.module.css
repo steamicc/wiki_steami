@@ -73,6 +73,23 @@
   background: var(--accueil-cadre);
 }
 
+.cadreApercus {
+  height: clamp(150px, 16vw, 200px);
+  background: var(--accueil-cadre);
+}
+
+.lienCarte {
+  display: flex;
+  flex: 1;
+  order: 1;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.lienCarte:hover {
+  text-decoration: none;
+}
+
 /* Illustration : l'image a son propre fond et va jusqu'au bord de la carte. */
 .cadreIllustre {
   aspect-ratio: 16 / 9;
@@ -157,6 +174,7 @@
 }
 
 .carte:focus-visible,
+.lienCarte:focus-visible,
 .photo:focus-visible,
 .etape a:focus-visible {
   outline: 2px solid var(--ifm-color-primary-darkest);

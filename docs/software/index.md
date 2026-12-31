@@ -5,6 +5,7 @@ description: Programmer la carte STeaMi en blocs, en MicroPython ou en Arduino, 
 ---
 
 import { AccueilCartes, AccueilGalerie } from '@site/src/components/AccueilSection';
+import { apercusBlocs } from '@site/src/components/ParcoursLangages/exemples';
 
 export const cartes = [
 {
@@ -23,9 +24,8 @@ lien: '/docs/software/arduino/',
 },
 {
 titre: 'Blocs',
-texte: "Assembler des blocs dans le navigateur, avec Vittascience ou MakeCode, sans rien installer. Pour débuter dès le collège, avec le code MicroPython ou JavaScript à côté des blocs.",
-image: '/blocs/carte__premier-programme.svg',
-alt: "Un programme en blocs : répéter indéfiniment, effacer l'écran, dessiner le titre Bonjour et la température, attendre 1 seconde",
+texte: "Assembler des blocs dans le navigateur, avec MakeCode ou Vittascience, sans rien installer. Pour débuter dès le collège, avec le code JavaScript ou MicroPython à côté des blocs.",
+apercus: apercusBlocs,
 lien: '/docs/software/blocs/',
 },
 ];
@@ -65,7 +65,7 @@ lien: '/docs/software/micropython/explorer/ecran/widgets/graphe',
 
 La carte STeaMi se programme de trois façons : en MicroPython, en Arduino (C++) ou en blocs. Les trois donnent accès aux mêmes capteurs, au même écran rond et aux mêmes boutons, et la plupart des pages existent dans les trois langages.
 
-Pour un premier essai, la page [Premiers pas](../premiers-pas.md) aide à choisir un langage et à lancer un premier programme, sur la carte ou dans le simulateur de Vittascience.
+Pour un premier essai, la page [Premiers pas](../premiers-pas.md) aide à choisir un langage et à lancer un premier programme, sur la carte ou dans le simulateur de MakeCode ou de Vittascience.
 
 Le même programme tourne sur toutes les cartes et s'écrit presque pareil dans les trois langages : la page [Un programme, toutes les cartes, tous les langages](./un-programme/index.md) le montre sur un exemple.
 
