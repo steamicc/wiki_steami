@@ -24,7 +24,7 @@ La variable `nombre` vaut 5, puis 4, 3, 2 et 1 : un compte à rebours.
 
 ![Écran rond de la carte : Départ dans, puis le nombre 3 en grand](/img/software/micropython/bases/boucle-for.webp)
 
-<Blocs sample="bases/boucle-for" alt="Programme en blocs : au démarrage, une boucle où nombre va de 5 à 1 : écrire nombre dans la console, effacer l'écran, afficher le titre Départ dans et la valeur nombre, attendre 1 seconde ; ensuite afficher Partez !, l'écrire dans la console et jouer 880 Hz pendant 500 ms" />
+<Blocs sample="bases/boucle-for" alt="Programme en blocs : au démarrage, une boucle où nombre va de 5 à 1 : écrire nombre dans la console, effacer l'écran, afficher le titre Départ dans et la valeur nombre, attendre 1 seconde ; ensuite afficher Partez !, l'écrire dans la console et jouer 880 Hz pendant 500 ms, puis attendre 1 seconde" />
 
 <Vittascience>
 
