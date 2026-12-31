@@ -5,6 +5,7 @@ import utime
 steami_buttons = Buttons()
 steami_led = Led()
 
+PAUSE_MS = 10
 try:
     while True:
         if steami_buttons.was_pressed('A'):
@@ -16,6 +17,6 @@ try:
         if steami_buttons.was_pressed('MENU'):
             print('MENU_BUTTON pressed')
             steami_led.toggle(Led.BLUE)
-        utime.sleep_ms(10)
+        utime.sleep_ms(PAUSE_MS)
 finally:
     steami_led.off()

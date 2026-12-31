@@ -1,6 +1,7 @@
 from steami import UsbFile
 from steami import Buttons
 import utime
+import math
 from steami import Temperature
 from steami import Pressure
 from steami import Humidity
@@ -24,11 +25,12 @@ def afficher_message(texte, detail):
 def afficher_mesure(titre, temperature, pression, humidite):
     steami_screen.clear()
     steami_screen.title(str(titre))
-    steami_screen.value(temperature, unit='°C')
-    steami_screen.subtitle(*str(str(pression) + ' hPa\n' + str(humidite) + ' %').split('\n'))
+    steami_screen.value(round(temperature, 1), unit='°C')
+    steami_screen.subtitle(*str('{:.1f}'.format(pression) + ' hPa\n' + '{:.1f}'.format(humidite) + ' %').split('\n'))
     steami_screen.show()
 
 INTERVALLE_MS = 10000
+PAUSE_MS = 20
 disque_pret = steami_usbfile.set_name('MESURES', 'CSV')
 if disque_pret:
     if steami_buttons.is_pressed('B'):
@@ -56,17 +58,16 @@ while disque_pret:
         else:
             print('Pause.')
             afficher_message('A', 'pour reprendre')
-    if enregistrement:
-        if mesure_immediate or utime.ticks_diff(utime.ticks_ms(), derniere_mesure) >= INTERVALLE_MS:
-            mesure_immediate = False
-            derniere_mesure = utime.ticks_ms()
-            numero = numero + 1
-            temps_s = int(utime.ticks_diff(derniere_mesure, debut) / 1000)
-            temperature = round(steami_temperature.read(), 1)
-            pression = round(steami_pressure.read(), 1)
-            humidite = round(steami_humidity.read(), 1)
-            ligne = str(temps_s) + ';' + str(temperature) + ';' + str(pression) + ';' + str(humidite)
-            steami_usbfile.write_line(str(ligne))
-            print(str(ligne))
-            afficher_mesure('Mesure ' + str(numero), temperature, pression, humidite)
-    utime.sleep_ms(20)
+    if enregistrement and (mesure_immediate or utime.ticks_diff(utime.ticks_ms(), derniere_mesure) >= INTERVALLE_MS):
+        mesure_immediate = False
+        derniere_mesure = utime.ticks_ms()
+        numero = numero + 1
+        temps_s = math.floor(utime.ticks_diff(derniere_mesure, debut) / 1000)
+        temperature = steami_temperature.read()
+        pression = steami_pressure.read()
+        humidite = steami_humidity.read()
+        ligne = str(temps_s) + ';' + '{:.1f}'.format(temperature) + ';' + '{:.1f}'.format(pression) + ';' + '{:.1f}'.format(humidite)
+        steami_usbfile.write_line(str(ligne))
+        print(str(ligne))
+        afficher_mesure('Mesure ' + str(numero), temperature, pression, humidite)
+    utime.sleep_ms(PAUSE_MS)

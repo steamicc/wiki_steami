@@ -17,8 +17,9 @@ print('Thérémine prêt. Bougez la main devant le capteur !')
 try:
     while True:
         distance = steami_distance.read()
-        if distance >= DIST_MIN and distance <= DIST_MAX:
-            tone(int(map_val(distance, DIST_MIN, DIST_MAX, FREQ_MIN, FREQ_MAX)), int(0))
+        if DIST_MIN <= distance <= DIST_MAX:
+            frequence = map_val(distance, DIST_MIN, DIST_MAX, FREQ_MIN, FREQ_MAX)
+            tone(int(frequence), int(0))
         else:
             no_tone()
         utime.sleep_ms(30)
