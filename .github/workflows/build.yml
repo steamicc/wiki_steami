@@ -85,6 +85,10 @@ jobs:
       - name: Lint JavaScript
         run: npm run lint:js
 
+      # Règles dans ruff.toml : erreurs réelles seulement, aucun format imposé.
+      - name: Lint Python
+        run: pipx run ruff==0.17.6 check --output-format=github .
+
       - name: Check local image and media assets
         run: npm run lint:assets
 

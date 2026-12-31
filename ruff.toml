@@ -1,0 +1,11 @@
+# Configuration de ruff (version épinglée dans .github/workflows/build.yml).
+# Erreurs réelles seulement : pas de règle de style, pas de format imposé.
+target-version = "py310"
+
+[lint]
+# F : pyflakes ; E9 : syntaxe ; B : pièges courants (bugbear).
+select = ["F", "E9", "B"]
+
+[lint.per-file-ignores]
+# Programmes tirés des blocs de l'éditeur, qui nomme toujours la variable de boucle.
+"static/blocs/*.py" = ["B007"]

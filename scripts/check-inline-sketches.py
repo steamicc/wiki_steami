@@ -52,7 +52,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from croquis_en_ligne import (
     ENTETE_SAMPLE,
-    MOTIF_ID_SAMPLE,
     blocs,
     ecritures_du_code,
     id_sample_valide,

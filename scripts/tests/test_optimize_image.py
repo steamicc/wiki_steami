@@ -216,7 +216,7 @@ class TestFichiers(unittest.TestCase):
             # Colonnes transparentes de photo() : couleur du fond.
             r, g, b = image.convert("RGB").getpixel((2, 75))
         self.assertTrue(
-            all(abs(v - c) <= 3 for v, c in zip((r, g, b), (255, 255, 252)))
+            all(abs(v - c) <= 3 for v, c in zip((r, g, b), (255, 255, 252), strict=True))
         )
 
     def test_svg_jpeg_perte_trop_forte_refusee(self):
