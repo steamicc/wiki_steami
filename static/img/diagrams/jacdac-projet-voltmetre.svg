@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 262" width="820" height="262"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">Voltmètre : du montage à la carte</title>
+  <desc id="desc">Deux bornes du montage, jusqu&#x27;à 25 V, entrent dans le module : un pont diviseur et un convertisseur mesurent la tension. Une barrière d&#x27;isolation sépare cette partie du microcontrôleur, qui envoie la valeur à la STeaMi par Jacdac.</desc>
+  <rect x="0.5" y="0.5" width="819" height="261" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="36" font-size="18" font-weight="700" fill="#1f2328">Voltmètre : du montage à la carte</text>
+  <rect x="223" y="62" width="375" height="142" rx="12" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="235" y="84" font-size="13" font-weight="700" fill="#57606a">Le module</text>
+  <rect x="24" y="104" width="140" height="84" rx="10" fill="#fff8d6" stroke="#9a6700" stroke-width="2"/>
+  <text x="94" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Montage</text>
+  <text x="94" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">deux bornes</text>
+  <text x="94" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">±25 V</text>
+  <rect x="235" y="104" width="140" height="84" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="305" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Mesure</text>
+  <text x="305" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">diviseur et</text>
+  <text x="305" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">convertisseur</text>
+  <rect x="445" y="104" width="140" height="84" rx="10" fill="#e6f4ea" stroke="#1a7f37" stroke-width="2"/>
+  <text x="515" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Programme</text>
+  <text x="515" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">microcontrôleur</text>
+  <text x="515" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">du module</text>
+  <rect x="656" y="104" width="140" height="84" rx="10" fill="#e0f2f1" stroke="#00796b" stroke-width="2"/>
+  <text x="726" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">STeaMi</text>
+  <text x="726" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">connecteur</text>
+  <text x="726" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Jacdac</text>
+  <path d="M169 146 H224" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M230 146 l-9 -5 v10 z" fill="#1f2328"/>
+  <path d="M380 146 H434" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M440 146 l-9 -5 v10 z" fill="#1f2328"/>
+  <path d="M590 146 H645" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M651 146 l-9 -5 v10 z" fill="#1f2328"/>
+  <path d="M410 68 V198" stroke="#cf222e" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <text x="24" y="238" font-size="13" fill="#cf222e">En rouge : la barrière d&#x27;isolation. Aucun fil ne relie le montage étudié à la carte.</text>
+</svg>

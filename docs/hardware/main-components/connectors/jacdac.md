@@ -51,6 +51,7 @@ Interface série pour la connexion de modules Jacdac.
 
 ## Voir aussi
 
+- [Modules Jacdac](../../modules-jacdac/index.md) : les modules pris en charge et ceux en projet
 - [Où se procurer les modules](../../ou-se-procurer.md#modules-jacdac)
 - [Voir ses modules Jacdac sur l'écran](/docs/software/blocs/parcours/jacdac) : un programme tout prêt à copier sur la carte
 - [Tous les connecteurs](./index.md)
