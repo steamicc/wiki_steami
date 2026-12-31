@@ -66,3 +66,35 @@ test('verifierEntrees : une liste vide ou absente est refusée', () => {
   assert.throws(() => verifierEntrees('photos', [], CHAMPS_PHOTO), /photos.*vide/);
   assert.throws(() => verifierEntrees('photos', undefined, CHAMPS_PHOTO), /photos.*vide/);
 });
+
+test('verifierEntrees : une carte peut fournir une liste apercus à la place de image et alt', () => {
+  const carteApercus = {
+    titre: 'Blocs',
+    texte: 'x',
+    lien: '/docs/software/blocs/',
+    apercus: [
+      { id: 'makecode', label: 'MakeCode', image: '/blocs/makecode/a.svg', alt: 'a' },
+      { id: 'vittascience', label: 'Vittascience', image: '/blocs/a.svg', alt: 'b' },
+    ],
+  };
+  assert.deepEqual(verifierEntrees('cartes', [carteApercus], CHAMPS_CARTE), [carteApercus]);
+
+  assert.throws(
+    () => verifierEntrees('cartes', [{ ...carteApercus, apercus: [] }], CHAMPS_CARTE),
+    /cartes\[0\].*apercus.*vide/,
+  );
+  assert.throws(
+    () =>
+      verifierEntrees(
+        'cartes',
+        [
+          {
+            ...carteApercus,
+            apercus: [{ id: 'makecode', label: 'MakeCode', image: 'relatif.svg', alt: 'a' }],
+          },
+        ],
+        CHAMPS_CARTE,
+      ),
+    /cartes\[0\]\.apercus\[0\].*« image ».*commencer par \//,
+  );
+});
