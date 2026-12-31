@@ -3,7 +3,12 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CodeBlock from '@theme/CodeBlock';
 import Layout from '@theme/Layout';
-import { codeMicroPython, codeArduino } from '../components/ParcoursLangages/exemples';
+import ApercuBlocs from '../components/ParcoursLangages/ApercuBlocs';
+import {
+  apercusBlocs,
+  codeMicroPython,
+  codeArduino,
+} from '../components/ParcoursLangages/exemples';
 import styles from './index.module.css';
 
 const atoutsCarte = ['Écran rond', 'Capteurs', '7 boutons', 'Bluetooth'];
@@ -31,15 +36,12 @@ const parcours = [
     titre: 'Blocs',
     niveau: 'Débutant · Collège',
     lien: '/docs/software/blocs/',
-    image: '/blocs/carte__premier-programme.svg',
-    largeur: 1002,
-    hauteur: 569,
-    alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
+    apercus: apercusBlocs,
     description:
-      'Assembler des blocs dans le navigateur sans rien installer, avec Vittascience (MicroPython) ou MakeCode (JavaScript) et leur simulateur.',
+      'Assembler des blocs dans le navigateur sans rien installer, avec MakeCode (JavaScript) ou Vittascience (MicroPython) et leur simulateur.',
     liens: [
-      { titre: 'Vittascience', lien: '/docs/software/blocs/demarrer/premier-essai' },
       { titre: 'MakeCode', lien: '/docs/software/blocs/demarrer/makecode' },
+      { titre: 'Vittascience', lien: '/docs/software/blocs/demarrer/premier-essai' },
       { titre: 'Apprendre', lien: '/docs/software/blocs/apprendre' },
     ],
   },
@@ -179,20 +181,24 @@ function CarteParcours({ item }) {
 
   return (
     <article className={styles.carteParcours}>
-      <div className={item.code ? styles.cadreCode : styles.cadreImage}>
-        {item.code ? (
-          <CodeBlock language={item.langage}>{item.code}</CodeBlock>
-        ) : (
-          <img
-            src={image}
-            width={item.largeur}
-            height={item.hauteur}
-            alt={item.alt}
-            className={styles.imageCarte}
-            loading="lazy"
-          />
-        )}
-      </div>
+      {item.apercus ? (
+        <ApercuBlocs apercus={item.apercus} />
+      ) : (
+        <div className={item.code ? styles.cadreCode : styles.cadreImage}>
+          {item.code ? (
+            <CodeBlock language={item.langage}>{item.code}</CodeBlock>
+          ) : (
+            <img
+              src={image}
+              width={item.largeur}
+              height={item.hauteur}
+              alt={item.alt}
+              className={styles.imageCarte}
+              loading="lazy"
+            />
+          )}
+        </div>
+      )}
       <Link to={item.lien} className={styles.lienCarteParcours}>
         <span className={styles.corpsParcours}>
           <span className={styles.enteteParcours}>
