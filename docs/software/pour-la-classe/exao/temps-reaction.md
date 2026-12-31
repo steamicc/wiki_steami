@@ -230,7 +230,7 @@ Les essais refusés ne sont ni enregistrés ni comptés dans la moyenne. Le fich
 
 ## Pour aller plus loin
 
-- **Attraper une règle au vol.** Un camarade tient une règle de 30 cm par le haut, le zéro entre les doigts ouverts de l'élève, puis la lâche sans prévenir. Attrapée à 20 cm, elle est tombée pendant 0,20 s environ. Pour une chute de _d_ mètres, _t_ = √(2 × _d_ / 9,81). La règle et la carte sont-elles d'accord ?
+- **Attraper un mètre au vol.** L'élève est assis, la main au bord de la table. Un camarade debout tient un mètre rigide par le haut, le zéro entre les doigts ouverts de l'élève, puis le lâche sans prévenir. Attrapé à 20 cm, il est tombé pendant 0,20 s environ ; à 50 cm, pendant 0,32 s. S'il tombe par terre, noter « manqué ». Une règle de 30 cm est trop courte : elle passe en un quart de seconde. Pour une chute de _d_ mètres, _t_ = √(2 × _d_ / 9,81). Le mètre et la carte sont-ils d'accord ?
 - **Chercher la pire distraction.** Musique, conversation, calcul mental : laquelle ralentit le plus ? Le fichier ne note que `oui` ou `non` : le copier et l'effacer avant de changer de distraction.
 - **Comparer le matin et la fin de journée**, ou la main droite et la main gauche.
 - **Passer à dix essais par série.** Au-dessus du code, cliquer sur **Ouvrir dans STeaMi Python**, puis, dans cet [éditeur en ligne](../../micropython/outils/steami-python/index.md), sur **Ouvrir dans un nouveau projet**. Donner à `ESSAIS_PAR_SERIE` la valeur 10 et [essayer sur la carte](../../micropython/outils/steami-python/carte.md#essayer). La moyenne devient-elle plus stable ?

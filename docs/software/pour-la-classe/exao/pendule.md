@@ -45,12 +45,12 @@ La masse passe **deux fois** devant le capteur par aller-retour, une fois dans c
 
 ## Le montage
 
-[![Le pendule vu de face : un support fixe, un fil d'environ un mètre, une masse avec un aimant dessous, et le Magnet Sensor posé sous le point le plus bas, relié à la carte](/img/diagrams/exao-pendule-montage.svg)](pathname:///img/diagrams/exao-pendule-montage.svg)
+[![Le pendule vu de face : un support fixe, un fil d'environ un mètre, une masse avec un aimant collé à plat dessous, et le Magnet Sensor posé sous le point le plus bas, relié à la carte](/img/diagrams/exao-pendule-montage.svg)](pathname:///img/diagrams/exao-pendule-montage.svg)
 
 <!-- EN ATTENTE : photo du montage -->
 
 1. **Attacher le fil** à un support qui ne bouge pas quand la masse se balance. Si le support tremble, la période change un peu.
-2. **Suspendre la masse**, puis coller l'aimant dessous avec de l'adhésif. Régler le fil pour avoir 1 m entre le point d'attache et le **centre** de la masse : c'est la longueur L.
+2. **Suspendre la masse**, puis coller l'aimant dessous avec de l'adhésif, bien à plat, une face vers le capteur. Régler le fil pour avoir 1 m entre le point d'attache et le **centre** de la masse : c'est la longueur L.
 3. **Brancher le Magnet Sensor** sur le connecteur Jacdac de la carte, avec son câble.
 4. **Glisser le module sous la masse au repos**, et le fixer avec de l'adhésif. L'aimant doit passer tout près, sans toucher.
 5. **Écarter les objets en fer ou en acier**, comme des ciseaux ou un pied métallique : ils attirent l'aimant et dévient le pendule.
@@ -196,7 +196,7 @@ Pour comparer chaque mesure à la loi : `=2*PI()*RACINE(D2/9,81)`.
 | Ce que montre l'écran                              | Ce qui se passe                                    | Que faire                                                                                         |
 | -------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Le compteur reste à `0/21`                         | L'aimant passe trop loin                           | Arrêter avec **A**, rapprocher le module                                                          |
-| Le compteur avance de deux, ou un passage sur deux | Des passages sont comptés en double, ou manqués    | Changer la distance, ou retourner l'aimant                                                        |
+| Le compteur avance de deux, ou un passage sur deux | Des passages sont comptés en double, ou manqués    | Vérifier que l'aimant est collé bien à plat, une face vers le capteur, puis changer la distance   |
 | « Passage manqué »                                 | Un passage a été oublié ou compté deux fois        | Régler la distance, puis recommencer la série                                                     |
 | « Série annulée »                                  | Aucun passage pendant 5 secondes                   | Le pendule s'est arrêté, ou s'est mis à tourner : le relancer                                     |
 | « Capteur absent »                                 | Le module est débranché                            | Le rebrancher : la série repart seule de zéro                                                     |
