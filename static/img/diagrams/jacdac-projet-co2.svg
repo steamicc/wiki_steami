@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 262" width="820" height="262"
+     role="img" aria-labelledby="titre desc"
+     font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+  <title id="titre">CO₂ : de l&#x27;air à la carte</title>
+  <desc id="desc">L&#x27;air de la pièce atteint un capteur optique SCD41, lu par le microcontrôleur du module, qui envoie la valeur en ppm à la STeaMi par Jacdac. Une réserve d&#x27;énergie dans le module fournit les pointes de courant du capteur.</desc>
+  <rect x="0.5" y="0.5" width="819" height="261" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="24" y="36" font-size="18" font-weight="700" fill="#1f2328">CO₂ : de l&#x27;air à la carte</text>
+  <rect x="223" y="62" width="375" height="142" rx="12" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="235" y="84" font-size="13" font-weight="700" fill="#57606a">Le module</text>
+  <rect x="24" y="104" width="140" height="84" rx="10" fill="#fff8d6" stroke="#9a6700" stroke-width="2"/>
+  <text x="94" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Air</text>
+  <text x="94" y="162" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">de la pièce</text>
+  <rect x="235" y="104" width="140" height="84" rx="10" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="305" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Capteur</text>
+  <text x="305" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">SCD41,</text>
+  <text x="305" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">optique</text>
+  <rect x="445" y="104" width="140" height="84" rx="10" fill="#e6f4ea" stroke="#1a7f37" stroke-width="2"/>
+  <text x="515" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">Programme</text>
+  <text x="515" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">microcontrôleur</text>
+  <text x="515" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">du module</text>
+  <rect x="656" y="104" width="140" height="84" rx="10" fill="#e0f2f1" stroke="#00796b" stroke-width="2"/>
+  <text x="726" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#1f2328">STeaMi</text>
+  <text x="726" y="154" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">connecteur</text>
+  <text x="726" y="174" text-anchor="middle" font-size="13" font-weight="400" fill="#57606a">Jacdac</text>
+  <path d="M169 146 H224" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M230 146 l-9 -5 v10 z" fill="#1f2328"/>
+  <path d="M380 146 H434" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M440 146 l-9 -5 v10 z" fill="#1f2328"/>
+  <path d="M590 146 H645" fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M651 146 l-9 -5 v10 z" fill="#1f2328"/>
+  <text x="24" y="238" font-size="13" fill="#57606a">Une réserve d&#x27;énergie, dans le module, fournit les pointes de courant du capteur.</text>
+</svg>
