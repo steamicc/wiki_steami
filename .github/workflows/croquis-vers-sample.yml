@@ -87,6 +87,7 @@ jobs:
     # le robot ne pousse que des pages fusionnées.
     if: github.repository == 'steamicc/wiki_steami' && (github.ref == 'refs/heads/main' || inputs.essai)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       SAMPLE: arduino-steami-sample
       DEPOT_SAMPLE: steamicc/arduino-steami-sample

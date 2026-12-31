@@ -8,6 +8,9 @@ on:
   pull_request:
     types: [opened]
 
+permissions:
+  contents: read
+
 jobs:
   run:
     # Les exécutions déclenchées par Dependabot ou par une PR de fork n'ont qu'un
@@ -17,6 +20,7 @@ jobs:
       (github.event_name == 'issues' ||
        github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       issues: write
       pull-requests: write
