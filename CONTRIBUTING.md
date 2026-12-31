@@ -110,11 +110,12 @@ chore: remove old requirements section
    npm run format:check
    npm run lint:md
    npm run lint:js
+   pipx run ruff==0.17.6 check .  # si un script Python change
    npm run build
    ```
 
 5. **Ouvrir une Pull Request** avec une description du changement
-6. **Attendre la CI** : commitlint (commits et titre de la PR) + taille des fichiers + format + lint:md + lint:js + build + broken links check
+6. **Attendre la CI** : commitlint (commits et titre de la PR) + taille des fichiers + format + lint:md + lint:js + ruff + build + broken links check
 7. **Merge** : squash merge sur main (historique linéaire), une fois la PR relue et la CI verte ; aucune approbation n'est exigée
 
 ## Rendre un programme MicroPython exécutable
