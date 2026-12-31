@@ -20,7 +20,7 @@ Sur cette page :
 
 <Vittascience>
 
-Les blocs qui dessinent (**[Écran] dessiner un cercle …**, **[Écran] afficher le titre …**, **[Écran] afficher le texte …**…) préparent l'image en mémoire. **[Écran] actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **[Écran] effacer l'écran**, **[Écran] définir le fond en …**, **[Écran] contrôler le pixel …** et **[Écran] faire défiler le texte …**.
+Les blocs qui dessinent (**dessiner un cercle …**, **afficher le titre …**, **afficher le texte …**…) préparent l'image en mémoire. **actualiser l'écran** l'envoie à l'écran. Un programme qui dessine se termine donc toujours par ce bloc. Quelques blocs l'appellent d'eux-mêmes : **effacer l'écran**, **remplir l'écran en …** (noir ou blanc), **contrôler le pixel …** et **faire défiler le texte …**.
 
 </Vittascience>
 
@@ -54,8 +54,8 @@ L'écran démarre au premier bloc d'écran. S'il ne répond pas, la bibliothèqu
 
 <Vittascience>
 
-- Il manque **[Écran] actualiser l'écran** après les blocs qui dessinent.
-- Dans **Répéter indéfiniment**, il manque **[Écran] effacer l'écran** en début de boucle : le nouveau dessin se superpose à l'ancien, et des chiffres se mélangent.
+- Il manque **actualiser l'écran** après les blocs qui dessinent.
+- Dans **Répéter indéfiniment**, il manque **effacer l'écran** en début de boucle : le nouveau dessin se superpose à l'ancien, et des chiffres se mélangent.
 
 </Vittascience>
 
@@ -70,7 +70,7 @@ L'écran démarre au premier bloc d'écran. S'il ne répond pas, la bibliothèqu
 
 <Vittascience>
 
-**[Écran] actualiser l'écran** envoie toute l'image à l'écran, même si un seul point a changé. Dans **Répéter indéfiniment**, le plus simple est de refaire toute l'image à chaque tour : **[Écran] effacer l'écran**, les blocs de dessin, puis **[Écran] actualiser l'écran**, comme dans les programmes de cette catégorie.
+**actualiser l'écran** envoie toute l'image à l'écran, même si un seul point a changé. Dans **Répéter indéfiniment**, le plus simple est de refaire toute l'image à chaque tour : **effacer l'écran**, les blocs de dessin, puis **actualiser l'écran**, comme dans les programmes de cette catégorie.
 
 </Vittascience>
 

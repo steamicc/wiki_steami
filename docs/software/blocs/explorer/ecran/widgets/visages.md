@@ -10,7 +10,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 <Vittascience>
 
-Le bloc **[Écran] afficher le visage …** a seize choix : treize visages (content, triste, surpris, endormi, en colère, amoureux, neutre, clin d'œil, rieur, langue tirée, perplexe, lunettes de soleil et tête de mort) et trois signes (coche, croix et cœur). La taille est **grand**, ou **petit** pour laisser la place à un titre et à un sous-titre.
+Le bloc **afficher le visage …** a seize choix : treize visages (content, triste, surpris, endormi, en colère, amoureux, neutre, clin d'œil, rieur, langue tirée, perplexe, lunettes de soleil et tête de mort) et trois signes (coche, croix et cœur). Le bouton **+** du bloc montre la taille et la couleur. La taille est **grand**, ou **petit** pour laisser la place à un titre et à un sous-titre.
 
 </Vittascience>
 
@@ -39,7 +39,7 @@ Le bloc **afficher le visage …** a seize choix : treize visages (content, tris
 
 <Vittascience>
 
-Le bloc **[Écran] afficher le dessin …** affiche un dessin personnel de 8 × 8 pixels, à modifier d'un clic sur le dessin.
+Le bloc **afficher le dessin …** affiche un dessin personnel de 8 × 8 pixels, à modifier d'un clic sur le dessin.
 
 </Vittascience>
 

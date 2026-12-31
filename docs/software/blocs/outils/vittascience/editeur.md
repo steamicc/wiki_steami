@@ -50,11 +50,11 @@ Le champ **Rechercher**, en haut de la boîte à outils, filtre les palettes : i
 
 Le programme du [premier essai](../../demarrer/premier-essai.md) s'assemble en trois étapes, dans **Répéter indéfiniment**.
 
-**1. Effacer et écrire un titre.** Glisser **[Écran] effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **[Écran] afficher le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
+**1. Effacer et écrire un titre.** Glisser **effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **afficher le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
 
 ![Étape 1 : répéter indéfiniment effacer l'écran, afficher le titre Bonjour en blanc](/img/software/blocs/construire-1.svg)
 
-**2. Afficher la température.** Ajouter **[Écran] afficher la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **[BME280] humidité** (Capteurs › STeaMi) dans le trou de l'arrondi, et choisir **température** dans son menu. Écrire « °C » dans l'entrée **unité**. L'entrée **nom** reste vide : rien ne s'écrit au-dessus de la valeur. La position reste au centre et la couleur, blanche. Finir par **[Écran] actualiser l'écran**, sans quoi rien n'apparaît.
+**2. Afficher la température.** Ajouter **afficher la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **[BME280] humidité** (Capteurs › STeaMi) dans le trou de l'arrondi, et choisir **température** dans son menu. Écrire « °C » dans l'entrée **unité**. Le bouton **+** du bloc montre d'autres réglages, comme la position et la couleur : ils ne servent pas ici. Finir par **actualiser l'écran**, sans quoi rien n'apparaît.
 
 ![Étape 2 : on ajoute afficher la valeur arrondie de la température avec 1 décimale, unité °C, nom vide, position centre, couleur blanche, puis actualiser l'écran](/img/software/blocs/construire-2.svg)
 

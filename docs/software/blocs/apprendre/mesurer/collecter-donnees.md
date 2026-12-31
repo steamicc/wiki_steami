@@ -83,7 +83,7 @@ La carte chauffe : sur la V1c, la température lue dépasse celle de l'air d'env
 
 **Défi** : tracer sur l'écran la courbe des 20 dernières températures.
 
-Le bloc <Selon vittascience="[Écran] afficher le graphique de la liste" makecode="afficher le graphique de … de … à …" /> trace la courbe d'une liste de valeurs (voir [Graphe](/docs/software/blocs/explorer/ecran/widgets/graphe)).
+Le bloc **afficher le graphique de … de … à …** trace la courbe d'une liste de valeurs (voir [Graphe](/docs/software/blocs/explorer/ecran/widgets/graphe)).
 
 La page [Fichier du disque USB](/docs/software/blocs/explorer/fichiers/disque-usb) détaille le fonctionnement du fichier.
 

@@ -23,4 +23,4 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-Le cercle, le rectangle et le triangle ont le choix **vide** ou **plein**. D'autres blocs dessinent un arc (<Selon vittascience="[Écran] dessiner un arc …" makecode="dessiner un arc …" />) et allument un pixel (<Selon vittascience="[Écran] allumer le pixel …" makecode="allumer le point …" />).
+Le cercle, le rectangle et le triangle ont le choix **vide** ou **plein**. D'autres blocs dessinent un arc (**dessiner un arc …**) et allument un pixel (**allumer le point …**).

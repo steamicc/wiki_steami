@@ -18,7 +18,7 @@ L'écran compte 128 unités de large : 8 cases de 16 le remplissent.
 
 <Vittascience>
 
-Les blocs **compter avec** vont de 0 à 8, mais s'arrêtent juste avant 8 : `ligne` et `colonne` prennent les valeurs 0 à 7. **[Écran] actualiser l'écran** est après les deux boucles : le damier apparaît d'un coup.
+Les blocs **compter avec** vont de 0 à 8, mais s'arrêtent juste avant 8 : `ligne` et `colonne` prennent les valeurs 0 à 7. **actualiser l'écran** est après les deux boucles : le damier apparaît d'un coup.
 
 </Vittascience>
 

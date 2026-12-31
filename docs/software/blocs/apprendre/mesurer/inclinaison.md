@@ -53,7 +53,7 @@ La carte ne mesure qu'à chaque tour de boucle, soit moins de 5 fois par seconde
 
 **Défi** : fabriquer un niveau à bulle. Une barre se remplit selon l'axe Y : à moitié quand la carte est à plat, davantage quand elle penche à droite, moins quand elle penche à gauche.
 
-Le bloc <Selon vittascience="[Écran] afficher la barre valeur … max …" makecode="afficher la barre … sur …" />, avec 100 comme maximum, dessine une barre remplie selon une valeur de 0 à 100. Le calcul (accélération Y + 1) × 50 donne cette valeur.
+Le bloc **afficher la barre … sur …**, avec 100 comme maximum, dessine une barre remplie selon une valeur de 0 à 100. Le calcul (accélération Y + 1) × 50 donne cette valeur.
 
 La page [Mouvement](/docs/software/blocs/explorer/mouvement) présente aussi le gyroscope et la boussole.
 

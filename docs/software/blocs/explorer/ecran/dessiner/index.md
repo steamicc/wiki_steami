@@ -24,7 +24,7 @@ Les positions et les tailles se donnent dans un repère de 128 × 128, quelle qu
 
 <Vittascience>
 
-Les blocs de formes et **[Écran] allumer le pixel …** ont un choix **unité** : **128 x 128**, le repère ci-dessus, ou **pixels**, les vrais pixels de l'écran. Le bloc **[Écran] afficher le texte … au pixel x … y …** travaille lui aussi en vrais pixels, et **[Écran] convertir … en pixels** change une longueur du repère de 128 en pixels de l'écran.
+Les blocs de formes et **allumer le point …** ont un choix **unité**, que montre le bouton **+** du bloc : **128 x 128**, le repère ci-dessus, ou **pixels**, les vrais pixels de l'écran. Le bloc **afficher le texte … au pixel x … y …** travaille lui aussi en vrais pixels, et **convertir … en pixels** change une longueur du repère de 128 en pixels de l'écran.
 
 </Vittascience>
 
