@@ -52,11 +52,11 @@ Le programme du [premier essai](../../demarrer/premier-essai.md) s'assemble en t
 
 **1. Effacer et écrire un titre.** Glisser **effacer l'écran** (Affichage › STeaMi) dans **Répéter indéfiniment**, puis **afficher le titre** dessous. Cliquer dans le texte du titre pour écrire « Bonjour ».
 
-![Étape 1 : répéter indéfiniment effacer l'écran, afficher le titre Bonjour en blanc](/img/software/blocs/construire-1.svg)
+![Étape 1 : répéter indéfiniment effacer l'écran, afficher le titre Bonjour](/img/software/blocs/construire-1.svg)
 
 **2. Afficher la température.** Ajouter **afficher la valeur** (Affichage › STeaMi). Glisser **arrondir … avec … décimale(s)** (Math › Arrondis) dans son premier trou, puis **[BME280] humidité** (Capteurs › STeaMi) dans le trou de l'arrondi, et choisir **température** dans son menu. Écrire « °C » dans l'entrée **unité**. Le bouton **+** du bloc montre d'autres réglages, comme la position et la couleur : ils ne servent pas ici. Finir par **actualiser l'écran**, sans quoi rien n'apparaît.
 
-![Étape 2 : on ajoute afficher la valeur arrondie de la température avec 1 décimale, unité °C, nom vide, position centre, couleur blanche, puis actualiser l'écran](/img/software/blocs/construire-2.svg)
+![Étape 2 : on ajoute afficher la valeur arrondie de la température avec 1 décimale, unité °C, puis actualiser l'écran](/img/software/blocs/construire-2.svg)
 
 **3. Écrire dans la console et attendre.** Ajouter **écrire dans la console** (Communication › Connexion série) avec un second bloc **[BME280] température**, puis **attendre 1 seconde(s)** (Entrées/Sorties › Temps).
 
@@ -72,12 +72,13 @@ Le programme est prêt : **Téléverser** l'envoie à la carte (voir [Télévers
 
 Un clic droit sur un bloc ouvre son menu :
 
-![Le menu d'un bloc après un clic droit : Dupliquer, Ajouter un commentaire, Réduire le bloc, Désactiver le bloc, Supprimer 2 blocs, Aide et Copier dans le sac à dos](/img/software/blocs/outils-menu-bloc.webp)
+![Le menu d'un bloc après un clic droit : Dupliquer, Ajouter un commentaire, Entrées externes, Réduire le bloc, Désactiver le bloc, Supprimer 3 blocs, Aide et Copier dans le sac à dos](/img/software/blocs/outils-menu-bloc.webp)
 
 | Entrée                       | Ce qu'elle fait                                                                                 |
 | ---------------------------- | ----------------------------------------------------------------------------------------------- |
 | **Dupliquer**                | crée une copie du bloc, avec les blocs qu'il contient                                           |
 | **Ajouter un commentaire**   | attache une note au bloc, pour expliquer le programme                                           |
+| **Entrées externes**         | range les réglages du bloc sur plusieurs lignes ; **Entrées en ligne** les remet côte à côte    |
 | **Réduire le bloc**          | replie le bloc sur une ligne, pour gagner de la place                                           |
 | **Désactiver le bloc**       | garde le bloc sans l'exécuter, le temps d'un essai                                              |
 | **Supprimer**                | supprime le bloc et ceux qu'il contient                                                         |
