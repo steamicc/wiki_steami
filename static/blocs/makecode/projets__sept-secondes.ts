@@ -1,6 +1,7 @@
 let debut = 0
 let duree = 0
 let ecart = 0
+screen.setDecimals(2)
 screen.clear()
 screen.title("7 secondes")
 screen.text("A : partir", ScreenPlace.Center)
