@@ -115,7 +115,7 @@ chore: remove old requirements section
    ```
 
 5. **Ouvrir une Pull Request** avec une description du changement
-6. **Attendre la CI** : `ci-ok` (jobs `lint`, `check-commit-messages`, `tests` et `build`) et `pr-title` (titre de la PR)
+6. **Attendre la CI** : `ci-ok` (jobs `lint`, `tests` et `build`), `check-commit-messages` (branche et commits) et `pr-title` (titre de la PR)
 7. **Merge** : squash merge sur main (historique linéaire), une fois la PR relue et la CI verte ; aucune approbation n'est exigée
 
 ## Rendre un programme MicroPython exécutable

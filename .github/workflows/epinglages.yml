@@ -1,5 +1,5 @@
 # Épingle les nouvelles versions amont, toutes dans une seule PR (branche chore/epinglages),
-# fusionnée dès que `ci-ok` et `pr-title` sont verts. Si elle est rouge, le moteur la refait avec moins de versions
+# fusionnée dès que `ci-ok`, `check-commit-messages` et `pr-title` sont verts. Si elle est rouge, le moteur la refait avec moins de versions
 # jusqu'à isoler celle qui casse : cette version reste bloquée par une issue `epinglage-bloque`, et
 # les autres passent. Fonctionnement : https://github.com/steamicc/epinglages
 #
@@ -12,7 +12,7 @@
 #
 # Prérequis : secrets RELEASE_APP_ID et RELEASE_APP_SECRET, App installée sur ce dépôt (Actions,
 # Contents, Issues et Pull requests en écriture), fusion automatique autorisée, et
-# ruleset de main qui exige `ci-ok` et `pr-title` sans que l'App puisse le contourner.
+# ruleset de main qui exige `ci-ok`, `check-commit-messages` et `pr-title` sans que l'App puisse le contourner.
 name: Épinglages
 
 on:
