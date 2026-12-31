@@ -55,6 +55,7 @@ jobs:
     # Ne pas tourner dans les forks.
     if: github.repository == 'steamicc/wiki_steami'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       # Vérifiés d'emblée : inutile de régénérer si la PR ne peut pas être ouverte.
       - name: Vérifie les secrets de la GitHub App
