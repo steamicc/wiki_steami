@@ -12,7 +12,7 @@ Un module de tests des moteurs, des mouvements, des LED, du servomoteur, des cap
 
 ```bash
 cd examples/activites/robot-ks4034f-complete
-mpremote mount . repl
+mpremote soft-reset mount . repl
 ```
 
 Puis, au REPL :

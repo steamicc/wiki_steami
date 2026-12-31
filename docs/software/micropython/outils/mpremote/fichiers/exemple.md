@@ -40,14 +40,14 @@ Chaque exemple est un dossier autonome, dans `examples/<thème>/<exemple>/`, qui
 
 ```bash
 cd micropython-steami-sample/examples/activites/battery-screen
-mpremote mount . repl
+mpremote soft-reset mount . repl
 ```
 
 ```text
 >>> import main
 ```
 
-Ctrl-C arrête l'exemple, Ctrl-] quitte mpremote (voir [Un programme sans fin avec mount](/docs/software/micropython/outils/mpremote/commandes#un-programme-sans-fin-avec-mount)). Un exemple qui se termine seul se lance aussi d'une commande : `mpremote mount . run main.py`.
+Ctrl-C arrête l'exemple, Ctrl-] quitte mpremote (voir [Un programme sans fin avec mount](/docs/software/micropython/outils/mpremote/commandes#un-programme-sans-fin-avec-mount)). Un exemple qui se termine seul se lance aussi d'une commande : `mpremote soft-reset mount . run main.py`.
 
 Pour installer un tel exemple sur la carte, copier `main.py` **et** ses modules (voir [Installer sur la carte](/docs/software/micropython/outils/mpremote/fichiers/projet#installer-sur-la-carte)).
 

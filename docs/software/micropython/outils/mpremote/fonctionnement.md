@@ -17,9 +17,9 @@ Le port n'accepte qu'un programme à la fois. Avant d'utiliser mpremote, fermer 
 
 ## Ce que mpremote fait au programme de la carte
 
-[![Ce que mpremote fait au programme de la carte : main.py tourne, lancé à la mise sous tension ; à la première commande, mpremote l'interrompt comme Ctrl-C, puis redémarre MicroPython à chaud ; il exécute ses commandes sans relancer main.py ; à la fin, la carte attend dans la console, sans programme. Le bouton Reset ou mpremote reset relancent main.py. mpremote repl, seul, n'interrompt rien : il affiche ce que le programme écrit](/img/diagrams/mpremote-connexion.svg)](pathname:///img/diagrams/mpremote-connexion.svg)
+[![Ce que mpremote fait au programme de la carte : main.py tourne, lancé à la mise sous tension ; à la première commande, mpremote l'interrompt comme Ctrl-C, et la carte garde ses variables et ses modules, que soft-reset efface ; il exécute ses commandes sans relancer main.py ; à la fin, la carte attend dans la console, sans programme. Le bouton Reset ou mpremote reset relancent main.py. mpremote repl, seul, n'interrompt rien : il affiche ce que le programme écrit](/img/diagrams/mpremote-connexion.svg)](pathname:///img/diagrams/mpremote-connexion.svg)
 
-Avant sa première commande, mpremote **interrompt le programme** qui tourne sur la carte, son `main.py` par exemple, puis **redémarre MicroPython à chaud** : les variables et les objets du programme précédent disparaissent, comme les fichiers ouverts. Ce redémarrage ne relance pas `main.py`. Quand mpremote a fini, la carte reste dans sa console, sans programme : appuyer sur **Reset**, ou lancer `mpremote reset`, pour que `main.py` reparte.
+Avant sa première commande, mpremote **interrompt le programme** qui tourne sur la carte, son `main.py` par exemple. **La mémoire n'est pas effacée** : les variables et les modules importés restent d'une commande à l'autre. Pour repartir de zéro, commencer la commande par `soft-reset`, qui redémarre MicroPython à chaud sans relancer `main.py` (voir [Repartir d'un état propre](./commandes.md#repartir-dun-état-propre)). Quand mpremote a fini, la carte reste dans sa console, sans programme : appuyer sur **Reset**, ou lancer `mpremote reset`, pour que `main.py` reparte.
 
 `mpremote repl` fait exception : il ouvre la console sans rien interrompre, et affiche ce que le programme en cours écrit avec `print()`.
 

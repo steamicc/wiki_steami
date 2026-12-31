@@ -43,7 +43,7 @@ Selon la commande, la carte reçoit un fichier, voit tout le dossier ou le garde
 `mpremote run main.py` échouerait sur `ImportError: no module named 'mesure'` : `run` n'envoie que `main.py`, et `mesure.py` reste sur l'ordinateur. `mount` prête le dossier entier à la carte :
 
 ```bash
-mpremote mount . run main.py
+mpremote soft-reset mount . run main.py
 ```
 
 ```text
@@ -53,9 +53,9 @@ Température moyenne : 22.07 °C
 Température moyenne : 22.07 °C
 ```
 
-La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer : rien n'est copié, rien ne s'accumule sur la carte.
+La carte voit le dossier sous le nom `/remote` et y trouve `mesure.py`. Modifier un des deux fichiers, enregistrer, relancer : `soft-reset` les fait relire, rien n'est copié, rien ne s'accumule sur la carte.
 
-Ce programme tourne sans fin : ne pas l'arrêter par Ctrl-C, qui bloquerait mpremote. Le lancer plutôt depuis la console, `mpremote mount . repl` puis `import main`, où Ctrl-C l'arrête et Ctrl-] quitte (voir [Un programme sans fin avec mount](/docs/software/micropython/outils/mpremote/commandes#un-programme-sans-fin-avec-mount)). `mpremote tree` montre ensuite que rien n'a été copié :
+Ce programme tourne sans fin : ne pas l'arrêter par Ctrl-C, qui bloquerait mpremote. Le lancer plutôt depuis la console, `mpremote soft-reset mount . repl` puis `import main`, où Ctrl-C l'arrête et Ctrl-] quitte (voir [Un programme sans fin avec mount](/docs/software/micropython/outils/mpremote/commandes#un-programme-sans-fin-avec-mount)). `mpremote tree` montre ensuite que rien n'a été copié :
 
 ![Dans un terminal : mpremote mount . repl, import main, quatre lignes Température moyenne, l'arrêt par Ctrl-C, puis mpremote tree, qui ne montre que boot.py dans /flash](/img/software/mpremote/mount.webp)
 

@@ -58,7 +58,7 @@ Le menu principal d'abord : une barre et une flèche montrent la rubrique choisi
 ## Comprendre le programme
 
 - **Pourquoi plusieurs fichiers ?** Le programme est long : chaque rubrique a le sien, `led.py`, `button.py`, `buzzer.py`, `sensors.py`… Le fichier ci-dessus, `main.py`, affiche le menu et les appelle.
-- **Comment le lancer ?** Les dix fichiers sont trop gros pour le bouton **Essayer sur la carte**. Depuis le dossier de l'exemple, lancer `mpremote mount . repl`, puis `import main` (voir [Lancer un programme depuis l'ordinateur](/docs/software/micropython/projets#lancer-un-programme)). Pour les garder sur la carte : `mpremote cp *.py :`.
+- **Comment le lancer ?** Les dix fichiers sont trop gros pour le bouton **Essayer sur la carte**. Depuis le dossier de l'exemple, lancer `mpremote soft-reset mount . repl`, puis `import main` (voir [Lancer un programme depuis l'ordinateur](/docs/software/micropython/projets#lancer-un-programme)). Pour les garder sur la carte : `mpremote cp *.py :`.
 - **À quoi correspond ÉMETTRE ?** Au projet [Réseau de cartes qui partagent leur distance](/docs/software/micropython/projets/plusieurs/ble-steami-adv), où chaque carte annonce ce qu'elle mesure. L'autre carte peut exécuter cette démo ou ce projet, en MicroPython ou en Arduino.
 
 **Dossier** : <LienSample id="activites/demo" />.

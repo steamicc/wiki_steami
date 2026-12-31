@@ -101,7 +101,7 @@ Chaque exemple est un dossier autonome, qui contient tous les modules dont il a 
 
 ```bash
 cd examples/activites/snake
-mpremote mount . repl
+mpremote soft-reset mount . repl
 ```
 
 ```text
