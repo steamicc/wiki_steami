@@ -23,17 +23,17 @@ lien: '/docs/premiers-pas#choisir-un-premier-essai',
 {
 titre: 'Lancer le premier programme',
 texte: 'Brancher la carte en USB et afficher la température à l’écran en cinq minutes.',
-lien: '/docs/software/blocs/demarrer/premier-essai',
+lien: '/docs/software/blocs/demarrer',
 },
 ];
 
 export const parcoursEssai = [
 {
-titre: 'Blocs avec Vittascience',
+titre: 'Blocs',
 niveau: 'Débutant · Collège',
 texte:
-'Pour débuter sans rien installer : assembler des blocs dans le navigateur, tester dans le simulateur et voir le code Python à côté.',
-lien: '/docs/software/blocs/demarrer/premier-essai',
+'Pour débuter sans rien installer : assembler des blocs dans le navigateur avec Vittascience (MicroPython) ou MakeCode (JavaScript) et tester dans le simulateur.',
+lien: '/docs/software/blocs/demarrer',
 image: '/blocs/carte__premier-programme.svg',
 alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
 },
@@ -94,7 +94,7 @@ En cinq minutes, la carte STeaMi s'allume et exécute un premier programme qui m
 
 :::tip Pas de carte sous la main ?
 
-Le [simulateur de Vittascience](./software/blocs/outils/vittascience/simulateur.md) permet d'assembler et d'exécuter un programme en blocs sur une carte STeaMi virtuelle, dans n'importe quel navigateur.
+Les simulateurs de [Vittascience](./software/blocs/outils/vittascience/simulateur.md) et de [MakeCode](./software/blocs/outils/makecode/simulateur.md) permettent d'assembler et d'exécuter un programme en blocs sur une carte STeaMi virtuelle, dans n'importe quel navigateur.
 
 :::
 
@@ -118,7 +118,7 @@ Les trois parcours ci-dessous réalisent la même première expérience : lire l
 
 <ParcoursLangages parcours={parcoursEssai} />
 
-- [**Blocs**](./software/blocs/demarrer/premier-essai.md) : navigateur (`vittascience.steami.cc` ou `makecode.steami.cc`), aucune installation. Idéal pour le collège, la découverte et les ateliers.
+- [**Blocs**](./software/blocs/demarrer/index.md) : navigateur ([Vittascience](./software/blocs/demarrer/premier-essai.md) ou [MakeCode](./software/blocs/demarrer/makecode.md)), aucune installation. Idéal pour le collège, la découverte et les ateliers.
 - [**MicroPython**](./software/micropython/demarrer/premier-essai.md) : navigateur (bouton **Essayer sur la carte**), aucune installation. Idéal pour le lycée, l'initiation à Python et l'ExAO.
 - [**Arduino (C++)**](./software/arduino/demarrer/premier-essai.md) : navigateur, Arduino IDE ou PlatformIO, aucune installation pour le premier essai. Idéal pour les projets avancés, les makers et le C++.
 
@@ -131,10 +131,10 @@ largeur={265}
 
 >
 
-    <p>Le <Link to="/docs/software/blocs/outils/vittascience/simulateur">simulateur de Vittascience</Link> exécute le programme directement dans le navigateur sur une carte dessinée à l'écran. Il fonctionne dans tous les navigateurs et permet de préparer une séance en classe ou de vérifier un programme avant de brancher la carte.</p>
+    <p>Les simulateurs de <Link to="/docs/software/blocs/outils/vittascience/simulateur">Vittascience</Link> et de <Link to="/docs/software/blocs/outils/makecode/simulateur">MakeCode</Link> exécutent le programme directement dans le navigateur sur une carte dessinée à l'écran. Ils fonctionnent dans tous les navigateurs et permettent de préparer une séance en classe ou de vérifier un programme avant de brancher la carte.</p>
 
     <ul>
-      <li><strong>Tester immédiatement</strong> : choisir sa révision de carte (V1c par défaut) et lancer le programme en un clic.</li>
+      <li><strong>Tester immédiatement</strong> : lancer le programme sur la carte simulée en un clic (et choisir la révision de carte dans Vittascience).</li>
       <li><strong>Faire varier les capteurs</strong> : déplacer le curseur de température, d'humidité, de distance ou de son pour observer la réaction de l'écran.</li>
       <li><strong>Avancer pas à pas</strong> : suivre quel bloc s'exécute et inspecter la valeur des variables.</li>
     </ul>
