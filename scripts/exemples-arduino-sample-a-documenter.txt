@@ -33,3 +33,4 @@ inovmicro/t06-bases-micropython
 exao/arrosage
 inovmicro/i16-station-collectrice
 inovmicro/i16-station-emettrice
+communication/fizziq
