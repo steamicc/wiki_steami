@@ -128,8 +128,20 @@ Les trois parcours ci-dessous réalisent la même première expérience : lire l
 ## Essayer sans carte {#essayer-sans-carte}
 
 <FigureCote
-image="/img/software/blocs/simulateur-carte-virtuelle.webp"
-alt="La carte STeaMi virtuelle du simulateur Vittascience, avec « Bonjour 20 °C » sur l'écran rond"
+apercus={[
+{
+id: 'makecode',
+label: 'MakeCode',
+image: '/img/software/makecode/simulateur.webp',
+alt: "La carte STeaMi simulée dans MakeCode affichant Météo et 22 °C, avec les curseurs de capteurs dessous",
+},
+{
+id: 'vittascience',
+label: 'Vittascience',
+image: '/img/software/blocs/simulateur-carte-virtuelle.webp',
+alt: "La carte STeaMi virtuelle du simulateur Vittascience, avec « Bonjour 20 °C » sur l'écran rond",
+},
+]}
 largeur={265}
 
 >

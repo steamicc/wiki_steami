@@ -27,12 +27,29 @@ export const codeJaugeArduino = `void loop() {
 export const parcoursJauge = [
 {
 titre: 'En blocs',
-niveau: 'Vittascience',
-texte: "Le programme en blocs, à essayer sur la carte ou à ouvrir dans l'éditeur Vittascience.",
+niveau: 'MakeCode · Vittascience',
+texte: "Le programme en blocs, à essayer sur la carte ou à ouvrir dans MakeCode ou Vittascience.",
 lien: '/docs/software/blocs/explorer/ecran/widgets/jauge',
+apercus: [
+{
+id: 'makecode',
+label: 'MakeCode',
+// cspell:disable-next-line
+image: '/blocs/makecode/ecran__jauge.svg',
+largeur: 756,
+hauteur: 283,
+alt: "Programme en blocs MakeCode : toujours effacer l'écran, dessiner une jauge de l'humidité de 0 à 100, afficher le titre Humidité et la valeur arrondie en %, attendre 1 seconde",
+},
+{
+id: 'vittascience',
+label: 'Vittascience',
 // cspell:disable-next-line
 image: '/blocs/ecran__jauge.svg',
-alt: "Programme en blocs : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde",
+largeur: 684,
+hauteur: 522,
+alt: "Programme en blocs Vittascience : répéter indéfiniment effacer l'écran, dessiner le titre Humidité, dessiner une jauge de l'humidité arrondie de 0 à 100, actualiser l'écran, attendre 1 seconde",
+},
+],
 },
 {
 titre: 'En MicroPython',

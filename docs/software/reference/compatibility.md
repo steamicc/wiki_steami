@@ -72,7 +72,7 @@ Avec les classes par fonction, un même programme tourne sans changement sur V1a
 
 ## Voir aussi
 
-- [Blocs](../blocs/index.md) : programmer la carte avec les blocs Vittascience, qui passent par la couche `steami` de MicroPython
+- [Blocs](../blocs/index.md) : programmer la carte par blocs avec MakeCode ou Vittascience
 - [MicroPython](../micropython/index.md) : bibliothèque micropython-steami-lib, intégrée au firmware
 - [Arduino](../arduino/index.md) : bibliothèque STeaMi, même API que MicroPython
 - [CODAL et MakeCode](./codal.md) : les composants gérés en C++ avec CODAL, et l'éditeur [makecode.steami.cc](https://makecode.steami.cc/)
