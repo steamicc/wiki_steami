@@ -9,8 +9,8 @@ description: 'Fiche du voltmètre Jacdac prévu pour la STeaMi : étendue de ±2
 
 Mesure la tension continue entre deux points d'un montage : pile, dipôle, panneau solaire, charge d'un condensateur.
 
-:::info En projet
-Ce module n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
+:::info Travail en cours
+Ce module est en projet : il n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
 :::
 
 [![Deux bornes du montage, jusqu'à 25 V, entrent dans le module : un pont diviseur et un convertisseur mesurent la tension. Une barrière d'isolation sépare cette partie du microcontrôleur, qui envoie la valeur à la STeaMi par Jacdac.](/img/diagrams/jacdac-projet-voltmetre.svg)](pathname:///img/diagrams/jacdac-projet-voltmetre.svg)

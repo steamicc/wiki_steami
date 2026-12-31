@@ -11,8 +11,8 @@ description: "Fiche du capteur de CO₂ Jacdac prévu pour la STeaMi : capteur S
 
 Mesure la concentration en dioxyde de carbone de l'air, en parties par million (ppm) : aération d'une salle, respiration, photosynthèse, fermentation.
 
-:::info En projet
-Ce module n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
+:::info Travail en cours
+Ce module est en projet : il n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
 :::
 
 [![L'air de la pièce atteint un capteur optique SCD41, lu par le microcontrôleur du module, qui envoie la valeur en ppm à la STeaMi par Jacdac. Une réserve d'énergie dans le module fournit les pointes de courant du capteur.](/img/diagrams/jacdac-projet-co2.svg)](pathname:///img/diagrams/jacdac-projet-co2.svg)

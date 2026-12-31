@@ -9,8 +9,8 @@ description: 'Fiche de la balance Jacdac prévue pour la STeaMi : étendue, tare
 
 Mesure la masse d'un objet posé sur un plateau : masse volumique, évaporation, croissance d'une plante, réaction chimique.
 
-:::info En projet
-Ce module n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
+:::info Travail en cours
+Ce module est en projet : il n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
 :::
 
 [![Le poids de l'objet déforme une cellule de charge sous le plateau. Un convertisseur mesure cette déformation, le microcontrôleur du module en tire une masse et l'envoie à la STeaMi par Jacdac.](/img/diagrams/jacdac-projet-balance.svg)](pathname:///img/diagrams/jacdac-projet-balance.svg)

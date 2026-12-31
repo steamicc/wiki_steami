@@ -11,8 +11,8 @@ description: 'Fiche du capteur de particules fines Jacdac prévu pour la STeaMi 
 
 Mesure les poussières en suspension dans l'air, en microgrammes par mètre cube (µg/m³) : craie, fumée, pollen, circulation routière.
 
-:::info En projet
-Ce module n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
+:::info Travail en cours
+Ce module est en projet : il n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
 :::
 
 [![Un petit ventilateur aspire l'air dans le capteur SPS30, qui compte les particules avec un laser. Le microcontrôleur du module envoie les concentrations à la STeaMi par Jacdac. Le capteur demande au moins 4,5 V : un élévateur de tension est nécessaire.](/img/diagrams/jacdac-projet-particules.svg)](pathname:///img/diagrams/jacdac-projet-particules.svg)

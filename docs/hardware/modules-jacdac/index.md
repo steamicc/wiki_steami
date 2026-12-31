@@ -29,7 +29,7 @@ Ces modules s'achètent et disposent d'un pilote. [Où se procurer le matériel]
 
 ## Modules en projet {#en-projet}
 
-Ces modules couvrent des mesures utiles en sciences qu'aucun module déjà pris en charge ne donne. **Aucun n'est encore fabriqué** : les fiches décrivent ce qui est prévu et peuvent changer.
+Ces modules couvrent des mesures utiles en sciences qu'aucun module déjà pris en charge ne donne. **C'est un travail en cours** : aucun n'est encore disponible, et les fiches décrivent ce qui est prévu. Elles peuvent changer.
 
 | Module                                         | Ce qu'il apporte                           | Étendue prévue                        |
 | ---------------------------------------------- | ------------------------------------------ | ------------------------------------- |
@@ -49,6 +49,8 @@ Un module Jacdac fonctionne entre **3,5 et 5,5 V** (norme). La carte est prévue
 Objectif proposé : moins de 30 mA en moyenne par module, sauf pour les particules fines et l'émission LoRa.
 
 ### Format
+
+Ces choix concernent les modules à fabriquer. La [liaison LoRa](./lora.md) reprend une carte du commerce, avec un câble adaptateur.
 
 - Trous de fixation au pas de 10 mm, comme le format [EC30](https://jacdac.github.io/jacdac-docs/ddk/design/ec30/) des modules Jacdac.
 - Deux connecteurs, à gauche et à droite, pour brancher les modules à la suite (proposé).

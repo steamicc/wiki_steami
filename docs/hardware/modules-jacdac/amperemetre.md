@@ -11,8 +11,8 @@ description: "Fiche de l'ampèremètre Jacdac prévu pour la STeaMi : étendue d
 
 Mesure le courant continu qui traverse un montage : lampe, moteur, panneau solaire, consommation d'une carte.
 
-:::info En projet
-Ce module n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
+:::info Travail en cours
+Ce module est en projet : il n'est pas encore fabriqué, et sa fiche peut changer. Chaque valeur porte son origine : **décidé**, **proposé** (à valider sur un prototype) ou **fabricant** (lu dans la documentation du composant ou de Jacdac).
 :::
 
 [![Le courant du montage, jusqu'à 3 A, traverse un fusible et une petite résistance de mesure ; un convertisseur lit la tension à ses bornes. Une barrière d'isolation sépare cette partie du microcontrôleur, qui envoie la valeur à la STeaMi par Jacdac.](/img/diagrams/jacdac-projet-amperemetre.svg)](pathname:///img/diagrams/jacdac-projet-amperemetre.svg)
