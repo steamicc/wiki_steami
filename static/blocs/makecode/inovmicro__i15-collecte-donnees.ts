@@ -7,8 +7,8 @@ function afficher_message(texte: string, detail: string) {
 function afficher_mesure(titre: string, temperature: number, pression: number, humidite: number) {
     screen.clear()
     screen.title(titre)
-    screen.value(temperature, "°C")
-    screen.subtitle(pression + " hPa" + extras.newLine() + humidite + " %")
+    screen.value(Math.roundDecimals(temperature, 1), "°C")
+    screen.subtitle(Math.roundDecimals(pression, 1) + " hPa" + extras.newLine() + Math.roundDecimals(humidite, 1) + " %")
 }
 let temps_s = 0
 let temperature = 0
@@ -16,6 +16,7 @@ let pression = 0
 let humidite = 0
 let ligne = ""
 let INTERVALLE_MS = 10000
+let PAUSE_MS = 20
 usbFile.setName("MESURES", "CSV")
 let disque_pret = usbFile.hasWorked()
 if (disque_pret) {
@@ -50,20 +51,18 @@ while (disque_pret) {
             afficher_message("A", "pour reprendre")
         }
     }
-    if (enregistrement) {
-        if (mesure_immediate || control.millis() - derniere_mesure >= INTERVALLE_MS) {
-            mesure_immediate = false
-            derniere_mesure = control.millis()
-            numero += 1
-            temps_s = Math.trunc((derniere_mesure - debut) / 1000)
-            temperature = Math.roundDecimals(sensors.temperature(), 1)
-            pression = Math.roundDecimals(sensors.pressure(), 1)
-            humidite = Math.roundDecimals(sensors.humidity(), 1)
-            ligne = temps_s + ";" + temperature + ";" + pression + ";" + humidite
-            usbFile.writeLine(ligne)
-            console.log(ligne)
-            afficher_mesure("Mesure " + numero, temperature, pression, humidite)
-        }
+    if (enregistrement && (mesure_immediate || control.millis() - derniere_mesure >= INTERVALLE_MS)) {
+        mesure_immediate = false
+        derniere_mesure = control.millis()
+        numero += 1
+        temps_s = Math.idiv(derniere_mesure - debut, 1000)
+        temperature = sensors.temperature()
+        pression = sensors.pressure()
+        humidite = sensors.humidity()
+        ligne = temps_s + ";" + Math.roundDecimals(temperature, 1) + ";" + Math.roundDecimals(pression, 1) + ";" + Math.roundDecimals(humidite, 1)
+        usbFile.writeLine(ligne)
+        console.log(ligne)
+        afficher_mesure("Mesure " + numero, temperature, pression, humidite)
     }
-    pause(20)
+    pause(PAUSE_MS)
 }

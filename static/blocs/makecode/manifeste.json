@@ -1,472 +1,472 @@
 {
   "programmes": {
     "activites/battery-ble-mode": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/battery-ble-scan-adv": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/battery-buzzer": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/battery-led": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/battery-screen": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/battery-temp-humidity": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/ble-beacon": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/ble-rssi-proximity": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/ble-steami-adv": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/calibration-accelerometre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/calibration-boussole": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/calibration-microphone": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/calibration-temperature": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/calibration-verifier-cap": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/clap-led": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/dino-steam": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/led-basic-toggle": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/led-blink": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/pwm-servo-sweep": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-1-peripheral-1": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-1-peripheral-2": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-1-relay": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-2-peripheral-1": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-2-peripheral-2": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-2-relay-1": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/scenario-2-relay-2": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/snake": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/sound-meter": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/tic-tac-toe": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "activites/tuner": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/booleens": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/boucle-for": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/boucle-while": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/boucles-imbriquees": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/conditions": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/et-ou-non": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/fonctions": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/fonctions-resultat": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/hasard": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/listes": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/listes-calculs": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/texte-formate": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bases/variables": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "batterie/niveau": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "boussole/cap": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "boussole/inclinee": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bq27441/battery-logger": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bq27441/low-battery-alert": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "bq27441/tamagotchi": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "carte/premier-programme": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "carte/version": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "communication/console": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "communication/radio-mesures": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "communication/radio-nombre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "communication/radio-texte": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "distance/mesure": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "distance/proximite": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/formes": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/graphe": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/jauge": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/menu": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/montre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/premier-programme": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/texte": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/titre-valeur-barre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ecran/visages": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "environnement/meteo": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "environnement/rosee": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "imp34dt05/sound-logger": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "imp34dt05/voice-activity-detector": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i01-led": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i02-premier-circuit-breadboard": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i03-boutons": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i04-capteur-lumiere": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i05-potentiometre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i06-code-morse": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i07-musique": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i08-theremine": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i09-inclinaison": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i10-texte-ecran": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i11-thermometre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i12-alarme-mouvement": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i13-servomoteur": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i14-minuteur": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/i15-collecte-donnees": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "inovmicro/t06-bases-micropython": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/appuis-boucle-lente": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/attendre-un-appui": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/clignoter-led": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/compteur-de-tapes": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/entree-analogique": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/entree-numerique": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/jouer-son": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/led": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/leds-boutons": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/lire-boutons": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/melodie": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/pads": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/pwm": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/roi-de-la-montagne": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "io/sortie-numerique": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ism330dl/falling-blocks": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ism330dl/maze-game": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "ism330dl/spirit-level": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "lis2mdl/field-logger": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "lis2mdl/metal-detector": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "lumiere/couleur": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "lumiere/gestes": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/combination-lock": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/dpad-piano": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/menu-navigation": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/morse-code": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/music-player": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/reaction-timer": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mcp23009e/simon": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "microphone/claquements": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "microphone/frequence": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "microphone/niveau": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mouvement/chute": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "mouvement/imu": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/alarme-porte": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/badge": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/bougie": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/boule-magique": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/de": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/epidemie": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/etages": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/etats-matiere": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/isolant-phonique": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/jeu-de-la-vie": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/lucioles": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/metronome": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/morse-micro": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/mot-sur-le-front": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/oeuf-cuillere": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/patate-chaude": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/pi-au-hasard": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/pierre-feuille-ciseaux": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/podometre": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/quiz-tables": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/respiration": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/sept-secondes": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/thermometre-mini-maxi": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/tir-a-la-corde": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/tortue": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/tour-de-magie": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "projets/vitesse": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "steami-board/weather-station": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "steami-screen/station-env": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "stockage/lire-configuration": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "stockage/usb": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "vl53l1x/parking-sensor": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "vl53l1x/proximity-alert": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "vl53l1x/radar-screen": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "wsen-hids/data-logger": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     },
     "wsen-hids/humidity-alert": {
-      "sample": "v1.87.8"
+      "sample": "v1.87.10"
     }
   }
 }
