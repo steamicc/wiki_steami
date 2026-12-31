@@ -28,7 +28,7 @@ function IconePlay() {
 
 const parcours = [
   {
-    titre: 'Blocs avec Vittascience',
+    titre: 'Blocs',
     niveau: 'Débutant · Collège',
     lien: '/docs/software/blocs/',
     image: '/blocs/carte__premier-programme.svg',
@@ -36,9 +36,10 @@ const parcours = [
     hauteur: 569,
     alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
     description:
-      'Assembler des blocs dans le navigateur sans rien installer, avec simulateur et code Python côte à côte.',
+      'Assembler des blocs dans le navigateur sans rien installer, avec Vittascience (MicroPython) ou MakeCode (JavaScript) et leur simulateur.',
     liens: [
-      { titre: 'Premier essai', lien: '/docs/software/blocs/demarrer/premier-essai' },
+      { titre: 'Vittascience', lien: '/docs/software/blocs/demarrer/premier-essai' },
+      { titre: 'MakeCode', lien: '/docs/software/blocs/demarrer/makecode' },
       { titre: 'Apprendre', lien: '/docs/software/blocs/apprendre' },
     ],
   },
@@ -145,10 +146,7 @@ function Presentation() {
             <span>Démarrer en 5 min</span>
             <span aria-hidden="true">→</span>
           </Link>
-          <Link
-            to="/docs/software/blocs/outils/vittascience/simulateur"
-            className={styles.boutonSecondaire}
-          >
+          <Link to="/docs/software/blocs/outils" className={styles.boutonSecondaire}>
             <IconePlay />
             <span>Essayer sans carte</span>
           </Link>
@@ -331,9 +329,10 @@ export default function Home() {
           <div className={styles.enteteSection}>
             <h2 id="choisir-programmation">Choisir comment programmer</h2>
             <p className={styles.aideSection}>
-              Pour débuter sans installation, commencez en <strong>blocs avec Vittascience</strong>{' '}
-              : le code MicroPython produit s’affiche à côté des blocs. Le même programme s’écrit
-              presque pareil dans les trois langages et tourne sur toutes les cartes :{' '}
+              Pour débuter sans installation, commencez en <strong>blocs</strong> avec{' '}
+              <strong>Vittascience</strong> (code MicroPython côte à côte) ou{' '}
+              <strong>MakeCode</strong> (code JavaScript, proche de micro:bit). Le même programme
+              s’écrit presque pareil dans les trois langages et tourne sur toutes les cartes :{' '}
               <Link to="/docs/software/un-programme">
                 un programme, toutes les cartes, tous les langages
               </Link>
