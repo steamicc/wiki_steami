@@ -37,7 +37,7 @@ Cette politique couvre le site et le code de ce dépôt : les pages (`docs/`), l
 
 - les firmwares et les bibliothèques que le site présente ou télécharge, à signaler dans leur dépôt ([steamicc/micropython-steami-lib](https://github.com/steamicc/micropython-steami-lib/security), [steamicc/arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/security), [steamicc/DAPLink](https://github.com/steamicc/DAPLink) : une vulnérabilité de ce dernier s'envoie au contact ci-dessus, pas dans une issue publique) ;
 - le matériel de la carte STeaMi ;
-- Docusaurus, l'hébergement Netlify et les autres dépendances tierces (paquets npm, Python : à signaler en amont, à leurs mainteneurs).
+- Docusaurus, l'hébergement GitHub Pages et les autres dépendances tierces (paquets npm, Python : à signaler en amont, à leurs mainteneurs).
 
 ## Sécurité automatisée
 
