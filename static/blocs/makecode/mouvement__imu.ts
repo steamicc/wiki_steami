@@ -1,3 +1,4 @@
+screen.setDecimals(2)
 forever(function () {
     screen.clear()
     screen.title("Accélération")

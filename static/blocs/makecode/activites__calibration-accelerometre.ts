@@ -2,6 +2,7 @@ let mesure = 0
 let somme = 0
 let reference = -1
 let ecart = 0
+screen.setDecimals(2)
 buttons.onEvent(BoardButton.A, ButtonEvent.Pressed, function () {
     somme = 0
     for (let count = 0; count < 50; count++) {
