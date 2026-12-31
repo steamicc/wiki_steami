@@ -193,8 +193,8 @@
   },
   "bases/boucle-for": {
     "page": "software/blocs/apprendre/bases/boucle-for.md",
-    "source": "main-vittascience.py",
-    "empreinte": "88f061c0e2a66ed7172815853857475ef6a657cd21413408bdb788c3e47511f2",
+    "source": "main.py",
+    "empreinte": "bab3ee450e02d2ca17323d4e09a35d93d15b8392526c56d340bd38d117dfb5bd",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "bases/boucle-while": {
@@ -235,8 +235,8 @@
   },
   "bases/hasard": {
     "page": "software/blocs/apprendre/bases/hasard.md",
-    "source": "main-vittascience.py",
-    "empreinte": "82b9ecade8e9cd2f9f17cbb7b744526cd1871cf7b61afdfc351bb3e65bfdb069",
+    "source": "main.py",
+    "empreinte": "9fa53d57f45ab5574e86dc8f8e03b3e7d405033c4ded6638442351338ce9112f",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "bases/listes": {
@@ -259,8 +259,8 @@
   },
   "bases/variables": {
     "page": "software/blocs/apprendre/bases/variables.md",
-    "source": "main-vittascience.py",
-    "empreinte": "0beb67853290fc905225ef7791e7593b4ef07a10ccaeb6072fd81a58b1521a25",
+    "source": "main.py",
+    "empreinte": "7c7c73575a08aa92b8d2b838fcac7beacfcfc42cb315bf76b61e0ee9713d0a00",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "batterie/niveau": {
@@ -487,14 +487,14 @@
   },
   "inovmicro/i08-theremine": {
     "page": "software/blocs/projets/musique/theremine.md",
-    "source": "main-vittascience.py",
-    "empreinte": "f6f7664690fe33c62e5f9a10ddac2abf0fe6b59fd41dbf692f32cf00e1094c9f",
+    "source": "main.py",
+    "empreinte": "176b756acd5efa1e608a0f7dfe0d6ac0d1b2c125a80391e8acfffa21ad26f45b",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "inovmicro/i09-inclinaison": {
     "page": "software/blocs/apprendre/mesurer/inclinaison.md",
-    "source": "main-vittascience.py",
-    "empreinte": "c8c76b14029bb10db24dbdb0b3fdd8a90f30ba4b3728858fd66f21ed46334a14",
+    "source": "main.py",
+    "empreinte": "fc3c30a3d22faa87ea80507eddb7e5778b7338c7a9b54a34d1cac7d7c464d11e",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "inovmicro/i10-texte-ecran": {
@@ -529,8 +529,8 @@
   },
   "inovmicro/i15-collecte-donnees": {
     "page": "software/blocs/apprendre/mesurer/collecter-donnees.md",
-    "source": "main-vittascience.py",
-    "empreinte": "d4205fb5980b64102bcfaca6d3619b6d48c77d8e76e5255476a4faba2df43d70",
+    "source": "main.py",
+    "empreinte": "11ef20527fa6dd21f12be343cfd4e108e7fbe7dd675e8301979a57443027c4b9",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "inovmicro/t06-bases-micropython": {
@@ -589,8 +589,8 @@
   },
   "io/leds-boutons": {
     "page": "software/blocs/explorer/led-boutons/boutons/allumer.md",
-    "source": "main-vittascience.py",
-    "empreinte": "a8fdd01b2bf5661555c68c623a59962c7227ca8214d536b5b3e570e6dc18453f",
+    "source": "main.py",
+    "empreinte": "8ec3bc23932a5525acf48d45cc3babaab56de1503fef99fb368b854ac5750365",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "io/lire-boutons": {
@@ -601,8 +601,8 @@
   },
   "io/melodie": {
     "page": "software/blocs/projets/musique/melodie.md",
-    "source": "main-vittascience.py",
-    "empreinte": "8a7f0809decd70d69b3318aecbf2def86776590a184a66009e092e767633f298",
+    "source": "main.py",
+    "empreinte": "72c0832a2784c775b644270c1db9fb13b96819f9d358676034eef5cfa03ae09c",
     "interfaces": "57e62e7a73d6896f882db497c28b4982c5680013"
   },
   "io/pads": {
