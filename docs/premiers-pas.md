@@ -5,7 +5,11 @@ description: Brancher la carte STeaMi, choisir comment la programmer (blocs, Mic
 
 import { AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
 import ParcoursLangages from '@site/src/components/ParcoursLangages';
-import { codeMicroPython, codeArduino } from '@site/src/components/ParcoursLangages/exemples';
+import {
+apercusBlocs,
+codeMicroPython,
+codeArduino,
+} from '@site/src/components/ParcoursLangages/exemples';
 import FigureCote from '@site/src/components/FigureCote';
 import Link from '@docusaurus/Link';
 
@@ -32,10 +36,9 @@ export const parcoursEssai = [
 titre: 'Blocs',
 niveau: 'Débutant · Collège',
 texte:
-'Pour débuter sans rien installer : assembler des blocs dans le navigateur avec Vittascience (MicroPython) ou MakeCode (JavaScript) et tester dans le simulateur.',
+'Pour débuter sans rien installer : assembler des blocs dans le navigateur avec MakeCode (JavaScript) ou Vittascience (MicroPython) et tester dans le simulateur.',
 lien: '/docs/software/blocs/demarrer',
-image: '/blocs/carte__premier-programme.svg',
-alt: 'Programme en blocs : répéter indéfiniment, effacer l’écran, dessiner le titre Bonjour, dessiner la température arrondie à une décimale en °C sans étiquette ni couleur, actualiser l’écran, écrire la température dans la console, attendre 1 seconde',
+apercus: apercusBlocs,
 },
 {
 titre: 'MicroPython',

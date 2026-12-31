@@ -26,6 +26,7 @@
 }
 
 .cadreImage,
+.cadreApercus,
 .cadreCode {
   display: flex;
   align-items: stretch;
@@ -39,9 +40,60 @@
   padding: 0.6rem;
 }
 
+.cadreApercus {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 2.35rem 0.6rem 0.6rem;
+}
+
+.basculeApercus {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.5rem;
+  display: inline-flex;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 6px;
+  background: var(--ifm-card-background-color);
+}
+
+.boutonApercu {
+  padding: 0.15rem 0.55rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ifm-color-emphasis-700);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.boutonApercu:hover {
+  color: var(--ifm-font-color-base);
+}
+
+.boutonApercu:focus-visible {
+  outline: 2px solid var(--ifm-color-primary-darkest);
+  outline-offset: 1px;
+}
+
+.boutonApercuActif,
+.boutonApercuActif:hover {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-gray-900);
+}
+
 .image {
   max-width: 100%;
   max-height: 100%;
+  height: auto;
   object-fit: contain;
 }
 
@@ -119,6 +171,7 @@
   }
 
   .cadreImage,
+  .cadreApercus,
   .cadreCode {
     height: auto;
     min-height: 11rem;
@@ -126,7 +179,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carte {
+  .carte,
+  .boutonApercu {
     transition: none;
   }
 }
