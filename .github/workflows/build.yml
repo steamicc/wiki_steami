@@ -90,26 +90,6 @@ jobs:
       - name: Version de DapLink-EasyFlash
         run: python3 scripts/check-easyflash.py
 
-  check-commit-messages:
-    name: check-commit-messages
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26.15.0
-          cache: npm
-
-      - run: npm ci
-
-      - name: Lint commit messages
-        run: npx commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
-
   # Tests qui n'ont pas besoin du site construit.
   tests:
     name: tests
@@ -291,20 +271,17 @@ jobs:
           fi
           echo "No broken links found"
 
-  # Check exigé par le ruleset de main : ne pas le renommer. Tourne toujours, car un
-  # check exigé sauté compterait comme réussi. check-commit-messages est sauté hors d'une PR.
+  # Vert si tous les autres jobs du workflow le sont. Check exigé : ne pas le renommer.
   ci-ok:
     name: ci-ok
-    needs: [lint, check-commit-messages, tests, build]
+    needs: [lint, tests, build]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Lit le résultat des autres jobs
+      - name: Lire le résultat des autres jobs
         env:
-          COMMITS_ATTENDUS: ${{ github.event_name == 'pull_request' && 'success' || 'skipped' }}
-          COMMITS: ${{ needs.check-commit-messages.result }}
-          RESULTATS: ${{ needs.lint.result }} ${{ needs.tests.result }} ${{ needs.build.result }}
+          RESULTS: ${{ toJSON(needs) }}
         run: |
-          echo "lint, tests, build : $RESULTATS ; check-commit-messages : $COMMITS"
-          [ "$RESULTATS" = "success success success" ] && [ "$COMMITS" = "$COMMITS_ATTENDUS" ]
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"

@@ -1,6 +1,10 @@
 {
   "titre": "chore(configs): épingler {resume}",
-  "checks": { "ci-ok": "build.yml", "pr-title": "pr-title.yml" },
+  "checks": {
+    "ci-ok": "build.yml",
+    "check-commit-messages": "check-commits.yml",
+    "pr-title": "pr-title.yml"
+  },
   "preparation": "npm ci",
   "sources": {
     "paquets": {
