@@ -36,10 +36,10 @@ Le programme, bloc par bloc :
 
 <Blocs sample="carte/premier-programme" alt="Programme en blocs : répéter indéfiniment effacer l'écran, afficher le titre Bonjour, afficher la valeur arrondie de la température avec 1 décimale en °C, actualiser l'écran, écrire la température dans la console, attendre 1 seconde" />
 
-- **[Écran] effacer l'écran** (Affichage › STeaMi) : repart d'un écran noir à chaque tour, sinon les chiffres se superposent ;
-- **[Écran] afficher le titre** et **[Écran] afficher la valeur** (Affichage › STeaMi) : le titre en haut, la valeur au centre avec son unité ;
+- **effacer l'écran** (Affichage › STeaMi) : repart d'un écran noir à chaque tour, sinon les chiffres se superposent ;
+- **afficher le titre** et **afficher la valeur** (Affichage › STeaMi) : le titre en haut, la valeur au centre avec son unité ;
 - **[BME280] température** (Capteurs › STeaMi : le bloc **[BME280] humidité**, avec **température** choisi dans son menu) et **arrondir … avec 1 décimale(s)** (Math › Arrondis) ;
-- **[Écran] actualiser l'écran** : montre ce qui vient d'être dessiné ;
+- **actualiser l'écran** : montre ce qui vient d'être dessiné ;
 - **écrire dans la console** (Communication › Connexion série) ;
 - **attendre 1 seconde(s)** (Entrées/Sorties › Temps).
 

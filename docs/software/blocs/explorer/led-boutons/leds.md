@@ -74,6 +74,6 @@ Le programme fait clignoter en boucle chaque LED seule (rouge, verte, bleue), pu
 
 L'écran affiche « LED Allumée(s) » et, en dessous, la ou les couleurs allumées (« - LED Rouge »…, puis « Toutes les LEDs »). Sur une V1a ou une V1b, « Allumée » s'affiche sans accent.
 
-**Différences avec MicroPython** : les sept étapes sont écrites l'une après l'autre, au lieu d'être rangées dans un tableau de couleurs. Le texte est placé par le bloc <Selon vittascience="[Écran] afficher le sous-titre …" makecode="afficher le sous-titre …" />, une ligne par couleur, au lieu d'être centré ligne par ligne. Rien n'éteint les LED quand le programme est interrompu : celle qui était allumée le reste. Voir [Faire clignoter les LED en MicroPython](/docs/software/micropython/explorer/led-boutons/leds#led-blink).
+**Différences avec MicroPython** : les sept étapes sont écrites l'une après l'autre, au lieu d'être rangées dans un tableau de couleurs. Le texte est placé par le bloc **afficher le sous-titre …**, une ligne par couleur, au lieu d'être centré ligne par ligne. Rien n'éteint les LED quand le programme est interrompu : celle qui était allumée le reste. Voir [Faire clignoter les LED en MicroPython](/docs/software/micropython/explorer/led-boutons/leds#led-blink).
 
 <a id="pwm-servo-sweep"></a>Le balayage d'un servomoteur est sur la page [Servomoteur](/docs/software/blocs/apprendre/montages/servomoteur#pwm-servo-sweep).

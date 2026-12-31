@@ -26,10 +26,10 @@ Un titre en haut, un cœur `<3` au centre et une ligne de tirets en bas.
 
 <Vittascience>
 
-- **[Écran] effacer l'écran** repart d'une image noire.
-- **[Écran] afficher le titre** écrit un texte centré en haut.
-- **[Écran] afficher le texte … position …** écrit un texte à l'endroit choisi dans le menu : **centre** pour le cœur, **bas** pour les tirets.
-- **[Écran] actualiser l'écran** envoie l'image à l'écran.
+- **effacer l'écran** repart d'une image noire.
+- **afficher le titre** écrit un texte centré en haut.
+- **afficher le texte …** écrit un texte à l'endroit choisi dans le menu **position**, que montre le bouton **+** du bloc : **centre** pour le cœur, **bas** pour les tirets.
+- **actualiser l'écran** envoie l'image à l'écran.
 
 </Vittascience>
 
@@ -84,7 +84,7 @@ Changer aussi la taille et la couleur du cœur, avec le bouton **+** de son bloc
 
 <Vittascience>
 
-Le bloc **[Écran] afficher le texte … au pixel x … y …** place un texte avec deux nombres : la distance au bord gauche et la distance au bord haut, en pixels. Penser à actualiser l'écran avant chaque attente.
+Le bloc **afficher le texte … au pixel x … y …** place un texte avec deux nombres : la distance au bord gauche et la distance au bord haut, en pixels. Penser à actualiser l'écran avant chaque attente.
 
 </Vittascience>
 

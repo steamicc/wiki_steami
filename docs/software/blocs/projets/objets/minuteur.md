@@ -33,7 +33,7 @@ Le programme est long, mais découpé en petites fonctions. Chacune a un seul r�
 
 <Vittascience>
 
-Dans les fonctions qui dessinent, rien n'apparaît avant **[Écran] actualiser l'écran**, qui envoie l'image d'un seul coup. **Dans tous les cas** coupe le son et efface l'écran quand le programme s'arrête.
+Dans les fonctions qui dessinent, rien n'apparaît avant **actualiser l'écran**, qui envoie l'image d'un seul coup. **Dans tous les cas** coupe le son et efface l'écran quand le programme s'arrête.
 
 </Vittascience>
 

@@ -45,4 +45,4 @@ Une calibration enregistrée dans la carte, d'après un sonomètre, corrige le n
 
 ## Afficher le niveau sur l'écran
 
-Le programme du haut de la page affiche le niveau en chiffres. Pour une jauge, remplacer <Selon vittascience="[Écran] afficher la valeur" makecode="afficher la valeur" /> par <Selon vittascience="[Écran] afficher la jauge, avec min 30 et max 100" makecode="afficher la jauge … de 30 à 100" />, la plage de lecture : voir [Jauge](/docs/software/blocs/explorer/ecran/widgets/jauge).
+Le programme du haut de la page affiche le niveau en chiffres. Pour une jauge, remplacer **afficher la valeur** par **afficher la jauge … de 30 à 100**, la plage de lecture : voir [Jauge](/docs/software/blocs/explorer/ecran/widgets/jauge).

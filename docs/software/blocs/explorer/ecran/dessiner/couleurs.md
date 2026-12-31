@@ -10,7 +10,7 @@ description: "Choisir la couleur d'un dessin ou d'un texte."
 
 <Vittascience>
 
-Les blocs **[Écran] …** qui dessinent ont une entrée **couleur** : texte, titre, sous-titre, valeur, jauge, barre, graphique, menu, boussole, horloge, visage, ligne, cercle, rectangle, triangle, arc et pixel. Sans couleur, chaque bloc garde sa couleur habituelle : blanc pour un texte ou une forme, gris pour un titre, jaune pour un visage.
+Les blocs de l'écran qui dessinent ont une entrée **couleur** : texte, titre, sous-titre, valeur, jauge, barre, graphique, menu, boussole, horloge, visage, ligne, cercle, rectangle, triangle, arc et point. Quand elle est cachée, le bouton **+** du bloc la montre. Sans couleur, chaque bloc garde sa couleur habituelle : blanc pour un texte ou une forme, gris pour un titre, jaune pour un visage.
 
 </Vittascience>
 
@@ -38,7 +38,7 @@ Sur l'écran de la V1c, la couleur s'affiche telle quelle. Sur l'écran en nivea
 
 <Vittascience>
 
-**[Écran] remplir l'écran couleur …** peint tout l'écran de la couleur choisie, et **[Écran] définir le fond en …** choisit un fond blanc ou noir. **[Écran] contrôler le pixel …** allume (blanc) ou éteint (noir) un point, **[Écran] allumer le pixel …** le met dans une couleur.
+Deux blocs s'appellent **remplir l'écran en …** : l'un peint tout l'écran de la couleur choisie, l'autre propose seulement blanc ou noir. **contrôler le pixel …** allume (blanc) ou éteint (noir) un point, **allumer le point …** le met dans une couleur.
 
 </Vittascience>
 

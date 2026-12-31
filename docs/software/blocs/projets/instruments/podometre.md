@@ -54,7 +54,7 @@ Le grand nombre est celui des pas. L'arc autour de l'écran montre le chemin par
 <details>
 <summary>Une solution</summary>
 
-Dans la fonction `afficher`, sous le bloc qui affiche la valeur, ajouter <Selon vittascience="[Écran] afficher le sous-titre" makecode="afficher le sous-titre" /> avec un bloc <Selon vittascience="créer le texte" makecode="concaténation" /> : **pas × 0.65**, arrondi, puis « m » avec un espace devant.
+Dans la fonction `afficher`, sous le bloc qui affiche la valeur, ajouter **afficher le sous-titre** avec un bloc <Selon vittascience="créer le texte" makecode="concaténation" /> : **pas × 0.65**, arrondi, puis « m » avec un espace devant.
 
 </details>
 

@@ -23,11 +23,11 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 </Release>
 </ReleaseTabs>
 
-<Selon vittascience="[Écran] afficher le sous-titre …" makecode="afficher le sous-titre …" /> écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
+**afficher le sous-titre …** écrit un texte en bas de l'écran, sur une ou plusieurs lignes.
 
 <Vittascience>
 
-**[Écran] afficher la valeur …** a une entrée facultative, **nom** : un court texte écrit en gris au-dessus de la valeur, pour dire ce qu'elle mesure. Laissée vide, rien ne s'écrit au-dessus. Son choix **position** place la valeur au centre, en haut, en bas, à droite ou à gauche.
+Le bouton **+** du bloc **afficher la valeur …** montre une entrée facultative, **nom** : un court texte écrit en gris au-dessus de la valeur, pour dire ce qu'elle mesure. Laissée vide, rien ne s'écrit au-dessus. Son choix **position** place la valeur au centre, en haut, en bas, à droite ou à gauche.
 
 </Vittascience>
 

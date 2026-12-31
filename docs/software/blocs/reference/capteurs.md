@@ -6,7 +6,7 @@ description: Les blocs des capteurs de la carte STeaMi, rangés par fonction.
 
 # Les capteurs : classes et composants
 
-Les blocs des capteurs de la carte sont dans <Selon vittascience="Capteurs › STeaMi" makecode="Capteurs" />. Chacun donne une mesure, à brancher dans un autre bloc : <Selon vittascience="[Écran] afficher la valeur" makecode="afficher la valeur" />, <Selon vittascience="écrire dans la console" makecode="envoyer le texte" />, une condition **si**, un calcul.
+Les blocs des capteurs de la carte sont dans <Selon vittascience="Capteurs › STeaMi" makecode="Capteurs" />. Chacun donne une mesure, à brancher dans un autre bloc : **afficher la valeur**, <Selon vittascience="écrire dans la console" makecode="envoyer le texte" />, une condition **si**, un calcul.
 
 <ChoixEditeur />
 

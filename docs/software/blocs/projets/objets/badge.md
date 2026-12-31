@@ -40,7 +40,7 @@ Le nom au centre et douze points tout autour, dont trois en couleur.
 <details>
 <summary>Une solution</summary>
 
-Dans **dessiner**, sous le bloc qui écrit le nom en grand, ajouter <Selon vittascience="[Écran] afficher le sous-titre" makecode="afficher le sous-titre" /> avec le texte « 4e B ».
+Dans **dessiner**, sous le bloc qui écrit le nom en grand, ajouter **afficher le sous-titre** avec le texte « 4e B ».
 
 </details>
 
