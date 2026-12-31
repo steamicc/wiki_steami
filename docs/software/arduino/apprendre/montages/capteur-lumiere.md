@@ -14,7 +14,7 @@ Les lampadaires s'allument quand le jour baisse. L'écran d'un téléphone s'éc
 
 La V1c n'a pas de capteur de lumière. Une **photorésistance** lui en donne un : ce petit composant laisse mieux passer le courant quand il fait clair.
 
-**Matériel** : la carte, un adaptateur pour le connecteur edge, une plaque d'essai, une photorésistance, une résistance de 10 kΩ et des fils. **Durée** : environ 35 minutes.
+**Matériel** : la carte, un adaptateur pour le connecteur edge, une plaque d'essai, une photorésistance, une résistance de 10 kΩ et des fils ([où les acheter](/docs/hardware/ou-se-procurer#montages)). **Durée** : environ 35 minutes.
 
 ## Le montage
 

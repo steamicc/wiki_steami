@@ -153,7 +153,7 @@ Contrairement à `Steami.wire()`, `Wire` ne démarre pas tout seul : le croquis 
 
 ### Essayer le bus externe
 
-Matériel : un module BME280 STEMMA QT ou Qwiic, et son câble.
+Matériel : un module BME280 STEMMA QT ou Qwiic, et son câble ([où les acheter](/docs/hardware/ou-se-procurer#qwiic)).
 
 [![Brancher un module BME280 au connecteur J3 avec un câble Qwiic, carte débranchée ; trouver son adresse, 0x77 ; lire la température, la pression et l'humidité chaque seconde](/img/diagrams/i2c-module-externe.svg)](pathname:///img/diagrams/i2c-module-externe.svg)
 

@@ -15,7 +15,7 @@ import ReleaseTabs, { Release } from '@site/src/components/ReleaseTabs';
 
 ## Référence
 
-La batterie n'est pas fournie avec la carte : choisir une batterie LiPo 3,7 V munie d'un connecteur compatible (voir [Caractéristiques](#caractéristiques)). Sa capacité est libre ; elle fixe l'autonomie.
+La batterie n'est pas fournie avec la carte : choisir une batterie LiPo 3,7 V munie d'un connecteur compatible (voir [Caractéristiques](#caractéristiques)). Sa capacité est libre ; elle fixe l'autonomie. Avant d'acheter, lire les [précautions sur la prise et la polarité](../ou-se-procurer.md#batterie).
 
 La batterie ne figure pas dans la [nomenclature de l'indice C publiée](https://github.com/steamicc/steami-reference-design/blob/main/V1c-IndC/BOM/STE01-Carte_Education-VerC-Nomenclature.xls) (V1c), ni dans celle de l'indice B1.
 

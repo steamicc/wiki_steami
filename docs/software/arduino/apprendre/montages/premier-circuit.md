@@ -14,7 +14,7 @@ Un interrupteur allume une lampe, un voyant passe au vert, une console démarre.
 
 Voici un premier circuit à monter soi-même : trois LED, commandées par la carte.
 
-**Matériel** : la carte, un adaptateur pour le connecteur edge, une plaque d'essai, trois LED (rouge, orange, verte), trois résistances de 330 Ω et des fils. **Durée** : environ 30 minutes.
+**Matériel** : la carte, un adaptateur pour le connecteur edge, une plaque d'essai, trois LED (rouge, orange, verte), trois résistances de 330 Ω et des fils ([où les acheter](/docs/hardware/ou-se-procurer#montages)). **Durée** : environ 30 minutes.
 
 ## Le montage
 

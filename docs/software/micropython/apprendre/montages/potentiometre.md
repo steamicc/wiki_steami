@@ -12,7 +12,7 @@ Le bouton de volume d'une enceinte, un variateur de lampe, le mini-stick d'une m
 
 Ici, tourner le bouton rend une LED plus ou moins lumineuse.
 
-**Matériel** : la carte, un adaptateur pour le connecteur edge, une plaque d'essai, un potentiomètre de 10 kΩ, une LED, une résistance de 330 Ω et des fils. **Durée** : environ 30 minutes.
+**Matériel** : la carte, un adaptateur pour le connecteur edge, une plaque d'essai, un potentiomètre de 10 kΩ, une LED, une résistance de 330 Ω et des fils ([où les acheter](/docs/hardware/ou-se-procurer#montages)). **Durée** : environ 30 minutes.
 
 ## Le montage
 

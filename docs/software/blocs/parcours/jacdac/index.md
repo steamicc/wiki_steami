@@ -32,7 +32,7 @@ L'écran affiche **Brancher un module**. Le programme reste sur la carte et repa
 
 ## Brancher les modules
 
-Relier un module au [connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac) de la carte avec un câble du kit : sa page s'affiche. Un deuxième module se branche sur le premier, ou sur l'autre connecteur, et sa page s'ajoute.
+Relier un module au [connecteur Jacdac](/docs/hardware/main-components/connectors/jacdac) de la carte avec un câble du kit : sa page s'affiche. Un deuxième module se branche sur le premier, ou sur l'autre connecteur, et sa page s'ajoute. Pour acheter des modules, voir [Où se procurer le matériel](/docs/hardware/ou-se-procurer#modules-jacdac).
 
 **Brancher peu de modules à la fois** : le connecteur leur fournit peu de courant. Les servomoteurs, les relais et les rubans de LED demandent une [alimentation à part](../../../micropython/parcours/jacdac/index.md#alimentation).
 
