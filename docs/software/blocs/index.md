@@ -1,7 +1,7 @@
 ---
 title: Blocs
 sidebar_position: 4
-description: Programmer la carte STeaMi en assemblant des blocs dans le navigateur, avec Vittascience ou MakeCode.
+description: Programmer la carte STeaMi en assemblant des blocs dans le navigateur, avec MakeCode ou Vittascience.
 ---
 
 import { AccueilCartes, AccueilEtapes, AccueilGalerie } from '@site/src/components/AccueilSection';
@@ -45,8 +45,8 @@ lien: '/docs/software/blocs/demarrer/installation',
 },
 {
 titre: 'Premier essai',
-texte: "Assembler un programme, l'envoyer à la carte, lire la console.",
-lien: '/docs/software/blocs/demarrer/premier-essai',
+texte: "Assembler un programme dans MakeCode ou Vittascience et l'envoyer à la carte.",
+lien: '/docs/software/blocs/demarrer',
 },
 {
 titre: 'Premiers programmes',
@@ -118,7 +118,7 @@ lien: '/docs/software/blocs/explorer/ecran/widgets/menu',
 
 La carte se programme en assemblant des blocs dans le navigateur, sans rien installer. Le programme part sur la carte par le câble USB et son résultat s'affiche sur l'écran rond.
 
-Deux éditeurs sont préparés pour la carte STeaMi : [Vittascience](https://vittascience.steami.cc/steami/) et [MakeCode](https://makecode.steami.cc/). Dans les pages de cette section, un bouton au-dessus de chaque programme fait passer de l'un à l'autre. Pour choisir, voir [Éditeurs de blocs](./outils/index.md#choisir).
+Deux éditeurs sont préparés pour la carte STeaMi : [MakeCode](https://makecode.steami.cc/) et [Vittascience](https://vittascience.steami.cc/steami/). Dans les pages de cette section, un bouton au-dessus de chaque programme fait passer de l'un à l'autre. Pour choisir, voir [Éditeurs de blocs](./outils/index.md#choisir).
 
 ## Choisir par où commencer
 

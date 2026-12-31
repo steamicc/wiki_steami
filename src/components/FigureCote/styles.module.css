@@ -14,6 +14,12 @@
   border-radius: 8px;
 }
 
+.cadreApercus {
+  height: auto;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
 .texte {
   flex: 1 1 18rem;
   min-width: 0;

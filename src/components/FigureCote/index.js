@@ -3,19 +3,26 @@
 //   <FigureCote image="/img/…" alt="…" largeur={240}>…texte, listes…</FigureCote>
 import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import ApercuBlocs from '../ParcoursLangages/ApercuBlocs';
 import styles from './styles.module.css';
 
-export default function FigureCote({ image, alt, largeur = 260, children }) {
-  const src = useBaseUrl(image);
+export default function FigureCote({ image, alt, apercus, largeur = 260, children }) {
+  const src = useBaseUrl(image || '');
   return (
     <div className={styles.colonnes}>
-      <img
-        src={src}
-        alt={alt}
-        className={styles.figure}
-        style={{ width: largeur }}
-        loading="lazy"
-      />
+      {apercus ? (
+        <div className={styles.figure} style={{ width: largeur }}>
+          <ApercuBlocs apercus={apercus} className={styles.cadreApercus} />
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          className={styles.figure}
+          style={{ width: largeur }}
+          loading="lazy"
+        />
+      )}
       <div className={styles.texte}>{children}</div>
     </div>
   );
