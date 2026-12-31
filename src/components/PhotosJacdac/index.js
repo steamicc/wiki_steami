@@ -2,10 +2,12 @@
 //   <PhotosJacdac modules={['keycap-button', 'rotary-button']} />
 // La licence des photos (CC BY 4.0) demande le crédit, le lien vers la licence et la
 // mention des modifications : la légende les porte, ne pas l'enlever. Un module inconnu
-// fait échouer le build.
+// fait échouer le build. Sous le crédit, la page du produit et les boutiques (produits.mjs) ;
+// `achat={false}` les retire, pour la page qui les donne déjà.
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { produitsDe } from './produits.mjs';
 import styles from './styles.module.css';
 
 const MODULES = {
@@ -62,7 +64,16 @@ function Photo({ module }) {
   );
 }
 
-export default function PhotosJacdac({ modules }) {
+function Achat({ modules }) {
+  return produitsDe(modules).map(({ nom, url, achat }) => (
+    <div key={nom}>
+      Vendu dans le {nom} : <Link to={url}>page du fabricant</Link> ·{' '}
+      <Link to={achat}>où l'acheter</Link>
+    </div>
+  ));
+}
+
+export default function PhotosJacdac({ modules, achat = true }) {
   return (
     <figure className={styles.figure}>
       <div className={styles.photos}>
@@ -80,6 +91,7 @@ export default function PhotosJacdac({ modules }) {
         (Microsoft et contributeurs),{' '}
         <Link to="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</Link>,{' '}
         {modules.length > 1 ? 'redimensionnées' : 'redimensionnée'}.
+        {achat && <Achat modules={modules} />}
       </figcaption>
     </figure>
   );

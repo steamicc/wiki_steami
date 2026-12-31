@@ -158,6 +158,8 @@ Cette section couvre les modules de trois kits :
 
 Le [capteur de pH](./ph.md) (pH Sensor) de Forward Education, qui ne fait pas partie de ces kits, est présenté aussi.
 
+Pour les acheter, voir [Où se procurer le matériel](/docs/hardware/ou-se-procurer#modules-jacdac).
+
 Les modules des trois kits ont été essayés avec la carte. Le capteur de pH ne l'a été qu'avec un module simulé par une seconde carte : des réglages peuvent encore changer. Le capteur à ultrasons du kit B (Ultrasonic Sensor) n'est pas présenté : branché sur la carte, il cesse de répondre au bout d'un moment (voir [le kit B](../../../../design/jacdac/kit-b.md)).
 
 :::warning Climate Action Kit : servomoteurs et Breakout Board

@@ -84,4 +84,5 @@ J3 et J4 sont câblés en parallèle : un module se branche sur l'un ou l'autre,
 
 ## Voir aussi
 
+- [Où se procurer un module et un câble](../../ou-se-procurer.md#qwiic)
 - [Tous les connecteurs](./index.md)
